@@ -504,6 +504,13 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
     );
   }
 
+  const visibleModes: readonly ScanMode[] = hintDomain
+    ? ['product', 'haul']
+    : initialMode === 'meal'
+      ? ['meal']
+      : initialMode === 'lab'
+        ? ['lab']
+        : MODES;
   const subText = mode === 'meal' ? t('scanner.subMeal') : mode === 'lab' ? t('scanner.subLab') : t('scanner.sub');
 
   return (
@@ -514,13 +521,15 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
       </div>
       <p className="pscan__sub">{subText}</p>
 
-      <div className="ui-chips" role="group" aria-label={t('scanner.title')}>
-        {MODES.map((m) => (
-          <Chip key={m} active={mode === m} onClick={() => setMode(m)} data-testid={`pscan-mode-${m}`}>
-            {t(`scanner.mode.${m}`)}
-          </Chip>
-        ))}
-      </div>
+      {visibleModes.length > 1 && (
+        <div className="ui-chips" role="group" aria-label={t('scanner.title')}>
+          {visibleModes.map((m) => (
+            <Chip key={m} active={mode === m} onClick={() => setMode(m)} data-testid={`pscan-mode-${m}`}>
+              {t(`scanner.mode.${m}`)}
+            </Chip>
+          ))}
+        </div>
+      )}
 
       <div className="pscan__slots">
         {[0, 1].map((idx) => {

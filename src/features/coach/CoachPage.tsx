@@ -18,7 +18,7 @@ interface ChatMsg {
 
 const CHAT_KEY = 'wellbee:ai-chat';
 const API_KEY_STORAGE = 'wellbee:gemini-api-key';
-const MODEL = 'gemini-3.5-flash-lite';
+import { callGeminiGenerateContent } from '../../lib/ai/geminiFetch.ts';
 
 function renderInline(line: string): ReactNode[] {
   const parts = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
@@ -71,20 +71,11 @@ async function callGeminiDirect(apiKey: string, systemPrompt: string, messages: 
       role: m.role === 'model' ? 'model' : 'user',
       parts: [{ text: m.text }],
     }));
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents,
-        generationConfig: { temperature: 0.65, maxOutputTokens: 2048 },
-      }),
-    },
-  );
-  const data = (await res.json().catch(() => ({}))) as { candidates?: { content?: { parts?: { text?: string }[] } }[]; error?: { message?: string } };
-  if (!res.ok) throw new Error(data.error?.message || `Gemini API error (${res.status})`);
+  const data = await callGeminiGenerateContent(apiKey, {
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents,
+    generationConfig: { temperature: 0.65, maxOutputTokens: 2048 },
+  }) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
   const reply = (data.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim();
   if (!reply) throw new Error('Model returned an empty response.');
   return reply;
