@@ -70,7 +70,7 @@
   @media (min-width: 600px) { .mood-legend { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .mood-legend__item { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); min-width: 0; }
   .mood-legend__dot { flex: none; aspect-ratio: 1; width: var(--space-5); height: var(--space-5); border-radius: 50%; border: var(--border-w) solid var(--color-border); }
-  .emoji-btn__label { font-size: var(--text-eyebrow); font-weight: 600; line-height: 1.2; }
+  .emoji-btn__label { font-size: calc(11px * var(--text-scale)); font-weight: 600; line-height: 1.15; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
   /* 44px tap target, but the visible gap below equals the card padding */
   .checkin__more { padding: var(--space-5) 0; min-height: 0; margin-block: calc(-1 * var(--space-5)); }
   .checkin__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }

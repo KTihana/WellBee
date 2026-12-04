@@ -53,7 +53,7 @@ const hr = {
     photoBtn: 'Fotka',
     contextBtn: 'Kontekst',
     addApiKey: 'Dodaj API ključ',
-    newChat: 'Novi razgovor',
+    newChat: 'Novi chat',
     askPh: 'Pitaj bilo što o prehrani, vitaminima, snu, ciklusu, nalazima…',
     send: 'Pošalji',
     thinking: 'Pregledavam tvoje podatke…',

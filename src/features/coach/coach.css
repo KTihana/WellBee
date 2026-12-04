@@ -9,7 +9,7 @@
   .coach-head__meta { display: grid; gap: 0; min-width: 0; }
   .coach-sub { font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
   .coach-head__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); width: 100%; }
-  .coach-head__actions .ui-btn { justify-content: center; white-space: nowrap; padding-inline: var(--space-2); min-width: 0; }
+  .coach-head__actions .ui-btn { justify-content: center; text-align: center; font-size: var(--text-eyebrow); gap: var(--space-1); white-space: nowrap; padding-inline: var(--space-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
   .coach-thread { display: flex; flex-direction: column; gap: var(--space-3); overflow-y: auto; min-height: 0; padding: var(--space-2) var(--space-1); -webkit-overflow-scrolling: touch; }
   .coach-empty { margin: auto; display: grid; gap: var(--space-3); justify-items: center; text-align: center; padding: var(--space-4) var(--space-2); max-width: 540px; width: 100%; }

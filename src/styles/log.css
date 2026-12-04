@@ -22,10 +22,12 @@
     border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
   .sheet--center { margin: auto; width: min(calc(100% - var(--space-6)), 520px); border-bottom: var(--border); border-radius: var(--radius-card); }
   .sheet::backdrop { background: var(--color-backdrop); opacity: .55; }
-  .sheet__body { display: grid; gap: var(--space-5); padding: var(--space-6) var(--space-6) calc(var(--space-6) + var(--sab)); }
-  .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .sheet__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-6) var(--space-6) calc(var(--space-6) + var(--sab)); min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; max-width: 100%; }
+  .sheet__head > :first-child { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+  .sheet__head > :last-child { flex: none; }
   .sheet__note { margin: 0; }
-  .sheet__actions { display: flex; gap: var(--space-3); justify-content: flex-end; }
+  .sheet__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); justify-content: flex-end; min-width: 0; max-width: 100%; }
   .sheet__actions .sheet__save { flex: 1; }
   /* product sheets: Remove is the small round trash, ring flush with the sheet text edge */
   .sheet__trash { margin-inline: calc(-1 * var(--space-1)) auto; }

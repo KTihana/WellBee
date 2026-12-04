@@ -84,7 +84,7 @@ const hr = {
     mood: {
       title: 'Kako se osjećaš?', pastTitle: 'Kakav je bio taj dan?', seeCalendar: 'Vidi u kalendaru', saveMsg: 'Raspoloženje spremljeno: {{mood}}', updateMsg: 'Raspoloženje promijenjeno: {{mood}}', clearMsg: 'Raspoloženje uklonjeno',
       level: {
-        great: 'Odlično', good: 'Dobro', okay: 'Neutralno', low: 'Slabo', rough: 'Teško',
+        great: 'Odlično', good: 'Dobro', okay: 'Okej', low: 'Slabo', rough: 'Teško',
         happy: 'Sretno', content: 'Zadovoljno', calm: 'Mirno', tired: 'Umorno', anxious: 'Nemirno', sad: 'Tužno', angry: 'Ljuto',
       },
       tagsLabel: 'Osjećaji',
