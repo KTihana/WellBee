@@ -3,8 +3,10 @@ package app.wellbee.personal;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.speech.RecognizerIntent;
@@ -16,8 +18,14 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONObject;
@@ -107,7 +115,88 @@ public class MainActivity extends BridgeActivity {
     });
   }
 
+  private void installApkFile(File apkFile) {
+    runOnUiThread(() -> {
+      try {
+        Uri apkUri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".fileprovider", apkFile);
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        dispatchJs("window.__wellbeeUpdateDone && window.__wellbeeUpdateDone()");
+      } catch (Exception e) {
+        dispatchJs("window.__wellbeeUpdateError && window.__wellbeeUpdateError(" + JSONObject.quote(String.valueOf(e.getMessage())) + ")");
+      }
+    });
+  }
+
   private class WellBeeNativeBridge {
+    @JavascriptInterface
+    public int getAppVersionCode() {
+      try {
+        PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+          return (int) info.getLongVersionCode();
+        }
+        return info.versionCode;
+      } catch (Exception e) {
+        return 0;
+      }
+    }
+
+    @JavascriptInterface
+    public void downloadAndInstallUpdate(String apkUrl) {
+      new Thread(() -> {
+        HttpURLConnection conn = null;
+        try {
+          String currentUrl = apkUrl;
+          for (int redirects = 0; redirects < 6; redirects++) {
+            conn = (HttpURLConnection) new URL(currentUrl).openConnection();
+            conn.setInstanceFollowRedirects(false);
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(30000);
+            conn.setRequestProperty("User-Agent", "WellBee-Android");
+            int code = conn.getResponseCode();
+            if (code == HttpURLConnection.HTTP_MOVED_PERM || code == HttpURLConnection.HTTP_MOVED_TEMP || code == 307 || code == 308) {
+              String next = conn.getHeaderField("Location");
+              conn.disconnect();
+              if (next == null || next.isEmpty()) break;
+              currentUrl = next;
+              continue;
+            }
+            break;
+          }
+          if (conn == null || conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) {
+            throw new Exception("Download failed (HTTP " + (conn != null ? conn.getResponseCode() : 0) + ")");
+          }
+          long total = conn.getContentLengthLong();
+          File outFile = new File(getCacheDir(), "WellBee-update.apk");
+          try (InputStream in = conn.getInputStream(); FileOutputStream out = new FileOutputStream(outFile)) {
+            byte[] buf = new byte[16384];
+            long readTotal = 0;
+            int lastPct = -1;
+            int n;
+            while ((n = in.read(buf)) != -1) {
+              out.write(buf, 0, n);
+              readTotal += n;
+              if (total > 0) {
+                int pct = (int) Math.min(100, (readTotal * 100) / total);
+                if (pct != lastPct && (pct % 3 == 0 || pct == 100)) {
+                  lastPct = pct;
+                  dispatchJs("window.__wellbeeUpdateProgress && window.__wellbeeUpdateProgress(" + pct + ")");
+                }
+              }
+            }
+          }
+          installApkFile(outFile);
+        } catch (Exception e) {
+          dispatchJs("window.__wellbeeUpdateError && window.__wellbeeUpdateError(" + JSONObject.quote(String.valueOf(e.getMessage())) + ")");
+        } finally {
+          if (conn != null) conn.disconnect();
+        }
+      }).start();
+    }
+
     @JavascriptInterface
     public void startSpeech(String lang) {
       runOnUiThread(() -> {
@@ -127,7 +216,7 @@ public class MainActivity extends BridgeActivity {
 
     @JavascriptInterface
     public void openAppSettings() {
-      runOnUiThread(() -> {
+      runOnUiThread(() => {
         Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
         intent.setData(Uri.fromParts("package", getPackageName(), null));
         startActivity(intent);

@@ -31,6 +31,8 @@ jobs:
         run: npm ci
 
       - name: Build web app
+        env:
+          VITE_APP_BUILD: ${{ github.run_number }}
         run: npm run build
 
       - name: Sync Capacitor Android
@@ -55,13 +57,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: WellBee Latest APK
+          name: WellBee Latest APK (Build ${{ github.run_number }})
           body: |
+            <!-- wb-build:${{ github.run_number }} -->
             [![Download WellBee.apk](https://img.shields.io/badge/Download-WellBee.apk_(Android)-151218?style=for-the-badge&logo=android&logoColor=white)](https://github.com/KTihana/WellBee/releases/download/latest/WellBee.apk)
 
             👉 **[Direct Download WellBee.apk](https://github.com/KTihana/WellBee/releases/download/latest/WellBee.apk)**
 
-            Clean Android APK build of WellBee (no personal data or DNA bundled).
+            Clean Android APK build #${{ github.run_number }} of WellBee (no personal data or DNA bundled).
             Tap the button above on your Android phone to download and install (also listed under **Assets** below).
           files: WellBee.apk
           make_latest: true

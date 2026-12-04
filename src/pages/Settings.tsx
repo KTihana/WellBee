@@ -5,6 +5,7 @@ import '../features/reminders/strings';
 import { ensureReminders } from '../lib/reminders/permission';
 import { BeeWordmark } from '../components/brand/BeeMark.tsx';
 import { PinSwitch } from '../features/lock/PinSwitch';
+import { UpdateCard } from '../features/settings/UpdateCard';
 import { Button, Card, Disclosure, Segmented, SortableStack, SwitchRow } from '../components/ui';
 import { GROUPS } from '../components/layout/nav';
 import { TEXT_SIZES } from '../lib/a11y';
@@ -72,6 +73,7 @@ export function Settings() {
   // One page, in one order: your data, then you and the app, then DNA, then About.
   return (
     <SortableStack pageId="settings-one" className="page-grid settings-grid settings-flow" items={[
+      { id: 'updates', node: <UpdateCard /> },
       ...(sample ? [] : [{ id: 'devices', node: <DevicesCard /> }, { id: 'backup', node: <BackupSettings /> }]),
       { id: 'sample', node: (
         <Card className="ui-stack" data-testid="sample-card">
