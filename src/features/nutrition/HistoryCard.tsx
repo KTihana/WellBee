@@ -10,6 +10,7 @@ import { useProfile } from '../setup/profileStore.ts';
 import { fmtKcal } from './calorieStrings.ts';
 import { averageTotals, averages, historyDays, niceTicks, type DayMacros } from './macroSplit.ts';
 import { NutrientList } from './NutrientList.tsx';
+import { mergeSupplementAverages } from './supplementNutrients.ts';
 import { useCalorieBase } from './useCalorieBudget.ts';
 import { useKnownWeightKg } from './useKnownWeight.ts';
 import { useNutrientTargets } from './useNutrientTargets.ts';
@@ -116,7 +117,12 @@ export default function HistoryCard({ today, selected, onPick }: { today: DateKe
 function Details({ from, to, days, onClose, age, kg, food }: { from: DateKey; to: DateKey; days: number; onClose: () => void; age?: number; kg?: number; food: Parameters<typeof averageTotals>[0] }) {
   const { t } = useTranslation();
   const { targets, dna, dnaProfile, veg } = useNutrientTargets(to, age, kg);
-  const totals = useMemo(() => averageTotals(food, from, to), [food, from, to]);
+  const supps = useLog('supplements').items;
+  const completions = useLog('calendarCompletions').items;
+  const totals = useMemo(() => {
+    const base = averageTotals(food, from, to);
+    return mergeSupplementAverages(base, supps, completions, from, to);
+  }, [food, supps, completions, from, to]);
   return (
     <div className="sheet__body" data-testid="hist-sheet">
       <div className="sheet__head">

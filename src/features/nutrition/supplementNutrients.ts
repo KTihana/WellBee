@@ -91,3 +91,35 @@ export function mergeSupplementNutrients(
   if (!changed) return base;
   return { ...base, totals: nextTotals };
 }
+
+/** Merge average daily nutrients from taken supplements over a date range `[from..to]` into `averageTotals`. */
+export function mergeSupplementAverages(
+  base: ReturnType<typeof dayTotals>,
+  supps: readonly (SuppLike & { id: string })[],
+  completions: readonly { itemId: string; date: string; status: string; deletedAt?: string }[],
+  from: string,
+  to: string,
+): ReturnType<typeof dayTotals> {
+  const byId = new Map(supps.map((s) => [s.id, s]));
+  const inRange = completions.filter((c) => !c.deletedAt && c.status === 'done' && c.date >= from && c.date <= to && byId.has(c.itemId));
+  if (!inRange.length) return base;
+  const daysSet = new Set(inRange.map((c) => c.date));
+  const denom = Math.max(daysSet.size, 1);
+  const sums: Partial<Record<NutrientKey, number>> = {};
+  for (const c of inRange) {
+    const s = byId.get(c.itemId);
+    if (!s) continue;
+    const contrib = nutrientsFromSupplement(s);
+    for (const [k, v] of Object.entries(contrib) as [NutrientKey, number][]) {
+      if (v > 0) sums[k] = (sums[k] ?? 0) + v;
+    }
+  }
+  const nextTotals = { ...base.totals };
+  let changed = false;
+  for (const [k, sum] of Object.entries(sums) as [NutrientKey, number][]) {
+    if (!(sum > 0)) continue;
+    nextTotals[k] = (nextTotals[k] ?? 0) + sum / denom;
+    changed = true;
+  }
+  return changed ? { ...base, totals: nextTotals } : base;
+}
