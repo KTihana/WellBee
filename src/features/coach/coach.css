@@ -22,8 +22,8 @@
   .coach-prompt-card:hover, .coach-prompt-card:focus-visible { background: var(--color-black); color: var(--color-on-dark); }
 
   .coach-msg { max-width: 85%; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); border: var(--border); font-size: var(--text-body); line-height: 1.45; text-align: start; word-break: break-word; }
-  .coach-msg--user { align-self: flex-end; background: var(--color-black); color: var(--color-on-dark); border-color: var(--color-black); white-space: pre-wrap; }
-  .coach-msg--model { align-self: flex-start; background: var(--color-surface-solid); color: var(--color-ink); max-width: 96%; }
+  .coach-msg--user { align-self: flex-end; background: var(--color-black); color: var(--color-on-dark); border-color: var(--color-black); white-space: pre-wrap; cursor: pointer; }
+  .coach-msg--model { align-self: flex-start; background: var(--color-surface-solid); color: var(--color-ink); max-width: 96%; user-select: text; -webkit-user-select: text; }
   .coach-msg--err { align-self: stretch; max-width: 100%; text-align: center; background: var(--color-chip-tint); color: var(--color-ink); border-color: var(--color-border); display: grid; gap: var(--space-3); justify-items: center; }
   .coach-logged { margin-top: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-chip); background: var(--color-chip-tint); border: var(--hairline-w) solid var(--color-border); font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink); }
   .coach-msg__action { display: flex; justify-content: center; }

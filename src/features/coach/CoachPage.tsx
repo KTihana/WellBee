@@ -26,6 +26,29 @@ const CHAT_KEY = 'wellbee:ai-chat';
 const API_KEY_STORAGE = 'wellbee:gemini-api-key';
 import { callGeminiGenerateContent } from '../../lib/ai/geminiFetch.ts';
 
+async function copyMessageText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* fallback below */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 function renderInline(line: string): ReactNode[] {
   const parts = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
   return parts.map((part, i) => {
@@ -113,6 +136,22 @@ export default function CoachPage() {
   });
   const [snapshot, setSnapshot] = useState<WellBeeSnapshot | null>(null);
   const threadRef = useRef<HTMLDivElement>(null);
+  const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const clearHold = () => {
+    if (holdTimerRef.current) { clearTimeout(holdTimerRef.current); holdTimerRef.current = null; }
+    holdStartRef.current = null;
+  };
+
+  const copyMsg = (text: string) => {
+    void copyMessageText(text).then((ok) => {
+      if (ok) {
+        try { navigator.vibrate?.(15); } catch { /* ignore */ }
+        useToast.getState().show(t('coach.copied'));
+      }
+    });
+  };
 
   const refreshContext = useCallback(async (sc: AiScope) => {
     const snap = await buildWellBeeContext(sc, lang);
@@ -283,7 +322,26 @@ export default function CoachPage() {
                     </div>
                   ) : (
                     messages.map((m) => (
-                      <div key={m.id} className={`coach-msg coach-msg--${m.role === 'error' ? 'err' : m.role}`}>
+                      <div
+                        key={m.id}
+                        className={`coach-msg coach-msg--${m.role === 'error' ? 'err' : m.role}`}
+                        onClick={m.role === 'user' ? () => copyMsg(m.text) : undefined}
+                        onPointerDown={m.role === 'model' ? (e) => {
+                          clearHold();
+                          holdStartRef.current = { x: e.clientX, y: e.clientY };
+                          holdTimerRef.current = setTimeout(() => {
+                            clearHold();
+                            copyMsg(m.text);
+                          }, 450);
+                        } : undefined}
+                        onPointerMove={m.role === 'model' ? (e) => {
+                          const s = holdStartRef.current;
+                          if (s && (Math.abs(e.clientX - s.x) > 10 || Math.abs(e.clientY - s.y) > 10)) clearHold();
+                        } : undefined}
+                        onPointerUp={m.role === 'model' ? clearHold : undefined}
+                        onPointerCancel={m.role === 'model' ? clearHold : undefined}
+                        onPointerLeave={m.role === 'model' ? clearHold : undefined}
+                      >
                         {m.role === 'model' ? <FormattedReply text={m.text} /> : m.text}
                         {m.logged && m.logged.length > 0 && (
                           <div className="coach-logged" data-testid="coach-logged">

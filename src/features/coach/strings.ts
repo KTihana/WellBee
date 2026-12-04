@@ -23,6 +23,7 @@ const en = {
     dataSection: 'Sections AI can review',
     noKeyErr: 'Add your Gemini API key in "What AI sees" to start chatting.',
     askFab: 'Ask AI',
+    copied: 'Copied',
     prompts: {
       review: 'Review my week across all tabs',
       vitamins: 'What vitamins or nutrients am I missing?',
@@ -68,6 +69,7 @@ const hr = {
     dataSection: 'Odjeljci koje AI može pregledati',
     noKeyErr: 'Dodaj Gemini API ključ pod "Što AI vidi" za početak razgovora.',
     askFab: 'Pitaj AI',
+    copied: 'Kopirano',
     prompts: {
       review: 'Pregledaj moj tjedan kroz sve kartice',
       vitamins: 'Koji mi vitamini ili minerali nedostaju?',
