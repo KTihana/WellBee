@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, Card, Chip, Disclosure, Segmented } from '../../components/ui';
 import { PdfSheet } from '../pdf/PdfSheet.tsx';
 import { usePdfLang } from '../pdf/lang.ts';
-import { AREAS, loadDetail, loadInclude, loadPeriod, saveDetail, periodRange, saveInclude, savePeriod, type AreaId, type Include, type ReportPeriod, type Detail } from './areas.ts';
+import { AREAS, getInstalledOn, loadDetail, loadInclude, loadPeriod, saveDetail, periodRange, saveInclude, savePeriod, type AreaId, type Include, type ReportPeriod, type Detail } from './areas.ts';
 import { buildReportDoc, doctorFileName } from './reportDoc.ts';
 import { useReportData } from './useReportData.ts';
 import '../health/strings.ts';
@@ -48,7 +48,8 @@ function ReportSheet({ onClose }: { onClose: () => void }) {
   const data = useReportData(lang);
   const setPeriod = (p: ReportPeriod) => { setPeriodState(p); savePeriod(p); };
   const setInclude = (id: AreaId, on: boolean) => { const n = { ...include, [id]: on }; setIncludeState(n); saveInclude(n); };
-  const range = periodRange(period, data.today, data.earliest);
+  const installedOn = getInstalledOn(data.today);
+  const range = periodRange(period, data.today, data.earliest, installedOn);
   const teethRep = useMemo(() => teethForReport(range, data.teethData), [data.teethData, range.from, range.to]); // eslint-disable-line react-hooks/exhaustive-deps
   const doc = useMemo(() => buildReportDoc({ ...data, range, extra: [...trackerSections(data.trackers, range, ft as never, lang), { id: 'peptides', blocks: peptidesForReport(data.peptideData, range, ft as never, lang) }, { id: 'teeth', blocks: teethSections(teethRep, ft as never, lang, detail === 'full') }, ...mindSections(mindForReport(data.mindRows, data.mood, data.model, range), ft as never, lang)], extraSummary: [...trackerSummary(data.trackers, range, include, ft as never, lang, data.body), ...(include.peptides ? peptideSummary(data.peptideData, range, ft as never, lang) : []), ...teethSummary(teethRep, include, ft as never)] }, include, ft as never, lang, detail), [data, teethRep, range.from, range.to, include, ft, lang, detail]); // eslint-disable-line react-hooks/exhaustive-deps
   const custom = period.kind === 'custom' ? period : { kind: 'custom' as const, from: range.from, to: range.to };

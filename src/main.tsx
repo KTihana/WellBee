@@ -17,6 +17,12 @@ import { useThemeSync } from './lib/theme';
 import { useA11ySync } from './lib/a11y';
 import { registerServiceWorker } from './lib/sw/register';
 import { initNative } from './lib/native/boot';
+import { getInstalledOn } from './features/report/areas';
+
+{
+  const d = new Date();
+  getInstalledOn(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+}
 
 // Keyboard modality: the focus ring (see styles/index.css) only shows after a Tab/arrow key, never after a click or tap (Safari
 // reports :focus-visible on some clicks and on inputs).

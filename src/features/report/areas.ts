@@ -5,12 +5,25 @@ import type { DateKey } from '../../lib/db/entities.ts';
 export type ReportPeriod = { kind: 'm1' | 'm3' | 'm12' | 'all' } | { kind: 'custom'; from: DateKey; to: DateKey };
 export const PERIOD_KINDS = ['m1', 'm3', 'm12', 'all', 'custom'] as const;
 
-export function periodRange(p: ReportPeriod, today: DateKey, earliest?: DateKey): { from: DateKey; to: DateKey } {
+const INSTALL_KEY = 'wellbee:installed-on';
+
+/** First day WellBee was opened/installed on this device (stored once on first run). */
+export function getInstalledOn(today: DateKey): DateKey {
+  try {
+    const saved = localStorage.getItem(INSTALL_KEY);
+    if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved)) return saved;
+    localStorage.setItem(INSTALL_KEY, today);
+  } catch { /* ignore */ }
+  return today;
+}
+
+export function periodRange(p: ReportPeriod, today: DateKey, earliest?: DateKey, installedOn?: DateKey): { from: DateKey; to: DateKey } {
+  const clamp = (from: DateKey): DateKey => (installedOn && from < installedOn ? installedOn : from);
   switch (p.kind) {
-    case 'm1': return { from: addMonthsKey(today, -1), to: today };
-    case 'm3': return { from: addMonthsKey(today, -3), to: today };
-    case 'm12': return { from: addMonthsKey(today, -12), to: today };
-    case 'all': return { from: earliest ?? addMonthsKey(today, -12), to: today };
+    case 'm1': return { from: clamp(addMonthsKey(today, -1)), to: today };
+    case 'm3': return { from: clamp(addMonthsKey(today, -3)), to: today };
+    case 'm12': return { from: clamp(addMonthsKey(today, -12)), to: today };
+    case 'all': return { from: clamp(earliest ?? installedOn ?? addMonthsKey(today, -12)), to: today };
     case 'custom': return p.from <= p.to ? { from: p.from, to: p.to > today ? today : p.to } : { from: p.to, to: p.from };
   }
 }
