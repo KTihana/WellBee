@@ -13,7 +13,7 @@ import './foodFitStrings.ts';
 export const fmtG = (v: number) => String(Math.round(v));
 const fmt = (v: number) => (v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10));
 /** Under "Nutrients": everything except energy, protein, carbs and fat, which the summary already shows. */
-const LIST: NutrientKey[] = ['fibre', 'satFat', 'sugars', 'fe', 'ca', 'mg', 'zn', 'k', 'na', 'se', 'i', 'b12', 'folate', 'vitD', 'vitC', 'vitA', 'vitE', 'vitK', 'choline'];
+const LIST: NutrientKey[] = ['fibre', 'satFat', 'sugars', 'ala', 'fe', 'ca', 'mg', 'zn', 'k', 'na', 'se', 'i', 'b12', 'folate', 'vitD', 'vitC', 'vitA', 'vitE', 'vitK', 'choline'];
 
 /** The micronutrient list with targets: one day's totals (Nutrition summary, Today) or averages over a range (history Details). */
 export function NutrientList({ totals, targets, dna, profile, veg = false }: { totals: ReturnType<typeof dayTotals>; targets: Partial<Record<NutrientKey, Target>>; dna: Partial<Record<NutrientKey, DnaAdjust>>; profile: DnaProfile | null; /** vegetarian focus: iron, B12, zinc, omega-3 (ALA) and calcium first */ veg?: boolean }) {
@@ -36,11 +36,11 @@ export function NutrientList({ totals, targets, dna, profile, veg = false }: { t
             <li key={k} className="nutrients__row" data-testid={`nutrient-${k}`} data-focus={i < focus.length || undefined}>
               <span className="nutrients__name">{t(`food.nutrient.${k}`)}{dna[k] && <DnaBadge markers={dnaChangeFor(profile, dna[k].targetKey)} from={`${f(dna[k].baseline)} ${unit}`} to={`${f(dna[k].amount)} ${unit}`} />}</span>
               <span className="nutrients__val">
-                {k === 'i' ? <span className="ui-muted">{t('food.notTracked')}</span>
+                {k === 'i' && (v == null || v === 0) ? <span className="ui-muted">{t('food.notTracked')}</span>
                   : v == null ? <span className="ui-muted" aria-label={t('food.unknown')}>{'\u2013'}</span>
                   : <>{`${f(v)}${incomplete ? '+' : ''}${target ? ` / ${target.kind === 'max' ? `${t('food.max')} ` : ''}${f(target.amount)}` : ''}\u00a0${unit}`}</>}
               </span>
-              {target && k !== 'i' && v != null && <div className="ui-progress nutrients__bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>}
+              {target && (k !== 'i' || (v != null && v > 0)) && v != null && <div className="ui-progress nutrients__bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>}
             </li>
           );
         })}
