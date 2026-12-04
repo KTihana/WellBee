@@ -47,9 +47,10 @@ export function NightBook({ day, today, onDay, allowSpread, dictation, appendRef
   const log = useLog('dreams');
   const inputs = useSleepInputs();
   useDreamMigration();
-  const wide = useWide('(min-width: 900px)');
-  /* the open book (two pages side by side) is decided by the screen width, synchronously, so the first frame already has it */
-  const spread = !!allowSpread && wide;
+  /* Always use a clean single A4 scrollable page so typing long dreams scrolls vertically and never jumps back to page 1. */
+  const spread = false;
+  void allowSpread;
+  void useWide;
   const cols = spread ? 2 : 1;
   const persisted = useMemo(() => nightDreams(log.items, day), [log.items, day]);
   const hasDream = useMemo(() => new Set(log.items.filter((d) => !d.deletedAt).map((d) => d.date)), [log.items]);
@@ -101,9 +102,6 @@ export function NightBook({ day, today, onDay, allowSpread, dictation, appendRef
   const clipRef = useRef<HTMLDivElement>(null);
   const flowRef = useRef<HTMLDivElement>(null);
   const [flowH, setFlowH] = useState<number | undefined>();
-  const [singleColW, setSingleColW] = useState<number | undefined>();
-  const [spreads, setSpreads] = useState(1);
-  const step = useRef(0);
   const measure = useCallback(() => {
     const book = bookRef.current, clip = clipRef.current, flow = flowRef.current;
     if (!book || !clip || !flow) return;
@@ -112,15 +110,7 @@ export function NightBook({ day, today, onDay, allowSpread, dictation, appendRef
     const line = fieldEl ? px(getComputedStyle(fieldEl).lineHeight) : 30;
     const avail = book.clientHeight - px(getComputedStyle(clip).top) - (foot?.offsetHeight ?? 0) - 2;
     if (line > 0) { const h = Math.floor(avail / line) * line; setFlowH((c) => (c === h ? c : h)); }
-    const cs = getComputedStyle(flow);
-    const gap = px(cs.columnGap), padL = px(cs.paddingLeft), padR = px(cs.paddingRight);
-    const colW = (flow.clientWidth - padL - padR - (cols - 1) * gap) / cols;
-    if (colW <= 0) return;
-    if (!spread) setSingleColW((c) => (c === colW ? c : colW));
-    step.current = cols * (colW + gap);
-    const cs2 = Math.max(cols, Math.round((flow.scrollWidth - padL - padR + gap) / (colW + gap)));
-    setSpreads(Math.ceil(cs2 / cols));
-  }, [cols, spread]);
+  }, []);
   useLayoutEffect(() => { measure(); });
   useEffect(() => {
     const flow = flowRef.current, book = bookRef.current;
@@ -129,52 +119,38 @@ export function NightBook({ day, today, onDay, allowSpread, dictation, appendRef
     ro.observe(book);
     void document.fonts?.ready.then(measure);
     return () => ro.disconnect();
-  }, [spread, measure, day]);
+  }, [measure, day]);
 
-  const count = spreads;
-  const cur = Math.min(page, count - 1);
-  /* keep the visible spread in step with the page number, and the page number in step with where typing scrolled to */
   useLayoutEffect(() => {
     const clip = clipRef.current;
-    if (!clip || !step.current) return;
-    const f = flowRef.current;
+    if (!clip) return;
     if (goKey.current) {
-      const el = f?.querySelector<HTMLElement>(`[data-block-key="${CSS.escape(goKey.current)}"]`);
-      const r2 = el?.getClientRects()[0];
-      if (r2 && f) {
-        const cs = getComputedStyle(f), g = px(cs.columnGap), colW = step.current / cols - g;
-        const k = Math.round((r2.left - f.getBoundingClientRect().left - px(cs.paddingLeft)) / (colW + g));
-        goKey.current = null; setPage(Math.max(0, Math.floor(k / cols))); return;
-      }
+      const el = flowRef.current?.querySelector<HTMLElement>(`[data-block-key="${CSS.escape(goKey.current)}"]`);
+      goKey.current = null;
+      el?.scrollIntoView({ block: 'nearest' });
+      return;
     }
-    clip.scrollLeft = cur * step.current;
-  }, [spread, cols, cur, spreads, flowH, singleColW, day]);
-  const scrollTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const onScroll = () => {
-    clearTimeout(scrollTimer.current);
-    scrollTimer.current = setTimeout(() => {
-      const clip = clipRef.current;
-      if (!clip || !step.current) return;
-      const s = Math.round(clip.scrollLeft / step.current);
-      if (s !== cur) setPage(s); else if (Math.abs(clip.scrollLeft - s * step.current) > 1) clip.scrollLeft = s * step.current;
-    }, 90);
-  };
-  /* ---- flipping ---- */
+    if (want.current === 'last') {
+      clip.scrollTop = clip.scrollHeight;
+    } else {
+      clip.scrollTop = 0;
+    }
+  }, [day, pick?.n]);
+
+  /* ---- flipping between days ---- */
   const before = shiftDay(day, -1), after = shiftDay(day, 1);
-  const prev: Link = cur > 0
-    ? { label: short(day), aria: `${t('sleep.diary.older')}, ${heading(day)}`, onClick: () => setPage(cur - 1) }
-    : { label: short(before), aria: `${t('sleep.diary.older')}, ${heading(before)}`, onClick: () => { want.current = 'last'; onDay(before); } };
-  const next: Link | undefined = cur < count - 1
-    ? { label: short(day), aria: `${t('sleep.diary.newer')}, ${heading(day)}`, onClick: () => setPage(cur + 1) }
-    : day < today ? { label: short(after), aria: `${t('sleep.diary.newer')}, ${heading(after)}`, onClick: () => { want.current = 'first'; onDay(after); } } : undefined;
+  const prev: Link = { label: short(before), aria: `${t('sleep.diary.older')}, ${heading(before)}`, onClick: () => { want.current = 'first'; onDay(before); } };
+  const next: Link | undefined = day < today ? { label: short(after), aria: `${t('sleep.diary.newer')}, ${heading(after)}`, onClick: () => { want.current = 'first'; onDay(after); } } : undefined;
   const swipe = useFlip(prev, next);
-  const counter = count > 1 ? `${cur + 1}/${count}` : undefined;
+  const counter: string | undefined = undefined;
   const end = day >= shiftDay(today, -6) ? today : day;
   const days = Array.from({ length: 7 }, (_, k) => shiftDay(end, k - 6));
 
   const another = () => {
     const key = `new:${day}:${Date.now()}`;
-    setBlank({ day, key, at: persisted.length }); setFocusKey(key); setPage(spread ? page : items.length);
+    setBlank({ day, key, at: persisted.length });
+    setFocusKey(key);
+    requestAnimationFrame(() => { clipRef.current?.scrollTo({ top: clipRef.current.scrollHeight, behavior: 'smooth' }); });
   };
 
   const night = nightContext(inputs, day).night;
@@ -206,9 +182,8 @@ export function NightBook({ day, today, onDay, allowSpread, dictation, appendRef
             <div className="jpage__body" />
             <JournalFoot prev={prev} next={next} count={counter} />
           </section>
-          <div key={day} ref={clipRef} className="spread__clip" style={{ height: flowH }} onScroll={onScroll}>
-            <div ref={flowRef} className="spread__flow spread__flow--single" style={singleColW ? { columnWidth: `${singleColW}px` } : undefined}
-              onInput={() => requestAnimationFrame(measure)}
+          <div key={day} ref={clipRef} className="spread__clip spread__clip--scroll" style={{ height: flowH }}>
+            <div ref={flowRef} className="spread__flow spread__flow--single"
               onClick={(e) => { if (e.target === e.currentTarget) flowRef.current?.querySelectorAll<HTMLElement>('[contenteditable]')?.[items.length - 1]?.focus(); }}>
               {items.map((it, i) => block(it, i, i === 0))}
               {anotherLine}
@@ -234,7 +209,7 @@ export function NightBook({ day, today, onDay, allowSpread, dictation, appendRef
           <div className="jpage__body" />
           <JournalFoot next={next} count={counter} />
         </section>
-        <div key={day} ref={clipRef} className="spread__clip" style={{ height: flowH }} onScroll={onScroll}>
+        <div key={day} ref={clipRef} className="spread__clip spread__clip--scroll" style={{ height: flowH }}>
           <div ref={flowRef} className="spread__flow" onInput={() => requestAnimationFrame(measure)}
             onClick={(e) => { if (e.target === e.currentTarget) flowRef.current?.querySelectorAll<HTMLElement>('[contenteditable]')?.[items.length - 1]?.focus(); }}>
             {items.map((it, i) => block(it, i, i === 0))}

@@ -315,7 +315,7 @@ export default function CoachPage() {
                         void sendText(draft);
                       }
                     }}
-                    placeholder={t('coach.askPh')}
+                    placeholder=""
                     aria-label={t('coach.askPh')}
                     data-testid="coach-input"
                   />
