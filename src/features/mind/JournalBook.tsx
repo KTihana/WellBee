@@ -6,7 +6,7 @@ import type { DateKey, VentEntry } from '../../lib/db/entities.ts';
 import { logRemove, logService, useLog, useToast } from '../../lib/log';
 import { appendDictation } from '../../lib/speech/text.ts';
 import { Sheet } from '../calendar/Sheet.tsx';
-import { DreamMic } from '../sleep/DreamCta.tsx';
+import { DreamCta, DreamMic } from '../sleep/DreamCta.tsx';
 import { JournalTabs, useFlip } from '../sleep/DreamPage.tsx';
 import { FlowText, JournalFoot } from '../sleep/DreamPaper.tsx';
 import { shiftDay } from '../sleep/dreamNotes.ts';
@@ -27,9 +27,9 @@ function useWide(query: string) {
 const px = (v: string) => parseFloat(v) || 0;
 const SAVE_MS = 700;
 
-function EntryBlock({ blockKey, entry, date, heading, next, autoFocus, onCreated, onRemoved, register, onActive }: {
+function EntryBlock({ blockKey, entry, date, heading, next, autoFocus, onCreated, onRemoved, onRegister, onActive }: {
   blockKey: string; entry?: VentEntry; date: DateKey; heading?: string; next: boolean; autoFocus?: boolean;
-  onCreated: (id: string) => void; onRemoved: () => void; register: (fn: ((piece: string) => void) | null) => void; onActive: () => void;
+  onCreated: (id: string) => void; onRemoved: () => void; onRegister: (key: string, fn: ((piece: string) => void) | null) => void; onActive: () => void;
 }) {
   const { t } = useTranslation();
   const [title, setTitle] = useState(entry?.title ?? '');
@@ -75,20 +75,22 @@ function EntryBlock({ blockKey, entry, date, heading, next, autoFocus, onCreated
   useEffect(() => () => { void flush(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (patch: { title?: string; text?: string }) => {
-    const nextT = patch.title ?? title;
-    const nextB = patch.text ?? text;
+    const nextT = patch.title ?? latest.current.title;
+    const nextB = patch.text ?? latest.current.text;
     if (patch.title !== undefined) setTitle(patch.title);
     if (patch.text !== undefined) setText(patch.text);
-    const nextD = { title: nextT, text: nextB, date };
+    const nextD = { title: nextT, text: nextB, date: latest.current.date };
     latest.current = nextD;
     clearTimeout(timer.current);
     timer.current = setTimeout(() => { void flush(nextD); }, SAVE_MS);
   };
+  const setRef = useRef(set);
+  setRef.current = set;
 
   useEffect(() => {
-    register((piece) => { set({ text: appendDictation(latest.current.text, piece) }); bodyRef.current?.focus(); });
-    return () => register(null);
-  }, [register]); // eslint-disable-line react-hooks/exhaustive-deps
+    onRegister(blockKey, (piece) => { setRef.current({ text: appendDictation(latest.current.text, piece) }); bodyRef.current?.focus(); });
+    return () => onRegister(blockKey, null);
+  }, [blockKey, onRegister]);
 
   return (
     <div className={`dblock jpage__edit${next ? ' dblock--next' : ''}`} data-block-key={blockKey} data-testid="mind-journal-paper" onFocus={onActive}>
@@ -239,12 +241,16 @@ export function JournalBook({ today, day, onDay }: { today: DateKey; day: DateKe
     setBlank({ day, key, at: persisted.length }); setFocusKey(key); setPage(spread ? page : items.length);
   };
 
+  const onRegister = useCallback((key: string, fn: ((piece: string) => void) | null) => {
+    if (fn) registry.current.set(key, fn); else registry.current.delete(key);
+  }, []);
+
   const block = (it: Item, i: number, withHeading: boolean) => (
     <EntryBlock key={it.key} blockKey={it.key} entry={it.entry} date={day} heading={withHeading ? heading(day) : undefined} next={i > 0}
       autoFocus={focusKey === it.key}
       onCreated={(id) => { alias.current.set(id, it.key); bump((n) => n + 1); }}
       onRemoved={() => { if (it.entry) alias.current.set(it.entry.id, `${it.key}~`); setBlank({ day, key: it.key, at: i, seen: new Set(persisted.filter((d) => d.id !== it.entry?.id).map((d) => d.id)) }); }}
-      register={(fn) => { if (fn) registry.current.set(it.key, fn); else registry.current.delete(it.key); }}
+      onRegister={onRegister}
       onActive={() => { active.current = it.key; }} />
   );
   const anotherLine: ReactNode = lastIsSaved ? <button type="button" className="dnext" onClick={another} data-testid="mind-journal-another">{t('mind.journal.another')}</button> : null;
@@ -257,6 +263,7 @@ export function JournalBook({ today, day, onDay }: { today: DateKey; day: DateKe
       <div className="dd__tools">
         <Button size="sm" onClick={() => setAllOpen(true)} data-testid="mind-journal-all"><BookOpen className="nav-icon" aria-hidden="true" />{t('mind.journal.showAll')}</Button>
       </div>
+      <DreamCta dictation={dictation} />
       <div className="dd__main">
         {!spread ? (
           <div className="journal journal--single" {...swipe} data-testid="mind-journal-pages">

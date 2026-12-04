@@ -77,6 +77,7 @@ export function useDictation(onPiece: (piece: string) => void) {
     w.__wellbeeSpeechError = (code: string) => {
       if (!alive.current) return;
       setListening(false);
+      if (code === 'unavailable' && startWebSpeech()) return;
       if (code === 'denied') setNote('denied');
       else if (code !== 'cancelled') setNote('failed');
     };
