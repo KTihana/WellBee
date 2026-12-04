@@ -149,8 +149,11 @@
   .vision-top-actions .desktop-only { display: none; }
   .vision-sidebar .desktop-only { display: none; }
   .vision-new-form { display: flex; gap: var(--space-2); align-items: center; }
-  .vision-workspace { display: grid; gap: var(--space-3); align-items: start; }
-  .vision-canva-bar { padding: var(--space-2) var(--space-3); border: var(--border); border-radius: var(--radius-card); background: var(--color-surface-solid); }
+  .vision-workspace { display: grid; gap: var(--space-3); align-items: start; padding-bottom: var(--page-bottom); }
+  .vision-canva-bar { padding: var(--space-2) var(--space-3); border: var(--border); border-radius: var(--radius-card); background: var(--color-surface-solid); max-width: 100%; box-sizing: border-box; }
+  @media (max-width: 899px) {
+    .vision-canva-bar { position: sticky; bottom: calc(var(--nav-h) + var(--gap-nav) + var(--sab) + var(--space-2)); z-index: 24; box-shadow: var(--shadow-nav); overflow-x: auto; }
+  }
   .vision-canva-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
   .vision-canva-cap { flex: 1 1 10rem; max-width: 14rem; min-height: var(--tap-sm, 2.25rem); padding: var(--space-1) var(--space-3); }
   .vision-canva-sep { width: var(--border-w); height: 1.5rem; background: var(--color-border); margin: 0 var(--space-1); }
@@ -167,6 +170,7 @@
     position: relative;
     min-height: 30rem;
     overflow: hidden;
+    touch-action: none;
     background-color: var(--color-chip-tint);
     background-image: radial-gradient(var(--color-placeholder) 1.5px, transparent 1.5px);
     background-size: 20px 20px;
@@ -206,6 +210,7 @@
   .vision-pin__cap { display: block; margin-top: var(--space-2); font-size: var(--text-chip); font-weight: 600; color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
   .vision-word { font-family: var(--font-hand); font-size: calc(20px * var(--text-scale)); line-height: 1.2; color: var(--color-ink); }
   .vision-word-input { display: block; width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; resize: none; padding: 0; margin: 0; cursor: text; }
+  .vision-word-input.is-drag-body, .vision-quote-author.is-drag-body { pointer-events: none; user-select: none; cursor: grab; }
   .vision-word-input::placeholder { color: var(--color-ink-muted); opacity: 0.7; }
   .vision-pin-dot { position: absolute; top: var(--space-1); left: 50%; width: var(--space-4); height: var(--space-4); transform: translateX(-50%); border: var(--border); border-radius: 50%; z-index: 2; }
   .vision-tape { position: absolute; top: calc(-1 * var(--space-3)); left: 50%; width: 3.6rem; height: 1.15rem; transform: translateX(-50%) rotate(-3deg); border: var(--border-w) solid rgba(21, 18, 24, 0.2); z-index: 2; }
@@ -231,7 +236,11 @@
   .vision-item.has-height { display: flex; flex-direction: column; }
   .vision-item.has-height .vision-photo-frame { flex: 1; min-height: 0; }
   .vision-item.has-height .vision-photo-frame .vision-pin__img { height: 100%; object-fit: cover; }
-  .vision-float-bar { position: absolute; left: 50%; bottom: calc(-1 * var(--space-8)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); background: var(--color-black); color: var(--color-on-dark); border-radius: var(--radius-chip); white-space: nowrap; font-size: var(--text-chip); z-index: 10; }
+  .vision-float-bar { position: absolute; left: 50%; bottom: calc(-1 * var(--space-8)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--space-2); max-width: calc(100vw - 2 * var(--page-x)); overflow-x: auto; padding: var(--space-1) var(--space-3); background: var(--color-black); color: var(--color-on-dark); border-radius: var(--radius-chip); white-space: nowrap; font-size: var(--text-chip); z-index: 10; }
+  @media (pointer: coarse) {
+    .vision-handle-edge { display: none; }
+    .vision-handle-corner--br { width: var(--space-8); height: var(--space-8); border-radius: 50%; }
+  }
   .vision-float-bar button { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   .vision-pin__icon { width: var(--space-4); height: var(--space-4); }
   .vision-dock { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-2); background: var(--color-black); color: var(--color-nav-text); border-radius: var(--radius-card); }

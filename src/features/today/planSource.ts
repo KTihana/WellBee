@@ -19,13 +19,15 @@ const DEMO: PlanItem[] = [
 ];
 const demoOn = () => import.meta.env.DEV && /[?&]plan=demo/.test(location.href);
 
+const isAutoCareLog = (id: string) => id.startsWith('hairwash:') || id.startsWith('teeth:') || id.startsWith('teeth-new:');
+
 export function useTodayPlan(forDate?: string): TodayPlan {
   const targetDay = forDate ?? dayKey();
   const occurrences = useItemsToday(targetDay);
   const hidden = useHiddenSections(); // a switched-off section's items stay in the calendar data but leave Today
   const [demo, setDemo] = useState<PlanItem[]>(() => (demoOn() ? DEMO : []));
   if (demoOn()) return { items: demo.filter((i) => !isHidden(hidden, sectionOfItemType(i.type))), toggle: async (id) => { setDemo((cur) => cur.map((i) => (i.id === id ? { ...i, done: !i.done } : i))); } };
-  const items = occurrences.filter((o) => (o.status === 'pending' || o.status === 'done') && !isHidden(hidden, sectionOfItemType(o.item.type)))
+  const items = occurrences.filter((o) => (o.status === 'pending' || o.status === 'done') && !isAutoCareLog(o.itemId) && !isHidden(hidden, sectionOfItemType(o.item.type)))
     .map((o) => ({ id: o.itemId, title: routineLabel(o.item.routineId, o.item.title), time: o.time, done: o.status === 'done', type: o.item.type, routineId: o.item.routineId }));
   return { items, toggle: (id) => toggleOccurrenceDone(id, targetDay) };
 }

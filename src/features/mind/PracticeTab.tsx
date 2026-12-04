@@ -38,7 +38,7 @@ function useGoal(kind: PracticeKind): [number, (n: number) => void] {
 }
 
 /* ---------- timer ---------- */
-function Timer({ kind, type, setType, bellOn, from, onLogged, day }: { kind: PracticeKind; type?: string; setType: (t?: string) => void; bellOn: boolean; from?: { id: string; sec: number; nonce: number }; onLogged?: (type?: string) => void; day?: string }) {
+function Timer({ kind, type, setType, bellOn, from, onLogged, day, onAdd }: { kind: PracticeKind; type?: string; setType: (t?: string) => void; bellOn: boolean; from?: { id: string; sec: number; nonce: number }; onLogged?: (type?: string) => void; day?: string; onAdd?: () => void }) {
   const { t } = useTranslation();
   const presets = PRESETS[kind];
   const [secs, setSecs] = useState<number>(presets[1]);
@@ -116,6 +116,7 @@ function Timer({ kind, type, setType, bellOn, from, onLogged, day }: { kind: Pra
               {chips.map((c) => <Chip key={c} active={type === c} onClick={() => setType(type === c ? undefined : c)} data-testid={`type-${c}`}>{t(`practice.${kind}.chip.${c}`)}</Chip>)}
             </div>
             {kind === 'meditation' && <Segmented label={t('practice.bell')} value={String(every)} onChange={(v) => setEvery(Number(v) as 0 | 300 | 600)} options={[{ value: '0', label: t('practice.off') }, { value: '300', label: t('practice.every5') }, { value: '600', label: t('practice.every10') }]} />}
+            {onAdd && <Button onClick={onAdd} data-testid="practice-add"><Plus className="nav-icon" aria-hidden="true" />{t('practice.add')}</Button>}
           </>
         )}
         <Button variant="primary" block disabled={!valid} onClick={start} data-testid="timer-start">{t('practice.start')}</Button>
@@ -466,9 +467,8 @@ function PracticePage({ kind }: { kind: PracticeKind }) {
     <div ref={top} className="practice-page">
       <DaySwitcher day={day} today={todayKey} onChange={setDay} data-testid={`${kind}-day`} />
       <SortableStack pageId={`mind.${kind}`} className={GRID} testId={`mind-${kind}`} items={[
-        { id: 'timer', node: <Timer kind={kind} type={type} setType={setType} bellOn from={from} day={day} onLogged={(ty) => { if (kind === 'meditation') setAsk(ty ? `meditation:${ty}` : 'meditation'); }} /> },
+        { id: 'timer', node: <Timer kind={kind} type={type} setType={setType} bellOn from={from} day={day} onAdd={() => setAdding(day)} onLogged={(ty) => { if (kind === 'meditation') setAsk(ty ? `meditation:${ty}` : 'meditation'); }} /> },
         ...(ask ? [{ id: 'helped', node: <Card className="mind-care" data-testid="helped-card"><h2 className="ui-card__title">{t('care.helped.q')}</h2><HelpedAsk what={ask} onDone={() => setAsk(null)} /></Card> }] : []),
-        { id: 'week', node: <Week kind={kind} items={log.items} onAdd={() => setAdding(day)} /> },
         ...(kind === 'cold' ? [] : [{ id: 'month', node: <Month kind={kind} items={log.items} onOpen={setOpen} /> }]),
         { id: 'learn', node: kind === 'meditation' ? <MeditationLearn items={log.items} onTry={tryIt} /> : <ColdLearn /> },
         { id: 'recent', node: <Recent kind={kind} items={log.items} /> },

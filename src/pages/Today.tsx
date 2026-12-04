@@ -16,7 +16,6 @@ import { LOW_ENERGY_CARD_IDS, useLowEnergyDay } from '../features/today/lowEnerg
 import { QuickLogCard } from '../features/today/QuickLogCard';
 import { PeriodCard } from '../features/today/PeriodCard';
 import { HeadsUpCard } from '../features/today/HeadsUpCard';
-import { ExperimentToday } from '../features/experiments/ExperimentToday';
 import { MoreToday } from '../features/today/MoreToday';
 import { ReviewNudge } from '../features/review/ReviewNudge';
 import { TodayNotes } from '../features/today/TodayNotes';
@@ -100,7 +99,6 @@ export function Today() {
     { id: 'plan', node: <YourPlan day={day} />, className: 'sortable-item--half' },
     { id: 'care', node: <HomeCare day={day} />, className: 'sortable-item--half' },
     { id: 'supplements', node: <PillsCard day={day} />, className: 'sortable-item--half' },
-    { id: 'experiments', node: <ExperimentToday />, className: 'sortable-item--half' },
     { id: 'staples', node: <TodayStaples day={day} />, className: 'sortable-item--half' },
     { id: 'eaten', node: <EatenToday day={day} />, className: 'sortable-item--half' },
     { id: 'water', node: <WaterToday date={day} />, className: 'sortable-item--half' },

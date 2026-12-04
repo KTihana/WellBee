@@ -80,16 +80,27 @@ function VisionItem({
   };
 
   const [live, setLive] = useState<typeof saved | null>(null);
+  const [editingText, setEditingText] = useState(false);
+  const lastTapRef = useRef<number>(0);
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
   const modeRef = useRef<{
-    kind: 'move' | 'pan' | 'resize' | 'resize-t' | 'resize-b' | 'resize-l' | 'resize-r' | 'rotate';
+    kind: 'move' | 'pan' | 'pinch' | 'resize' | 'resize-t' | 'resize-b' | 'resize-l' | 'resize-r' | 'rotate';
     pid: number;
     sx: number;
     sy: number;
     cx: number;
     cy: number;
+    dist0?: number;
+    angle0?: number;
+    midX0?: number;
+    midY0?: number;
     start: typeof saved;
     moved: boolean;
   } | null>(null);
+
+  useEffect(() => {
+    if (!selected) setEditingText(false);
+  }, [selected]);
 
   const cur = live ?? saved;
   const pinRef = useRef<HTMLDivElement>(null);
@@ -111,6 +122,33 @@ function VisionItem({
     }
     const effKind = kind === 'move' && selected && !multiSelected && (panMode || e.altKey) && !isWord ? 'pan' : kind;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    if (kind === 'move') {
+      pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointersRef.current.size === 2) {
+        const pts = [...pointersRef.current.values()];
+        const dist0 = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+        const angle0 = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+        const midX0 = (pts[0].x + pts[1].x) / 2;
+        const midY0 = (pts[0].y + pts[1].y) / 2;
+        const base = live ?? saved;
+        modeRef.current = {
+          kind: 'pinch',
+          pid: e.pointerId,
+          sx: midX0,
+          sy: midY0,
+          cx: midX0,
+          cy: midY0,
+          dist0,
+          angle0,
+          midX0,
+          midY0,
+          start: { ...base },
+          moved: true,
+        };
+        if (!(multiSelected && selected && !e.shiftKey)) onSelect({ shiftKey: e.shiftKey });
+        return;
+      }
+    }
     const pinRect = pinRef.current?.getBoundingClientRect();
     const bRect = boardRef.current?.getBoundingClientRect();
     const initH = (effKind === 'resize-t' || effKind === 'resize-b')
@@ -142,7 +180,37 @@ function VisionItem({
     const m = modeRef.current;
     const board = boardRef.current;
     const pin = pinRef.current;
-    if (!m || m.pid !== e.pointerId || !board || !pin) return;
+    if (pointersRef.current.has(e.pointerId)) {
+      pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (!m || !board || !pin) return;
+    if (m.kind === 'pinch') {
+      if (pointersRef.current.size < 2) return;
+      const pts = [...pointersRef.current.values()];
+      const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+      const midX = (pts[0].x + pts[1].x) / 2;
+      const midY = (pts[0].y + pts[1].y) / 2;
+      const rect = board.getBoundingClientRect();
+      const rw = Math.max(1, rect.width);
+      const rh = Math.max(1, rect.height);
+      const scale = dist / Math.max(10, m.dist0 ?? dist);
+      const nextW = round1(clamp(m.start.w * scale, 10, 94));
+      const nextH = m.start.h !== undefined ? round1(clamp(m.start.h * scale, 8, 94)) : undefined;
+      const dRot = ((angle - (m.angle0 ?? angle)) * 180) / Math.PI;
+      const dx = midX - (m.midX0 ?? midX);
+      const dy = midY - (m.midY0 ?? midY);
+      setLive({
+        ...m.start,
+        x: round1(clamp(m.start.x + (dx / rw) * 100 - (nextW - m.start.w) / 2, 0, Math.max(0, 100 - nextW))),
+        y: round1(clamp(m.start.y + (dy / rh) * 100, 0, 92)),
+        w: nextW,
+        h: nextH,
+        rot: Math.round(m.start.rot + dRot),
+      });
+      return;
+    }
+    if (m.pid !== e.pointerId) return;
     const dx = e.clientX - m.sx;
     const dy = e.clientY - m.sy;
     if (!m.moved && Math.hypot(dx, dy) < 4) return;
@@ -201,9 +269,20 @@ function VisionItem({
   const onEnd = (e: React.PointerEvent) => {
     clearLongPress();
     onGuide(null);
+    pointersRef.current.delete(e.pointerId);
     const m = modeRef.current;
-    if (!m || m.pid !== e.pointerId) return;
+    if (!m || (m.kind !== 'pinch' && m.pid !== e.pointerId)) return;
+    if (m.kind === 'pinch' && pointersRef.current.size >= 2) return;
     modeRef.current = null;
+    if (!m.moved && isWord) {
+      const now = Date.now();
+      if (now - lastTapRef.current < 320) {
+        setEditingText(true);
+        lastTapRef.current = 0;
+      } else {
+        lastTapRef.current = now;
+      }
+    }
     if (m.kind === 'move' && multiSelected && selected && onGroupDrag && onGroupEnd) {
       const rect = boardRef.current?.getBoundingClientRect();
       onGroupDrag(null);
@@ -270,8 +349,8 @@ function VisionItem({
       onPointerDown={(e) => startDrag('move', e)}
       onPointerMove={onMove}
       onPointerUp={onEnd}
-      onPointerCancel={() => { clearLongPress(); onGuide(null); onGroupDrag?.(null); modeRef.current = null; setLive(null); }}
-      onDoubleClick={(e) => { e.stopPropagation(); if (!isWord && !p.locked && onEnterPan) onEnterPan(); else onOpen(); }}
+      onPointerCancel={(e) => { pointersRef.current.delete(e.pointerId); clearLongPress(); onGuide(null); onGroupDrag?.(null); modeRef.current = null; setLive(null); }}
+      onDoubleClick={(e) => { e.stopPropagation(); if (isWord) { setEditingText(true); return; } if (!p.locked && onEnterPan) onEnterPan(); else onOpen(); }}
       onContextMenu={(e) => onContextMenu?.(e)}
       data-testid="vision-tile"
       data-item-id={p.id}
@@ -281,16 +360,17 @@ function VisionItem({
           <div className="vision-quote-wrap">
             <span className="vision-quote-mark" aria-hidden="true">“</span>
             <textarea
-              className={`vision-word vision-word-input vision-font--${p.font ?? 'serif'} vision-tsize--${p.textSize ?? 'md'}`}
+              className={`vision-word vision-word-input vision-font--${p.font ?? 'serif'} vision-tsize--${p.textSize ?? 'md'}${editingText ? '' : ' is-drag-body'}`}
               style={{ textAlign: p.textAlign ?? 'center' }}
               value={p.note ?? ''}
               rows={3}
               maxLength={240}
+              readOnly={!editingText}
               placeholder={wordPlaceholder}
               aria-label={wordPlaceholder}
-              autoFocus={selected && !p.note}
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={(e) => { e.stopPropagation(); onSelect(); }}
+              autoFocus={editingText}
+              onPointerDown={(e) => { if (editingText) e.stopPropagation(); }}
+              onBlur={() => setEditingText(false)}
               onChange={(e) => void logUpdate('photos', p.id, { note: e.target.value })}
               data-testid="vision-word-input"
             />
@@ -298,13 +378,13 @@ function VisionItem({
               <span className="vision-quote-dash" aria-hidden="true">—</span>
               <input
                 type="text"
-                className="vision-quote-author"
+                className={`vision-quote-author${editingText ? '' : ' is-drag-body'}`}
                 value={p.quoteAuthor ?? ''}
                 maxLength={60}
+                readOnly={!editingText}
                 placeholder={t('mind.vision.authorPh')}
                 aria-label={t('mind.vision.authorPh')}
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={(e) => { e.stopPropagation(); onSelect(); }}
+                onPointerDown={(e) => { if (editingText) e.stopPropagation(); }}
                 onChange={(e) => void logUpdate('photos', p.id, { quoteAuthor: e.target.value })}
                 data-testid="vision-quote-author"
               />
@@ -312,16 +392,17 @@ function VisionItem({
           </div>
         ) : (
           <textarea
-            className={`vision-word vision-word-input vision-font--${p.font ?? 'hand'} vision-tsize--${p.textSize ?? 'md'}`}
+            className={`vision-word vision-word-input vision-font--${p.font ?? 'hand'} vision-tsize--${p.textSize ?? 'md'}${editingText ? '' : ' is-drag-body'}`}
             style={{ textAlign: p.textAlign ?? 'left' }}
             value={p.note ?? ''}
             rows={p.itemKind === 'note' ? 3 : 1}
             maxLength={240}
+            readOnly={!editingText}
             placeholder={wordPlaceholder}
             aria-label={wordPlaceholder}
-            autoFocus={selected && !p.note}
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={(e) => { e.stopPropagation(); onSelect(); }}
+            autoFocus={editingText}
+            onPointerDown={(e) => { if (editingText) e.stopPropagation(); }}
+            onBlur={() => setEditingText(false)}
             onChange={(e) => void logUpdate('photos', p.id, { note: e.target.value })}
             data-testid="vision-word-input"
           />
@@ -410,6 +491,12 @@ function VisionItem({
             </>
           )}
           <div className="vision-float-bar" onPointerDown={(e) => e.stopPropagation()}>
+            {isWord && (
+              <>
+                <button type="button" onClick={() => setEditingText((v) => !v)} data-testid="vision-edit-text">{editingText ? t('common.done') : t('prod.edit')}</button>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             <button type="button" onClick={onBringFront} data-testid="vision-forward">{t('mind.vision.forward')}</button>
             <span aria-hidden="true">·</span>
             <button type="button" onClick={onSendBack} data-testid="vision-backward">{t('mind.vision.backward')}</button>

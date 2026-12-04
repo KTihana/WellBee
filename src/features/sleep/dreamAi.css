@@ -67,7 +67,7 @@
   background: var(--color-surface-solid);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .dai__sym-head {
@@ -81,7 +81,7 @@
 }
 
 .dai__badge {
-  padding: 2px 8px;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-chip);
   border: var(--border);
   background: var(--color-chip-tint);

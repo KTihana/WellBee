@@ -15,12 +15,12 @@
   .supp__ghead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); }
   .supp__gtitle { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: var(--text-body); font-weight: 700; }
   .supp__gtitle .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
-  .supp__all { flex: none; min-width: calc(var(--tap) * 2); justify-content: center; }
+  .supp__all { flex: none; min-width: 0; padding: var(--space-2) var(--space-3); min-height: calc(var(--tap) - var(--space-3)); justify-content: center; }
   .supp__list { list-style: none; margin: 0; padding: 0; display: grid; }
 
   .ui-card > .supp__group:last-child > .supp__list > .supp-row:last-child, .ui-card > .supp__group:last-child > .supp__list > li:last-child > .supp-row { margin-block-end: calc(-1 * var(--tap-trim-text2)); } /* card-final two-line row */
   .supp-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
-  .supp-row .ui-check { flex: none; }
+  .supp-row .ui-check { flex: none; margin-left: calc(-1 * var(--space-3)); }
   .supp-row__main { flex: 1; min-width: 0; display: grid; gap: var(--space-1); padding: var(--space-2) 0; cursor: pointer; }
   .supp-row__open { all: unset; box-sizing: border-box; flex: 1; min-width: 0; display: grid; gap: var(--space-1); padding: var(--space-2) 0; cursor: pointer; }
   .supp-row__open:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }

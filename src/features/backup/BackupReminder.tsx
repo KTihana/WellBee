@@ -24,8 +24,9 @@ export function BackupReminder() {
   const paired = useSync((s) => s.phase !== 'off' && s.phase !== 'removed' && s.phase !== 'reset'); // another device holds a copy: that is the backup
   if (!bk.loaded || paired) return null;
   const since = Date.parse(profile?.setupDoneAt ?? bk.state.skippedAt ?? '') || Date.now();
-  const unset = !bk.hasCode && Date.now() - since >= WEEK;
-  const dueFallback = bk.hasCode && bk.kind === 'download' && isBackupDue(bk.state.lastSuccessAt, new Date());
+  const weekPassed = Date.now() - since >= WEEK;
+  const unset = !bk.hasCode && weekPassed;
+  const dueFallback = bk.hasCode && bk.kind === 'download' && weekPassed && isBackupDue(bk.state.lastSuccessAt, new Date());
   const revoked = bk.hasCode && bk.hasFolder && bk.permission !== 'granted';
   if (!unset && !dueFallback && !revoked) return null;
   return (

@@ -8,7 +8,6 @@ import { warmRecipeNutrition } from '../recipes/load.ts';
 import { warmDnaSummary } from '../dna/DnaSettingsCard.tsx';
 import { stapleIdeas } from '../nutrition/staples.ts';
 import i18n from '../../i18n';
-import { seedFitnessNow } from '../fitness/seedNow.ts';
 import { useProfile } from '../setup/profileStore.ts';
 
 /** Every plain log store (not the single-record ones): read once after unlock so screens open with their data already in memory. */
@@ -20,7 +19,7 @@ const CHUNKS: (() => Promise<unknown>)[] = [
   () => import('../nutrition/DiaryPage.tsx'), () => import('../recipes/RecipesPage.tsx'), () => import('../inventory/InventoryPage.tsx'), () => import('../supplements/SupplementsPage.tsx'),
   () => import('../skincare/SkinTabs.tsx'), () => import('../haircare/HairTabs.tsx'),
   () => import('../dna/DnaPage.tsx'), () => import('../labs/LabsPage.tsx'), () => import('../labs/CheckupsPage.tsx'),
-  () => import('../review/ReviewPage.tsx'), () => import('../experiments/ExperimentsPage.tsx'),
+  () => import('../review/ReviewPage.tsx'),
 ];
 const idle = (fn: () => void) => { const w = window as unknown as { requestIdleCallback?: (f: () => void) => number }; if (w.requestIdleCallback) w.requestIdleCallback(fn); else setTimeout(fn, 200); };
 
@@ -30,7 +29,6 @@ export function WarmRunner() {
     let off = false;
     void (async () => { try {
       await Promise.all([warmLogs(STORES), warmRoutines(), warmCalendarToday(), warmCycle(), useProfile.getState().loaded ? undefined : useProfile.getState().load()]);
-      void seedFitnessNow().catch(() => undefined); // Fitness opens with its routines already there (plain async call: this runs outside the router)
       for (const meal of ['breakfast', 'lunch', 'dinner', 'snack'] as const) { if (off) return; await new Promise<void>((r) => idle(r)); await stapleIdeas(meal, i18n.language === 'hr' ? 'hr' : 'en').catch(() => undefined); }
       await new Promise<void>((r) => idle(r)); await warmRecipeNutrition(i18n.language === 'hr' ? 'hr' : 'en').catch(() => undefined);
       await new Promise<void>((r) => idle(r)); await warmDnaSummary();

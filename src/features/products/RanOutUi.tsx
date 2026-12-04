@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { PackageX, ShoppingCart } from 'lucide-react';
-import { Button, CloseButton } from '../../components/ui';
+import { Button } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { ranOut, useRanOutAsk, type RanChoice, type RanKind } from './ranOut.ts';
 import './strings.ts';
@@ -15,7 +15,7 @@ export function RanOutButton({ onClick, testId = 'ranout' }: { onClick: () => vo
 export function RanOutChoice({ onChoose, testId = 'ranout' }: { onChoose: (c: RanChoice) => void; testId?: string }) {
   const { t } = useTranslation();
   return (
-    <div className="sheet__actions" role="group" aria-label={t('ranOut.button')} data-testid={`${testId}-choice`}>
+    <div className="sheet__actions sheet__actions--even" role="group" aria-label={t('ranOut.button')} data-testid={`${testId}-choice`}>
       <Button onClick={() => onChoose('ignore')} data-testid={`${testId}-no`}>{t('ranOut.noThanks')}</Button>
       <Button variant="primary" className="sheet__save" onClick={() => onChoose('list')} data-testid={`${testId}-list`}><ShoppingCart className="nav-icon" aria-hidden="true" />{t('ranOut.addToList')}</Button>
     </div>
@@ -33,7 +33,6 @@ export function RanOutPrompt() {
         <div className="sheet__body" data-testid="ranout-prompt">
           <div className="sheet__head">
             <h2 id="ranout-title" className="ui-card__title">{t('ranOut.ask', { name: ask.name })}</h2>
-            <CloseButton onClick={() => set(null)} />
           </div>
           <RanOutChoice onChoose={choose(ask.kind, ask.id)} testId="ranout-auto" />
         </div>

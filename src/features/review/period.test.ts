@@ -3,7 +3,7 @@ import type { PeriodInput } from './period.ts';
 import { buildPeriodReview, delta, mergeWeights, periodRange, supplementAdherence } from './period.ts';
 
 const base = { createdAt: '', updatedAt: '' };
-const empty = (today: string): PeriodInput => ({ today, food: [], water: [], sleep: [], mood: [], workouts: [], activity: [], body: [], periods: [], cycleDays: [], readings: [], labs: [], supplements: [], calItems: [], completions: [], goals: [], experiments: [] });
+const empty = (today: string): PeriodInput => ({ today, food: [], water: [], sleep: [], mood: [], workouts: [], activity: [], body: [], periods: [], cycleDays: [], readings: [], labs: [], supplements: [], calItems: [], completions: [], goals: [] });
 const row = (r: ReturnType<typeof buildPeriodReview>, k: string) => r.rows.find((x) => x.key === k);
 const TODAY = '2026-11-12'; // Thursday
 

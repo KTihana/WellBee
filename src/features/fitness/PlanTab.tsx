@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Check, ChevronLeft, ChevronRight, ChevronRight as Go, Minus, Plus } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, ChevronRight as Go, Plus } from 'lucide-react';
 import { Button, Card, Chip, CloseButton, Segmented, SortableStack, TickMark } from '../../components/ui';
 import { PlanAiCard } from '../routine/PlanAiCard.tsx';
 import type { Occurrence } from '../../lib/calendar.ts';
@@ -14,7 +14,7 @@ import { Sheet } from '../calendar/Sheet.tsx';
 import { useHasDraft } from '../live/session.ts';
 import { tickExercise } from './actions.ts';
 import { previewFit, type DayEntry, type DayModel } from './dayModel.ts';
-import { useWeek, useWeekGoal } from './weekGoal.ts';
+import { useWeek } from './weekGoal.ts';
 import { rowsOf, dayStatus } from './exerciseRows.ts';
 import { ExerciseRows } from './ExerciseRows.tsx';
 import type { FitnessData } from './hooks.ts';
@@ -138,9 +138,6 @@ export function PlanTab({ data }: { data: FitnessData }) {
   const model = week.find((d) => d.day === sel) ?? week[0];
   const byDay = new Map(week.map((d) => [d.day, d]));
 
-  // the goal row is about the real current week
-  const { goal, setGoal, done } = useWeekGoal(data);
-
   const n = data.next;
   const nextOn = n?.itemId && n.date !== sel ? n : null;
   const past = sel < data.today;
@@ -148,7 +145,7 @@ export function PlanTab({ data }: { data: FitnessData }) {
   return (
     <>
       <SortableStack pageId="fitness.plan" className="fit-cols" testId="fit-plan" items={[
-        { id: 'plan-ai', node: <PlanAiCard domain="fitness" /> },
+        ...(data.routines.length > 0 ? [{ id: 'plan-ai', node: <PlanAiCard domain="fitness" /> }] : []),
         { id: 'strip', node: (
         <Strip week={week} sel={sel} today={data.today} onSel={setSel} onShift={(dir) => setSel(shift(sel, dir * 7))} />
         ) },
@@ -163,19 +160,6 @@ export function PlanTab({ data }: { data: FitnessData }) {
               {data.routines.length === 0 && !past && <Link className="ui-btn ui-btn--primary" to="/fitness/routines" data-testid="fit-plan-add"><Plus className="nav-icon" aria-hidden="true" />{t('fit.pw.planOne')}</Link>}
             </div>
           ) : model.entries.map((e) => <Entry key={e.routine.id} entry={e} day={sel} data={data} onMove={() => setMoving(e)} />)}
-        </Card>
-        ) },
-        { id: 'goal', node: (
-        <Card className="fit-goal" data-testid="fit-goal">
-          <div className="fit-goal__what">
-            <h2 className="ui-card__title">{t('fit.pw.thisWeek')}</h2>
-            <div className="fit-goal__big" data-testid="fit-week-line">{t(goal ? 'fit.pw.bigOf' : 'fit.pw.bigNone', { n: done, goal })}</div>
-          </div>
-          <span className="fit-goal__stepper" role="group" aria-label={t('fit.pw.goal')}>
-            <button type="button" className="icon-btn" aria-label="−" disabled={goal <= 0} onClick={() => setGoal(goal - 1)} data-testid="goal-minus"><Minus className="nav-icon" aria-hidden="true" /></button>
-            <b className="fit-goal__val" data-testid="goal-val">{goal ? t('fit.pw.goalN', { n: goal }) : '–'}</b>
-            <button type="button" className="icon-btn" aria-label="+" disabled={goal >= 7} onClick={() => setGoal(goal + 1)} data-testid="goal-plus"><Plus className="nav-icon" aria-hidden="true" /></button>
-          </span>
         </Card>
         ) },
         ...(nextOn ? [{ id: 'next', node: (

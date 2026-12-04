@@ -189,7 +189,7 @@ const en = {
     bucket: {
       title: 'Bucket list',
       progress: '{{done}} / {{total}} done',
-      addPh: 'Add something you want to do…',
+      addPh: 'Add a dream…',
       descPh: 'Short description (optional)',
       addBtn: 'Add',
       filterLabel: 'Filter bucket list',
@@ -408,7 +408,7 @@ const hr = {
     bucket: {
       title: 'Lista želja',
       progress: '{{done}} / {{total}} ostvareno',
-      addPh: 'Dodaj nešto što želiš doživjeti…',
+      addPh: 'Dodaj želju…',
       descPh: 'Kratki opis (neobavezno)',
       addBtn: 'Dodaj',
       filterLabel: 'Filtriraj listu želja',

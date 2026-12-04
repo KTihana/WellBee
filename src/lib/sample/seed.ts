@@ -191,8 +191,6 @@ export async function seedLife(c: Ctx) {
   for (const off of [-150, -120, -90, -60, -30, -3]) await repos.screenings.put(buildScreening(addDays(c.today, off), [c.r.int(0, 1), c.r.int(0, 1)] as never, [c.r.int(0, 2), c.r.int(0, 1)] as never) as never);
   await repos.goals.put({ kind: 'weight', target: 60, start: 63.2, milestones: [{ id: 'm1', value: 62, doneOn: addDays(c.today, -80) }, { id: 'm2', value: 61, doneOn: addDays(c.today, -20) }, { id: 'm3', value: 60 }] } as never);
   await repos.goals.put({ kind: 'steps', target: 9000, start: 7000, milestones: [{ id: 's1', value: 8000, doneOn: addDays(c.today, -40) }, { id: 's2', value: 9000 }] } as never);
-  const ex = await repos.experiments.put({ kind: 'experiment', preset: 'magnesium', startDate: addDays(c.today, -75), weeks: 4, watch: ['sleep'] } as never);
-  for (let i = 0; i < 28; i++) if (c.r.chance(0.8)) await repos.experiments.put({ id: `tick:${ex.id}:${addDays(c.today, -75 + i)}`, kind: 'tick', expId: ex.id, date: addDays(c.today, -75 + i) } as never);
 }
 
 /** Meditation (about 3 times a week, 5 to 20 min, mixed types) and cold showers (about every other morning, 30 s to 2 min), each with a done item in the Calendar. */

@@ -4,8 +4,6 @@ import { MOOD_ICONS, SLEEP_ICONS } from '../components/ui/FaceIcons.tsx';
 import { MoodLegend } from '../features/today/MoodLegend.tsx';
 import { MOOD_SCALE } from '../features/today/scales.ts';
 import { ActivityCard } from '../features/fitness';
-import { ResultLines } from '../features/experiments/ExperimentsPage.tsx';
-import type { ExperimentResult } from '../lib/experiments.ts';
 import { Button, Card, Tick, Chip, DaySwitcher, ListRow, ProgressRing, SectionHeader, SwitchRow, ConfirmSheet } from '../components/ui';
 
 export function Kit() {
@@ -76,7 +74,6 @@ export function Kit() {
         </Card>
         <ActivityCard />
         <ConfirmDemo />
-        <Card className="ui-stack"><div className="ui-card__title">Experiment result</div><ResultLines result={DEMO_RESULT} /></Card>
       </div>
     </>
   );
@@ -93,13 +90,3 @@ function ConfirmDemo() {
     </Card>
   );
 }
-
-const span = { from: '2026-11-01', to: '2026-11-14' };
-const DEMO_RESULT: ExperimentResult = {
-  before: span, during: span, ticked: 9, days: 14, lowAdherence: true,
-  metrics: [
-    { metric: 'sleep', cmp: { verdict: 'up', before: 3.1, during: 4.0, nBefore: 12, nDuring: 13 } },
-    { metric: 'mood', cmp: { verdict: 'same', before: 3.6, during: 3.7, nBefore: 9, nDuring: 11 } },
-    { metric: 'skin', cmp: { verdict: 'notEnough', nBefore: 2, nDuring: 6 } },
-  ],
-};

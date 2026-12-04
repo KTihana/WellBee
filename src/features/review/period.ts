@@ -6,7 +6,7 @@
  *  - an arrow (delta) is told only when BOTH periods have at least MIN_FOR_DELTA data points.
  */
 import type { PracticeSession, ActivityDay, BodyEntry, CalendarCompletion, CalendarItem, CycleDay, DateKey, FoodLogEntry, HomeReading, LabReport, MoodEntry, Period, SleepEntry, SupplementStackItem, WaterEntry, Workout } from '../../lib/db/entities.ts';
-import type { ExperimentRec, UserGoal } from '../../lib/db/goal-entities.ts';
+import type { UserGoal } from '../../lib/db/goal-entities.ts';
 import { monthEnd, monthStart, occurrencesInRange, weekStart } from '../../lib/calendar.ts';
 import { LAB_TESTS, flagOf } from '../../lib/labs/tests.ts';
 import { addDays, expandOccurrences } from '../../lib/recurrence.ts';
@@ -14,7 +14,6 @@ import { entryMinutes } from '../../lib/sleep.ts';
 import { stressOf } from '../../lib/stress.ts';
 import { isOwned } from '../../lib/supplements/stack.ts';
 import { practiceSummary } from '../../lib/mind/practice.ts';
-import { lastDay } from '../../lib/experiments.ts';
 import { dayTotals } from '../nutrition/diary.ts';
 
 export type Span = 'week' | 'month';
@@ -44,7 +43,7 @@ export interface PeriodInput {
   food: FoodLogEntry[]; water: WaterEntry[]; sleep: SleepEntry[]; mood: MoodEntry[]; workouts: Workout[]; activity: ActivityDay[]; body: BodyEntry[];
   periods: Period[]; cycleDays: CycleDay[]; readings: HomeReading[]; labs: LabReport[];
   supplements: SupplementStackItem[]; calItems: CalendarItem[]; completions: CalendarCompletion[];
-  goals: UserGoal[]; experiments: ExperimentRec[];
+  goals: UserGoal[];
   practice?: PracticeSession[];
   /** every weight reading with its time (same-day ones too), from the change history; the day record alone keeps the last of a day */
   weights?: { day: DateKey; value: number }[];
@@ -54,7 +53,7 @@ export type Unit = 'min' | 'kcal' | 'ml' | 'steps' | 'kg' | 'pct' | 'n';
 export interface Delta { dir: 'up' | 'down'; amount: number; unit: Unit }
 export type RowKey =
   | 'food' | 'water' | 'sleep' | 'mood' | 'stress' | 'workouts' | 'workoutsPlanned' | 'sets' | 'steps' | 'supplements' | 'skin' | 'hair'
-  | 'meditation' | 'cold' | 'cycle' | 'bp' | 'glucose' | 'pulse' | 'temp' | 'labs' | 'weight' | 'goals' | 'experiments';
+  | 'meditation' | 'cold' | 'cycle' | 'bp' | 'glucose' | 'pulse' | 'temp' | 'labs' | 'weight' | 'goals';
 export interface Row { key: RowKey; vals: Record<string, number | string | string[] | undefined>; delta?: Delta }
 export interface PeriodReview { range: Range; rows: Row[] }
 
@@ -208,9 +207,6 @@ export function buildPeriodReview(i: PeriodInput, range: Range): PeriodReview {
   for (const g of alive(i.goals)) for (const m of g.milestones) if (inR(m.doneOn, from, upTo)) reached.push({ id: g.id, kind: g.kind, label: m.label, value: m.value });
   if (reached.length) rows.push({ key: 'goals', vals: { n: reached.length, items: reached.slice(0, 3).map((r) => `${r.kind}|${r.value ?? ''}|${r.label ?? ''}|${(i.goals.find((g) => g.id === r.id)?.title) ?? ''}`) } });
 
-  const ticks = alive(i.experiments).filter((e) => e.kind === 'tick' && inR(e.date, from, upTo));
-  const exps = alive(i.experiments).filter((e) => e.kind === 'experiment' && e.startDate && e.startDate <= upTo && lastDay(e) >= from);
-  if (exps.length) rows.push({ key: 'experiments', vals: { n: exps.length, ticks: ticks.filter((t) => exps.some((e) => e.id === t.expId)).length, names: exps.slice(0, 3).map((e) => (e.preset === 'custom' || !e.preset ? `custom|${e.title ?? ''}` : `${e.preset}|`)) } });
 
   return { range, rows };
 }

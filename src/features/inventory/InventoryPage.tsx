@@ -1,8 +1,7 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
 import { Check, Plus, ScanBarcode, Snowflake, Sparkles, Store, Refrigerator, Warehouse } from 'lucide-react';
-import { Button, Card, CloseButton, Tick, Chip, SwipeRow, SortableStack } from '../../components/ui';
+import { Button, Card, CloseButton, Tick, SwipeRow, SortableStack } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { RanOutChoice } from '../products/RanOutUi.tsx';
 import { pantryRanOut } from '../products/ranOut.ts';
@@ -12,7 +11,6 @@ import { freshness, useSoon } from '../../lib/inventory/freshness.ts';
 import { PLACES, type Place } from '../../lib/inventory/shelfLife.ts';
 import { isFoodListItem } from '../../lib/inventory/listKind.ts';
 import { groupByStore } from '../../lib/inventory/stores.ts';
-import { STARTER_USUALS, rankUsuals, type UsualMap } from '../../lib/inventory/usuals.ts';
 import { dayKeyOf } from '../nutrition/diary.ts';
 import { useNow } from '../today/useNow';
 import { FreshBadge, leftText } from './FreshBadge.tsx';
@@ -21,10 +19,10 @@ import { useDnaTargetProfile } from '../dna/useDnaTargets.ts';
 import { activeFlags, flagsHit, type DnaFlag } from '../../lib/recipes/dnaFlags.ts';
 import ItemSheet from './ItemSheet.tsx';
 import { InventoryScan } from './InventoryScan.tsx';
-import { addStock, addToList, editStock, loadUsuals, removeFromList, removeStock, tickItem } from './actions.ts';
+import { lazy, Suspense } from 'react';
+import { addStock, addToList, editStock, removeFromList, removeStock, tickItem } from './actions.ts';
 import { itemLabel } from '../../lib/inventory/names.ts';
 import { suppLabel } from '../../lib/supplements/names.ts';
-import { SuggestedForYou } from './SuggestedForYou.tsx';
 import { gotIt as suppGotIt } from '../supplements/actions.ts';
 import { createOnShelf, gotIt as productGotIt } from '../products/actions.ts';
 import { fullName } from '../products/draft.ts';
@@ -59,11 +57,9 @@ function ItemRow({ item, today, t, onEdit, onUse, showPlace, active }: { item: I
 }
 
 export default function InventoryPage() {
-  const { t: tr, i18n } = useTranslation();
+  const { t: tr } = useTranslation();
   const t = tr as unknown as T;
-  const lang = i18n.language === 'hr' ? 'hr' : 'en';
   const today = dayKeyOf(useNow());
-  const [params] = useSearchParams();
   const profile = useDnaTargetProfile();
   const active = useMemo(() => activeFlags(profile), [profile]);
   const inv = useLog('inventory');
@@ -75,17 +71,11 @@ export default function InventoryPage() {
   const [text, setText] = useState('');
   const [listText, setListText] = useState('');
   const [revealed, setRevealed] = useState<string | null>(null);
-  const [usuals, setUsuals] = useState<UsualMap>({});
-  useEffect(() => { void loadUsuals().then(setUsuals); }, [inv.items.length, list.items.length]);
 
   const soon = useMemo(() => useSoon(inv.items, today), [inv.items, today]);
   const soonIds = new Set(soon.map((i) => i.id));
   const groups = PLACES.map((p) => ({ place: p, items: inv.items.filter((i) => !soonIds.has(i.id) && ((i.location as Place) ?? 'pantry') === p && i.kind === 'food')
     .sort((a, b) => (a.expiry ?? '9').localeCompare(b.expiry ?? '9') || a.name.localeCompare(b.name)) })).filter((g) => g.items.length);
-  const chips = useMemo(() => {
-    const learned = rankUsuals(usuals, inv.items.map((i) => i.name));
-    return learned.length ? learned : STARTER_USUALS.map((s) => s[lang]).filter((n) => !inv.items.some((i) => i.name.toLowerCase() === n.toLowerCase()));
-  }, [usuals, inv.items, lang]);
   const suppStock = useMemo(() => new Set(inv.items.filter((i) => i.kind === 'supplement').map((i) => i.id)), [inv.items]);
   const stores = useMemo(() => groupByStore(list.items.filter((i) => !i.checked && (isFoodListItem(i, suppStock) || i.source === 'suggested' || i.kind === 'supplement' || (!!i.inventoryItemId && suppStock.has(i.inventoryItemId))))), [list.items, suppStock]);
   const count = stores.reduce((n, g) => n + g.items.length, 0);
@@ -105,22 +95,19 @@ export default function InventoryPage() {
         { id: 'add', node: (
         <Card className="ui-stack" data-slot="2" data-testid="inv-add">
           <div className="ui-card__title">{t('inv.addTo')}</div>
-          {chips.length > 0 && (
-            <div className="ui-chips" data-testid="usuals">
-              {chips.map((n) => <Chip key={n} onClick={() => void addStock({ name: n })} data-testid="usual"><Plus className="quick__plus" aria-hidden="true" />{n}</Chip>)}
-            </div>
-          )}
           <form className="inv__add" onSubmit={submitStock}>
             <input className="ui-input" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('inv.addPh')} aria-label={t('inv.addTo')} autoComplete="off" data-testid="inv-input" />
-            <Button type="submit" disabled={!text.trim()} data-testid="inv-add-btn"><Plus className="nav-icon" aria-hidden="true" />{t('inv.add')}</Button>
+            <Button type="submit" variant={text.trim() ? 'primary' : 'secondary'} disabled={!text.trim()} data-testid="inv-add-btn"><Plus className="nav-icon" aria-hidden="true" />{t('inv.add')}</Button>
           </form>
-          <Button block onClick={() => setScanning(true)} data-testid="inv-scan"><ScanBarcode className="nav-icon" aria-hidden="true" />{t('inv.scan')}</Button>
-          <Button block onClick={() => setAiScan(true)} data-testid="inv-ai-scan"><Sparkles className="nav-icon" aria-hidden="true" />{t('scanner.btn')}</Button>
+          <div className="inv__scans">
+            <Button onClick={() => setScanning(true)} data-testid="inv-scan"><ScanBarcode className="nav-icon" aria-hidden="true" />{t('inv.scan')}</Button>
+            <Button onClick={() => setAiScan(true)} data-testid="inv-ai-scan"><Sparkles className="nav-icon" aria-hidden="true" />{t('scanner.btn')}</Button>
+          </div>
+          {groups.length === 0 && soon.length === 0 && <p className="ui-muted inv__none" data-testid="inv-empty">{t('inv.empty')}</p>}
         </Card>
         ) },
-        { id: 'stock', node: (
+        { id: 'stock', node: groups.length > 0 ? (
         <Card className="ui-stack" data-slot="3" data-testid="stock">
-          {groups.length === 0 && soon.length === 0 && <p className="ui-muted inv__none" data-testid="inv-empty">{t('inv.empty')}</p>}
           {groups.map((g) => {
             const Icon = PLACE_ICON[g.place];
             return (
@@ -131,14 +118,13 @@ export default function InventoryPage() {
             );
           })}
         </Card>
-        ) },
+        ) : null },
         { id: 'shopping', node: (
         <Card className="ui-stack" data-slot="4" data-testid="shopping">
           <div className="ui-card__title">{t('inv.shoppingN', { count })}</div>
-          <SuggestedForYou defaultOpen={params.get('suggest') === '1'} />
           <form className="inv__add" onSubmit={submitList}>
             <input className="ui-input" value={listText} onChange={(e) => setListText(e.target.value)} placeholder={t('inv.listPh')} aria-label={t('inv.shopping')} autoComplete="off" data-testid="list-input" />
-            <Button type="submit" disabled={!listText.trim()} data-testid="list-add-btn"><Plus className="nav-icon" aria-hidden="true" />{t('inv.add')}</Button>
+            <Button type="submit" variant={listText.trim() ? 'primary' : 'secondary'} disabled={!listText.trim()} data-testid="list-add-btn"><Plus className="nav-icon" aria-hidden="true" />{t('inv.add')}</Button>
           </form>
           {count === 0 && <p className="ui-muted inv__none" data-testid="list-empty">{t('inv.listEmpty')}</p>}
           {stores.map((g) => (

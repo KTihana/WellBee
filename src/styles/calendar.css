@@ -9,8 +9,8 @@
 
   /* controls */
   .cal-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
-  .cal-bar .cal-seg { justify-self: start; }
-  .cal-bar .cal-step { justify-self: start; }
+  .cal-bar .cal-seg { justify-self: stretch; width: 100%; }
+  .cal-bar .cal-step { justify-self: stretch; width: 100%; }
   .cal-add, .cal-routines { justify-self: end; white-space: nowrap; }
   .cal-newbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
   .cal-tools { display: flex; gap: var(--space-2); flex-wrap: wrap; }
@@ -46,10 +46,11 @@
   .cal-dot--partial { background: linear-gradient(90deg, var(--k) 50%, transparent 50%); } /* half done */
   .cal-dot--skipped { opacity: .35; }
   .cal-cell--sel .cal-dot--pending { background: transparent; }
-  /* what the dots mean (same look as the Skin care month key) */
-  .cal-key { list-style: none; margin: var(--gap-inner) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  /* what the dots mean: tidy 3-col status row, hairline above */
+  .cal-key { list-style: none; margin: var(--gap-inner) 0 0; padding: var(--space-3) 0 0; border-top: var(--hairline-w) solid var(--color-border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
   .cal-key li { display: inline-flex; align-items: center; gap: var(--space-2); }
-  .cal-key .cal-dot { --k: var(--color-black); flex: none; }
+  .cal-key .cal-dot { --k: var(--color-black); flex: none; aspect-ratio: 1; }
+  .cal-legend { margin-top: var(--space-3); padding-top: var(--space-3); border-top: var(--hairline-w) solid var(--color-border); }
 
   /* agenda */
   .cal-agenda { display: grid; gap: var(--gap-inner); align-content: start; }
@@ -66,7 +67,7 @@
 
   .cal-occ { display: flex; align-items: center; gap: var(--space-1); min-height: var(--tap); }
   .cal-occ__tick { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; background: none; border: 0; cursor: pointer; }
-  .cal-occ__box { width: 26px; height: 26px; display: grid; place-items: center; border: var(--border); border-radius: 50%; background: var(--color-input-bg, var(--color-surface-solid)); color: transparent; }
+  .cal-occ__box { flex: none; flex-shrink: 0; width: 26px; height: 26px; min-width: 26px; min-height: 26px; aspect-ratio: 1; box-sizing: border-box; display: grid; place-items: center; border: var(--border); border-radius: 50%; background: var(--color-input-bg, var(--color-surface-solid)); color: transparent; }
   .cal-occ__check { width: 14px; height: 14px; stroke-width: var(--stroke-strong); }
   .cal-occ--done .cal-occ__box { background: var(--color-black); color: var(--color-on-dark); }
   .cal-occ__tick:focus-visible, .cal-occ__main:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }

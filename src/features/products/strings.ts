@@ -2,7 +2,7 @@ import i18n from '../../i18n';
 
 /** `prod` strings (EN/HR): the shared add-product flow, product view, ingredient popover and shopping list of Skin care and Hair care. */
 const en = {
-  ranOut: { button: 'Ran out', addToList: 'Add to shopping list', noThanks: 'No thanks', ask: '{{name}} ran out', listed: '{{name}} ran out, added to your list', ignored: '{{name}} ran out' },
+  ranOut: { button: 'Ran out', addToList: 'Add to list', noThanks: 'Okay', ask: '{{name}} ran out', listed: '{{name}} ran out, added to your list', ignored: '{{name}} ran out' },
   prod: {
     add: 'Add product', addTitle: 'Add a product', search: 'Search brand or product', popular: 'Popular brands', products: '{{count}} products', back: 'Back',
     scan: 'Scan barcode', photo: 'Ingredients photo', addToList: 'Add to the shopping list', cameraNeedsHttps: 'The camera needs a secure connection (https).',
@@ -21,7 +21,7 @@ const en = {
   },
 };
 const hr = {
-  ranOut: { button: 'Potrošeno', addToList: 'Dodaj na popis za kupnju', noThanks: 'Ne treba', ask: 'Potrošeno: {{name}}', listed: 'Potrošeno: {{name}}, dodano na popis', ignored: 'Potrošeno: {{name}}' },
+  ranOut: { button: 'Potrošeno', addToList: 'Dodaj na popis', noThanks: 'U redu', ask: 'Potrošeno: {{name}}', listed: 'Potrošeno: {{name}}, dodano na popis', ignored: 'Potrošeno: {{name}}' },
   prod: {
     add: 'Dodaj proizvod', addTitle: 'Dodaj proizvod', search: 'Traži marku ili proizvod', popular: 'Popularne marke', products: '{{count}} proizvoda', back: 'Natrag',
     scan: 'Skeniraj barkod', photo: 'Slika sastojaka', addToList: 'Dodaj na popis za kupnju', cameraNeedsHttps: 'Kamera treba sigurnu vezu (https).',

@@ -14,10 +14,10 @@ export function usePeriodInput(): PeriodInput {
   const food = useLog('foodLog').items, water = useLog('waterLog').items, sleep = useLog('sleepLog').items, mood = useLog('moodLog').items, workouts = useLog('workouts').items;
   const activity = useLog('activityLog').items, body = useLog('bodyLog').items, periods = useLog('periods').items, cycleDays = useLog('cycleDays').items;
   const readings = useLog('homeReadings').items, labs = useLog('labs').items, supplements = useLog('supplements').items, calItems = useLog('calendarItems').items;
-  const completions = useLog('calendarCompletions').items, goals = useLog('goals').items, experiments = useLog('experiments').items, practice = useLog('practiceLog').items, changes = useLog('changes').items;
+  const completions = useLog('calendarCompletions').items, goals = useLog('goals').items, practice = useLog('practiceLog').items, changes = useLog('changes').items;
   const weights = useMemo(() => mergeWeights(body, changes), [body, changes]);
-  return useMemo(() => ({ today, food, water, sleep, mood, workouts, activity, body, periods, cycleDays, readings, labs, supplements, calItems, completions, goals, experiments, practice, weights }),
-    [today, food, water, sleep, mood, workouts, activity, body, periods, cycleDays, readings, labs, supplements, calItems, completions, goals, experiments, practice, weights]);
+  return useMemo(() => ({ today, food, water, sleep, mood, workouts, activity, body, periods, cycleDays, readings, labs, supplements, calItems, completions, goals, practice, weights }),
+    [today, food, water, sleep, mood, workouts, activity, body, periods, cycleDays, readings, labs, supplements, calItems, completions, goals, practice, weights]);
 }
 
 /** The review of one week or month (offset 0 = this one, -1 = the one before ...), the earliest day with data, and its habit patterns (month). */

@@ -171,7 +171,6 @@ export default function CalendarPage() {
         <MoodPicker date={day} now={new Date()} label={t('today.mood.pastTitle')} />
       </Card>) : null },
     { id: 'day', className: 'span-all', node: dayCard(day, 'span-all') },
-    { id: 'legend', className: 'span-all', node: moodOn ? <Card className="span-all"><MoodLegend /></Card> : null },
     { id: 'patterns', className: 'span-all', node: moodOn ? <MoodPatterns /> : null },
   ];
 

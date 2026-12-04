@@ -149,6 +149,7 @@ _Sleep page + dream diary: hands off unless the user asks._
 - [ ] check-snug/check-padding crash on a WebKit ResizeObserver page error; make the scripts ignore that benign error.
 
 ## Now
+- [ ] **Phone review #1 (2026-12-04)** — full change list in [docs/phone-review-2026-12-04.md](./docs/phone-review-2026-12-04.md) (§0 branding, §1 blank slate, §2 round ticks … §16 safe areas). Waiting for user's 2nd batch of screenshots before implementing.
 - [ ] Stable cutover (Phase 2): user to do Settings > Backup > Back up now and grant Full Disk Access to the node binary; then run the steps in docs/stable-cutover.md.
 
 ## Queued

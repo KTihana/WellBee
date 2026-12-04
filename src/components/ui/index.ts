@@ -28,3 +28,4 @@ export { StartedField } from './StartedField';
 export { StackedMacroBar, MacroLegend, type MacroKcal } from './StackedMacroBar';
 export { Stepper } from './Stepper';
 export { SubTabs } from './SubTabs';
+export { DecimalInput } from './DecimalInput';

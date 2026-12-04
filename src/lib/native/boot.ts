@@ -33,7 +33,8 @@ export async function initNative(): Promise<void> {
 
   const paint = () => {
     const color = document.querySelector('meta[name="theme-color"]')?.getAttribute('content');
-    // Every theme is light, so the status icons are dark.
+    // Keep WebView below the Android status bar (Android 15+ edge-to-edge) and use dark status icons on light themes.
+    void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
     void StatusBar.setStyle({ style: Style.Light }).catch(() => {});
     if (color) void StatusBar.setBackgroundColor({ color }).catch(() => {});
   };

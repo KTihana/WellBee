@@ -2,6 +2,8 @@
 @layer components {
   /* phone = one stack; desktop = two columns, same --gap-stack as Today and Sleep */
   .fit-page, .fit-builder, .fit-col, .fit-cols { display: grid; gap: var(--gap-stack); align-content: start; }
+  .fit-builder { padding-bottom: var(--page-bottom); }
+  .fit-builder__top { display: flex; justify-content: flex-start; }
   @media (min-width: 900px) {
     .fit-builder { width: 100%; max-width: calc(var(--sidebar-w) * 3); margin-inline: auto; }
     /* the cards of a tab flow top to bottom through two balanced columns (CSS columns, like Sleep), so any card can be dragged into either */

@@ -5,7 +5,6 @@ import { labShort, labTest } from '../../lib/labs/tests.ts';
 import type { Delta, PeriodReview, Range, Row, RowKey } from './period.ts';
 import '../goals/strings.ts';
 import '../cycle/strings.ts';
-import '../experiments/strings.ts';
 import '../today/strings.ts';
 import './strings.ts';
 
@@ -79,11 +78,6 @@ export function rowText(row: Row, t: TFunction, lang: string, screen = false): R
         const m = milestoneText(t, kind as never, { id: 'x', value: val === '' ? undefined : Number(val), label: label || undefined });
         return `${goalName(t, g)}: ${m}`;
       }).join(', ');
-      break;
-    }
-    case 'experiments': {
-      value = ((v.names as string[] | undefined) ?? []).map((s) => { const [k, title] = s.split('|'); return k === 'custom' ? title || (t('exp.preset.custom') as string) : (t(`exp.preset.${k}`) as string); }).join(', ');
-      sub = Number(v.ticks) ? p('ticked', { count: Number(v.ticks) }) : undefined;
       break;
     }
   }

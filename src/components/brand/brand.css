@@ -1,0 +1,48 @@
+/* WellBee brand mark, wordmark, and full-screen loading screen. Tokens only. */
+@layer components {
+  .bee-mark { display: block; overflow: visible; flex: none; }
+  .bee-mark__strokes { stroke-width: var(--stroke-strong); }
+  .bee-mark__smile { stroke-width: var(--stroke-strong); }
+  .bee-mark--anim { animation: wb-bob 2.4s ease-in-out infinite; }
+  .bee-mark--anim .bee-mark__wl { transform-origin: 46px 62px; animation: wb-flutter-l 0.16s linear infinite; }
+  .bee-mark--anim .bee-mark__wr { transform-origin: 74px 62px; animation: wb-flutter-r 0.16s linear infinite; }
+  .bee-mark--still .bee-mark__wl, .bee-mark--still .bee-mark__wr { animation: none; }
+
+  .bee-wordmark { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .bee-wordmark__text { font-weight: 900; font-size: var(--text-title); letter-spacing: -0.02em; color: var(--color-ink); line-height: 1; }
+  .bee-wordmark__text b { color: #7c3aed; font-weight: 900; }
+  [data-theme='mono'] .bee-wordmark__text b { color: var(--color-ink); }
+
+  .wb-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--sat) var(--page-x) var(--sab);
+    background: linear-gradient(170deg, #ffe3d6 0%, #ffc9dc 48%, #d9b8ff 100%);
+    color: #1a1a1a;
+  }
+  [data-theme='mono'] .wb-splash {
+    background: linear-gradient(170deg, #f5f5f5 0%, #e5e5e5 55%, #d4d4d4 100%);
+  }
+  [data-theme='mono'] .wb-splash .bee-mark { filter: grayscale(1); }
+
+  .wb-splash__bee { width: 120px; }
+  .wb-splash__word { font-weight: 900; font-size: 40px; letter-spacing: -0.02em; color: #1a1a1a; line-height: 1; }
+  .wb-splash__word b { color: #7c3aed; font-weight: 900; }
+  [data-theme='mono'] .wb-splash__word b { color: #1a1a1a; }
+  .wb-splash__tag { font-weight: 700; font-size: var(--text-chip); color: #1a1a1a; opacity: 0.72; }
+  .wb-splash__bar { width: 150px; height: 14px; border: var(--border); border-radius: 99px; background: #fff; overflow: hidden; }
+  .wb-splash__bar i { display: block; height: 100%; width: 0; background: #7c3aed; border-radius: 99px; animation: wb-fill 1.6s cubic-bezier(0.5, 0.1, 0.3, 1) forwards; }
+  [data-theme='mono'] .wb-splash__bar i { background: #1a1a1a; }
+  .wb-splash__status { font-size: var(--text-eyebrow); font-weight: 800; color: #1a1a1a; min-height: var(--space-4); }
+
+  @keyframes wb-fill { to { width: 100%; } }
+  @keyframes wb-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  @keyframes wb-flutter-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+  @keyframes wb-flutter-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(16deg); } }
+}

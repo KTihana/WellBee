@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Chip, Segmented, TimeRange } from '../../components/ui';
+import { Chip, DecimalInput, Segmented, TimeRange } from '../../components/ui';
 import type { Equipment, Goal, PregnancyMode, Profile, SkinConcern, SkinType } from '../../lib/db/entities.ts';
 import { DIETS, dietOf } from '../../lib/diet.ts';
 import { SALT, saltChoice, saltPatch } from '../../lib/saltChoice.ts';
@@ -40,10 +40,10 @@ export function BodyStep({ draft, set }: StepProps) {
     <div className="su-fields">
       <div className="su-row">
         <Field label={t('setup.height')}>
-          <input className="ui-input" inputMode="decimal" value={draft.heightCm ?? ''} onChange={(e) => set({ heightCm: num(e.target.value) })} />
+          <DecimalInput value={draft.heightCm} onChange={(heightCm) => set({ heightCm })} />
         </Field>
         <Field label={t('setup.weight')}>
-          <input className="ui-input" inputMode="decimal" value={draft.weightKg ?? ''} onChange={(e) => set({ weightKg: num(e.target.value) })} />
+          <DecimalInput value={draft.weightKg} onChange={(weightKg) => set({ weightKg })} />
         </Field>
       </div>
       <div className="su-row su-row--single">

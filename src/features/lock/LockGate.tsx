@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import './strings.ts';
 import './lock.css';
+import { LoadingScreen } from '../boot/LoadingScreen.tsx';
 import { LockScreen } from './LockScreen.tsx';
 import { PinProtectSheet } from './PinProtectSheet.tsx';
 import { PinSetupSheet } from './PinSetupSheet.tsx';
@@ -37,6 +38,6 @@ export function LockGate({ children }: { children: ReactNode }) {
       </>
     );
   }
-  if (status === 'loading') return null;
+  if (status === 'loading') return <LoadingScreen />;
   return <LockScreen />;
 }

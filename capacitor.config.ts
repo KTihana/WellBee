@@ -7,6 +7,9 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   server: { androidScheme: 'https' },
   android: { allowMixedContent: false },
+  plugins: {
+    StatusBar: { overlaysWebView: false },
+  },
 };
 
 export default config;

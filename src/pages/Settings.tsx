@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Apple, Bell, CalendarDays, CheckCircle2, Droplet, FlaskConical, Heart, Leaf, Moon, Pill, Sparkles, Syringe, Utensils, Zap } from 'lucide-react';
+import { Apple, Bell, CalendarDays, CheckCircle2, Droplet, Heart, Leaf, Moon, Pill, Sparkles, Syringe, Utensils, Zap } from 'lucide-react';
 import '../features/reminders/strings';
 import { ensureReminders } from '../lib/reminders/permission';
 import { Button, Card, Disclosure, Segmented, SortableStack, SwitchRow } from '../components/ui';
@@ -40,7 +40,6 @@ const TODAY_CARD_ROWS = [
   { id: 'eaten', icon: Utensils },
   { id: 'water', icon: Droplet },
   { id: 'habits', icon: Leaf },
-  { id: 'experiments', icon: FlaskConical },
   { id: 'peptides', icon: Syringe },
 ] as const;
 

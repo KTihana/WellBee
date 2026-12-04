@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ChevronLeft } from 'lucide-react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { Button, Card, SectionHeader } from '../../components/ui';
 import type { Routine } from '../../lib/db/entities.ts';
@@ -24,7 +25,7 @@ export default function Builder() {
   const [rows, setRows] = useState<Row[]>([]);
   const [made, setMade] = useState<Routine | undefined>(); // the routine this screen created (further saves update it)
   const [saving, setSaving] = useState(false);
-  const back = () => navigate({ pathname: '/fitness/plan', search });
+  const back = () => navigate({ pathname: '/fitness/routines', search });
 
   /** Remove an exercise with the app's one pattern: gone at once, Undo toast puts it back where it was. */
   const removeRow = (rid: string) => {
@@ -51,6 +52,12 @@ export default function Builder() {
 
   return (
     <>
+      <div className="fit-builder__top">
+        <Button type="button" variant="secondary" size="sm" onClick={back} data-testid="fit-builder-back">
+          <ChevronLeft className="nav-icon" aria-hidden="true" />
+          {t('nav.fitness')}
+        </Button>
+      </div>
       <SectionHeader eyebrow={t('nav.fitness')} title={t('fit.builder.title')} />
       <div className="fit-builder" data-testid="fit-builder">
         <Card className="fit-name">

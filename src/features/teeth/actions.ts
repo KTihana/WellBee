@@ -54,12 +54,12 @@ export async function saveRoutine(slot: TeethSlot, steps: TeethStep[], products?
 
 /* ---------- ticks: one record per tap, with its time. Never overwritten; an untick removes that one record. ---------- */
 const calId = (date: DateKey, slot: TeethSlot) => `teeth:${date}:${slot}`;
-/** A finished slot is a done item in the Calendar (one source of truth for the history there); an unticked one removes it again. */
+/** Ticking a teeth slot is recorded in teethLog only (never creates a Your Plan / Calendar item). Clean up any legacy item on untick. */
 async function syncCalendar(date: DateKey, slot: TeethSlot, done: boolean): Promise<void> {
+  if (done) return;
   const cal = logService('calendarItems');
   const have = await cal.get(calId(date, slot));
-  if (done && !have) await cal.create({ id: calId(date, slot), title: t(`teeth.cal.${slot}`), type: 'custom', recurrence: { kind: 'once', startDate: date }, status: 'done' } as never);
-  else if (!done && have) await cal.remove(have.id);
+  if (have) await cal.remove(have.id);
 }
 const skipId = (date: DateKey, slot: TeethSlot, step: TeethStep) => `skipstep:${date}:${slot}:${step}`;
 /** The steps she left out on purpose on `date` (read from the log, so a tap never works from a stale list). */

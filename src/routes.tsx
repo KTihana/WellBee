@@ -63,8 +63,6 @@ const groupRoutes: RouteObject[] = GROUPS.filter((g) => g.sections.length).map((
         ? { lazy: async () => ({ Component: (await import('./features/health/HistoryPage.tsx')).default }) }
         : s === 'review'
         ? { lazy: async () => ({ Component: (await import('./features/review/ReviewPage.tsx')).default }) }
-        : s === 'experiments'
-        ? { lazy: async () => ({ Component: (await import('./features/experiments/ExperimentsPage.tsx')).default }) }
         : s === 'supplements'
         ? { lazy: async () => ({ Component: (await import('./features/supplements/SupplementsPage.tsx')).default }) }
         : { element: s === 'settings' ? <Settings /> : <Placeholder titleKey={`nav.${s}`} bare /> })),

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Camera, RotateCcw, Send, SlidersHorizontal, Sparkles } from 'lucide-react';
-import { Button, Card, CloseButton, SortableStack, SwitchRow } from '../../components/ui';
+import { Button, Card, CloseButton, SectionHeader, SortableStack, SwitchRow } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { AI_DOMAINS, buildWellBeeContext, loadAiScope, saveAiScope, type AiDomain, type AiScope, type WellBeeSnapshot } from '../../lib/ai/context.ts';
 import '../scanner/strings.ts';
@@ -213,6 +213,7 @@ export default function CoachPage() {
 
   return (
     <div className="coach-page" data-testid="coach-page">
+      <SectionHeader title={t('coach.title')} />
       <SortableStack
         pageId="coach"
         className="ui-stack"
@@ -228,7 +229,6 @@ export default function CoachPage() {
                       <Sparkles className="nav-icon" />
                     </span>
                     <div className="coach-head__meta">
-                      <h1 className="coach-title">{t('coach.title')}</h1>
                       <span className="coach-sub" data-testid="coach-context-count">
                         {t('coach.seeingCount', { n: activeCount, records: snapshot?.totalRecords ?? 0 })}
                       </span>
@@ -237,18 +237,16 @@ export default function CoachPage() {
                   <div className="coach-head__actions">
                     <Button type="button" variant="secondary" size="sm" onClick={() => setAiScanOpen(true)} data-testid="coach-scan-btn">
                       <Camera className="nav-icon" aria-hidden="true" />
-                      {t('scanner.btnShort')}
+                      {t('coach.photoBtn')}
                     </Button>
                     <Button type="button" variant="secondary" size="sm" onClick={() => setSheetOpen(true)} data-testid="coach-scope-btn">
                       <SlidersHorizontal className="nav-icon" aria-hidden="true" />
-                      {t('coach.whatSees')}
+                      {t('coach.contextBtn')}
                     </Button>
-                    {messages.length > 0 && (
-                      <Button type="button" variant="secondary" size="sm" onClick={() => setMessages([])} data-testid="coach-clear">
-                        <RotateCcw className="nav-icon" aria-hidden="true" />
-                        {t('coach.newChat')}
-                      </Button>
-                    )}
+                    <Button type="button" variant="secondary" size="sm" disabled={messages.length === 0} onClick={() => setMessages([])} data-testid="coach-clear">
+                      <RotateCcw className="nav-icon" aria-hidden="true" />
+                      {t('coach.newChat')}
+                    </Button>
                   </div>
                 </div>
 
@@ -279,6 +277,13 @@ export default function CoachPage() {
                     messages.map((m) => (
                       <div key={m.id} className={`coach-msg coach-msg--${m.role === 'error' ? 'err' : m.role}`}>
                         {m.role === 'model' ? <FormattedReply text={m.text} /> : m.text}
+                        {m.role === 'error' && (
+                          <div className="coach-msg__action">
+                            <Button type="button" size="sm" variant="primary" onClick={() => setSheetOpen(true)} data-testid="coach-err-key">
+                              {t('coach.addApiKey')}
+                            </Button>
+                          </div>
+                        )}
                       </div>
                     ))
                   )}

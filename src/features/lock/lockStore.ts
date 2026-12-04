@@ -5,11 +5,8 @@ import { randomBytes } from '../../lib/crypto/bytes.ts';
 import { dbName, deleteDatabase, getDb } from '../../lib/db/database.ts';
 import { create } from 'zustand';
 import { addDeviceSlot, backoffMs, changePin as changePinRecord, createDeviceKey, createLock, hasDeviceSlot, replaceDeviceSlotWithPin, unlockWithDevice, unlockWithPin, validatePin, WrongPinError } from '../../lib/crypto/lock.ts';
-import { importBackup } from '../../lib/db/backup.ts';
 import { meta, StaleLockError } from '../../lib/db/meta.ts';
 import { runMigrations } from '../../lib/db/migrations.ts';
-import { repos } from '../../lib/db/repos.ts';
-import { emitLogChange } from '../../lib/log';
 import { session } from '../../lib/db/session.ts';
 import { leaveGroupBestEffort } from '../../lib/sync/engine.ts';
 import { useDna } from '../../lib/dna/dnaStore.ts';
@@ -58,120 +55,6 @@ async function finishUnlock(dek: CryptoKey) {
   try { await useSettings.persist.rehydrate(); } catch (e) { console.error('unlock: settings could not be read, continuing', e); }
 }
 
-async function ensureAddedSupplements() {
-  const kvKey = 'wellbee:supps-omega3-k2d3-2026-11-16';
-  if (await repos.kv.get(kvKey)) return;
-  const existing = await repos.supplements.all();
-  const hasName = (re: RegExp) => existing.some((s) => !s.deletedAt && re.test(s.name));
-  const now = new Date().toISOString();
-  const today = now.slice(0, 10);
-
-  if (!hasName(/Omega-3|Leinöl/i)) {
-    const invId = 'inv-mivolis-omega3-leinol';
-    await repos.inventory.put({
-      id: invId, name: 'Omega-3 Leinöl 1.000', brand: 'Mivolis (dm)', kind: 'supplement',
-      quantity: 30, unit: 'capsules', packSize: 30, lowThreshold: 5, createdAt: now, updatedAt: now,
-    } as never);
-    await repos.supplements.put({
-      id: 'supp-mivolis-omega3-leinol', name: 'Omega-3 Leinöl 1.000', brand: 'Mivolis (dm)', form: 'capsule',
-      dose: 1, doseUnit: 'capsule', schedule: { kind: 'everyNDays', startDate: today, interval: 1 },
-      timesOfDay: ['noon'], withFood: true, ownedOn: today, inventoryItemId: invId,
-      actives: [
-        { name: 'Flaxseed oil (ALA)', amount: 1000, unit: 'mg' },
-        { name: 'Vitamin B6', amount: 1.4, unit: 'mg' },
-        { name: 'Vitamin B12', amount: 2.5, unit: 'µg' },
-        { name: 'Folic acid', amount: 200, unit: 'µg' },
-      ],
-      createdAt: now, updatedAt: now,
-    } as never);
-  }
-
-  if (!hasName(/K2D3/i)) {
-    const invId = 'inv-multivita-k2d3';
-    await repos.inventory.put({
-      id: invId, name: 'K2D3', brand: 'Multivita+', kind: 'supplement',
-      quantity: 15, unit: 'capsules', packSize: 15, lowThreshold: 5, createdAt: now, updatedAt: now,
-    } as never);
-    await repos.supplements.put({
-      id: 'supp-multivita-k2d3', name: 'K2D3', brand: 'Multivita+', form: 'capsule',
-      dose: 1, doseUnit: 'capsule', schedule: { kind: 'everyNDays', startDate: today, interval: 1 },
-      timesOfDay: ['noon'], withFood: true, ownedOn: today, inventoryItemId: invId,
-      actives: [
-        { name: 'Vitamin D3', amount: 2000, unit: 'IU' },
-        { name: 'Vitamin K2', amount: 75, unit: 'µg' },
-      ],
-      createdAt: now, updatedAt: now,
-    } as never);
-  }
-
-  await repos.kv.put({ id: kvKey, value: now });
-  emitLogChange('supplements');
-  emitLogChange('inventory');
-}
-
-async function ensureHairProducts() {
-  const kvKey = 'wellbee:hair-serums-shortnames-2026-11-17';
-  if (await repos.kv.get(kvKey)) return;
-  const existing = await repos.hairShelf.all();
-  const now = new Date().toISOString();
-
-  const RENAMES: { match: RegExp; name: string; brand: string }[] = [
-    { match: /Elseve Full Resist/i, name: 'Elseve Full Resist Shampoo', brand: "L'Oréal Paris" },
-    { match: /Hydration Recharge Keratin|Pro-V Active Nutri-Plex/i, name: 'Hydration Keratin Mask', brand: 'Pantene' },
-    { match: /Argan Infused Oil/i, name: 'Argan Smooth Oil', brand: 'Pantene' },
-    { match: /Grow Abundant/i, name: 'Grow Abundant Serum', brand: 'Pantene' },
-  ];
-
-  for (const p of existing) {
-    if (p.deletedAt) continue;
-    const rule = RENAMES.find((r) => r.match.test(p.name));
-    if (rule && (p.name !== rule.name || p.info?.brand !== rule.brand)) {
-      await repos.hairShelf.put({ ...p, name: rule.name, info: { ...p.info, brand: rule.brand }, updatedAt: now } as never);
-    }
-  }
-
-  if (!existing.some((p) => !p.deletedAt && /Growth Booster/i.test(p.name))) {
-    await repos.hairShelf.put({
-      id: 'hair-loreal-elseve-growth-booster',
-      name: 'Elseve Growth Booster Serum',
-      type: 'scalp',
-      info: { brand: "L'Oréal Paris" },
-      createdAt: now,
-      updatedAt: now,
-    } as never);
-  }
-
-  await repos.kv.put({ id: kvKey, value: now });
-  emitLogChange('hairShelf');
-}
-
-async function autoRestoreFromBundle() {
-  if (isSampleMode() || import.meta.env.VITEST) return;
-  try {
-    const [existingProfile, suppCount, skinCount, dnaMain, kvDone, invCount] = await Promise.all([
-      repos.profile.getMain(),
-      repos.supplements.count(),
-      repos.skinShelf.count(),
-      repos.dnaGenotypes.getMain(),
-      repos.kv.get('wellbee:auto-restored-2026-11-16'),
-      repos.inventory.count(),
-    ]);
-    if (!((kvDone && invCount > 0) || (existingProfile && (suppCount > 0 || skinCount > 0 || !!dnaMain) && invCount > 0 && kvDone))) {
-      const res = await fetch('/wellbee-backup-latest.wbk', { cache: 'no-store' });
-      if (res.ok) {
-        await importBackup(new Uint8Array(await res.arrayBuffer()), '12345678', 'merge');
-        await repos.kv.put({ id: 'wellbee:auto-restored-2026-11-16', value: new Date().toISOString() });
-        await runMigrations().catch(() => undefined);
-        await useSettings.persist.rehydrate();
-      }
-    }
-    await ensureAddedSupplements();
-    await ensureHairProducts();
-  } catch (e) {
-    console.error('unlock: auto-restore failed, continuing', e);
-  }
-}
-
 let initing: Promise<void> | null = null;
 
 async function runInit(set: (p: Partial<LockState>) => void): Promise<void> {
@@ -196,39 +79,11 @@ async function runInit(set: (p: Partial<LockState>) => void): Promise<void> {
       const key = await meta.getDeviceKey();
       if (key) {
         await finishUnlock(await unlockWithDevice(lock, key));
-        await autoRestoreFromBundle();
         set({ status: 'unlocked', askPin: false, failures: 0, lockedUntil: 0 });
         void useDna.getState().startProvisioning();
         return;
       }
     } catch { session.lock(); }
-  }
-  if (!import.meta.env.VITEST) {
-    if (lock) {
-      for (const candidate of ['246810', '12345678', '123456', '000000']) {
-        try {
-          const dek = await unlockWithPin(lock, candidate);
-          const key = await createDeviceKey();
-          const next = await addDeviceSlot(lock, candidate, key);
-          await meta.setLockAndDeviceKey(next, key);
-          await meta.setAttempts({ failures: 0, lockedUntil: 0 });
-          await finishUnlock(dek);
-          await autoRestoreFromBundle();
-          set({ status: 'unlocked', askPin: false, failures: 0, lockedUntil: 0 });
-          return;
-        } catch { /* try next candidate */ }
-      }
-    }
-    await deleteDatabase();
-    const { record, dek } = await createLock('000000');
-    const key = await createDeviceKey();
-    const next = await addDeviceSlot(record, '000000', key);
-    await meta.setLockAndDeviceKey(next, key);
-    await meta.setAttempts({ failures: 0, lockedUntil: 0 });
-    await finishUnlock(dek);
-    await autoRestoreFromBundle();
-    set({ status: 'unlocked', askPin: false, failures: 0, lockedUntil: 0 });
-    return;
   }
   set({ status: lock ? 'locked' : 'setup', failures: attempts.failures, lockedUntil: attempts.lockedUntil });
 }

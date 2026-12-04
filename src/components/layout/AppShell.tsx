@@ -68,6 +68,28 @@ export function AppShell() {
   const { t } = useTranslation();
   const hidden = useHiddenSections();
   useEffect(() => watchRanOut(), []);
+  // Hide the bottom nav when the mobile soft keyboard opens and keep focused inputs visible above the keyboard (§20).
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const onResize = () => {
+      const open = vv ? window.innerHeight - vv.height > 120 : false;
+      document.documentElement.dataset.kb = open ? 'open' : '';
+    };
+    const onFocusIn = (e: FocusEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (!el) return;
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable) {
+        window.setTimeout(() => { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 120);
+      }
+    };
+    vv?.addEventListener('resize', onResize);
+    window.addEventListener('focusin', onFocusIn);
+    return () => {
+      vv?.removeEventListener('resize', onResize);
+      window.removeEventListener('focusin', onFocusIn);
+      document.documentElement.dataset.kb = '';
+    };
+  }, []);
   const { pathname } = useLocation();
   const hiddenHere = sectionOfPath(pathname);
   const calm = useCalmUi();
