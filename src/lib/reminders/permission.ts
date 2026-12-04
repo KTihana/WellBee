@@ -1,9 +1,10 @@
 import { useSettings } from '../../store/settings.ts';
 import type { ReminderBackend, ReminderPermission } from './backend.ts';
+import { androidBackend, getNativeReminderBridge } from './android.ts';
 import { webBackend } from './web.ts';
 
-/** The active backend. The APK build swaps in the native one here. */
-export let backend: ReminderBackend = webBackend;
+/** The active backend. Uses native Android notifications in the APK, web Notification API in browsers. */
+export let backend: ReminderBackend = getNativeReminderBridge() ? androidBackend : webBackend;
 export const setReminderBackend = (b: ReminderBackend) => { backend = b; };
 
 /**
@@ -12,7 +13,8 @@ export const setReminderBackend = (b: ReminderBackend) => { backend = b; };
  * active and the caller shows one friendly line (the item's own setting stays saved). Never prompts again once denied.
  */
 export async function ensureReminders(b: ReminderBackend = backend): Promise<ReminderPermission> {
-  const p = b.permission() === 'default' ? await b.request() : b.permission();
+  const active = b === webBackend && getNativeReminderBridge() ? androidBackend : b;
+  const p = active.permission() === 'default' ? await active.request() : active.permission();
   if (p === 'granted') useSettings.getState().setRemindersOn(true);
   return p;
 }

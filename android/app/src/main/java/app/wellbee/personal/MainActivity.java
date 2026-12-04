@@ -2,6 +2,9 @@ package app.wellbee.personal;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -10,6 +13,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.speech.RecognizerIntent;
+import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.WebView;
@@ -28,16 +32,22 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity {
   private static final int REQ_MEDIA_PERMS = 4091;
+  private static final int REQ_GEO_PERMS = 4092;
+  private static final int REQ_NOTIF_PERMS = 4093;
   private PermissionRequest pendingWebPermission;
+  private String pendingGeoOrigin;
+  private GeolocationPermissions.Callback pendingGeoCallback;
   private ActivityResultLauncher<Intent> speechLauncher;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    ReminderReceiver.ensureChannel(this);
 
     speechLauncher = registerForActivityResult(
       new ActivityResultContracts.StartActivityForResult(),
@@ -60,7 +70,28 @@ public class MainActivity extends BridgeActivity {
         public void onPermissionRequest(final PermissionRequest request) {
           runOnUiThread(() -> handleWebPermissionRequest(request));
         }
+
+        @Override
+        public void onGeolocationPermissionsShowPrompt(final String origin, final GeolocationPermissions.Callback callback) {
+          runOnUiThread(() -> handleGeoPermissionRequest(origin, callback));
+        }
       });
+    }
+  }
+
+  private void handleGeoPermissionRequest(String origin, GeolocationPermissions.Callback callback) {
+    boolean fine = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    boolean coarse = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    if (fine || coarse) {
+      callback.invoke(origin, true, false);
+    } else {
+      pendingGeoOrigin = origin;
+      pendingGeoCallback = callback;
+      ActivityCompat.requestPermissions(
+        this,
+        new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION},
+        REQ_GEO_PERMS
+      );
     }
   }
 
@@ -98,11 +129,24 @@ public class MainActivity extends BridgeActivity {
           break;
         }
       }
-      if (allGranted) {
-        req.grant(req.getResources());
-      } else {
-        req.deny();
+      if (allGranted) req.grant(req.getResources());
+      else req.deny();
+    } else if (requestCode == REQ_GEO_PERMS && pendingGeoCallback != null) {
+      GeolocationPermissions.Callback cb = pendingGeoCallback;
+      String origin = pendingGeoOrigin;
+      pendingGeoCallback = null;
+      pendingGeoOrigin = null;
+      boolean anyGranted = false;
+      for (int r : grantResults) {
+        if (r == PackageManager.PERMISSION_GRANTED) {
+          anyGranted = true;
+          break;
+        }
       }
+      cb.invoke(origin, anyGranted, false);
+    } else if (requestCode == REQ_NOTIF_PERMS) {
+      boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+      dispatchJs("window.__wellbeeNotifPermResult && window.__wellbeeNotifPermResult(" + JSONObject.quote(granted ? "granted" : "denied") + ")");
     }
   }
 
@@ -142,6 +186,60 @@ public class MainActivity extends BridgeActivity {
       } catch (Exception e) {
         return 0;
       }
+    }
+
+    @JavascriptInterface
+    public String getNotificationPermission() {
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return "granted";
+      boolean ok = ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+      return ok ? "granted" : "default";
+    }
+
+    @JavascriptInterface
+    public void requestNotificationPermission() {
+      runOnUiThread(() -> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+          dispatchJs("window.__wellbeeNotifPermResult && window.__wellbeeNotifPermResult('granted')");
+          return;
+        }
+        if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+          dispatchJs("window.__wellbeeNotifPermResult && window.__wellbeeNotifPermResult('granted')");
+          return;
+        }
+        ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERMS);
+      });
+    }
+
+    @JavascriptInterface
+    public void scheduleReminders(String jsonList) {
+      runOnUiThread(() -> {
+        try {
+          AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+          if (am == null) return;
+          JSONArray arr = new JSONArray(jsonList);
+          long now = System.currentTimeMillis();
+          for (int i = 0; i < arr.length(); i++) {
+            JSONObject obj = arr.getJSONObject(i);
+            int id = obj.optString("id", String.valueOf(i)).hashCode() & 0x7fffffff;
+            long at = obj.optLong("at", 0L);
+            String title = obj.optString("title", "WellBee");
+            String body = obj.optString("body", "");
+            if (at <= now) continue;
+            Intent intent = new Intent(MainActivity.this, ReminderReceiver.class);
+            intent.putExtra("id", id);
+            intent.putExtra("title", title);
+            intent.putExtra("body", body);
+            PendingIntent pi = PendingIntent.getBroadcast(MainActivity.this, id, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+          }
+        } catch (Exception ignored) {
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public void showNotificationNow(String title, String body) {
+      runOnUiThread(() -> ReminderReceiver.postNow(MainActivity.this, (int) (System.currentTimeMillis() & 0x7fffffff), title, body));
     }
 
     @JavascriptInterface
@@ -216,7 +314,7 @@ public class MainActivity extends BridgeActivity {
 
     @JavascriptInterface
     public void openAppSettings() {
-      runOnUiThread(() => {
+      runOnUiThread(() -> {
         Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
         intent.setData(Uri.fromParts("package", getPackageName(), null));
         startActivity(intent);
