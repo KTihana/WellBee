@@ -145,6 +145,7 @@ export function PlanTab({ data }: { data: FitnessData }) {
   return (
     <>
       <SortableStack pageId="fitness.plan" className="fit-cols" testId="fit-plan" items={[
+        { id: 'plan-ai', node: <PlanAiCard domain="fitness" /> },
         { id: 'strip', node: (
         <Strip week={week} sel={sel} today={data.today} onSel={setSel} onShift={(dir) => setSel(shift(sel, dir * 7))} />
         ) },
