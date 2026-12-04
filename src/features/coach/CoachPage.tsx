@@ -1,12 +1,15 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, RotateCcw, Send, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Camera, Mic, RotateCcw, Send, SlidersHorizontal, Sparkles, Square } from 'lucide-react';
 import { Button, Card, CloseButton, SectionHeader, SortableStack, SwitchRow } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { AI_DOMAINS, buildWellBeeContext, loadAiScope, saveAiScope, type AiDomain, type AiScope, type WellBeeSnapshot } from '../../lib/ai/context.ts';
 import { COACH_ACTIONS_PROMPT, executeCoachActions, extractCoachActions } from '../../lib/ai/coachActions.ts';
+import { appendDictation } from '../../lib/speech/text.ts';
+import { useDictation } from '../sleep/useDictation.ts';
 import { useToast } from '../../lib/log';
 import '../scanner/strings.ts';
+import '../sleep/dreamStrings.ts';
 import './strings.ts';
 import './coach.css';
 
@@ -100,6 +103,7 @@ export default function CoachPage() {
   const [scope, setScope] = useState<AiScope>(() => loadAiScope());
   const [messages, setMessages] = useState<ChatMsg[]>(() => loadChat());
   const [draft, setDraft] = useState('');
+  const dictation = useDictation((piece) => setDraft((cur) => appendDictation(cur, piece)));
   const [busy, setBusy] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [aiScanOpen, setAiScanOpen] = useState(false);
@@ -315,6 +319,16 @@ export default function CoachPage() {
                     aria-label={t('coach.askPh')}
                     data-testid="coach-input"
                   />
+                  <button
+                    type="button"
+                    className={`coach-mic-btn${dictation.listening ? ' coach-mic-btn--on' : ''}`}
+                    aria-pressed={dictation.listening}
+                    aria-label={dictation.listening ? t('sleep.voice.stop') : t('sleep.voice.mic')}
+                    onClick={() => void dictation.toggle()}
+                    data-testid="coach-mic"
+                  >
+                    {dictation.listening ? <Square className="nav-icon" aria-hidden="true" /> : <Mic className="nav-icon" aria-hidden="true" />}
+                  </button>
                   <button
                     type="submit"
                     className="coach-send-btn"

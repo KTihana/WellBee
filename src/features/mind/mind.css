@@ -3,6 +3,9 @@
   .mind-vent, .mind-recs, .mind-help, .mind-journal, .mind-bar, .mind-trend, .mind-latest, .mind-calm { display: grid; gap: var(--gap-inner); align-content: start; }
   .mind-vent .ui-card__title, .mind-recs .ui-card__title, .mind-help .ui-card__title, .mind-form .ui-card__title, .mind-calm .ui-card__title { margin: 0; }
   .mind-vent { grid-template-rows: auto 1fr auto; }
+  .mind-vent__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .mind-vent__tools { display: flex; align-items: center; gap: var(--space-1); flex: none; }
+  .mind-vent__link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); padding: 0 var(--space-3); border-radius: var(--radius-chip); font-size: var(--text-chip); font-weight: 600; color: var(--color-ink); text-decoration: none; background: var(--color-chip-tint); border: var(--hairline-w) solid var(--color-border); }
   .mind-vent__text { width: 100%; height: 100%; box-sizing: border-box; min-height: calc(var(--tap) * 3); padding: var(--space-4) var(--space-5); resize: none; line-height: 1.4; font-weight: 500; }
   .mind-vent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-inner); }
 

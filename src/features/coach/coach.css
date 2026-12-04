@@ -41,6 +41,8 @@
   .coach-composer { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-card); }
   .coach-composer__in { flex: 1; min-width: 0; min-height: 0; max-height: calc(var(--tap) * 3); padding: var(--space-2) var(--space-1); margin: 0; font: inherit; font-size: var(--text-body); line-height: 1.4; color: var(--color-ink); background: transparent; border: 0; outline: 0; resize: none; }
   .coach-composer__in::placeholder { color: var(--color-ink-muted); }
+  .coach-mic-btn { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer; }
+  .coach-mic-btn--on { background: var(--color-chip-tint); }
   .coach-send-btn { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--color-black); color: var(--color-on-dark); cursor: pointer; }
   .coach-send-btn:disabled { opacity: 0.35; cursor: default; }
 

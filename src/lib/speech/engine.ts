@@ -9,10 +9,45 @@ export type VoiceStatus = 'idle' | 'loading' | 'ready' | 'error';
 interface VoiceState { status: VoiceStatus; progress: number; error?: 'missing' | 'failed' }
 export const useVoice = create<VoiceState>(() => ({ status: 'idle', progress: 0 }));
 
+export interface WebSpeechResultEvent {
+  resultIndex?: number;
+  results: ArrayLike<{ isFinal?: boolean; 0?: { transcript?: string } }>;
+}
+
+export interface WebSpeechRecognitionLike {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((e: WebSpeechResultEvent) => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+export function hasNativeSpeech(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window as unknown as { WellBeeNative?: { startSpeech?: (locale: string) => void } };
+  return typeof w.WellBeeNative?.startSpeech === 'function';
+}
+
+export function getWebSpeechCtor(): (new () => WebSpeechRecognitionLike) | null {
+  if (typeof window === 'undefined') return null;
+  const w = window as unknown as {
+    SpeechRecognition?: new () => WebSpeechRecognitionLike;
+    webkitSpeechRecognition?: new () => WebSpeechRecognitionLike;
+  };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
 const FLAG = 'wellbee-voice-ready';
 /** True when the model was loaded on this device before (so the first tap can start listening straight away). */
-export function voiceCached(): boolean { try { return localStorage.getItem(FLAG) === '1'; } catch { return false; } }
+export function voiceCached(): boolean {
+  if (hasNativeSpeech() || getWebSpeechCtor()) return true;
+  try { return localStorage.getItem(FLAG) === '1'; } catch { return false; }
+}
 export function voiceSupported(): boolean {
+  if (hasNativeSpeech() || getWebSpeechCtor()) return true;
   return typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
 }
 

@@ -304,7 +304,7 @@ public class MainActivity extends BridgeActivity {
           String locale = (lang != null && !lang.isEmpty()) ? lang : "en-US";
           intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale);
           intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, locale);
-          intent.putExtra(RecognizerIntent.EXTRA_PROMPT, locale.startsWith("hr") ? "Reci što si danas radila…" : "Say your day…");
+          intent.putExtra(RecognizerIntent.EXTRA_PROMPT, locale.startsWith("hr") ? "Govori…" : "Speak…");
           speechLauncher.launch(intent);
         } catch (Exception e) {
           dispatchJs("window.__wellbeeSpeechError && window.__wellbeeSpeechError('unavailable')");
