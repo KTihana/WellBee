@@ -294,7 +294,7 @@ export function buildReportDoc(i: ReportInput, include: Include, t: TFunction, l
     const sinceText = (p: Started) => (p.startWhen ? formatStartWhen(p.startWhen, lang) : D(since(p)));
     const bs: Block[] = [];
     const here = (p: { ranOutAt?: string }) => !p.ranOutAt || (!short && p.ranOutAt >= R.from); // used up before the period (or any, in the short list) is no longer in use
-    const skin = alive(i.skinShelf ?? []).filter((p) => since(p) <= R.to && here(p));
+    const skin = alive(i.skinShelf ?? []).filter((p) => p.type !== 'mask' && since(p) <= R.to && here(p));
     // the weekly frequencies of the actives, from the same plan Skincare shows (level and pregnancy applied)
     const lvl = levelFrom(alive(i.skinLog ?? []));
     const wk = planNights({ start: i.today, days: 7, have: haveFrom(skin), level: lvl, pregnancy: i.profile?.pregnancyMode ?? 'off', slowStart: lvl === 'gentle' });
