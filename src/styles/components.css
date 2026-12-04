@@ -259,7 +259,7 @@
 
 /* ---------- day switcher pill ---------- */
 @layer components {
-  .day-switcher { display: flex; align-items: center; width: var(--switcher-w); max-width: 100%; box-sizing: border-box; margin-inline: 0; justify-self: start; background: var(--color-btn-fill, var(--color-chip-tint));
+  .day-switcher { display: flex; align-items: center; width: 100%; max-width: 100%; box-sizing: border-box; margin-inline: 0; justify-self: stretch; background: var(--color-btn-fill, var(--color-chip-tint));
     border: var(--border); border-radius: var(--radius-chip); color: var(--color-btn-ink, var(--color-ink)); }
   .day-switcher--sleep { width: fit-content; justify-self: auto; } /* Sleep keeps its own pill (user: Sleep stays as it was) */
   .day-switcher--sleep .day-switcher__label { flex: none; min-width: calc(var(--tap) * 2); }

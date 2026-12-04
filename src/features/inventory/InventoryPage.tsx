@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, Plus, ScanBarcode, Snowflake, Sparkles, Store, Refrigerator, Warehouse } from 'lucide-react';
-import { Button, Card, CloseButton, Tick, SwipeRow, SortableStack } from '../../components/ui';
+import { Button, Card, Tick, SwipeRow, SortableStack } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { RanOutChoice } from '../products/RanOutUi.tsx';
 import { pantryRanOut } from '../products/ranOut.ts';
@@ -155,7 +155,6 @@ export default function InventoryPage() {
           <div className="sheet__body" data-testid="inv-ranout-sheet">
             <div className="sheet__head">
               <h2 id="inv-ranout-title" className="ui-card__title">{t('ranOut.ask', { name: itemLabel(usedItem.name) })}</h2>
-              <CloseButton onClick={() => setUsedItem(null)} />
             </div>
             <RanOutChoice onChoose={(c) => { const cur = usedItem; setUsedItem(null); void pantryRanOut(cur, c); }} testId="inv-ranout" />
           </div>

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Apple, Bell, CalendarDays, CheckCircle2, Droplet, Heart, Leaf, Moon, Pill, Sparkles, Syringe, Utensils, Zap } from 'lucide-react';
 import '../features/reminders/strings';
 import { ensureReminders } from '../lib/reminders/permission';
+import { BeeWordmark } from '../components/brand/BeeMark.tsx';
 import { Button, Card, Disclosure, Segmented, SortableStack, SwitchRow } from '../components/ui';
 import { GROUPS } from '../components/layout/nav';
 import { TEXT_SIZES } from '../lib/a11y';
@@ -131,6 +132,7 @@ export function Settings() {
           </Disclosure>
           {moreOpen && (
             <div className="ui-stack about" data-testid="about">
+              <BeeWordmark size={30} />
               <div className="ui-muted">{t('settings.aboutFood')}</div>
               <p className="ui-muted about__line">{t('settings.aboutOff')}</p>
               <p className="ui-muted about__line">{t('settings.aboutUsda')}</p>

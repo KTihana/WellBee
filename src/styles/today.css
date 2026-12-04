@@ -36,10 +36,9 @@
 
   .checkin { display: grid; gap: var(--space-4); align-content: start; }
 
-  /* 8-mood colour dot scale: 2×4 grid on phone (< 480px), 1×8 on wider, crisp 2px black borders */
+  /* 8-mood colour dot scale: 2 rows × 4 columns (each circle aligned directly under the other), crisp 2px black borders */
   .mood-picker { display: grid; gap: var(--space-3); }
-  .mood-aura { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3) var(--space-1); }
-  @media (min-width: 480px) { .mood-aura { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  .mood-aura { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); }
   .mood-aura__btn { width: 100%; display: grid; justify-items: center; align-content: start; gap: var(--space-1); min-height: var(--tap); min-width: 0; padding: var(--space-1) 0;
     font: inherit; cursor: pointer; color: var(--color-ink-muted); background: transparent; border: 0;
     border-radius: var(--radius-chip); -webkit-tap-highlight-color: transparent; transition: transform .1s, color .15s; }

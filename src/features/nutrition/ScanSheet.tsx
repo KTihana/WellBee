@@ -89,7 +89,16 @@ export default function ScanSheet({ online, onResult, onClose }: { online: boole
                   <a className="ui-btn" href={secureUrl(window.location.href)} data-testid="scan-open-secure"><Lock className="nav-icon" aria-hidden="true" />{t('dna.import.openSecure')}</a>
                   <p className="ui-muted">{t('dna.import.certNote')}</p>
                 </>
-              ) : <p>{msg}</p>}
+              ) : (
+                <>
+                  <p>{msg}</p>
+                  {cam === 'denied' && typeof window !== 'undefined' && (window as unknown as { WellBeeNative?: { openAppSettings?: () => void } }).WellBeeNative?.openAppSettings && (
+                    <Button type="button" variant="primary" onClick={() => (window as unknown as { WellBeeNative?: { openAppSettings?: () => void } }).WellBeeNative?.openAppSettings?.()} data-testid="scan-open-settings">
+                      {t('food.scan.openSettings', { defaultValue: 'Open settings' })}
+                    </Button>
+                  )}
+                </>
+              )}
             </div>
           )}
         </div>

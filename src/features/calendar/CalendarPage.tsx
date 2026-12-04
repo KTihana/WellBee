@@ -51,6 +51,7 @@ export default function CalendarPage() {
   useEffect(() => { if (validView) setView(validView); if (validDate) setDay(validDate); }, [validView, validDate]);
   const [adding, setAdding] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [legendOpen, setLegendOpen] = useState(false);
   const [editing, setEditing] = useState<Occurrence | null>(null);
   const [openKey, setOpenKey] = useState<string | null>(null);
 
@@ -119,9 +120,16 @@ export default function CalendarPage() {
       <Card className="span-2 cal-month" data-testid="cal-month">
         <div className="cal-grid cal-grid--head" aria-hidden="true">{letters.map((l, i) => <span key={i}>{l}</span>)}</div>
         <div className="cal-grid">{monthDays.map((d) => cell(d, d.slice(0, 7) === day.slice(0, 7)))}</div>
-        <ul className="cal-key" data-testid="cal-key" aria-label={t('calendar.views')}>{(['pending', 'done', 'skipped'] as const).map((s) => <li key={s}><span className={`cal-dot cal-dot--${s}`} aria-hidden="true" />{t(`calendar.key.${s === 'pending' ? 'planned' : s}`)}</li>)}</ul>
-        {moodOn && <MoodLegend className="cal-legend" />}
-        {cycKey}
+        <Disclosure open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} testId="cal-legend-toggle">
+          {t('calendar.legend', { defaultValue: lang === 'hr' ? 'Legenda' : 'Legend' })}
+        </Disclosure>
+        {legendOpen && (
+          <>
+            <ul className="cal-key" data-testid="cal-key" aria-label={t('calendar.views')}>{(['pending', 'done', 'skipped'] as const).map((s) => <li key={s}><span className={`cal-dot cal-dot--${s}`} aria-hidden="true" />{t(`calendar.key.${s === 'pending' ? 'planned' : s}`)}</li>)}</ul>
+            {moodOn && <MoodLegend className="cal-legend" />}
+            {cycKey}
+          </>
+        )}
       </Card>) },
     { id: 'day', node: desktop ? (
       <div className="cal-side">

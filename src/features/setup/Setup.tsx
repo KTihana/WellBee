@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
 import { Button } from '../../components/ui';
+import { BeeWordmark } from '../../components/brand/BeeMark.tsx';
 import { LanguageToggle } from '../../components/layout/LanguageToggle';
 import { codeProblem, commitCode, emptyCode, firstBackupIfSilent } from '../backup/BackupParts.tsx';
 import { useBackup } from '../backup/store.ts';
@@ -67,6 +68,7 @@ export function Setup({ mode, onDone }: { mode: 'first' | 'edit'; onDone: () => 
     <div className="setup" data-testid="setup">
       <div className="setup__lang"><LanguageToggle /></div>
       <section className="setup__card" aria-labelledby="setup-title">
+        {mode === 'first' && i === 0 && <div className="setup__brand"><BeeWordmark size={36} /></div>}
         <div className="setup__eyebrow">{t('setup.eyebrow', { n: i + 1, total: steps.length })}</div>
         <div className="setup__progress" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={i + 1}>
           {steps.map((s, k) => <span key={s} className={k <= i ? 'is-on' : ''} />)}

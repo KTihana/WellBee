@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from 'lucide-react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { Button, Card, SectionHeader } from '../../components/ui';
+import { Button, Card, ConfirmSheet, SectionHeader } from '../../components/ui';
 import type { Routine } from '../../lib/db/entities.ts';
 import { lastSets } from '../../lib/live.ts';
 import { TOAST_MS, useToast } from '../../lib/log';
@@ -25,7 +25,10 @@ export default function Builder() {
   const [rows, setRows] = useState<Row[]>([]);
   const [made, setMade] = useState<Routine | undefined>(); // the routine this screen created (further saves update it)
   const [saving, setSaving] = useState(false);
-  const back = () => navigate({ pathname: '/fitness/routines', search });
+  const [confirmBack, setConfirmBack] = useState(false);
+  const dirty = !made && (name.trim().length > 0 || rows.length > 0);
+  const goBack = () => navigate({ pathname: '/fitness/routines', search });
+  const back = () => { if (dirty) setConfirmBack(true); else goBack(); };
 
   /** Remove an exercise with the app's one pattern: gone at once, Undo toast puts it back where it was. */
   const removeRow = (rid: string) => {
@@ -48,7 +51,7 @@ export default function Builder() {
       return created;
     } finally { setSaving(false); }
   };
-  const save = async () => { if (await persist()) back(); };
+  const save = async () => { if (await persist()) goBack(); };
 
   return (
     <>
@@ -80,6 +83,17 @@ export default function Builder() {
           <Button variant="primary" className="fit-actions__save" onClick={() => void save()} disabled={saving} data-testid="fit-save">{t('fit.builder.save')}</Button>
         </div>
       </div>
+      {confirmBack && (
+        <ConfirmSheet
+          testId="fit-discard-sheet"
+          title={t('common.discardTitle', { defaultValue: 'Discard this routine?' })}
+          text={t('common.discardText', { defaultValue: 'Your unsaved changes will be lost.' })}
+          cancelLabel={t('common.keepEditing', { defaultValue: 'Keep editing' })}
+          confirmLabel={t('common.discard', { defaultValue: 'Discard' })}
+          onCancel={() => setConfirmBack(false)}
+          onConfirm={() => { setConfirmBack(false); goBack(); }}
+        />
+      )}
     </>
   );
 }
