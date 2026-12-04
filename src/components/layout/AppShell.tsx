@@ -68,10 +68,11 @@ export function AppShell() {
   const { t } = useTranslation();
   const hidden = useHiddenSections();
   useEffect(() => watchRanOut(), []);
-  // Hide the bottom nav when the mobile soft keyboard opens and keep focused inputs visible above the keyboard (§20).
+  // Hide the bottom nav ONLY while the mobile soft keyboard is actually open; restore it immediately when keyboard closes (§20).
   useEffect(() => {
     const vv = window.visualViewport;
     let baseH = Math.max(window.innerHeight, vv?.height ?? 0);
+    let wasShrunk = false;
     let blurTimer: number | null = null;
     const isEditable = (el: Element | null) => {
       if (!(el instanceof HTMLElement)) return false;
@@ -83,35 +84,52 @@ export function AppShell() {
       }
       return false;
     };
-    const syncKb = () => {
+    const syncKb = (fromResize = false) => {
       const curH = vv ? vv.height : window.innerHeight;
       if (curH > baseH) baseH = curH;
       const shrunk = baseH - curH > 120;
-      const mobileTyping = window.innerWidth < 900 && isEditable(document.activeElement);
-      document.documentElement.dataset.kb = (shrunk || mobileTyping) ? 'open' : '';
+      if (shrunk) {
+        wasShrunk = true;
+        document.documentElement.dataset.kb = 'open';
+        return;
+      }
+      // Keyboard just closed via Android's hide/back button: restore nav immediately even if input stayed focused
+      if (fromResize && wasShrunk) {
+        wasShrunk = false;
+        document.documentElement.dataset.kb = '';
+        if (isEditable(document.activeElement)) {
+          (document.activeElement as HTMLElement).blur();
+        }
+        return;
+      }
+      const mobileTyping = !fromResize && window.innerWidth < 900 && isEditable(document.activeElement);
+      document.documentElement.dataset.kb = mobileTyping ? 'open' : '';
     };
+    const onResize = () => syncKb(true);
     const onFocusIn = (e: FocusEvent) => {
       if (blurTimer !== null) { window.clearTimeout(blurTimer); blurTimer = null; }
       const el = e.target as HTMLElement | null;
       if (!isEditable(el)) return;
-      syncKb();
+      syncKb(false);
       window.setTimeout(() => {
-        syncKb();
         el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }, 220);
     };
     const onFocusOut = () => {
       if (blurTimer !== null) window.clearTimeout(blurTimer);
-      blurTimer = window.setTimeout(syncKb, 120);
+      blurTimer = window.setTimeout(() => {
+        wasShrunk = false;
+        syncKb(false);
+      }, 80);
     };
-    vv?.addEventListener('resize', syncKb);
-    window.addEventListener('resize', syncKb);
+    vv?.addEventListener('resize', onResize);
+    window.addEventListener('resize', onResize);
     document.addEventListener('focusin', onFocusIn);
     document.addEventListener('focusout', onFocusOut);
     return () => {
       if (blurTimer !== null) window.clearTimeout(blurTimer);
-      vv?.removeEventListener('resize', syncKb);
-      window.removeEventListener('resize', syncKb);
+      vv?.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('focusin', onFocusIn);
       document.removeEventListener('focusout', onFocusOut);
       document.documentElement.dataset.kb = '';
