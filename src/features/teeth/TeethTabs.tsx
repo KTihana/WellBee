@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { DaySwitcher, SortableStack } from '../../components/ui';
-import { DentistCard, GumsLatelyCard, TrendCard } from './Gums.tsx';
 import { GuideCard } from './Guide.tsx';
 import { GUIDE } from './guide.ts';
 import { TeethPlan } from './TeethPlan.tsx';
@@ -9,7 +8,7 @@ import { GumCheckCard, TeethToday } from './TeethToday.tsx';
 import { useTeeth, type Teeth } from './data.ts';
 import './strings.ts';
 
-/** Teeth: the same pill sub-tabs and layout as Skin and Hair care (Today | Plan | Products | Gums | Guide), one export per tab. */
+/** Teeth: the same pill sub-tabs and layout as Skin and Hair care (Today | Plan | Products | Guide), one export per tab. */
 function Tab({ children }: { children: (teeth: Teeth) => ReactNode }) { return <>{children(useTeeth())}</>; }
 
 function dayFromLink(): string | null {
@@ -59,22 +58,6 @@ function TodayBody({ teeth }: { teeth: Teeth }) {
 }
 export function TeethPlanTab() { return <Tab>{(teeth) => <TeethPlan teeth={teeth} />}</Tab>; }
 export function TeethProductsTab() { return <Tab>{(teeth) => <TeethProducts teeth={teeth} />}</Tab>; }
-export function TeethGumsTab() {
-  return <Tab>{(teeth) => <GumsBody teeth={teeth} />}</Tab>;
-}
-function GumsBody({ teeth }: { teeth: Teeth }) {
-  const [day, setDay] = useSelectedTeethDay(teeth.today);
-  return (
-    <>
-      <DaySwitcher day={day} today={teeth.today} onChange={setDay} data-testid="teeth-day" />
-      <SortableStack pageId="teeth.gums" className="rt-cols" testId="teeth-gums" items={[
-        { id: 'trend', node: <TrendCard teeth={teeth} today={day} /> },
-        { id: 'lately', node: <GumsLatelyCard teeth={teeth} today={day} /> },
-        { id: 'dentist', node: <DentistCard teeth={teeth} /> },
-      ]} />
-    </>
-  );
-}
 export function TeethGuideTab() {
   return <Tab>{() => <SortableStack pageId="teeth.guide" className="rt-cols" testId="teeth-guide" items={GUIDE.map((g) => ({ id: g.id, node: <GuideCard id={g.id} /> }))} />}</Tab>;
 }

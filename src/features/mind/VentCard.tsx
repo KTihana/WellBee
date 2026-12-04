@@ -61,7 +61,7 @@ export function VentCard({ now, date }: { now: Date; date?: string }) {
           </button>
           <a href="#/mind/journal" className="mind-vent__link" data-testid="vent-journal-link">
             <BookOpen className="nav-icon" aria-hidden="true" />
-            <span>{t('mind.tabs.journal')}</span>
+            <span>{t('mind.journal.title')}</span>
           </a>
         </div>
       </div>

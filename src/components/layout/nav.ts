@@ -11,7 +11,7 @@ export const GROUPS: readonly NavGroup[] = [
   { key: 'sleep', path: 'sleep', icon: Moon, sections: [] },
   { key: 'skincare', path: 'skincare', icon: Sparkles, sections: ['today', 'plan', 'products', 'progress', 'massage', 'treatments'] },
   { key: 'haircare', path: 'haircare', icon: Scissors, sections: ['today', 'plan', 'products', 'progress'] },
-  { key: 'teeth', path: 'teeth', icon: Toothbrush, sections: ['today', 'plan', 'products', 'gums', 'guide'] },
+  { key: 'teeth', path: 'teeth', icon: Toothbrush, sections: ['today', 'plan', 'products', 'guide'] },
   { key: 'cycle', path: 'cycle', icon: Droplet, sections: [] },
   { key: 'health', path: 'health', icon: HeartPulse, sections: ['checkups', 'symptoms', 'gut', 'history', 'labs', 'review'] },
   { key: 'mind', path: 'mind', icon: Brain, sections: ['today', 'journal', 'mood', 'screen', 'calm', 'meditate', 'cold', 'vision', 'memories', 'moodboard', 'bucket'] },

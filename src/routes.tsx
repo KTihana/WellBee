@@ -24,7 +24,7 @@ const careTab = (g: string, s: string): RouteObject | null => {
   return { lazy: async () => ({ Component: ((skin ? await import('./features/skincare/SkinTabs.tsx') : await import('./features/haircare/HairTabs.tsx')) as unknown as Record<string, React.ComponentType>)[name] }) };
 };
 
-const TEETH_TABS: Record<string, string> = { today: 'TeethTodayTab', plan: 'TeethPlanTab', products: 'TeethProductsTab', gums: 'TeethGumsTab', guide: 'TeethGuideTab' };
+const TEETH_TABS: Record<string, string> = { today: 'TeethTodayTab', plan: 'TeethPlanTab', products: 'TeethProductsTab', guide: 'TeethGuideTab' };
 const teethTab = (g: string, s: string): RouteObject | null => g === 'teeth' && TEETH_TABS[s]
   ? { lazy: async () => ({ Component: ((await import('./features/teeth/TeethTabs.tsx')) as unknown as Record<string, React.ComponentType>)[TEETH_TABS[s]] }) } : null;
 
