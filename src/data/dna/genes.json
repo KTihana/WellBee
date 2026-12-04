@@ -1,0 +1,1078 @@
+{
+ "MTHFR": {
+  "en": "makes an enzyme that turns folate (a B vitamin) into the form your body uses.",
+  "hr": "stvara enzim koji folat (vitamin B) pretvara u oblik koji tijelo koristi."
+ },
+ "MTR": {
+  "en": "makes an enzyme that uses vitamin B12 and folate to recycle homocysteine.",
+  "hr": "stvara enzim koji uz vitamin B12 i folat reciklira homocistein."
+ },
+ "MTRR": {
+  "en": "keeps the B12-using enzyme MTR working so folate and B12 can do their job.",
+  "hr": "održava enzim MTR u radu kako bi folat i B12 mogli raditi svoj posao."
+ },
+ "FUT2": {
+  "en": "decides whether your gut and saliva carry blood-group sugars, which also affects how well you absorb vitamin B12.",
+  "hr": "određuje nose li crijeva i slina šećere krvne grupe, što utječe i na apsorpciju vitamina B12."
+ },
+ "TCN2": {
+  "en": "makes the protein that carries vitamin B12 in your blood to your cells.",
+  "hr": "stvara bjelančevinu koja vitamin B12 krvlju nosi do stanica."
+ },
+ "PEMT": {
+  "en": "lets your liver make choline on its own, so you depend a bit less on food for it.",
+  "hr": "omogućuje jetri da sama stvara kolin pa si manje ovisna o hrani."
+ },
+ "MTHFD1": {
+  "en": "makes an enzyme that moves folate around the cell, which also feeds choline needs.",
+  "hr": "stvara enzim koji premješta folat unutar stanice, a time utječe i na potrebu za kolinom."
+ },
+ "FADS1": {
+  "en": "makes an enzyme that turns plant omega-3 into the longer EPA and DHA your body prefers.",
+  "hr": "stvara enzim koji biljni omega-3 pretvara u dulje EPA i DHA koje tijelo preferira."
+ },
+ "FADS2": {
+  "en": "works with FADS1 to turn plant omega-3 and omega-6 fats into their longer forms.",
+  "hr": "radi s FADS1 i pretvara biljne omega-3 i omega-6 masti u njihove dulje oblike."
+ },
+ "ELOVL2": {
+  "en": "lengthens omega-3 fats on their way to DHA.",
+  "hr": "produljuje omega-3 masti na putu do DHA."
+ },
+ "BCO1": {
+  "en": "makes the enzyme that turns beta-carotene from plants into vitamin A.",
+  "hr": "stvara enzim koji beta-karoten iz biljaka pretvara u vitamin A."
+ },
+ "MCM6/LCT": {
+  "en": "MCM6 switches the lactase gene (LCT) on or off after childhood; LCT makes the enzyme that digests milk sugar.",
+  "hr": "MCM6 nakon djetinjstva uključuje ili isključuje gen za laktazu (LCT); LCT stvara enzim koji probavlja mliječni šećer."
+ },
+ "CYP1A2": {
+  "en": "makes the liver enzyme that breaks down caffeine.",
+  "hr": "stvara jetrni enzim koji razgrađuje kofein."
+ },
+ "CYP1A1/CYP1A2": {
+  "en": "these two neighbouring genes make liver enzymes that break down caffeine and some hormones.",
+  "hr": "ova dva susjedna gena stvaraju jetrene enzime koji razgrađuju kofein i neke hormone."
+ },
+ "ADORA2A": {
+  "en": "makes the receptor caffeine blocks in your brain, so it shapes how caffeine feels (alertness, jitters, sleep).",
+  "hr": "stvara receptor koji kofein blokira u mozgu pa oblikuje kako kofein djeluje (budnost, nemir, san)."
+ },
+ "COMT": {
+  "en": "makes an enzyme that clears dopamine, adrenaline and oestrogen breakdown products.",
+  "hr": "stvara enzim koji uklanja dopamin, adrenalin i produkte razgradnje estrogena."
+ },
+ "GC": {
+  "en": "makes the protein that carries vitamin D around in your blood.",
+  "hr": "stvara bjelančevinu koja vitamin D prenosi krvlju."
+ },
+ "CYP2R1": {
+  "en": "makes the liver enzyme that does the first step of activating vitamin D.",
+  "hr": "stvara jetreni enzim koji obavlja prvi korak aktivacije vitamina D."
+ },
+ "HFE": {
+  "en": "helps your body sense iron levels and decide how much to absorb.",
+  "hr": "pomaže tijelu da osjeti razinu željeza i odluči koliko ga upiti."
+ },
+ "F5": {
+  "en": "makes clotting factor V, which helps blood clot when you bleed.",
+  "hr": "stvara faktor zgrušavanja V, koji pomaže zgrušavanju krvi pri krvarenju."
+ },
+ "F2": {
+  "en": "makes prothrombin, a key protein in blood clotting.",
+  "hr": "stvara protrombin, ključnu bjelančevinu zgrušavanja krvi."
+ },
+ "APOE": {
+  "en": "makes a protein that carries fats and cholesterol in the blood and in the brain.",
+  "hr": "stvara bjelančevinu koja prenosi masti i kolesterol u krvi i mozgu."
+ },
+ "LPA": {
+  "en": "makes lipoprotein(a), a cholesterol-carrying particle whose level is mostly set by genes.",
+  "hr": "stvara lipoprotein(a), čestice koja nosi kolesterol, a čija je razina uglavnom određena genima."
+ },
+ "9p21 (CDKN2B-AS1)": {
+  "en": "a stretch of DNA near the CDKN2B-AS1 gene that is tied to heart and artery health in many large studies.",
+  "hr": "dio DNK uz gen CDKN2B-AS1 koji se u mnogim velikim studijama povezuje sa zdravljem srca i arterija."
+ },
+ "CDKN2B-AS1 (9p21)": {
+  "en": "a stretch of DNA near the CDKN2B-AS1 gene that is tied to heart and artery health in many large studies.",
+  "hr": "dio DNK uz gen CDKN2B-AS1 koji se u mnogim velikim studijama povezuje sa zdravljem srca i arterija."
+ },
+ "TCF7L2": {
+  "en": "helps control how your gut and pancreas handle blood sugar and insulin.",
+  "hr": "pomaže kontrolirati kako crijeva i gušterača upravljaju šećerom u krvi i inzulinom."
+ },
+ "MTNR1B": {
+  "en": "makes a receptor for melatonin in the pancreas and brain, linking body clock and blood sugar.",
+  "hr": "stvara receptor za melatonin u gušterači i mozgu, pa povezuje biološki sat i šećer u krvi."
+ },
+ "FTO": {
+  "en": "is active in the brain areas that influence appetite and how full you feel.",
+  "hr": "aktivan je u dijelovima mozga koji utječu na apetit i osjećaj sitosti."
+ },
+ "MC4R": {
+  "en": "makes a brain receptor that tells you when you are full.",
+  "hr": "stvara receptor u mozgu koji ti javlja da si sita."
+ },
+ "ABCG2": {
+  "en": "makes a pump that moves uric acid out of the body.",
+  "hr": "stvara pumpu koja izbacuje mokraćnu kiselinu iz tijela."
+ },
+ "CASR": {
+  "en": "makes a sensor in the kidneys and glands that keeps calcium in the blood in balance.",
+  "hr": "stvara senzor u bubrezima i žlijezdama koji održava ravnotežu kalcija u krvi."
+ },
+ "CLDN14": {
+  "en": "makes a kidney protein that controls how much calcium leaks into urine.",
+  "hr": "stvara bubrežnu bjelančevinu koja određuje koliko kalcija odlazi u mokraću."
+ },
+ "HLA-DQA1/DQB1": {
+  "en": "immune-system genes whose versions decide whether the immune system can react to gluten (coeliac disease).",
+  "hr": "geni imunološkog sustava čije verzije određuju može li imunološki sustav reagirati na gluten (celijakija)."
+ },
+ "HLA-DQB1": {
+  "en": "an immune-system gene whose versions decide whether the immune system can react to gluten (coeliac disease).",
+  "hr": "gen imunološkog sustava čije verzije određuju može li imunološki sustav reagirati na gluten (celijakija)."
+ },
+ "AOC1": {
+  "en": "makes the enzyme (DAO) that breaks down histamine from food in your gut.",
+  "hr": "stvara enzim (DAO) koji u crijevima razgrađuje histamin iz hrane."
+ },
+ "HNMT": {
+  "en": "makes an enzyme that breaks down histamine inside cells.",
+  "hr": "stvara enzim koji razgrađuje histamin unutar stanica."
+ },
+ "ACTN3": {
+  "en": "makes a protein found only in fast-twitch muscle fibres, the ones used for sprints and power.",
+  "hr": "stvara bjelančevinu koja postoji samo u brzim mišićnim vlaknima, onima za sprint i snagu."
+ },
+ "NOS3": {
+  "en": "makes the enzyme that produces nitric oxide, which relaxes blood vessels.",
+  "hr": "stvara enzim koji proizvodi dušikov oksid, a on opušta krvne žile."
+ },
+ "ADA": {
+  "en": "makes an enzyme that clears adenosine, the molecule that builds up sleep pressure.",
+  "hr": "stvara enzim koji uklanja adenozin, molekulu koja gradi pritisak za spavanjem."
+ },
+ "MEIS1": {
+  "en": "helps guide how nerves develop and is one of the strongest genes linked to restless legs.",
+  "hr": "pomaže razvoju živaca i jedan je od najjačih gena povezanih sa sindromom nemirnih nogu."
+ },
+ "SHBG": {
+  "en": "makes the protein that carries sex hormones in the blood.",
+  "hr": "stvara bjelančevinu koja spolne hormone nosi krvlju."
+ },
+ "intergenic 7p15.2": {
+  "en": "a stretch of DNA between genes on chromosome 7 that large studies link to endometriosis.",
+  "hr": "dio DNK između gena na kromosomu 7 koji velike studije povezuju s endometriozom."
+ },
+ "MC1R": {
+  "en": "makes the receptor that sets how much dark pigment your skin and hair make, and how your skin handles sun.",
+  "hr": "stvara receptor koji određuje koliko tamnog pigmenta stvaraju koža i kosa i kako koža podnosi sunce."
+ },
+ "IRF4": {
+  "en": "a switch gene involved in pigment production and immune cells; some versions go with freckles and sun sensitivity.",
+  "hr": "gen-prekidač uključen u stvaranje pigmenta i imunološke stanice; neke verzije idu uz pjege i osjetljivost na sunce."
+ },
+ "FLG": {
+  "en": "makes filaggrin, the protein that builds the outer layer of your skin and holds in moisture.",
+  "hr": "stvara filagrin, bjelančevinu koja gradi vanjski sloj kože i zadržava vlagu."
+ },
+ "HLA-C region": {
+  "en": "an immune-system region on chromosome 6 that large studies tie to skin inflammation.",
+  "hr": "područje imunološkog sustava na kromosomu 6 koje velike studije povezuju s upalom kože."
+ },
+ "SERPINA1": {
+  "en": "makes alpha-1 antitrypsin, a protein that protects the lungs and liver.",
+  "hr": "stvara alfa-1 antitripsin, bjelančevinu koja štiti pluća i jetru."
+ },
+ "G6PD": {
+  "en": "makes an enzyme that protects red blood cells from damage.",
+  "hr": "stvara enzim koji štiti crvene krvne stanice od oštećenja."
+ },
+ "SLC23A1": {
+  "en": "makes a transporter that moves vitamin C into the body from food.",
+  "hr": "stvara prijenosnik koji vitamin C iz hrane unosi u tijelo."
+ },
+ "TCN1": {
+  "en": "makes a B12-binding protein found in saliva and the gut.",
+  "hr": "stvara bjelančevinu koja veže B12, a nalazi se u slini i crijevima."
+ },
+ "CUBN": {
+  "en": "makes the gut receptor that lets vitamin B12 be absorbed.",
+  "hr": "stvara crijevni receptor koji omogućuje upijanje vitamina B12."
+ },
+ "CHDH": {
+  "en": "makes an enzyme that breaks choline down, so it affects how much choline you keep.",
+  "hr": "stvara enzim koji razgrađuje kolin pa utječe na to koliko kolina zadržavaš."
+ },
+ "RBP4": {
+  "en": "makes the protein that carries vitamin A (retinol) in the blood.",
+  "hr": "stvara bjelančevinu koja vitamin A (retinol) nosi krvlju."
+ },
+ "DHCR7/NADSYN1": {
+  "en": "two neighbouring genes in the pathway that makes vitamin D in the skin from sunlight.",
+  "hr": "dva susjedna gena na putu kojim koža iz sunčeve svjetlosti stvara vitamin D."
+ },
+ "VDR": {
+  "en": "makes the vitamin D receptor, the lock that vitamin D needs to switch genes on.",
+  "hr": "stvara receptor za vitamin D, bravu koja vitaminu D treba da uključi gene."
+ },
+ "CYP4F2": {
+  "en": "makes an enzyme that breaks down vitamin K and vitamin E.",
+  "hr": "stvara enzim koji razgrađuje vitamin K i vitamin E."
+ },
+ "TMPRSS6": {
+  "en": "makes a protein that keeps the iron-controlling hormone hepcidin in check, so it affects iron absorption.",
+  "hr": "stvara bjelančevinu koja drži hepcidin, hormon koji kontrolira željezo, u ravnoteži pa utječe na apsorpciju željeza."
+ },
+ "TF": {
+  "en": "makes transferrin, the protein that carries iron in the blood.",
+  "hr": "stvara transferin, bjelančevinu koja nosi željezo krvlju."
+ },
+ "TFR2": {
+  "en": "makes a receptor that lets the liver sense how much iron is in the blood.",
+  "hr": "stvara receptor kojim jetra osjeti koliko je željeza u krvi."
+ },
+ "CA1": {
+  "en": "makes an enzyme in red blood cells that is involved in carrying carbon dioxide; also tied to zinc.",
+  "hr": "stvara enzim u crvenim krvnim stanicama koji sudjeluje u prijenosu ugljikova dioksida; povezan je i s cinkom."
+ },
+ "PPCDC": {
+  "en": "makes an enzyme in the pathway that builds coenzyme A, which several nutrients feed into.",
+  "hr": "stvara enzim na putu izgradnje koenzima A, u koji ulazi nekoliko hranjivih tvari."
+ },
+ "TRPM6": {
+  "en": "makes a channel that lets magnesium be absorbed in the gut and kept by the kidneys.",
+  "hr": "stvara kanal koji omogućuje upijanje magnezija u crijevima i njegovo zadržavanje u bubrezima."
+ },
+ "SHROOM3": {
+  "en": "helps shape kidney and gut cells; some versions go with how the kidneys filter.",
+  "hr": "pomaže oblikovati stanice bubrega i crijeva; neke verzije idu uz način filtracije u bubrezima."
+ },
+ "GPX1": {
+  "en": "makes an enzyme that uses selenium to neutralise damaging oxygen molecules.",
+  "hr": "stvara enzim koji uz selen neutralizira štetne molekule kisika."
+ },
+ "DIO2": {
+  "en": "makes an enzyme that turns thyroid hormone T4 into the active form T3.",
+  "hr": "stvara enzim koji hormon štitnjače T4 pretvara u aktivni oblik T3."
+ },
+ "DIO1": {
+  "en": "makes an enzyme that converts thyroid hormone T4 into the active form T3.",
+  "hr": "stvara enzim koji hormon štitnjače T4 pretvara u aktivni oblik T3."
+ },
+ "PDE8B": {
+  "en": "helps control signals inside thyroid cells.",
+  "hr": "pomaže kontrolirati signale unutar stanica štitnjače."
+ },
+ "FOXE1": {
+  "en": "a gene that guides thyroid development.",
+  "hr": "gen koji vodi razvoj štitnjače."
+ },
+ "NBPF3/ALPL": {
+  "en": "this region includes ALPL, which makes an enzyme that needs vitamin B6 to work.",
+  "hr": "u ovom području je ALPL, koji stvara enzim kojem je za rad potreban vitamin B6."
+ },
+ "NEGR1": {
+  "en": "a brain gene linked to body weight in large studies.",
+  "hr": "moždani gen koji velike studije povezuju s tjelesnom težinom."
+ },
+ "TMEM18": {
+  "en": "a gene near the ones that influence body weight in large studies.",
+  "hr": "gen uz one koji u velikim studijama utječu na tjelesnu težinu."
+ },
+ "GNPDA2": {
+  "en": "a gene near a region tied to body weight in large studies.",
+  "hr": "gen uz područje povezano s tjelesnom težinom u velikim studijama."
+ },
+ "SH2B1": {
+  "en": "helps your brain respond to leptin and insulin, the hormones that signal fullness.",
+  "hr": "pomaže mozgu da odgovori na leptin i inzulin, hormone sitosti."
+ },
+ "PPARG": {
+  "en": "helps fat cells store fat and respond to insulin.",
+  "hr": "pomaže masnim stanicama da pohranjuju mast i reagiraju na inzulin."
+ },
+ "APOA2": {
+  "en": "makes a protein that is part of HDL, the 'good' cholesterol particle.",
+  "hr": "stvara bjelančevinu koja je dio HDL-a, čestice 'dobrog' kolesterola."
+ },
+ "APOA5": {
+  "en": "makes a protein that helps clear triglycerides (blood fats) from the blood.",
+  "hr": "stvara bjelančevinu koja pomaže uklanjati trigliceride (masti u krvi) iz krvi."
+ },
+ "APOA5/ZPR1": {
+  "en": "a region next to APOA5, which helps clear triglycerides (blood fats).",
+  "hr": "područje uz APOA5, koji pomaže uklanjati trigliceride (masti u krvi)."
+ },
+ "LIPC": {
+  "en": "makes an enzyme in the liver that processes cholesterol particles and fats.",
+  "hr": "stvara enzim u jetri koji prerađuje čestice kolesterola i masti."
+ },
+ "CETP": {
+  "en": "makes a protein that moves cholesterol between HDL and other particles.",
+  "hr": "stvara bjelančevinu koja prenosi kolesterol između HDL-a i drugih čestica."
+ },
+ "GIPR": {
+  "en": "makes a receptor in the pancreas for a gut hormone that boosts insulin after meals.",
+  "hr": "stvara receptor u gušterači za crijevni hormon koji nakon obroka potiče inzulin."
+ },
+ "ADIPOQ": {
+  "en": "makes adiponectin, a hormone from fat cells that helps the body use insulin.",
+  "hr": "stvara adiponektin, hormon iz masnih stanica koji pomaže tijelu da koristi inzulin."
+ },
+ "PCSK1": {
+  "en": "makes an enzyme that turns precursors into active hormones such as insulin.",
+  "hr": "stvara enzim koji preteče pretvara u aktivne hormone poput inzulina."
+ },
+ "FGF21": {
+  "en": "makes a hormone released by the liver that influences appetite for sweets and alcohol.",
+  "hr": "stvara hormon koji otpušta jetra, a utječe na apetit za slatko i alkohol."
+ },
+ "SLC30A8": {
+  "en": "makes a zinc transporter in the pancreas cells that store and release insulin.",
+  "hr": "stvara prijenosnik cinka u stanicama gušterače koje pohranjuju i otpuštaju inzulin."
+ },
+ "GCKR": {
+  "en": "makes a regulator of glucokinase, the liver enzyme that handles glucose and fat.",
+  "hr": "stvara regulator glukokinaze, jetrenog enzima koji obrađuje glukozu i masti."
+ },
+ "G6PC2": {
+  "en": "makes an enzyme in pancreas cells that helps set fasting blood sugar.",
+  "hr": "stvara enzim u stanicama gušterače koji pomaže odrediti šećer natašte."
+ },
+ "GCK": {
+  "en": "makes glucokinase, the sensor that tells the pancreas when blood sugar is high.",
+  "hr": "stvara glukokinazu, senzor koji gušterači javlja da je šećer u krvi visok."
+ },
+ "DGKB/TMEM195": {
+  "en": "genes near a region linked to fasting blood sugar in large studies.",
+  "hr": "geni uz područje povezano sa šećerom natašte u velikim studijama."
+ },
+ "LPL": {
+  "en": "makes lipoprotein lipase, the enzyme that pulls fats out of the blood into muscle and fat.",
+  "hr": "stvara lipoprotein lipazu, enzim koji masti iz krvi povlači u mišiće i masno tkivo."
+ },
+ "ABCG8": {
+  "en": "makes a pump that helps move cholesterol out of the gut and liver.",
+  "hr": "stvara pumpu koja pomaže izbacivati kolesterol iz crijeva i jetre."
+ },
+ "KCNJ11": {
+  "en": "makes a channel in pancreas cells that controls when they release insulin.",
+  "hr": "stvara kanal u stanicama gušterače koji određuje kada otpuštaju inzulin."
+ },
+ "AGT": {
+  "en": "makes angiotensinogen, the starting point of a hormone chain that controls blood pressure and salt balance.",
+  "hr": "stvara angiotenzinogen, početak lanca hormona koji kontrolira krvni tlak i ravnotežu soli."
+ },
+ "ADD1": {
+  "en": "makes a protein that helps kidney cells handle sodium (salt).",
+  "hr": "stvara bjelančevinu koja pomaže stanicama bubrega da upravljaju natrijem (soli)."
+ },
+ "TAS2R38": {
+  "en": "makes a bitter-taste receptor on your tongue.",
+  "hr": "stvara receptor za gorki okus na jeziku."
+ },
+ "ADH1B": {
+  "en": "makes an enzyme that starts breaking down alcohol in the liver.",
+  "hr": "stvara enzim koji u jetri započinje razgradnju alkohola."
+ },
+ "ALDH2": {
+  "en": "makes the enzyme that clears acetaldehyde, the toxic by-product of alcohol.",
+  "hr": "stvara enzim koji uklanja acetaldehid, otrovni nusprodukt alkohola."
+ },
+ "AHR": {
+  "en": "a sensor that detects chemicals from smoke and food, and switches on the genes that clear them, including caffeine breakdown.",
+  "hr": "senzor koji prepoznaje kemikalije iz dima i hrane i uključuje gene koji ih uklanjaju, uključujući razgradnju kofeina."
+ },
+ "ALDOB": {
+  "en": "makes the liver enzyme that breaks down fructose (fruit sugar).",
+  "hr": "stvara jetreni enzim koji razgrađuje fruktozu (voćni šećer)."
+ },
+ "UMOD": {
+  "en": "makes uromodulin, a protein made in the kidneys that shows up in urine and protects against stones and infections.",
+  "hr": "stvara uromodulin, bjelančevinu iz bubrega koja se nalazi u mokraći i štiti od kamenaca i infekcija."
+ },
+ "SLC2A9": {
+  "en": "makes a transporter that moves uric acid in and out of kidney cells.",
+  "hr": "stvara prijenosnik koji mokraćnu kiselinu prenosi u stanice bubrega i iz njih."
+ },
+ "SLC22A12": {
+  "en": "makes a kidney transporter that takes uric acid back into the blood.",
+  "hr": "stvara bubrežni prijenosnik koji mokraćnu kiselinu vraća u krv."
+ },
+ "PITX2 (4q25)": {
+  "en": "a gene near a stretch of DNA that guides heart development and is linked to irregular heartbeat (atrial fibrillation).",
+  "hr": "gen uz dio DNK koji vodi razvoj srca, a povezan je s nepravilnim otkucajima (fibrilacija atrija)."
+ },
+ "CELSR2/PSRC1/SORT1 (1p13)": {
+  "en": "neighbouring genes, including SORT1, that help the liver clear LDL ('bad') cholesterol.",
+  "hr": "susjedni geni, među njima SORT1, koji pomažu jetri da ukloni LDL ('loš') kolesterol."
+ },
+ "LDLR": {
+  "en": "makes the LDL receptor, the doorway the liver uses to pull LDL cholesterol out of the blood.",
+  "hr": "stvara LDL receptor, vrata kroz koja jetra izvlači LDL kolesterol iz krvi."
+ },
+ "APOB": {
+  "en": "makes the main protein of LDL ('bad' cholesterol) particles.",
+  "hr": "stvara glavnu bjelančevinu čestica LDL-a ('lošeg' kolesterola)."
+ },
+ "ABO": {
+  "en": "decides your blood group (A, B, AB or O) and also affects clotting proteins.",
+  "hr": "određuje tvoju krvnu grupu (A, B, AB ili 0), a utječe i na bjelančevine zgrušavanja."
+ },
+ "SH2B3": {
+  "en": "helps control blood-cell production and immune signals.",
+  "hr": "pomaže kontrolirati stvaranje krvnih stanica i imunološke signale."
+ },
+ "ATP2B1": {
+  "en": "makes a pump that moves calcium out of blood-vessel cells, which affects blood pressure.",
+  "hr": "stvara pumpu koja izbacuje kalcij iz stanica krvnih žila, a to utječe na krvni tlak."
+ },
+ "CDKAL1": {
+  "en": "helps pancreas cells make insulin properly.",
+  "hr": "pomaže stanicama gušterače da pravilno stvaraju inzulin."
+ },
+ "PNPLA3": {
+  "en": "makes an enzyme that handles fat inside liver cells.",
+  "hr": "stvara enzim koji upravlja mašću unutar stanica jetre."
+ },
+ "TM6SF2": {
+  "en": "helps the liver export fat; some versions leave more fat in the liver.",
+  "hr": "pomaže jetri da izveze mast; neke verzije ostavljaju više masti u jetri."
+ },
+ "TMC4/MBOAT7": {
+  "en": "neighbouring genes; MBOAT7 helps build fats in cell membranes of the liver.",
+  "hr": "susjedni geni; MBOAT7 pomaže graditi masti u staničnim membranama jetre."
+ },
+ "APOC1 (APOE locus)": {
+  "en": "sits right next to APOE and is inherited together with it.",
+  "hr": "nalazi se tik uz APOE i nasljeđuje se zajedno s njim."
+ },
+ "LRRK2": {
+  "en": "makes an enzyme important in nerve cells; some rare versions are linked to Parkinson's disease.",
+  "hr": "stvara enzim važan u živčanim stanicama; neke rijetke verzije povezane su s Parkinsonovom bolešću."
+ },
+ "GBA1": {
+  "en": "makes an enzyme that recycles fats in cells; some versions raise Parkinson's risk.",
+  "hr": "stvara enzim koji reciklira masti u stanicama; neke verzije povećavaju rizik od Parkinsonove bolesti."
+ },
+ "HLA-DRA (tags HLA-DRB1*15:01)": {
+  "en": "an immune-system region; this marker stands in for a version linked to multiple sclerosis.",
+  "hr": "područje imunološkog sustava; ovaj marker zamjenjuje verziju povezanu s multiplom sklerozom."
+ },
+ "TREM2": {
+  "en": "makes a receptor on the brain's immune cells (microglia).",
+  "hr": "stvara receptor na imunološkim stanicama mozga (mikroglija)."
+ },
+ "BRCA1": {
+  "en": "makes a protein that repairs damaged DNA and so protects against some cancers.",
+  "hr": "stvara bjelančevinu koja popravlja oštećenu DNK i tako štiti od nekih vrsta raka."
+ },
+ "BRCA2": {
+  "en": "makes a protein that repairs damaged DNA and so protects against some cancers.",
+  "hr": "stvara bjelančevinu koja popravlja oštećenu DNK i tako štiti od nekih vrsta raka."
+ },
+ "CHEK2": {
+  "en": "makes a protein that pauses cell division so damaged DNA can be repaired.",
+  "hr": "stvara bjelančevinu koja zaustavlja diobu stanice dok se oštećena DNK ne popravi."
+ },
+ "MUTYH": {
+  "en": "makes an enzyme that repairs one type of DNA damage.",
+  "hr": "stvara enzim koji popravlja jednu vrstu oštećenja DNK."
+ },
+ "APC": {
+  "en": "makes a protein that keeps cell growth in the gut lining in check.",
+  "hr": "stvara bjelančevinu koja drži rast stanica u sluznici crijeva pod kontrolom."
+ },
+ "FGFR2": {
+  "en": "makes a receptor for growth signals; common versions are linked to breast-cancer risk in large studies.",
+  "hr": "stvara receptor za signale rasta; česte verzije povezane su s rizikom od raka dojke u velikim studijama."
+ },
+ "TOX3 (CASC16)": {
+  "en": "a gene region linked to breast-cancer risk in large studies.",
+  "hr": "područje gena povezano s rizikom od raka dojke u velikim studijama."
+ },
+ "CASP8": {
+  "en": "makes an enzyme that helps damaged cells self-destruct.",
+  "hr": "stvara enzim koji pomaže oštećenim stanicama da se samouništavaju."
+ },
+ "8q24 (CCAT2/POU5F1B)": {
+  "en": "a stretch of DNA on chromosome 8 linked to colorectal cancer risk in large studies.",
+  "hr": "dio DNK na kromosomu 8 povezan s rizikom od raka debelog crijeva u velikim studijama."
+ },
+ "11q23 (COLCA1)": {
+  "en": "a stretch of DNA on chromosome 11 linked to colorectal cancer risk in large studies.",
+  "hr": "dio DNK na kromosomu 11 povezan s rizikom od raka debelog crijeva u velikim studijama."
+ },
+ "CHRNA3 (15q25)": {
+  "en": "makes part of a nicotine receptor in the brain and lungs.",
+  "hr": "stvara dio receptora za nikotin u mozgu i plućima."
+ },
+ "PTPN22": {
+  "en": "helps set how strongly immune cells react.",
+  "hr": "pomaže odrediti koliko jako reagiraju imunološke stanice."
+ },
+ "CTLA4": {
+  "en": "makes a brake on immune T cells, so they do not attack the body.",
+  "hr": "stvara kočnicu za imunološke T-stanice kako ne bi napadale tijelo."
+ },
+ "STAT4": {
+  "en": "passes signals inside immune cells.",
+  "hr": "prenosi signale unutar imunoloških stanica."
+ },
+ "ITGAM": {
+  "en": "makes a surface protein on immune cells that helps them stick to tissue.",
+  "hr": "stvara površinsku bjelančevinu imunoloških stanica koja im pomaže da se prihvate za tkivo."
+ },
+ "IL23R": {
+  "en": "makes a receptor for an immune signal involved in inflammation.",
+  "hr": "stvara receptor za imunološki signal uključen u upalu."
+ },
+ "NOD2": {
+  "en": "makes a sensor in gut immune cells that detects bacteria.",
+  "hr": "stvara senzor u imunološkim stanicama crijeva koji prepoznaje bakterije."
+ },
+ "ATG16L1": {
+  "en": "helps cells clear out their own waste and defend the gut against bacteria.",
+  "hr": "pomaže stanicama da uklone vlastiti otpad i brane crijeva od bakterija."
+ },
+ "HLA-B (MICA-AS1 region)": {
+  "en": "an immune-system region on chromosome 6.",
+  "hr": "područje imunološkog sustava na kromosomu 6."
+ },
+ "CFH": {
+  "en": "makes a protein that keeps the immune system from attacking the retina.",
+  "hr": "stvara bjelančevinu koja sprječava imunološki sustav da napada mrežnicu."
+ },
+ "ARMS2": {
+  "en": "a gene next to CFH in the eye, tied to age-related vision changes.",
+  "hr": "gen uz CFH u oku, povezan s promjenama vida u starijoj dobi."
+ },
+ "C3": {
+  "en": "makes complement C3, a core part of the immune system's first response.",
+  "hr": "stvara komplement C3, ključni dio prvog odgovora imunološkog sustava."
+ },
+ "CAV1/CAV2": {
+  "en": "make proteins that shape small pockets on cell surfaces; linked to eye pressure.",
+  "hr": "stvaraju bjelančevine koje oblikuju male džepove na površini stanica; povezani su s očnim tlakom."
+ },
+ "MYOC": {
+  "en": "makes myocilin, a protein in the eye's drainage tissue.",
+  "hr": "stvara miocilin, bjelančevinu u tkivu kojim otječe očna tekućina."
+ },
+ "LRP5": {
+  "en": "helps bone-building cells respond to growth signals, so it affects bone density.",
+  "hr": "pomaže stanicama koje grade kost da odgovore na signale rasta pa utječe na gustoću kosti."
+ },
+ "APOL1": {
+  "en": "makes a protein that fights some parasites; some versions also change kidney risk.",
+  "hr": "stvara bjelančevinu koja se bori protiv nekih parazita; neke verzije mijenjaju i rizik za bubrege."
+ },
+ "CFTR": {
+  "en": "makes a channel that moves salt and water in and out of cells; it is the cystic fibrosis gene.",
+  "hr": "stvara kanal koji prenosi sol i vodu u stanice i iz njih; to je gen za cističnu fibrozu."
+ },
+ "GJB2": {
+  "en": "makes a channel protein in the inner ear that is needed for hearing.",
+  "hr": "stvara kanalnu bjelančevinu u unutarnjem uhu koja je potrebna za sluh."
+ },
+ "HBB": {
+  "en": "makes the beta part of haemoglobin, the protein that carries oxygen in red blood cells.",
+  "hr": "stvara beta dio hemoglobina, bjelančevine koja u crvenim krvnim stanicama nosi kisik."
+ },
+ "ATP7B": {
+  "en": "makes a pump that moves copper out of liver cells.",
+  "hr": "stvara pumpu koja izbacuje bakar iz stanica jetre."
+ },
+ "PAH": {
+  "en": "makes the enzyme that breaks down phenylalanine, an amino acid in protein foods.",
+  "hr": "stvara enzim koji razgrađuje fenilalanin, aminokiselinu iz bjelančevinske hrane."
+ },
+ "MEFV": {
+  "en": "makes pyrin, a protein that keeps the body's inflammation signals in check.",
+  "hr": "stvara pirin, bjelančevinu koja drži upalne signale tijela pod kontrolom."
+ },
+ "UGT1A1": {
+  "en": "makes the liver enzyme that clears bilirubin, a yellow by-product of old red blood cells.",
+  "hr": "stvara jetreni enzim koji uklanja bilirubin, žuti nusprodukt starih crvenih krvnih stanica."
+ },
+ "HIF1A": {
+  "en": "helps cells react to low oxygen, for example in exercise.",
+  "hr": "pomaže stanicama da reagiraju na manjak kisika, primjerice u vježbanju."
+ },
+ "AMPD1": {
+  "en": "makes a muscle enzyme that helps recycle energy during hard effort.",
+  "hr": "stvara mišićni enzim koji pomaže reciklirati energiju pri jakom naporu."
+ },
+ "SLC16A1": {
+  "en": "makes a transporter that moves lactate out of working muscle.",
+  "hr": "stvara prijenosnik koji laktat izbacuje iz mišića koji radi."
+ },
+ "IL6": {
+  "en": "makes interleukin-6, a signal that rises with inflammation and exercise.",
+  "hr": "stvara interleukin-6, signal koji raste uz upalu i vježbanje."
+ },
+ "TNF": {
+  "en": "makes tumour necrosis factor, an inflammation signal.",
+  "hr": "stvara faktor nekroze tumora, upalni signal."
+ },
+ "CRP": {
+  "en": "makes C-reactive protein, a marker the liver raises when there is inflammation.",
+  "hr": "stvara C-reaktivni protein, marker koji jetra podiže kad postoji upala."
+ },
+ "SOD2": {
+  "en": "makes an enzyme in the cell's power plants (mitochondria) that neutralises damaging oxygen molecules.",
+  "hr": "stvara enzim u staničnim elektranama (mitohondrijima) koji neutralizira štetne molekule kisika."
+ },
+ "COL1A1": {
+  "en": "makes the main building block of collagen type I, found in bone, tendon and skin.",
+  "hr": "stvara glavni gradivni dio kolagena tipa I, koji se nalazi u kostima, tetivama i koži."
+ },
+ "GDF5": {
+  "en": "makes a growth signal that shapes joints and cartilage.",
+  "hr": "stvara signal rasta koji oblikuje zglobove i hrskavicu."
+ },
+ "ESR1": {
+  "en": "makes the main oestrogen receptor, the lock oestrogen uses to act in your cells.",
+  "hr": "stvara glavni receptor za estrogen, bravu kojom estrogen djeluje u stanicama."
+ },
+ "ADRB2": {
+  "en": "makes a receptor for adrenaline in lungs, muscle and fat.",
+  "hr": "stvara receptor za adrenalin u plućima, mišićima i masnom tkivu."
+ },
+ "ADRB3": {
+  "en": "makes an adrenaline receptor on fat cells that helps release stored fat.",
+  "hr": "stvara receptor za adrenalin na masnim stanicama koji pomaže otpuštanje pohranjene masti."
+ },
+ "UCP2": {
+  "en": "makes a protein in mitochondria that lets some energy escape as heat.",
+  "hr": "stvara bjelančevinu u mitohondrijima koja dio energije pušta kao toplinu."
+ },
+ "TBX15-WARS2": {
+  "en": "a region linked to where the body stores fat (waist versus hips) in large studies.",
+  "hr": "područje povezano s time gdje tijelo pohranjuje mast (struk ili bokovi) u velikim studijama."
+ },
+ "DNM3-PIGC": {
+  "en": "a region linked to where the body stores fat in large studies.",
+  "hr": "područje povezano s time gdje tijelo pohranjuje mast u velikim studijama."
+ },
+ "LYPLAL1": {
+  "en": "makes an enzyme in fat and liver cells; linked to fat distribution.",
+  "hr": "stvara enzim u masnim i jetrenim stanicama; povezan s raspodjelom masti."
+ },
+ "LY86": {
+  "en": "a gene in immune cells, linked to fat distribution in large studies.",
+  "hr": "gen u imunološkim stanicama, povezan s raspodjelom masti u velikim studijama."
+ },
+ "VEGFA": {
+  "en": "makes a signal that grows new blood vessels.",
+  "hr": "stvara signal koji potiče rast novih krvnih žila."
+ },
+ "GRB14/COBLL1": {
+  "en": "neighbouring genes linked to fat distribution and insulin response in large studies.",
+  "hr": "susjedni geni povezani s raspodjelom masti i odgovorom na inzulin u velikim studijama."
+ },
+ "RSPO3": {
+  "en": "makes a growth signal linked to where the body stores fat.",
+  "hr": "stvara signal rasta povezan s time gdje tijelo pohranjuje mast."
+ },
+ "NISCH": {
+  "en": "a gene linked to fat distribution in large studies.",
+  "hr": "gen povezan s raspodjelom masti u velikim studijama."
+ },
+ "CRY1": {
+  "en": "part of the body clock: its protein helps set how long your internal day is.",
+  "hr": "dio biološkog sata: njegova bjelančevina pomaže odrediti koliko traje tvoj unutarnji dan."
+ },
+ "BHLHE41": {
+  "en": "a body-clock gene; a rare version lets some people feel rested on very little sleep.",
+  "hr": "gen biološkog sata; rijetka verzija omogućuje nekim ljudima da se odmore uz vrlo malo sna."
+ },
+ "PAX8": {
+  "en": "a gene active in the thyroid; large studies also link this region to sleep length.",
+  "hr": "gen aktivan u štitnjači; velike studije povezuju ovo područje i s duljinom sna."
+ },
+ "BTBD9": {
+  "en": "a gene linked to restless legs and to how iron is used in the brain.",
+  "hr": "gen povezan sa sindromom nemirnih nogu i s time kako mozak koristi željezo."
+ },
+ "PTPRD": {
+  "en": "a nerve-cell gene linked to restless legs in large studies.",
+  "hr": "gen živčanih stanica povezan sa sindromom nemirnih nogu u velikim studijama."
+ },
+ "BDNF": {
+  "en": "makes a growth signal that helps brain cells survive and connect, and that exercise raises.",
+  "hr": "stvara signal rasta koji pomaže moždanim stanicama da prežive i povežu se, a vježbanje ga povećava."
+ },
+ "ANKK1/DRD2": {
+  "en": "DRD2 makes a dopamine receptor, part of the brain's reward and motivation system.",
+  "hr": "DRD2 stvara receptor za dopamin, dio moždanog sustava nagrade i motivacije."
+ },
+ "HTR2A": {
+  "en": "makes a serotonin receptor involved in mood and sleep.",
+  "hr": "stvara receptor za serotonin uključen u raspoloženje i san."
+ },
+ "FKBP5": {
+  "en": "helps switch the body's stress-hormone system back off after a stressor.",
+  "hr": "pomaže ponovno isključiti tjelesni sustav stresnih hormona nakon stresa."
+ },
+ "OXTR": {
+  "en": "makes the receptor for oxytocin, the bonding hormone.",
+  "hr": "stvara receptor za oksitocin, hormon povezivanja."
+ },
+ "NPY": {
+  "en": "makes neuropeptide Y, a brain signal that helps you stay calm under stress.",
+  "hr": "stvara neuropeptid Y, moždani signal koji ti pomaže ostati mirna pod stresom."
+ },
+ "WWC1 (KIBRA)": {
+  "en": "makes a protein in brain cells that is involved in memory.",
+  "hr": "stvara bjelančevinu u moždanim stanicama koja sudjeluje u pamćenju."
+ },
+ "DBH": {
+  "en": "makes the enzyme that turns dopamine into noradrenaline.",
+  "hr": "stvara enzim koji dopamin pretvara u noradrenalin."
+ },
+ "CACNA1C": {
+  "en": "makes a calcium channel in nerve and heart cells.",
+  "hr": "stvara kalcijev kanal u živčanim i srčanim stanicama."
+ },
+ "CHRNA5": {
+  "en": "makes part of a nicotine receptor in the brain.",
+  "hr": "stvara dio receptora za nikotin u mozgu."
+ },
+ "SCN9A": {
+  "en": "makes a sodium channel that pain-sensing nerves use to send signals.",
+  "hr": "stvara natrijev kanal kojim živci za bol šalju signale."
+ },
+ "TRPM8": {
+  "en": "makes a cold-sensing channel in nerves; large studies link it to migraine.",
+  "hr": "stvara kanal za osjet hladnoće u živcima; velike studije povezuju ga s migrenom."
+ },
+ "RGS16": {
+  "en": "a body-clock helper gene; large studies link it to whether you are a morning or evening type.",
+  "hr": "pomoćni gen biološkog sata; velike studije povezuju ga s time jesi li jutarnji ili večernji tip."
+ },
+ "FBXL13": {
+  "en": "a gene near a region linked to morning or evening preference in large studies.",
+  "hr": "gen uz područje povezano s jutarnjom ili večernjom sklonošću u velikim studijama."
+ },
+ "AK5": {
+  "en": "a brain gene near a region linked to morning or evening preference.",
+  "hr": "moždani gen uz područje povezano s jutarnjom ili večernjom sklonošću."
+ },
+ "CYP1A1": {
+  "en": "makes an enzyme that helps break down oestrogen and chemicals from smoke and food.",
+  "hr": "stvara enzim koji pomaže razgrađivati estrogen i kemikalije iz dima i hrane."
+ },
+ "CYP1B1": {
+  "en": "makes an enzyme that helps clear oestrogen.",
+  "hr": "stvara enzim koji pomaže uklanjati estrogen."
+ },
+ "CYP19A1": {
+  "en": "makes aromatase, the enzyme that turns testosterone into oestrogen.",
+  "hr": "stvara aromatazu, enzim koji testosteron pretvara u estrogen."
+ },
+ "CYP17A1": {
+  "en": "makes an enzyme at the start of the sex-hormone production line.",
+  "hr": "stvara enzim na početku linije proizvodnje spolnih hormona."
+ },
+ "PGR": {
+  "en": "makes the progesterone receptor.",
+  "hr": "stvara receptor za progesteron."
+ },
+ "FSHR": {
+  "en": "makes the receptor for FSH, the hormone that starts follicles growing each cycle.",
+  "hr": "stvara receptor za FSH, hormon koji svaki ciklus pokreće rast folikula."
+ },
+ "FSHB": {
+  "en": "makes part of FSH, the hormone that starts follicles growing each cycle.",
+  "hr": "stvara dio FSH-a, hormona koji svaki ciklus pokreće rast folikula."
+ },
+ "THADA": {
+  "en": "a gene near a region linked to polycystic ovary syndrome (PCOS) in large studies.",
+  "hr": "gen uz područje povezano sa sindromom policističnih jajnika (PCOS) u velikim studijama."
+ },
+ "DENND1A": {
+  "en": "a gene linked to PCOS in large studies; it affects hormone production in the ovaries.",
+  "hr": "gen povezan s PCOS-om u velikim studijama; utječe na proizvodnju hormona u jajnicima."
+ },
+ "LHCGR": {
+  "en": "makes the receptor for LH, the hormone that triggers ovulation.",
+  "hr": "stvara receptor za LH, hormon koji potiče ovulaciju."
+ },
+ "INSR": {
+  "en": "makes the insulin receptor.",
+  "hr": "stvara receptor za inzulin."
+ },
+ "YAP1": {
+  "en": "a growth-control gene; large studies link this region to PCOS.",
+  "hr": "gen za kontrolu rasta; velike studije povezuju ovo područje s PCOS-om."
+ },
+ "WNT4": {
+  "en": "a gene that guides development of the female reproductive organs.",
+  "hr": "gen koji vodi razvoj ženskih spolnih organa."
+ },
+ "VEZT": {
+  "en": "a gene linked to endometriosis in large studies.",
+  "hr": "gen povezan s endometriozom u velikim studijama."
+ },
+ "GREB1": {
+  "en": "a gene switched on by oestrogen; linked to endometriosis in large studies.",
+  "hr": "gen koji uključuje estrogen; povezan s endometriozom u velikim studijama."
+ },
+ "ID4": {
+  "en": "a gene that controls when cells divide; linked to endometriosis in large studies.",
+  "hr": "gen koji kontrolira kada se stanice dijele; povezan s endometriozom u velikim studijama."
+ },
+ "LIN28B": {
+  "en": "a gene that helps time puberty; large studies link it to when periods start.",
+  "hr": "gen koji pomaže odrediti vrijeme puberteta; velike studije povezuju ga s time kada počinju mjesečnice."
+ },
+ "MCM8": {
+  "en": "helps repair DNA in egg cells; large studies link it to when menopause starts.",
+  "hr": "pomaže popravljati DNK u jajnim stanicama; velike studije povezuju ga s time kada počinje menopauza."
+ },
+ "SLC45A2": {
+  "en": "makes a transporter needed to make pigment in skin, hair and eyes.",
+  "hr": "stvara prijenosnik potreban za stvaranje pigmenta u koži, kosi i očima."
+ },
+ "TYR": {
+  "en": "makes tyrosinase, the enzyme that makes the dark pigment melanin.",
+  "hr": "stvara tirozinazu, enzim koji stvara tamni pigment melanin."
+ },
+ "HERC2": {
+  "en": "holds the switch that turns on OCA2, the main gene for eye colour.",
+  "hr": "nosi prekidač koji uključuje OCA2, glavni gen za boju očiju."
+ },
+ "ASIP": {
+  "en": "makes a signal that blocks the MC1R receptor, so it affects pigment and tanning.",
+  "hr": "stvara signal koji blokira receptor MC1R pa utječe na pigment i preplanulost."
+ },
+ "BNC2": {
+  "en": "a gene linked to skin pigmentation and freckles; it is active in skin cells.",
+  "hr": "gen povezan s pigmentacijom kože i pjegama; aktivan je u stanicama kože."
+ },
+ "NQO1": {
+  "en": "makes an enzyme that protects cells from oxidative damage and processes vitamin K and quinones.",
+  "hr": "stvara enzim koji štiti stanice od oksidativnog oštećenja i obrađuje vitamin K i kinone."
+ },
+ "AGER": {
+  "en": "makes a receptor for sugar-damaged proteins (glycation), which build up in skin with age.",
+  "hr": "stvara receptor za bjelančevine oštećene šećerom (glikacija), koje se s godinama nakupljaju u koži."
+ },
+ "OVOL1": {
+  "en": "a gene that helps skin cells mature and build the skin barrier.",
+  "hr": "gen koji pomaže stanicama kože da sazriju i izgrade kožnu barijeru."
+ },
+ "IL13": {
+  "en": "makes interleukin-13, a signal involved in allergic skin reactions.",
+  "hr": "stvara interleukin-13, signal uključen u alergijske reakcije kože."
+ },
+ "5q11.2 locus (ITGA1/PELO)": {
+  "en": "a region including ITGA1, which helps skin cells attach to their surroundings; large studies link it to acne.",
+  "hr": "područje s ITGA1, koji pomaže stanicama kože da se prihvate za okolinu; velike studije povezuju ga s aknama."
+ },
+ "IL1B": {
+  "en": "makes interleukin-1 beta, an inflammation signal.",
+  "hr": "stvara interleukin-1 beta, upalni signal."
+ },
+ "EDAR": {
+  "en": "makes a receptor that shapes hair follicles, sweat glands and teeth as they form.",
+  "hr": "stvara receptor koji oblikuje folikule dlake, znojne žlijezde i zube dok se formiraju."
+ },
+ "GSTP1": {
+  "en": "makes an enzyme that helps the body neutralise chemical and oxidative stress.",
+  "hr": "stvara enzim koji pomaže tijelu neutralizirati kemijski i oksidativni stres."
+ },
+ "EPHX1": {
+  "en": "makes an enzyme that detoxifies reactive chemicals.",
+  "hr": "stvara enzim koji uklanja otrovnost reaktivnih kemikalija."
+ },
+ "NAT2": {
+  "en": "makes an enzyme that clears certain chemicals, for example from smoke and charred meat.",
+  "hr": "stvara enzim koji uklanja određene kemikalije, primjerice iz dima i zagorjelog mesa."
+ },
+ "PON1": {
+  "en": "makes paraoxonase, an enzyme that guards HDL cholesterol from oxidation.",
+  "hr": "stvara paraoksonazu, enzim koji štiti HDL kolesterol od oksidacije."
+ },
+ "OBFC1": {
+  "en": "part of the system that protects chromosome ends (telomeres).",
+  "hr": "dio sustava koji štiti krajeve kromosoma (telomere)."
+ },
+ "TERC": {
+  "en": "makes the RNA part of telomerase, which rebuilds chromosome ends.",
+  "hr": "stvara RNK dio telomeraze, koja obnavlja krajeve kromosoma."
+ },
+ "CTC1": {
+  "en": "part of the system that protects chromosome ends (telomeres).",
+  "hr": "dio sustava koji štiti krajeve kromosoma (telomere)."
+ },
+ "FOXO3": {
+  "en": "helps cells handle stress and repair; versions are linked to longer life in large studies.",
+  "hr": "pomaže stanicama da podnesu stres i popravljaju se; verzije su povezane s duljim životom u velikim studijama."
+ },
+ "KL": {
+  "en": "makes klotho, a protein linked to ageing and kidney health.",
+  "hr": "stvara klotho, bjelančevinu povezanu sa starenjem i zdravljem bubrega."
+ },
+ "CDKN2B-AS1": {
+  "en": "a stretch of DNA near the CDKN2B-AS1 gene that is tied to heart and artery health in many large studies.",
+  "hr": "dio DNK uz gen CDKN2B-AS1 koji se u mnogim velikim studijama povezuje sa zdravljem srca i arterija."
+ },
+ "PAX1/FOXA2 region (20p11)": {
+  "en": "a stretch of DNA near PAX1 and FOXA2 (genes that guide development) that large studies link to male-pattern hair loss.",
+  "hr": "dio DNK uz PAX1 i FOXA2 (gene koji vode razvoj) koji velike studije povezuju s muškim oblikom gubitka kose."
+ },
+ "EDA2R/AR region (chrX)": {
+  "en": "a stretch of the X chromosome near EDA2R and the androgen receptor (AR), the strongest known genetic link to male-pattern hair loss.",
+  "hr": "dio X kromosoma uz EDA2R i receptor za androgene (AR), najjača poznata genetska veza s muškim oblikom gubitka kose."
+ },
+ "PPARGC1A": {
+  "en": "helps cells decide how many energy-making mitochondria to build, which matters for endurance.",
+  "hr": "pomaže stanicama odlučiti koliko mitohondrija, proizvođača energije, izgraditi, a to je važno za izdržljivost."
+ },
+ "CLOCK": {
+  "en": "is one of the main genes of your body clock, which sets your daily rhythm of sleep and wakefulness.",
+  "hr": "jedan je od glavnih gena tvog biološkog sata koji određuje dnevni ritam spavanja i budnosti."
+ },
+ "SHMT1": {
+  "en": "makes an enzyme that moves folate around the cell so it can be used to build and repair DNA.",
+  "hr": "stvara enzim koji premješta folat unutar stanice kako bi se mogao koristiti za izgradnju i popravak DNK."
+ },
+ "BHMT": {
+  "en": "makes an enzyme that uses choline-derived betaine to recycle homocysteine.",
+  "hr": "stvara enzim koji pomoću betaina, nastalog iz kolina, reciklira homocistein."
+ },
+ "SLC19A1": {
+  "en": "makes the main carrier that moves folate into your cells.",
+  "hr": "stvara glavni prijenosnik koji folat unosi u stanice."
+ },
+ "SELENOP": {
+  "en": "makes the protein that carries selenium around your blood to the tissues that need it.",
+  "hr": "stvara bjelančevinu koja selen krvlju nosi do tkiva kojima treba."
+ },
+ "CD36": {
+  "en": "makes a protein on cell surfaces that helps cells take up fats and also helps detect fat taste.",
+  "hr": "stvara bjelančevinu na površini stanica koja pomaže stanicama unijeti masti, a sudjeluje i u osjetu okusa masnoće."
+ },
+ "APOC3": {
+  "en": "makes a protein that slows the clearing of fats (triglycerides) from your blood.",
+  "hr": "stvara bjelančevinu koja usporava uklanjanje masti (triglicerida) iz krvi."
+ },
+ "OR6A2": {
+  "en": "makes a smell receptor that picks up aldehyde scents, such as the ones in cilantro (coriander).",
+  "hr": "stvara receptor njuha koji hvata mirise aldehida, poput onih u korijanderu."
+ },
+ "AGXT": {
+  "en": "makes a liver enzyme that helps your body deal with glyoxylate, a by-product that can turn into oxalate.",
+  "hr": "stvara jetreni enzim koji tijelu pomaže zbrinuti glioksilat, nusprodukt koji može prijeći u oksalat."
+ },
+ "PPARA": {
+  "en": "helps your cells switch on fat burning, especially during fasting and endurance exercise.",
+  "hr": "pomaže stanicama uključiti sagorijevanje masti, osobito tijekom posta i vježbi izdržljivosti."
+ },
+ "CKM": {
+  "en": "makes creatine kinase in muscle, an enzyme that quickly refills the energy used in short, hard efforts.",
+  "hr": "stvara kreatin kinazu u mišićima, enzim koji brzo obnavlja energiju potrošenu u kratkim, napornim naporima."
+ },
+ "ACE": {
+  "en": "makes an enzyme that helps regulate blood pressure and fluid balance; it is also studied in sport.",
+  "hr": "stvara enzim koji pomaže regulirati krvni tlak i ravnotežu tekućine, a istražuje se i u sportu."
+ },
+ "ACSL1": {
+  "en": "makes an enzyme that prepares fats so cells can burn them for energy.",
+  "hr": "stvara enzim koji priprema masti kako bi ih stanice mogle sagorjeti za energiju."
+ },
+ "PPARD": {
+  "en": "helps muscle cells use fat for fuel, which is why it is studied in endurance.",
+  "hr": "pomaže mišićnim stanicama koristiti masti kao gorivo, zbog čega se istražuje u izdržljivosti."
+ },
+ "MSTN": {
+  "en": "makes myostatin, a signal that limits how much muscle you build.",
+  "hr": "stvara miostatin, signal koji ograničava koliko mišića izgrađuješ."
+ },
+ "NFE2L2": {
+  "en": "switches on the cell's own defences against oxidative stress.",
+  "hr": "uključuje vlastitu obranu stanice od oksidativnog stresa."
+ },
+ "COL5A1": {
+  "en": "makes a part of collagen type V, which helps tendons and ligaments hold their structure.",
+  "hr": "stvara dio kolagena tipa V koji pomaže tetivama i ligamentima da zadrže strukturu."
+ },
+ "TNC": {
+  "en": "makes tenascin-C, a protein that helps tendons and ligaments adapt to strain.",
+  "hr": "stvara tenascin-C, bjelančevinu koja pomaže tetivama i ligamentima da se prilagode opterećenju."
+ },
+ "LEPR": {
+  "en": "makes the receptor for leptin, the hormone from fat tissue that tells your brain you are full.",
+  "hr": "stvara receptor za leptin, hormon masnog tkiva koji mozgu javlja da si sita."
+ },
+ "BMP2": {
+  "en": "makes a signal that helps build and repair bone and cartilage.",
+  "hr": "stvara signal koji pomaže graditi i popravljati kosti i hrskavicu."
+ },
+ "PER3": {
+  "en": "is a body-clock gene linked to whether you are a morning or an evening person.",
+  "hr": "gen je biološkog sata povezan s tim jesi li jutarnji ili večernji tip."
+ },
+ "PER2": {
+  "en": "is a body-clock gene that helps set the timing of your daily sleep rhythm.",
+  "hr": "gen je biološkog sata koji pomaže odrediti vrijeme tvog dnevnog ritma spavanja."
+ },
+ "NPSR1": {
+  "en": "makes a brain receptor involved in alertness, sleep and stress responses.",
+  "hr": "stvara moždani receptor uključen u budnost, san i odgovor na stres."
+ },
+ "GABRA2": {
+  "en": "makes a part of the brain's main calming (GABA) receptor, which also shapes how alcohol feels.",
+  "hr": "stvara dio glavnog smirujućeg (GABA) receptora u mozgu, koji oblikuje i to kako alkohol djeluje."
+ },
+ "NR3C1": {
+  "en": "makes the cortisol receptor, which lets your cells respond to the stress hormone cortisol.",
+  "hr": "stvara receptor za kortizol koji stanicama omogućuje odgovor na hormon stresa kortizol."
+ },
+ "AMH": {
+  "en": "makes anti-Müllerian hormone, which reflects how many egg follicles the ovaries hold.",
+  "hr": "stvara anti-Müllerov hormon koji odražava koliko folikula jajnih stanica imaju jajnici."
+ },
+ "AMHR2": {
+  "en": "makes the receptor that anti-Müllerian hormone (AMH) attaches to in the ovaries.",
+  "hr": "stvara receptor na koji se u jajnicima veže anti-Müllerov hormon (AMH)."
+ },
+ "BRSK1": {
+  "en": "sits in a region of chromosome 19 that large studies link to the age of menopause.",
+  "hr": "nalazi se u području kromosoma 19 koje velike studije povezuju s dobi ulaska u menopauzu."
+ },
+ "SOST": {
+  "en": "makes sclerostin, a signal that slows down bone building.",
+  "hr": "stvara sklerostin, signal koji usporava izgradnju kosti."
+ },
+ "TNFRSF11B": {
+  "en": "makes osteoprotegerin, a protein that slows the breakdown of bone.",
+  "hr": "stvara osteoprotegerin, bjelančevinu koja usporava razgradnju kosti."
+ },
+ "MMP1": {
+  "en": "makes an enzyme that breaks down old collagen, part of how skin renews itself.",
+  "hr": "stvara enzim koji razgrađuje stari kolagen, što je dio obnove kože."
+ },
+ "11q13.1 locus": {
+  "en": "a stretch of chromosome 11 that large studies link to severe acne.",
+  "hr": "dio kromosoma 11 koji velike studije povezuju s teškom aknom."
+ },
+ "HLA-DRA/BTNL2": {
+  "en": "an immune-system region on chromosome 6 that large studies link to rosacea.",
+  "hr": "područje imunološkog sustava na kromosomu 6 koje velike studije povezuju s rozaceom."
+ },
+ "TGFB1": {
+  "en": "makes a signal that guides how skin and other tissues heal and form scar tissue.",
+  "hr": "stvara signal koji usmjerava kako kožu i druga tkiva zacjeljuju i stvaraju ožiljke."
+ },
+ "SRD5A2": {
+  "en": "makes an enzyme that turns testosterone into the stronger hormone DHT, which affects hair follicles.",
+  "hr": "stvara enzim koji testosteron pretvara u jači hormon DHT, a on djeluje na folikule dlake."
+ }
+}

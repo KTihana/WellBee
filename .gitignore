@@ -5,9 +5,9 @@ dist-apk/
 .cache/
 
 # Personal data, backups, sync & DNA (NEVER commit)
-data/
-private/
-backups/
+/data/
+/private/
+/backups/
 *.wbk
 *.vcf
 *myheritage*

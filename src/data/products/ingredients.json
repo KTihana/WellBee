@@ -1,0 +1,1016 @@
+{
+"v":1,
+"items":[
+{
+"id":"niacinamide",
+"kind":"both",
+"names":[
+"niacinamide",
+"nicotinamide"
+],
+"label":{
+"en":"Niacinamide",
+"hr":"Niacinamid"
+},
+"does":{
+"en":"A form of vitamin B3 that supports the skin barrier and evens out tone.",
+"hr":"Oblik vitamina B3 koji podupire kožnu barijeru i ujednačava ton."
+},
+"good":{
+"en":"Redness, uneven tone, fine lines",
+"hr":"Crvenilo, neujednačen ton, fine linije"
+},
+"sources":[
+{
+"pmid":"16029679"
+},
+{
+"pmid":"12100180"
+}
+]
+},
+{
+"id":"retinoid",
+"kind":"skin",
+"names":[
+"retinol",
+"retinal",
+"retinaldehyde",
+"hydroxypinacolone retinoate",
+"tretinoin",
+"adapalene"
+],
+"label":{
+"en":"Retinoid (vitamin A)",
+"hr":"Retinoid (vitamin A)"
+},
+"does":{
+"en":"A vitamin A that helps smooth fine lines.",
+"hr":"Vitamin A koji pomaže izgladiti fine linije."
+},
+"good":{
+"en":"Fine lines, uneven texture",
+"hr":"Fine linije, neujednačena tekstura"
+},
+"caution":{
+"en":"Can sting and dry the skin, so start slowly and wear sunscreen. If you are pregnant or trying, ask your doctor before using it.",
+"hr":"Može peckati i sušiti kožu pa kreni polako i koristi kremu sa zaštitom od sunca. Ako si trudna ili pokušavaš zatrudnjeti, prvo pitaj liječnika."
+},
+"sources":[
+{
+"pmid":"17515510"
+},
+{
+"pmid":"29947134"
+}
+]
+},
+{
+"id":"aha",
+"kind":"skin",
+"names":[
+"glycolic acid",
+"lactic acid",
+"mandelic acid"
+],
+"label":{
+"en":"Fruit and milk acids (AHA)",
+"hr":"Voćne i mliječne kiseline (AHA)"
+},
+"does":{
+"en":"Acids that loosen dead surface cells and improve texture.",
+"hr":"Kiseline koje otpuštaju mrtve stanice s površine i poboljšavaju teksturu."
+},
+"good":{
+"en":"Dull, rough or uneven skin",
+"hr":"Dosadna, gruba ili neujednačena koža"
+},
+"caution":{
+"en":"Can irritate, so start with a low strength.",
+"hr":"Mogu nadražiti pa počni slabijom jačinom."
+},
+"sources":[
+{
+"pmid":"39050562"
+}
+]
+},
+{
+"id":"salicylic",
+"kind":"both",
+"names":[
+"salicylic acid"
+],
+"label":{
+"en":"Salicylic acid (BHA)",
+"hr":"Salicilna kiselina (BHA)"
+},
+"does":{
+"en":"A beta hydroxy acid used for breakouts.",
+"hr":"Beta hidroksi kiselina koja se koristi kod akni."
+},
+"good":{
+"en":"Breakouts and clogged pores",
+"hr":"Akne i začepljene pore"
+},
+"caution":{
+"en":"If you are pregnant or trying, ask your doctor before using it.",
+"hr":"Ako si trudna ili pokušavaš zatrudnjeti, prvo pitaj liječnika."
+},
+"sources":[
+{
+"pmid":"38300170"
+}
+]
+},
+{
+"id":"azelaic",
+"kind":"skin",
+"names":[
+"azelaic acid"
+],
+"label":{
+"en":"Azelaic acid",
+"hr":"Azelainska kiselina"
+},
+"does":{
+"en":"An acid used for breakouts and the dark marks they leave.",
+"hr":"Kiselina koja se koristi kod akni i tamnih mrlja koje ostave."
+},
+"good":{
+"en":"Breakouts, dark marks after pimples",
+"hr":"Akne, tamne mrlje nakon prišteva"
+},
+"sources":[
+{
+"pmid":"26897386"
+},
+{
+"pmid":"21637899"
+}
+]
+},
+{
+"id":"vitc",
+"kind":"skin",
+"names":[
+"ascorbic acid",
+"l-ascorbic acid",
+"ascorbyl glucoside",
+"sodium ascorbyl phosphate",
+"magnesium ascorbyl phosphate",
+"ascorbyl tetraisopalmitate",
+"3-o-ethyl ascorbic acid",
+"tetrahexyldecyl ascorbate"
+],
+"label":{
+"en":"Vitamin C",
+"hr":"Vitamin C"
+},
+"does":{
+"en":"An antioxidant that may modestly improve sun-damaged skin over months.",
+"hr":"Antioksidans koji tijekom mjeseci može blago poboljšati kožu oštećenu suncem."
+},
+"good":{
+"en":"Dull tone, sun damage",
+"hr":"Dosadan ton, oštećenje od sunca"
+},
+"sources":[
+{
+"pmid":"12823436"
+}
+]
+},
+{
+"id":"ha",
+"kind":"both",
+"names":[
+"hyaluronic acid",
+"sodium hyaluronate",
+"sodium hyaluronate crosspolymer",
+"hydrolyzed hyaluronic acid"
+],
+"label":{
+"en":"Hyaluronic acid",
+"hr":"Hijaluronska kiselina"
+},
+"does":{
+"en":"Holds water on the skin so it feels hydrated and plump.",
+"hr":"Veže vodu na koži pa je koža hidratizirana i napeta."
+},
+"good":{
+"en":"Dry, tight skin",
+"hr":"Suha, zategnuta koža"
+},
+"sources":[
+{
+"pmid":"36200921"
+}
+]
+},
+{
+"id":"ceramide",
+"kind":"skin",
+"names":[
+"ceramide np",
+"ceramide ap",
+"ceramide eop",
+"ceramide ng",
+"ceramide ns",
+"ceramide as",
+"ceramide 1",
+"ceramide 2",
+"ceramide 3",
+"ceramide 6 ii",
+"phytosphingosine"
+],
+"label":{
+"en":"Ceramides",
+"hr":"Ceramidi"
+},
+"does":{
+"en":"Skin-own fats that help the barrier keep moisture in.",
+"hr":"Masti koje koža sama stvara i koje pomažu barijeri zadržati vlagu."
+},
+"good":{
+"en":"Dry or sensitive skin",
+"hr":"Suha ili osjetljiva koža"
+},
+"sources":[
+{
+"pmid":"37717558"
+},
+{
+"pmid":"39912256"
+}
+]
+},
+{
+"id":"peptide",
+"kind":"both",
+"names":[
+"peptide",
+"tripeptide",
+"tetrapeptide",
+"pentapeptide",
+"hexapeptide",
+"palmitoyl",
+"acetyl hexapeptide-8",
+"copper tripeptide-1"
+],
+"label":{
+"en":"Peptides",
+"hr":"Peptidi"
+},
+"does":{
+"en":"Short protein pieces that signal skin to make more collagen.",
+"hr":"Kratki dijelovi proteina koji koži šalju signal da stvara više kolagena."
+},
+"good":{
+"en":"Firmness and fine lines",
+"hr":"Čvrstoća i fine linije"
+},
+"sources":[
+{
+"pmid":"34382523"
+}
+]
+},
+{
+"id":"panthenol",
+"kind":"both",
+"names":[
+"panthenol",
+"dexpanthenol",
+"d-panthenol",
+"pro-vitamin b5",
+"provitamin b5"
+],
+"label":{
+"en":"Panthenol (vitamin B5)",
+"hr":"Pantenol (vitamin B5)"
+},
+"does":{
+"en":"Soothes and helps the skin barrier recover.",
+"hr":"Smiruje i pomaže oporavku kožne barijere."
+},
+"good":{
+"en":"Dry or irritated skin",
+"hr":"Suha ili nadražena koža"
+},
+"sources":[
+{
+"pmid":"12113650"
+}
+]
+},
+{
+"id":"centella",
+"kind":"skin",
+"names":[
+"centella asiatica",
+"centella asiatica extract",
+"madecassoside",
+"asiaticoside",
+"madecassic acid",
+"asiatic acid"
+],
+"label":{
+"en":"Centella (cica)",
+"hr":"Centella (cica)"
+},
+"does":{
+"en":"A traditional plant studied for helping small wounds heal.",
+"hr":"Tradicionalna biljka koju se proučava zbog zacjeljivanja malih rana."
+},
+"good":{
+"en":"Irritated or healing skin",
+"hr":"Nadražena koža ili koža u zacjeljivanju"
+},
+"sources":[
+{
+"pmid":"24399761"
+}
+]
+},
+{
+"id":"squalane",
+"kind":"skin",
+"names":[
+"squalane",
+"squalene"
+],
+"label":{
+"en":"Squalane",
+"hr":"Skvalan"
+},
+"does":{
+"en":"A light oil that softens and hydrates.",
+"hr":"Lagano ulje koje zaglađuje i hidratizira."
+},
+"good":{
+"en":"Dry skin",
+"hr":"Suha koža"
+},
+"sources":[
+{
+"pmid":"22361190"
+}
+]
+},
+{
+"id":"glycerin",
+"kind":"both",
+"names":[
+"glycerin",
+"glycerol"
+],
+"label":{
+"en":"Glycerin",
+"hr":"Glicerin"
+},
+"does":{
+"en":"Draws water into the skin; improves dry skin.",
+"hr":"Privlači vodu u kožu i poboljšava suhu kožu."
+},
+"good":{
+"en":"Dry or winter-rough skin",
+"hr":"Suha koža ili koža gruba zimi"
+},
+"sources":[
+{
+"pmid":"18510666"
+}
+]
+},
+{
+"id":"urea",
+"kind":"skin",
+"names":[
+"=urea"
+],
+"label":{
+"en":"Urea",
+"hr":"Urea"
+},
+"does":{
+"en":"Moisturises at low strength and smooths rough patches at higher strength.",
+"hr":"Hidratizira u maloj jačini, a u većoj zaglađuje grube dijelove."
+},
+"good":{
+"en":"Rough or very dry skin",
+"hr":"Gruba ili jako suha koža"
+},
+"sources":[
+{
+"pmid":"30378232"
+}
+]
+},
+{
+"id":"bpo",
+"kind":"skin",
+"names":[
+"benzoyl peroxide"
+],
+"label":{
+"en":"Benzoyl peroxide",
+"hr":"Benzoil peroksid"
+},
+"does":{
+"en":"A strongly recommended acne treatment.",
+"hr":"Snažno preporučen tretman za akne."
+},
+"good":{
+"en":"Breakouts",
+"hr":"Akne"
+},
+"caution":{
+"en":"Can dry and irritate, and it bleaches towels and pillowcases.",
+"hr":"Može sušiti i nadražiti, a izbljeđuje ručnike i jastučnice."
+},
+"sources":[
+{
+"pmid":"38300170"
+},
+{
+"url":"https://dermnetnz.org/topics/benzoyl-peroxide",
+"label":"DermNet"
+}
+]
+},
+{
+"id":"txa",
+"kind":"skin",
+"names":[
+"tranexamic acid"
+],
+"label":{
+"en":"Tranexamic acid",
+"hr":"Traneksamična kiselina"
+},
+"does":{
+"en":"Studied for dark patches (melasma).",
+"hr":"Proučava se kod tamnih mrlja (melazma)."
+},
+"good":{
+"en":"Dark patches",
+"hr":"Tamne mrlje"
+},
+"sources":[
+{
+"pmid":"37026889"
+}
+]
+},
+{
+"id":"bakuchiol",
+"kind":"skin",
+"names":[
+"bakuchiol"
+],
+"label":{
+"en":"Bakuchiol",
+"hr":"Bakuchiol"
+},
+"does":{
+"en":"A plant-based option that compared with retinol in one trial, with less stinging.",
+"hr":"Biljna alternativa koja je u jednom ispitivanju bila usporediva s retinolom, uz manje peckanja."
+},
+"good":{
+"en":"Fine lines, uneven tone",
+"hr":"Fine linije, neujednačen ton"
+},
+"sources":[
+{
+"pmid":"29947134"
+}
+]
+},
+{
+"id":"spf",
+"kind":"skin",
+"names":[
+"zinc oxide",
+"titanium dioxide",
+"avobenzone",
+"butyl methoxydibenzoylmethane",
+"octocrylene",
+"homosalate",
+"ethylhexyl triazone",
+"bis-ethylhexyloxyphenol methoxyphenyl triazine",
+"diethylamino hydroxybenzoyl hexyl benzoate",
+"ethylhexyl salicylate",
+"ethylhexyl methoxycinnamate",
+"drometrizole trisiloxane",
+"methylene bis-benzotriazolyl tetramethylbutylphenol"
+],
+"label":{
+"en":"Sun filter",
+"hr":"UV filtar"
+},
+"does":{
+"en":"Blocks UV light; daily use slows skin ageing.",
+"hr":"Blokira UV svjetlo; svakodnevna uporaba usporava starenje kože."
+},
+"good":{
+"en":"Sun protection",
+"hr":"Zaštita od sunca"
+},
+"sources":[
+{
+"pmid":"23732711"
+},
+{
+"pmid":"21135266"
+}
+]
+},
+{
+"id":"fragrance",
+"kind":"both",
+"names":[
+"parfum",
+"fragrance",
+"linalool",
+"limonene",
+"geraniol",
+"citronellol",
+"citral",
+"eugenol",
+"coumarin",
+"hexyl cinnamal",
+"benzyl salicylate",
+"isoeugenol",
+"alpha-isomethyl ionone",
+"butylphenyl methylpropional",
+"benzyl benzoate",
+"farnesol",
+"amyl cinnamal"
+],
+"label":{
+"en":"Fragrance",
+"hr":"Miris"
+},
+"does":{
+"en":"Adds scent; it can be a trigger for allergic skin reactions.",
+"hr":"Dodaje miris, a može biti okidač alergijskih reakcija kože."
+},
+"good":{
+"en":"Nothing for the skin",
+"hr":"Ništa za kožu"
+},
+"caution":{
+"en":"A known cause of contact allergy. Skip if your skin is sensitive.",
+"hr":"Poznat uzrok kontaktne alergije. Preskoči ako ti je koža osjetljiva."
+},
+"flag":"caution",
+"sources":[
+{
+"pmid":"25207685"
+}
+]
+},
+{
+"id":"essential-oil",
+"kind":"both",
+"names":[
+"lavandula angustifolia oil",
+"lavender oil",
+"ylang ylang",
+"cananga odorata",
+"cymbopogon",
+"lemongrass",
+"jasminum",
+"jasmine",
+"santalum album",
+"sandalwood",
+"eugenia caryophyllus",
+"clove",
+"citrus aurantium",
+"orange peel",
+"lemon peel",
+"mentha piperita",
+"peppermint",
+"eucalyptus",
+"melaleuca alternifolia",
+"essential oil"
+],
+"label":{
+"en":"Essential oil",
+"hr":"Eterično ulje"
+},
+"does":{
+"en":"Plant scent oils; some can cause skin allergy.",
+"hr":"Biljna mirisna ulja; neka mogu izazvati alergiju kože."
+},
+"good":{
+"en":"Scent only",
+"hr":"Samo miris"
+},
+"caution":{
+"en":"Some are contact allergens, so patch test first.",
+"hr":"Neka su kontaktni alergeni pa prvo testiraj na malom dijelu kože."
+},
+"flag":"caution",
+"sources":[
+{
+"pmid":"35417610"
+}
+]
+},
+{
+"id":"sls",
+"kind":"both",
+"names":[
+"sodium lauryl sulfate",
+"sodium lauryl sulphate"
+],
+"label":{
+"en":"Sodium lauryl sulfate",
+"hr":"Natrijev lauril sulfat"
+},
+"does":{
+"en":"A strong cleansing agent that doctors use as a standard skin irritant in tests.",
+"hr":"Jako sredstvo za čišćenje koje liječnici koriste kao standardni nadražujući agens u testovima."
+},
+"good":{
+"en":"Deep cleansing",
+"hr":"Dubinsko čišćenje"
+},
+"caution":{
+"en":"Can irritate sensitive skin and scalp.",
+"hr":"Može nadražiti osjetljivu kožu i vlasište."
+},
+"flag":"caution",
+"sources":[
+{
+"pmid":"31562780"
+}
+]
+},
+{
+"id":"silicone",
+"kind":"hair",
+"names":[
+"dimethicone",
+"amodimethicone",
+"dimethiconol",
+"cyclopentasiloxane",
+"cyclohexasiloxane",
+"cyclomethicone",
+"phenyl trimethicone"
+],
+"label":{
+"en":"Silicones",
+"hr":"Silikoni"
+},
+"does":{
+"en":"Coat the hair for slip and shine.",
+"hr":"Oblažu kosu za bolje češljanje i sjaj."
+},
+"good":{
+"en":"Frizz, tangles, shine",
+"hr":"Neposlušna kosa, čvorići, sjaj"
+},
+"sources":[
+{
+"pmid":"25878443"
+}
+]
+},
+{
+"id":"protein",
+"kind":"hair",
+"names":[
+"hydrolyzed keratin",
+"hydrolyzed wheat protein",
+"hydrolyzed silk",
+"hydrolyzed collagen",
+"hydrolyzed soy protein",
+"hydrolyzed rice protein",
+"hydrolyzed vegetable protein"
+],
+"label":{
+"en":"Hydrolysed proteins",
+"hr":"Hidrolizirani proteini"
+},
+"does":{
+"en":"Small protein pieces used in conditioners to strengthen the feel of hair.",
+"hr":"Mali dijelovi proteina u regeneratorima koji kosi daju osjećaj snage."
+},
+"good":{
+"en":"Dry, damaged-feeling hair",
+"hr":"Suha kosa koja djeluje oštećeno"
+},
+"sources":[
+{
+"pmid":"25878443"
+}
+]
+},
+{
+"id":"coconut-oil",
+"kind":"hair",
+"names":[
+"cocos nucifera oil",
+"coconut oil"
+],
+"label":{
+"en":"Coconut oil",
+"hr":"Kokosovo ulje"
+},
+"does":{
+"en":"Soaks into the hair and reduces protein loss from washing.",
+"hr":"Prodire u kosu i smanjuje gubitak proteina pri pranju."
+},
+"good":{
+"en":"Brittle, dry hair",
+"hr":"Lomljiva, suha kosa"
+},
+"sources":[
+{
+"pmid":"12715094"
+},
+{
+"pmid":"35816075"
+}
+]
+},
+{
+"id":"argan-oil",
+"kind":"hair",
+"names":[
+"argania spinosa kernel oil",
+"argan oil"
+],
+"label":{
+"en":"Argan oil",
+"hr":"Arganovo ulje"
+},
+"does":{
+"en":"Popular for shine and softness, but studies have not shown clear benefits for hair.",
+"hr":"Popularno za sjaj i mekoću, ali studije nisu pokazale jasnu korist za kosu."
+},
+"good":{
+"en":"Shine and feel",
+"hr":"Sjaj i osjećaj kose"
+},
+"sources":[
+{
+"pmid":"35816075"
+}
+]
+},
+{
+"id":"ketoconazole",
+"kind":"hair",
+"names":[
+"ketoconazole"
+],
+"label":{
+"en":"Ketoconazole",
+"hr":"Ketokonazol"
+},
+"does":{
+"en":"An anti-fungal shown to work on dandruff.",
+"hr":"Antifungik koji djeluje protiv prhuti."
+},
+"good":{
+"en":"Dandruff",
+"hr":"Prhut"
+},
+"sources":[
+{
+"pmid":"8245236"
+},
+{
+"pmid":"27148560"
+}
+]
+},
+{
+"id":"zpt",
+"kind":"hair",
+"names":[
+"zinc pyrithione"
+],
+"label":{
+"en":"Zinc pyrithione",
+"hr":"Cinkov pirition"
+},
+"does":{
+"en":"An anti-dandruff ingredient shown to reduce flaking.",
+"hr":"Sastojak protiv prhuti koji smanjuje ljuštenje."
+},
+"good":{
+"en":"Dandruff",
+"hr":"Prhut"
+},
+"sources":[
+{
+"pmid":"3158327"
+},
+{
+"pmid":"27148560"
+}
+]
+},
+{
+"id":"selenium",
+"kind":"hair",
+"names":[
+"selenium sulfide",
+"selenium disulfide"
+],
+"label":{
+"en":"Selenium sulfide",
+"hr":"Selenijev sulfid"
+},
+"does":{
+"en":"An anti-dandruff ingredient shown to work.",
+"hr":"Sastojak protiv prhuti za koji je pokazano da djeluje."
+},
+"good":{
+"en":"Dandruff",
+"hr":"Prhut"
+},
+"sources":[
+{
+"pmid":"8245236"
+}
+]
+},
+{
+"id":"caffeine",
+"kind":"hair",
+"names":[
+"caffeine"
+],
+"label":{
+"en":"Caffeine",
+"hr":"Kofein"
+},
+"does":{
+"en":"In one small study, a caffeine and adenosine shampoo reduced hair loss.",
+"hr":"U jednoj maloj studiji šampon s kofeinom i adenozinom smanjio je gubitak kose."
+},
+"good":{
+"en":"Thinning hair",
+"hr":"Rjeđa kosa"
+},
+"sources":[
+{
+"pmid":"38764299"
+}
+]
+},
+{
+"id":"rosemary",
+"kind":"hair",
+"names":[
+"rosmarinus officinalis leaf oil",
+"rosmarinus officinalis oil",
+"rosemary oil",
+"rosmarinus officinalis leaf extract"
+],
+"label":{
+"en":"Rosemary",
+"hr":"Ružmarin"
+},
+"does":{
+"en":"One small trial found rosemary oil comparable to minoxidil 2% after 6 months; the evidence is thin.",
+"hr":"Jedno malo ispitivanje pokazalo je da je ružmarinovo ulje nakon 6 mjeseci usporedivo s minoksidilom 2%; dokazi su slabi."
+},
+"good":{
+"en":"Thinning hair",
+"hr":"Rjeđa kosa"
+},
+"caution":{
+"en":"Evidence is for the oil, not for a little extract in a shampoo.",
+"hr":"Dokaz vrijedi za ulje, ne za malo ekstrakta u šamponu."
+},
+"sources":[
+{
+"pmid":"25842469"
+}
+]
+},
+{
+"id":"sles",
+"kind":"both",
+"names":[
+"sodium laureth sulfate",
+"ammonium laureth sulfate"
+],
+"label":{
+"en":"Laureth sulfate (SLES)",
+"hr":"Laureth sulfat (SLES)"
+},
+"does":{
+"en":"A common foaming cleanser that can irritate skin when not well formulated.",
+"hr":"Uobičajeno sredstvo za pjenjenje koje može nadražiti kožu ako nije dobro formulirano."
+},
+"good":{
+"en":"Foaming cleansing",
+"hr":"Pjenušavo čišćenje"
+},
+"caution":{
+"en":"Can irritate sensitive skin and scalp.",
+"hr":"Može nadražiti osjetljivu kožu i vlasište."
+},
+"sources":[
+{
+"pmid":"20634505"
+},
+{
+"pmid":"11278060"
+}
+]
+},
+{
+"id":"arbutin",
+"kind":"skin",
+"names":[
+"alpha-arbutin",
+"alpha arbutin",
+"arbutin"
+],
+"label":{
+"en":"Arbutin",
+"hr":"Arbutin"
+},
+"does":{
+"en":"A skin-lightening ingredient studied for dark marks.",
+"hr":"Sastojak za posvjetljivanje studiran kod tamnih mrlja."
+},
+"good":{
+"en":"Dark marks, uneven tone",
+"hr":"Tamne mrlje, neujednačen ton"
+},
+"caution":{
+"en":"Rarely causes dermatitis; in some products it can release hydroquinone.",
+"hr":"Rijetko izaziva dermatitis; u nekim proizvodima može osloboditi hidrokinon."
+},
+"sources":[
+{
+"pmid":"34356362"
+},
+{
+"pmid":"33724594"
+}
+]
+},
+{
+"id":"bond",
+"kind":"hair",
+"names":[
+"bis-aminopropyl diglycol dimaleate"
+],
+"label":{
+"en":"Bond builder",
+"hr":"Bond builder"
+},
+"does":{
+"en":"Sold as a hair repair ingredient; in one lab study it made the hair surface look smoother, but did not prove it rebuilds bonds.",
+"hr":"Prodaje se kao sastojak za popravak kose; u jednoj laboratorijskoj studiji površina kose izgledala je glađe, ali nije dokazano da obnavlja veze."
+},
+"good":{
+"en":"Bleached or damaged-looking hair",
+"hr":"Kosa oštećena izbjeljivanjem"
+},
+"sources":[
+{
+"pmid":"33279560"
+}
+]
+},
+{
+"id":"heat-polymer",
+"kind":"hair",
+"names":[
+"vp/acrylates/lauryl methacrylate copolymer",
+"polyquaternium-55",
+"polyquaternium-28",
+"pvm/ma copolymer"
+],
+"label":{
+"en":"Heat-protect polymer",
+"hr":"Polimer za zaštitu od topline"
+},
+"does":{
+"en":"Polymers that in a lab study reduced hair breakage from flat ironing.",
+"hr":"Polimeri koji su u laboratorijskoj studiji smanjili lomljenje kose pri ravnanju glačalom."
+},
+"good":{
+"en":"Heat styling",
+"hr":"Oblikovanje toplinom"
+},
+"sources":[
+{
+"pmid":"21635854"
+}
+]
+}
+]
+}

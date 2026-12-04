@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "note": "Products to keep in the fridge, only where the brand itself says so. Never add a rule without a source.",
+  "rules": [
+    {
+      "brand": "the ordinary",
+      "name": "granactive",
+      "source": { "label": "The Ordinary FAQ", "url": "https://theordinary.com/en-gb/faq.html" },
+      "quote": "Some products such as The Ordinary Granactive Retinoids/Retinols do require refrigeration after opening"
+    }
+  ]
+}

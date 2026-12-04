@@ -1,0 +1,808 @@
+{
+ "note": "Seasonal produce in Croatia, month numbers 1-12. A practical guide, not an official calendar (the Ministry of Agriculture and HZJZ publish none): on the Adriatic coast many items start a little earlier and last a little longer than inland. `basis` says where each entry comes from: 'ludens' = month lists in the Croatian article below, 'hzjz' = HZJZ spring/summer nutrition brochure (season level, strawberries from April, radishes, asparagus, summer tomato, courgette, peach, melon, watermelon), 'general' = common Central/Southern European seasonality, not confirmed by a Croatian source.",
+ "sources": [
+  {
+   "id": "ludens",
+   "label": "Ludens Media (7 April 2017): Sezonsko voće i povrće po mjesecima, Hrvatska",
+   "url": "https://www.ludens.media/?p=12543"
+  },
+  {
+   "id": "hzjz",
+   "label": "HZJZ, brošura Prehrana u proljeće i ljeto (spring and summer produce)",
+   "url": "https://www.hzjz.hr/download/Brosura_PROLJECE_LJETO.pdf"
+  }
+ ],
+ "verified": "2026-11-12",
+ "items": [
+  {
+   "id": "kupus",
+   "name": {
+    "en": "Cabbage",
+    "hr": "Kupus"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "kiseli-kupus",
+   "name": {
+    "en": "Sauerkraut (winter store)",
+    "hr": "Kiseli kupus"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    3,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "spinat",
+   "name": {
+    "en": "Spinach",
+    "hr": "Špinat"
+   },
+   "kind": "veg",
+   "months": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "blitva",
+   "name": {
+    "en": "Swiss chard",
+    "hr": "Blitva"
+   },
+   "kind": "veg",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "brokula",
+   "name": {
+    "en": "Broccoli",
+    "hr": "Brokula"
+   },
+   "kind": "veg",
+   "months": [
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "cvjetaca",
+   "name": {
+    "en": "Cauliflower",
+    "hr": "Cvjetača"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "sparoge",
+   "name": {
+    "en": "Asparagus",
+    "hr": "Šparoge"
+   },
+   "kind": "veg",
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "basis": "hzjz"
+  },
+  {
+   "id": "rotkvice",
+   "name": {
+    "en": "Radishes",
+    "hr": "Rotkvice"
+   },
+   "kind": "veg",
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "basis": "hzjz"
+  },
+  {
+   "id": "zelena-salata",
+   "name": {
+    "en": "Lettuce",
+    "hr": "Zelena salata"
+   },
+   "kind": "veg",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "rukola",
+   "name": {
+    "en": "Rocket",
+    "hr": "Rukola"
+   },
+   "kind": "veg",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "matovilac",
+   "name": {
+    "en": "Lamb's lettuce",
+    "hr": "Matovilac"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "radic",
+   "name": {
+    "en": "Chicory / radicchio",
+    "hr": "Radič"
+   },
+   "kind": "veg",
+   "months": [
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "grasak",
+   "name": {
+    "en": "Green peas",
+    "hr": "Grašak"
+   },
+   "kind": "veg",
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "mlada-mrkva",
+   "name": {
+    "en": "Young carrots",
+    "hr": "Mlada mrkva"
+   },
+   "kind": "veg",
+   "months": [
+    5,
+    6
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "mrkva",
+   "name": {
+    "en": "Carrots",
+    "hr": "Mrkva"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "cikla",
+   "name": {
+    "en": "Beetroot",
+    "hr": "Cikla"
+   },
+   "kind": "veg",
+   "months": [
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "krumpir",
+   "name": {
+    "en": "Potatoes",
+    "hr": "Krumpir"
+   },
+   "kind": "veg",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "luk",
+   "name": {
+    "en": "Onions",
+    "hr": "Luk"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "cesnjak",
+   "name": {
+    "en": "Garlic",
+    "hr": "Češnjak"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "poriluk",
+   "name": {
+    "en": "Leek",
+    "hr": "Poriluk"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "kelj",
+   "name": {
+    "en": "Kale / savoy cabbage",
+    "hr": "Kelj"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    2,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "prokulice",
+   "name": {
+    "en": "Brussels sprouts",
+    "hr": "Prokulice"
+   },
+   "kind": "veg",
+   "months": [
+    1,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "tikvice",
+   "name": {
+    "en": "Courgettes",
+    "hr": "Tikvice"
+   },
+   "kind": "veg",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "krastavci",
+   "name": {
+    "en": "Cucumbers",
+    "hr": "Krastavci"
+   },
+   "kind": "veg",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "rajcica",
+   "name": {
+    "en": "Tomatoes",
+    "hr": "Rajčica"
+   },
+   "kind": "veg",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "basis": "hzjz"
+  },
+  {
+   "id": "paprika",
+   "name": {
+    "en": "Peppers",
+    "hr": "Paprika"
+   },
+   "kind": "veg",
+   "months": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "patlidzan",
+   "name": {
+    "en": "Aubergine",
+    "hr": "Patlidžan"
+   },
+   "kind": "veg",
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "kukuruz",
+   "name": {
+    "en": "Sweet corn",
+    "hr": "Kukuruz šećerac"
+   },
+   "kind": "veg",
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "grah",
+   "name": {
+    "en": "Fresh beans",
+    "hr": "Grah u zrnu"
+   },
+   "kind": "veg",
+   "months": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "bundeva",
+   "name": {
+    "en": "Pumpkin",
+    "hr": "Bundeva"
+   },
+   "kind": "veg",
+   "months": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "jagode",
+   "name": {
+    "en": "Strawberries",
+    "hr": "Jagode"
+   },
+   "kind": "fruit",
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "basis": "hzjz"
+  },
+  {
+   "id": "tresnje",
+   "name": {
+    "en": "Cherries",
+    "hr": "Trešnje"
+   },
+   "kind": "fruit",
+   "months": [
+    5,
+    6
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "visnje",
+   "name": {
+    "en": "Sour cherries",
+    "hr": "Višnje"
+   },
+   "kind": "fruit",
+   "months": [
+    6,
+    7
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "maline",
+   "name": {
+    "en": "Raspberries",
+    "hr": "Maline"
+   },
+   "kind": "fruit",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "borovnice",
+   "name": {
+    "en": "Blueberries",
+    "hr": "Borovnice"
+   },
+   "kind": "fruit",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "ribizli",
+   "name": {
+    "en": "Currants",
+    "hr": "Ribizli"
+   },
+   "kind": "fruit",
+   "months": [
+    6,
+    7
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "marelice",
+   "name": {
+    "en": "Apricots",
+    "hr": "Marelice"
+   },
+   "kind": "fruit",
+   "months": [
+    6,
+    7
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "breskve",
+   "name": {
+    "en": "Peaches",
+    "hr": "Breskve"
+   },
+   "kind": "fruit",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "basis": "hzjz"
+  },
+  {
+   "id": "lubenica",
+   "name": {
+    "en": "Watermelon",
+    "hr": "Lubenica"
+   },
+   "kind": "fruit",
+   "months": [
+    7,
+    8
+   ],
+   "basis": "hzjz"
+  },
+  {
+   "id": "dinja",
+   "name": {
+    "en": "Melon",
+    "hr": "Dinja"
+   },
+   "kind": "fruit",
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "basis": "hzjz"
+  },
+  {
+   "id": "smokve",
+   "name": {
+    "en": "Figs",
+    "hr": "Smokve"
+   },
+   "kind": "fruit",
+   "months": [
+    8,
+    9
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "sljive",
+   "name": {
+    "en": "Plums",
+    "hr": "Šljive"
+   },
+   "kind": "fruit",
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "groznje",
+   "name": {
+    "en": "Grapes",
+    "hr": "Grožđe"
+   },
+   "kind": "fruit",
+   "months": [
+    8,
+    9,
+    10
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "kruske",
+   "name": {
+    "en": "Pears",
+    "hr": "Kruške"
+   },
+   "kind": "fruit",
+   "months": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "jabuke",
+   "name": {
+    "en": "Apples",
+    "hr": "Jabuke"
+   },
+   "kind": "fruit",
+   "months": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    12
+   ],
+   "basis": "ludens"
+  },
+  {
+   "id": "kaki",
+   "name": {
+    "en": "Persimmon",
+    "hr": "Kaki"
+   },
+   "kind": "fruit",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "kesteni",
+   "name": {
+    "en": "Chestnuts",
+    "hr": "Kesteni"
+   },
+   "kind": "fruit",
+   "months": [
+    10,
+    11
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "orasi",
+   "name": {
+    "en": "Walnuts",
+    "hr": "Orasi"
+   },
+   "kind": "fruit",
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "mandarine",
+   "name": {
+    "en": "Mandarins",
+    "hr": "Mandarine"
+   },
+   "kind": "fruit",
+   "months": [
+    1,
+    10,
+    11,
+    12
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "naranca",
+   "name": {
+    "en": "Oranges",
+    "hr": "Naranče"
+   },
+   "kind": "fruit",
+   "months": [
+    1,
+    2,
+    3,
+    11,
+    12
+   ],
+   "basis": "general"
+  },
+  {
+   "id": "limun",
+   "name": {
+    "en": "Lemons",
+    "hr": "Limuni"
+   },
+   "kind": "fruit",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ],
+   "basis": "general"
+  }
+ ]
+}
