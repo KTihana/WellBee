@@ -19,16 +19,16 @@
   .today-summary__big { font-size: var(--text-lg); font-weight: 700; line-height: 1.15; }
   .today-summary__line { font-size: var(--text-body); color: var(--color-ink-muted-hero); }
 
-  .pills__list { display: grid; }
-  .pills__row { display: flex; align-items: center; gap: var(--space-4); height: var(--tap); }
-  .pills > .supp__group:last-of-type > .pills__list > .pills__row:last-child { margin-block-end: calc(-1 * var(--tap-trim-tick)); } /* card-final row: the 26px circle sits inside the 44px tap row, visible bottom = card padding */
+  .pills__list { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .pills__row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); min-width: 0; }
+  .pills > .supp__group:last-of-type > .pills__list > .pills__row:last-child { margin-block-end: calc(-1 * var(--tap-trim-text2)); }
   .pills__row + .pills__row { border-top: var(--hairline-w) solid var(--color-border); } /* list divider */
   .pills__row .ui-check { flex: none; margin-left: calc(-1 * var(--space-3)); } /* the 44px tap area is wider than the 26px circle: the circle lines up with the card's text edge */
-  .pills__main { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); cursor: pointer; }
-  .pills__open { all: unset; box-sizing: border-box; flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); cursor: pointer; }
+  .pills__main { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-2) 0; cursor: pointer; }
+  .pills__open { all: unset; box-sizing: border-box; flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-2) 0; cursor: pointer; }
   .pills__open:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: calc(-1 * var(--focus-w)); border-radius: var(--radius-chip); }
-  .pills__name { min-width: 0; font-size: var(--text-body); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* full contrast, ticked or not */
-  .pills__dose { flex: none; font-size: var(--text-chip); color: var(--color-ink-muted); }
+  .pills__name { min-width: 0; font-size: var(--text-body); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; } /* full contrast, ticked or not */
+  .pills__dose { min-width: 0; font-size: var(--text-eyebrow); line-height: 1.3; color: var(--color-ink-muted); overflow-wrap: anywhere; }
 
   .today-notes { display: grid; gap: var(--space-2); }
   .today-notes:empty { display: none; }
