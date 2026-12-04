@@ -115,10 +115,10 @@ export function JournalBook({ today, day, onDay }: { today: DateKey; day: DateKe
   const dictation = useDictation((p) => appendRef.current?.(p));
 
   const persisted = useMemo(
-    () => log.items.filter((e) => !e.deletedAt && e.date === day).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+    () => log.items.filter((e) => !e.deletedAt && e.kind !== 'vent' && e.date === day).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
     [log.items, day],
   );
-  const hasEntry = useMemo(() => new Set(log.items.filter((e) => !e.deletedAt).map((e) => e.date)), [log.items]);
+  const hasEntry = useMemo(() => new Set(log.items.filter((e) => !e.deletedAt && e.kind !== 'vent').map((e) => e.date)), [log.items]);
 
   const alias = useRef(new Map<string, string>());
   const [ver, bump] = useState(0);

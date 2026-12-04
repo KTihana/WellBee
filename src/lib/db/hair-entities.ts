@@ -27,7 +27,7 @@ export type HairType = 'straight' | 'wavy' | 'curly' | 'coily';
  * Routine ticks are not here: they are calendar completions of the item `hair-care` (one source of truth with the Calendar and Today).
  */
 export interface HairLogEntry extends Entity {
-  kind: 'settings' | 'routine' | 'skip' | 'check' | 'steps' | 'extra' | 'scalp' | 'shedding' | 'needling';
+  kind: 'settings' | 'routine' | 'skip' | 'check' | 'steps' | 'extra' | 'scalp' | 'shedding' | 'needling' | 'massage';
   /** settings */
   every?: number;
   /** settings: 'log' = "When I wash": no planned wash days, washes are logged as they happen (default: a plan every N days) */

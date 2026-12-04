@@ -333,7 +333,7 @@ export interface MoodEntry extends Entity {
 }
 
 /** A private journal entry (Mind > Today / Journal). Encrypted on the device like everything else; never in the doctor report unless she opts in. */
-export interface VentEntry extends Entity { date: DateKey; time: string; title?: string; text: string; /** optional mood key, same palette as MoodEntry.mood */ mood?: string; }
+export interface VentEntry extends Entity { date: DateKey; time: string; title?: string; text: string; /** 'vent' = saved from "What's on your mind?" (kept apart from Journal pages). */ kind?: 'vent' | 'journal'; /** optional mood key, same palette as MoodEntry.mood */ mood?: string; }
 /** The personal weekly reflection (Mind > Today / Check-in): six statements answered 0 (strongly disagree) to 4 (strongly agree), kept as given. Personal; NEVER shown as a score or number (only as a few neutral words), not validated, not clinical. One record per time she does it; nothing is overwritten. */
 export interface Reflection extends Entity { date: DateKey; answers: number[]; }
 /** One meditation or cold shower session (Mind > Meditate / Cold shower): the REAL time practised, per session, never overwritten. `type` is a free key (breath, bodyScan, metta ... or shower, plunge, swim). */

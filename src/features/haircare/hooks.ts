@@ -66,6 +66,7 @@ export interface Hair {
   /** what each ticked day was (wash, mask, oil), as it was that day */
   /** how the scalp felt, by date, and the monthly shedding checks by yyyy-mm */
   scalps: Record<DateKey, Scalp>;
+  massages: Record<DateKey, boolean>;
   sheds: Record<string, Shed>;
   daySnaps: Record<DateKey, { kind: 'wash' | 'light' | 'rest'; mask: boolean; oil: boolean }>;
   /** the plan for any run of days */
@@ -120,6 +121,7 @@ export function useHair(): Hair {
   const stepTicks = useMemo(() => Object.fromEntries(log.items.filter((e) => e.kind === 'steps' && e.date).map((e) => [e.date!, e.stepsDone ?? []])) as Record<DateKey, string[]>, [log.items]);
   const daySnaps = useMemo(() => Object.fromEntries(log.items.filter((e) => e.kind === 'steps' && e.date && e.dayKind).map((e) => [e.date!, { kind: e.dayKind!, mask: !!e.mask, oil: !!e.oil }])) as Record<DateKey, { kind: 'wash' | 'light' | 'rest'; mask: boolean; oil: boolean }>, [log.items]);
   const scalps = useMemo(() => Object.fromEntries(log.items.filter((e) => e.kind === 'scalp' && e.date && e.scalp).map((e) => [e.date!, e.scalp!])) as Record<DateKey, Scalp>, [log.items]);
+  const massages = useMemo(() => Object.fromEntries(log.items.filter((e) => e.kind === 'massage' && e.date).map((e) => [e.date!, true])) as Record<DateKey, boolean>, [log.items]);
   const sheds = useMemo(() => Object.fromEntries(log.items.filter((e) => e.kind === 'shedding' && e.date && e.shed).map((e) => [e.date!.slice(0, 7), e.shed!])) as Record<string, Shed>, [log.items]);
   const have = useMemo(() => ({ mask: products.some((p) => p.type === 'mask') && !maskIsConditioner(products, saved.wash) /* a mask that is the conditioner is not a second weekly mask */, oil: products.some((p) => p.type === 'oil'), light: products.some((p) => p.type === 'leaveIn' || p.type === 'scalp' || p.type === 'dry') }), [products]);
   const days = useCallback((start: DateKey, n: number) => planDays({ start, days: n, anchor, every, free, have }), [anchor, every, free, have]);
@@ -137,5 +139,5 @@ export function useHair(): Hair {
     return buildRoutine({ kind: d.kind, mask: d.mask, oil: d.oil, products, ranOut: used, heat, lazy, saved, skipped: off.size ? off : undefined });
   }, [products, used, heat, saved, skips]);
   const now = useMemo(() => days(today, 1)[0], [days, today]);
-  return { loading: shelf.loading || log.loading, today, products, allProducts, ranOut: used, every, free, washes, suggestEvery, hairType: settings?.hairType, heat, heatWarn: heatWarning(heat, products), feels, saved, skips, extras, stepTicks, stepSkips, scalps, sheds, daySnaps, days, steps, now };
+  return { loading: shelf.loading || log.loading, today, products, allProducts, ranOut: used, every, free, washes, suggestEvery, hairType: settings?.hairType, heat, heatWarn: heatWarning(heat, products), feels, saved, skips, extras, stepTicks, stepSkips, scalps, massages, sheds, daySnaps, days, steps, now };
 }

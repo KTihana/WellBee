@@ -5,7 +5,7 @@ export const JOURNAL_SHOWN = 7;
 /** Live entries, newest first; `needle` filters by text. */
 export function journalList(items: readonly VentEntry[], needle: string): VentEntry[] {
   const n = needle.trim().toLowerCase();
-  return items.filter((e) => !e.deletedAt && (!n || e.text.toLowerCase().includes(n))).sort((a, b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time));
+  return items.filter((e) => !e.deletedAt && e.kind !== 'vent' && (!n || e.text.toLowerCase().includes(n))).sort((a, b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time));
 }
 
 /** The newest few shown on the card; a search shows every match. `more` says whether "Show all" is needed. */

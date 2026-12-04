@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Sparkles, Droplet, Droplets } from 'lucide-react';
-import { Card } from '../../components/ui';
+import { Card, Tick } from '../../components/ui';
 import { SCALP, type Scalp } from '../../lib/hair/learn.ts';
 import './strings.ts';
 
@@ -48,13 +48,22 @@ export function ScalpRow({ cur, onPick }: { cur?: Scalp; onPick: (s: Scalp | nul
   );
 }
 
-/** Dedicated Card for Scalp Check-In */
-export function ScalpCard({ cur, onPick }: { cur?: Scalp; onPick: (s: Scalp | null) => void }) {
+/** Dedicated Card for Scalp Check-In + 1-tap Scalp massage check */
+export function ScalpCard({ cur, onPick, massage, onToggleMassage }: { cur?: Scalp; onPick: (s: Scalp | null) => void; massage?: boolean; onToggleMassage?: () => void }) {
   const { t } = useTranslation();
   return (
     <Card className="rt-check rt-o4 ui-stack" data-testid="hair-scalp-card" data-card="hair-scalp">
       <div className="ui-card__title">{t('hair.scalp.title')}</div>
       <ScalpRow cur={cur} onPick={onPick} />
+      {onToggleMassage && (
+        <div className="rt-step" role="checkbox" aria-checked={!!massage} tabIndex={0} onClick={onToggleMassage} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onToggleMassage(); } }} data-testid="hair-scalp-massage">
+          <span onClick={(e) => e.stopPropagation()}><Tick checked={!!massage} onChange={onToggleMassage} label={t('hair.scalp.massage')} /></span>
+          <span className="rt-step__text">
+            <span className="rt-step__name">{t('hair.scalp.massage')}</span>
+            <span className="rt-step__how">{t('hair.scalp.massageSub')}</span>
+          </span>
+        </div>
+      )}
     </Card>
   );
 }

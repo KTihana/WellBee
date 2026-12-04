@@ -5,7 +5,7 @@ import { addDays } from '../../lib/recurrence.ts';
 import { normalFeel, recentFeels } from '../../lib/skin/tracker.ts';
 import { CheckInCard, TrendCard } from '../routine/ProgressCard.tsx';
 import { PlanAiCard } from '../routine/PlanAiCard.tsx';
-import { addExtra, removeExtra, retitleItem, saveExtra, setFeel, setScalp, tapStep } from './actions.ts';
+import { addExtra, removeExtra, retitleItem, saveExtra, setFeel, setScalp, tapStep, toggleScalpMassage } from './actions.ts';
 import { ScalpCard } from './ScalpRow.tsx';
 import { hairRows } from './dayRows.ts';
 import { fullName } from '../products/draft.ts';
@@ -71,7 +71,7 @@ function TodayBody({ hair }: { hair: Hair }) {
       <DaySwitcher day={day} today={hair.today} onChange={setDay} data-testid="hair-day" />
       <SortableStack pageId="haircare.today" className="rt-cols" testId="haircare" items={[
         { id: 'today', node: <div className="rt-grp"><HairToday hair={hair} date={day} /></div> },
-        { id: 'scalp', node: <ScalpCard cur={hair.scalps[day]} onPick={(s) => void setScalp(day, s)} /> },
+        { id: 'scalp', node: <ScalpCard cur={hair.scalps[day]} onPick={(s) => void setScalp(day, s)} massage={!!hair.massages[day]} onToggleMassage={() => void toggleScalpMassage(day)} /> },
         { id: 'check', node: <CheckInCard prefix="hair" title={t('hair.check.title')} cur={normalFeel(hair.feels[day])} onPick={(k) => void setFeel(day, k)} /> },
       ]} />
     </>

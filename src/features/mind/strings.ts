@@ -2,7 +2,7 @@ import i18n from '../../i18n';
 
 const en = {
   mind: {
-    vent: { title: "What's on your mind?", ph: 'Write whatever you like', save: 'Save', letGo: 'Let it go', savedToast: 'Saved to journal', letGoToast: 'Let go' },
+    vent: { title: "What's on your mind?", ph: 'Write whatever you like', save: 'Save', letGo: 'Let it go', savedToast: 'Saved to vents', letGoToast: 'Let go', ventsBtn: 'Vents', ventsTitle: 'Saved vents', ventsEmpty: 'No saved vents yet.', toJournal: 'Move to journal', movedToast: 'Moved to journal', deletedToast: 'Vent removed' },
     recs: {
       title: 'For today', why: 'Why?', source: 'Source',
       windDown: { title: 'Wind down tonight', body: 'Last night was short. A calm, regular bedtime can help.', action: 'See sleep',
@@ -21,7 +21,7 @@ const en = {
       title: 'Need to talk?', emergency: 'Emergency', emergencyHint: 'Immediate danger', plavi: 'Plavi telefon', tesa: 'TESA',
       plaviHours: 'Mon–Fri 09–20', tesaHours: 'Weekdays 10–22', call: 'Call {{name}}',
     },
-    journal: { title: 'Journal', showAll: 'All pages', search: 'Search your journal', empty: 'Nothing written yet.', noMatch: 'No entries match.', removed: 'Entry removed', remove: 'Remove entry', dearDiary: 'Dear diary...', titlePh: 'Title (optional)', another: '+ Another entry', older: 'Older', newer: 'Newer' },
+    journal: { title: 'Journal', showAll: 'All pages', search: 'Search your journal', empty: 'Nothing written yet.', noMatch: 'No entries match.', removed: 'Entry removed', remove: 'Remove entry', dearDiary: 'Dear diary...', titlePh: 'Title', another: '+ Another entry', older: 'Older', newer: 'Newer' },
     ask: {
       title: 'Ask your question', count: 'Follow-ups', qPh: 'Ask a question...', aPh: 'Write your answer...',
       more_one: 'Ask {{count}} more', more_other: 'Ask {{count}} more',
@@ -221,7 +221,7 @@ const en = {
 };
 const hr = {
   mind: {
-    vent: { title: 'Što ti je na umu?', ph: 'Piši što god želiš', save: 'Spremi', letGo: 'Pusti', savedToast: 'Spremljeno u dnevnik', letGoToast: 'Pušteno' },
+    vent: { title: 'Što ti je na umu?', ph: 'Piši što god želiš', save: 'Spremi', letGo: 'Pusti', savedToast: 'Spremljeno u misli', letGoToast: 'Pušteno', ventsBtn: 'Misli', ventsTitle: 'Spremljene misli', ventsEmpty: 'Još nema spremljenih misli.', toJournal: 'Premjesti u dnevnik', movedToast: 'Premješteno u dnevnik', deletedToast: 'Uklonjeno' },
     recs: {
       title: 'Za danas', why: 'Zašto?', source: 'Izvor',
       windDown: { title: 'Smiri večer', body: 'Prošla noć bila je kratka. Miran i redovit odlazak na spavanje može pomoći.', action: 'Otvori san',
@@ -240,7 +240,7 @@ const hr = {
       title: 'Treba ti razgovor?', emergency: 'Hitni broj', emergencyHint: 'Neposredna opasnost', plavi: 'Plavi telefon', tesa: 'TESA',
       plaviHours: 'pon–pet 09–20', tesaHours: 'radnim danom 10–22', call: 'Nazovi: {{name}}',
     },
-    journal: { title: 'Dnevnik', showAll: 'Sve stranice', search: 'Pretraži dnevnik', empty: 'Još ništa nije napisano.', noMatch: 'Nema podudarnih zapisa.', removed: 'Zapis uklonjen', remove: 'Ukloni zapis', dearDiary: 'Dragi dnevniče...', titlePh: 'Naslov (neobavezno)', another: '+ Novi zapis', older: 'Starije', newer: 'Novije' },
+    journal: { title: 'Dnevnik', showAll: 'Sve stranice', search: 'Pretraži dnevnik', empty: 'Još ništa nije napisano.', noMatch: 'Nema podudarnih zapisa.', removed: 'Zapis uklonjen', remove: 'Ukloni zapis', dearDiary: 'Dragi dnevniče...', titlePh: 'Naslov', another: '+ Novi zapis', older: 'Starije', newer: 'Novije' },
     ask: {
       title: 'Postavi pitanje', count: 'Podpitanja', qPh: 'Postavi pitanje...', aPh: 'Napiši svoj odgovor...',
       more_one: 'Postavi još {{count}}', more_few: 'Postavi još {{count}}', more_other: 'Postavi još {{count}}',

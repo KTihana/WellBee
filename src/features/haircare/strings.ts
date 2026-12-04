@@ -10,7 +10,7 @@ const en = {
   hair: {
     hero: { heat: 'Heat styling with no protectant on your shelf. A heat protectant helps.', mask: 'Mask day', mins: 'About {{n}} min' },
     kind: { wash: 'Wash day', light: 'Light day', rest: 'Rest day' },
-    scalp: { title: 'Scalp today', fresh: 'Fresh', bit: 'A bit oily', oily: 'Oily', adjusted_one: 'Washing every {{count}} day now', adjusted_other: 'Washing every {{count}} days now' },
+    scalp: { title: 'Scalp today', fresh: 'Fresh', bit: 'A bit oily', oily: 'Oily', massage: 'Scalp massage', massageSub: 'Fingertips or brush', adjusted_one: 'Washing every {{count}} day now', adjusted_other: 'Washing every {{count}} days now' },
     heatNote: { text: '{{count}} heat days this week. A mask can help.', add: 'Add a mask day' },
     shed: { title: 'Shedding this month', none: 'None', little: 'A little', usual: 'Usual', more: 'More', lot: 'A lot', trend: 'Last 6 months', note: 'Heavier shedding for two months can have everyday causes, such as low iron, thyroid changes or the months after pregnancy. A GP can check; your Labs can hold the results.', source: 'NHS: Hair loss', labs: 'Open Labs' },
     photos: { title: 'Length and growth', length: 'Length', add: 'Add photo', before: 'Before', latest: 'Latest', month: 'A photo this month shows growth best.' },
@@ -53,7 +53,7 @@ const hr = {
   hair: {
     hero: { heat: 'Oblikuješ toplinom, a na polici nemaš zaštitu od topline. Pomogla bi ti.', mask: 'Dan maske', mins: 'Oko {{n}} min' },
     kind: { wash: 'Dan pranja', light: 'Lagani dan', rest: 'Dan odmora' },
-    scalp: { title: 'Vlasište danas', fresh: 'Svježe', bit: 'Malo masno', oily: 'Masno', adjusted_one: 'Sada pereš kosu svaki {{count}} dan', adjusted_few: 'Sada pereš kosu svaka {{count}} dana', adjusted_other: 'Sada pereš kosu svakih {{count}} dana' },
+    scalp: { title: 'Vlasište danas', fresh: 'Svježe', bit: 'Malo masno', oily: 'Masno', massage: 'Masaža vlasišta', massageSub: 'Prstima ili četkom', adjusted_one: 'Sada pereš kosu svaki {{count}} dan', adjusted_few: 'Sada pereš kosu svaka {{count}} dana', adjusted_other: 'Sada pereš kosu svakih {{count}} dana' },
     heatNote: { text: '{{count}} dana toplinskog oblikovanja ovaj tjedan. Maska može pomoći.', add: 'Dodaj dan maske' },
     shed: { title: 'Gubitak kose ovaj mjesec', none: 'Nema', little: 'Malo', usual: 'Uobičajeno', more: 'Više', lot: 'Puno', trend: 'Zadnjih 6 mjeseci', note: 'Pojačan gubitak kose dva mjeseca može imati svakodnevne uzroke, poput niskog željeza, promjena štitnjače ili mjeseci nakon trudnoće. Liječnik može provjeriti; u Nalazima možeš čuvati rezultate.', source: 'NHS: Gubitak kose', labs: 'Otvori Nalaze' },
     photos: { title: 'Duljina i rast', length: 'Duljina', add: 'Dodaj fotografiju', before: 'Prije', latest: 'Zadnja', month: 'Fotografija ovaj mjesec najbolje pokazuje rast.' },

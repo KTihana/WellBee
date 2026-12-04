@@ -279,7 +279,21 @@ export const removeExtra = (id: string) => logRemove('hairLog', id, t('routine.e
 
 /* ---------- scalp feel (the wash interval learns from it) and the monthly shedding check ---------- */
 export const scalpId = (d: DateKey) => `scalp:${d}`;
+export const massageId = (d: DateKey) => `massage:${d}`;
 export const shedId = (month: string) => `shed:${month}`;
+
+/** One-tap scalp massage log for a day (same tap clears it). */
+export async function toggleScalpMassage(date: DateKey): Promise<void> {
+  try {
+    const id = massageId(date);
+    if (await repo().get(id)) {
+      await repo().remove(id);
+    } else {
+      await repo().put({ id, kind: 'massage', date } as never);
+    }
+    emitLogChange('hairLog');
+  } catch { fail(); }
+}
 
 /** How the scalp feels today (one tap, the same tap clears it). Two "Oily" in a row or three "Fresh" only suggest a rhythm on the Wash days card; her choice is never changed by itself. */
 export async function setScalp(date: DateKey, feel: Scalp | null): Promise<void> {
