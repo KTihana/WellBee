@@ -5,6 +5,7 @@ import { Button } from '../../components/ui';
 import { BeeWordmark } from '../../components/brand/BeeMark.tsx';
 import { LanguageToggle } from '../../components/layout/LanguageToggle';
 import { codeProblem, commitCode, emptyCode, firstBackupIfSilent } from '../backup/BackupParts.tsx';
+import { fsAccessSupported } from '../../lib/backup/target.ts';
 import { useBackup } from '../backup/store.ts';
 import { saveState } from '../../lib/backup/service.ts';
 import { BackupStep, BodyStep, CycleStep, GoalsStep, MoreStep, type Draft } from './steps.tsx';
@@ -31,7 +32,7 @@ const devStep = (): number => (import.meta.env.DEV ? Number(/[?&]step=(\d)/.exec
  */
 export function Setup({ mode, onDone }: { mode: 'first' | 'edit'; onDone: () => void }) {
   const { t } = useTranslation();
-  const steps = mode === 'edit' ? EDIT : FIRST;
+  const steps = mode === 'edit' ? EDIT : (fsAccessSupported() ? FIRST : (['goals', 'body', 'cycle'] as StepId[]));
   const existing = useProfile((s) => s.profile);
   const [i, setI] = useState(Math.min(Math.max(devStep(), 0), steps.length - 1));
   const [draft, setDraft] = useState<Draft>(() => ({ ...(existing ?? {}) }));

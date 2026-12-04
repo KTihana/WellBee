@@ -149,14 +149,9 @@ function Flow({ kind, onClose, defaultTo = 'shelf', onAddShelf, type, onAdded, o
           </div>
           <div className="prod-quick">
             <Button onClick={startScan} disabled={!secure} data-testid="prod-scan-btn"><ScanBarcode className="nav-icon" aria-hidden="true" />{t('prod.scan')}</Button>
-            {kind !== 'teeth' && (
-            <Button onClick={photo.open} disabled={!secure || photo.state === 'reading'} data-testid="prod-photo-btn"><Camera className="nav-icon" aria-hidden="true" />{t('prod.photo')}</Button>
-            )}
-            <input ref={photo.input} type="file" accept="image/*" capture="environment" hidden data-testid="prod-photo-input" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void photo.pick(f); }} />
+            <Button onClick={onOpenAiScan} data-testid="prod-ai-photo-btn"><Sparkles className="nav-icon" aria-hidden="true" />{t('scanner.btn')}</Button>
           </div>
-          <Button block onClick={onOpenAiScan} data-testid="prod-ai-photo-btn"><Sparkles className="nav-icon" aria-hidden="true" />{t('scanner.btn')}</Button>
           {!secure && <p className="ui-muted prod-note">{t('prod.cameraNeedsHttps')}</p>}
-          {photo.state !== 'idle' && <p className={photo.state === 'reading' ? 'ui-muted prod-note' : 'scan__bad'} role="status" data-testid="prod-photo-state">{photo.state === 'reading' ? t('prod.reading') : photo.state === 'fail-load' ? t('prod.loadFail') : photo.state === 'empty' ? t('prod.empty') : t('prod.readFail')}</p>}
           {msg && <p className="ui-muted prod-note" role="status">{msg}</p>}
         </>
       )}

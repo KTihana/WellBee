@@ -49,7 +49,6 @@ export function TeethPlan({ teeth }: { teeth: Teeth }) {
   return (
     <>
       <SortableStack pageId="teeth.plan" className="rt-cols" testId="teeth-plan" items={[
-        { id: 'plan-ai', node: <PlanAiCard domain="teeth" /> },
         ...groups.map((g) => ({ id: `routine-${g.id}`, node: <RoutineCard prefix="teeth" group={g} dnd={dnd} /> })),
         { id: 'week', node: <WeekStrip prefix="teeth" plain title={t('teeth.plan.week')} days={week} onDay={setDay} /> },
       ]} />

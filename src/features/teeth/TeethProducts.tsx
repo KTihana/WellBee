@@ -59,7 +59,7 @@ export function TeethProducts({ teeth }: { teeth: Teeth }) {
     remove: (id) => { const p = teeth.products.find((x) => x.id === id); if (p) void removeProduct(p); },
     edit: (id) => setSheet({ product: teeth.products.find((p) => p.id === id) ?? null }),
     shelfExtra: (id, close) => { const p = teeth.products.find((x) => x.id === id); return p ? { details: <ReplaceHistory events={teeth.replacements} product={p} />, actions: <Button onClick={() => { close(); void newOneToday(p); }} data-testid="teeth-new-today"><RefreshCw className="nav-icon" aria-hidden="true" />{t('teeth.prod.newToday')}</Button> } : {}; },
-    after: !teeth.loading ? <SuggestCard products={teeth.products} /> : null,
+    after: null,
     shelf: (h) => (
       <Shelf prefix="teeth" title={t('teeth.prod.title')} rows={rows} loading={teeth.loading} emptyText={t('teeth.prod.empty')} addLabel={t('teeth.prod.add')} buyLabel={t('teeth.prod.buy')}
         onAdd={h.add} onEdit={h.open} onRemove={h.remove} onBuy={(id) => { const p = teeth.products.find((x) => x.id === id); if (p) void buyAgainOf('teeth', p.name, p.type, p.info); }} />

@@ -42,7 +42,7 @@
   .ui-btn--light { background: var(--color-btn-light); }
 
   /* Segmented control: pick one of a few, equal columns, selected = black. Chips are for multi-select. */
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; max-width: 100%; box-sizing: border-box; background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); overflow: hidden; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 100%; box-sizing: border-box; background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); overflow: hidden; }
   .seg--2col { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } /* four or more long labels: two rows instead of truncating */
   .seg--fit { grid-auto-columns: minmax(max-content, 1fr); } /* five short labels of unequal length: every one fits whole, extra width is shared */
   .seg--fit .seg__btn { min-width: max-content; }
@@ -128,6 +128,7 @@
     bottom: calc(var(--gap-nav) + var(--sab)); height: var(--nav-h); background: var(--color-nav-bg); border: var(--border);
     border-radius: var(--radius-nav); box-shadow: var(--shadow-nav); z-index: 30; overflow: hidden; container-type: inline-size; }
   [data-kb='open'] .tabbar { display: none; }
+  html, body, .shell { overflow-x: clip; max-width: 100%; }
   .sheet__actions--even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
   .sheet__actions--even .ui-btn { justify-content: center; width: 100%; }
   .tabbar__row { display: flex; align-items: center; height: 100%; padding: 0 var(--space-3); gap: var(--space-1); overflow-x: auto; overflow-y: hidden;

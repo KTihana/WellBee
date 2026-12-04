@@ -395,10 +395,18 @@ async function resolveHeard(items: SpokenItem[], last: Map<string, number>, lang
   return out;
 }
 
+const LIQUID_RE = /\b(juice|sok|sokić|mlijeko|milk|tea|čaj|kava|coffee|water|voda|smoothie|kefir|napitak|drink|cola|soda|limunada|kompot|cedevita|nectar|nektar|cider|shake|broth|juha)\b|\b\d+\s*ml\b/i;
+function isLiquidFood(food: Food): boolean {
+  const hay = `${food.category ?? ''} ${foodName(food, 'en')} ${foodName(food, 'hr')} ${(food.portions ?? []).map((p) => p.label).join(' ')}`;
+  return LIQUID_RE.test(hay);
+}
+
 function Portion({ food, lang, mealName, initial, last, fav, onFav, onAdd, extra }: {
   extra?: ReactNode; food: Food; lang: Lang; mealName: string; initial: number; last?: { unit: Unit; pieces?: number }; fav: boolean; onFav: () => void; onAdd: (grams: number, label?: string, pieces?: number) => void;
 }) {
   const { t } = useTranslation();
+  const liquid = useMemo(() => isLiquidFood(food), [food]);
+  const unitSym = liquid ? 'ml' : 'g';
   const info0 = useMemo(() => pieceInfo(food), [food]);
   // A curated piece weight replaces a garbled label serving (Open Food Facts "1 pieces (100 g)").
   const choices = useMemo(() => portionChoices(food, t, lang).filter((c) => !(CURATED_PIECES[food.id] && c.portion.unit === 'serving')), [food, t, lang]);
@@ -427,7 +435,7 @@ function Portion({ food, lang, mealName, initial, last, fav, onFav, onAdd, extra
       </div>
       {extra}
       {info && (
-        <Segmented label={t('food.sheet.portion')} testId="unit-toggle" value={unit} onChange={switchTo} options={[{ value: 'g', label: t('food.unitG'), testId: 'unit-g' }, { value: 'piece', label: t('food.unitPieces'), testId: 'unit-piece' }]} />
+        <Segmented label={t('food.sheet.portion')} testId="unit-toggle" value={unit} onChange={switchTo} options={[{ value: 'g', label: liquid ? 'ml' : t('food.unitG'), testId: 'unit-g' }, { value: 'piece', label: t('food.unitPieces'), testId: 'unit-piece' }]} />
       )}
       {byPiece ? (
         <>
@@ -449,12 +457,12 @@ function Portion({ food, lang, mealName, initial, last, fav, onFav, onAdd, extra
               <Chip key={c.key} active={label === c.label && Math.round(g) === Math.round(c.grams)} onClick={() => { setGrams(String(Math.round(c.grams))); setLabel(c.label); }}>{c.label}</Chip>
             ))}
             {/* No household portions: quick gram amounts keep it one tap. Otherwise just a 100 g option. */}
-            {[...new Set([...(choices.length ? [100] : QUICK_GRAMS), ...(choices.some((c) => Math.round(c.grams) === initial) ? [] : [initial])])].sort((a, b) => a - b).map((q) => (
-              <Chip key={`g${q}`} active={g === q && !(label && choices.some((c) => c.label === label))} onClick={() => { setGrams(String(q)); setLabel(undefined); }}>{q} g</Chip>
+            {[...new Set([...(choices.length ? [100] : (liquid ? [100, 200, 250, 330, 500] : QUICK_GRAMS)), ...(choices.some((c) => Math.round(c.grams) === initial) ? [] : [initial])])].sort((a, b) => a - b).map((q) => (
+              <Chip key={`g${q}`} active={g === q && !(label && choices.some((c) => c.label === label))} onClick={() => { setGrams(String(q)); setLabel(undefined); }}>{q} {unitSym}</Chip>
             ))}
           </div>
           <div className="field">
-            <label htmlFor="portion-grams" className="field__label">{t('food.sheet.grams')}</label>
+            <label htmlFor="portion-grams" className="field__label">{liquid ? (lang === 'hr' ? 'Mililitri (ml)' : 'Millilitres (ml)') : t('food.sheet.grams')}</label>
             <input id="portion-grams" className="ui-input field__input" type="number" inputMode="decimal" min={1} max={5000} step={1} value={grams}
               data-testid="portion-grams" onChange={(e) => { setGrams(e.target.value); setLabel(undefined); }} />
           </div>

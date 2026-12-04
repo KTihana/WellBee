@@ -21,7 +21,11 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
   if (!name) return { ok: false };
 
   if (p.domain === 'skin' || p.domain === 'hair' || p.domain === 'teeth') {
-    const type = p.domain === 'skin' ? p.skinType : p.domain === 'hair' ? p.hairType : p.teethType;
+    const type = p.domain === 'skin'
+      ? (p.skinType || 'other')
+      : p.domain === 'hair'
+        ? (p.hairType || 'shampoo')
+        : (p.teethType || 'toothpaste');
     const draft: ProductDraft = {
       name,
       type,

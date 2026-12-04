@@ -39,7 +39,7 @@ export function useHairShelf(hair: Hair): PanelParts {
   });
   const panel = hair.products.map((p) => ({ id: p.id, name: p.name, type: p.type, info: p.info, sub: [hairSub(p, t), stateTag(p, t)].filter(Boolean).join(' \u00b7 ') }));
   const parts = useProductsPanel({ kind: 'hair', prefix: 'hair', products: panel, remove: (id) => { const p = hair.products.find((x) => x.id === id); if (p) void removeProduct(p); }, edit: (id) => setSheet({ product: hair.products.find((p) => p.id === id) ?? null }),
-    after: !hair.loading ? <SuggestCard products={hair.products} heat={hair.heat} /> : null,
+    after: null,
     shelf: (h) => (
           <>
           <Shelf prefix="hair" title={t('hair.shelf.title')} boxTitles={{ shelf: t('prod.box.shelf'), fridge: t('prod.box.fridge') }} rows={rows} loading={hair.loading} emptyText={t('hair.shelf.empty')} addLabel={t('hair.shelf.add')} buyLabel={t('hair.shelf.buy')}

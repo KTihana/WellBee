@@ -174,6 +174,9 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
         photos.map((p) => p.encoded),
         { mode, hintDomain, lang, hint: mealHint, apiKey: effectiveKey || undefined, today: date },
       );
+      if (scanned.kind === 'product' && hintDomain) {
+        scanned.product = { ...scanned.product, domain: hintDomain };
+      }
       setVision(scanned);
       setNeedsKey(false);
     } catch (e) {

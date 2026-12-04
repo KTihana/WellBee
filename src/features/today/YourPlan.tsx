@@ -32,7 +32,7 @@ export function YourPlan({ day }: { day?: string } = {}) {
       <PhaseNote adj={idea} onKeep={() => keep(idea.key)} />
     </li>
   );
-  if (!calendarOn) return null;
+  if (!calendarOn || plan.items.length === 0) return null;
   return (
     <Card className="plan" data-testid="your-plan">
       <div className="plan__head">

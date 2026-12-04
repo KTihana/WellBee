@@ -49,7 +49,7 @@ export function useSkinShelf(skin: Skin): PanelParts {
   const panel = skin.products.map((p) => ({ id: p.id, name: p.name, type: p.type, info: p.info, sub: typeIsObvious(p.name, typeKeyOf(p)) ? '' : t(typeKeyOf(p)) }));
   const parts = useProductsPanel({ kind: 'skin', prefix: 'skin', products: panel, remove: (id) => { const p = skin.products.find((x) => x.id === id); if (p) void removeProduct(p); }, edit: (id) => setSheet({ product: skin.products.find((p) => p.id === id) ?? null }),
     warnings: (info) => <SkinWarnings info={info} shelf={skin.products} pregnancy={skin.pregnancy} />,
-    after: !skin.loading ? <SuggestCard products={skin.products} pregnancy={skin.pregnancy} /> : null,
+    after: null,
     shelf: (h) => (
           <>
           <Shelf prefix="skin" title={t('skin.shelf.title')} boxTitles={{ shelf: t('prod.box.shelf'), fridge: t('prod.box.fridge') }} rows={rows} loading={skin.loading} emptyText={t('skin.shelf.empty')} addLabel={t('skin.shelf.add')} buyLabel={t('skin.shelf.buy')}

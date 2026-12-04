@@ -1417,7 +1417,20 @@ function MindBoard({ kind = 'vision' }: { kind?: 'vision' | 'memories' }) {
             className={`vision-board vision-board--${activeBoard?.bg ?? 'dots'} vision-board--aspect-${activeBoard?.aspect ?? 'free'}${activeBoard?.bgColor === '#1e1d22' ? ' is-dark-bg' : ''}${fileDrop ? ' is-file-drop' : ''}${selectMode ? ' is-select-mode' : ''}`}
             style={activeBoard?.bgColor ? ({ '--vb-bg': activeBoard.bgColor } as React.CSSProperties) : undefined}
             data-no-drag
-            onPointerDown={(e) => { setCtxMenu(null); if (e.target === boardRef.current && !selectMode) setSelectedIds([]); }}
+            onPointerDown={(e) => {
+              setCtxMenu(null);
+              if (e.target === boardRef.current) {
+                (boardRef.current as HTMLElement & { __tapStart?: { x: number; y: number } }).__tapStart = { x: e.clientX, y: e.clientY };
+              }
+            }}
+            onPointerUp={(e) => {
+              const el = boardRef.current as (HTMLElement & { __tapStart?: { x: number; y: number } }) | null;
+              const start = el?.__tapStart;
+              if (el) el.__tapStart = undefined;
+              if (start && e.target === boardRef.current && !selectMode && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) {
+                setSelectedIds([]);
+              }
+            }}
             onContextMenu={(e) => openCtxMenu(e)}
             data-testid="vision-grid"
           >

@@ -79,7 +79,11 @@ export default function ScanSheet({ online, onResult, onClose }: { online: boole
               <p className="scan__status" role="status">{t('food.scan.looking')}</p>
             </>
           )}
-          {cam === 'starting' && <p className="scan__status" role="status">{t('food.scan.looking')}</p>}
+          {cam === 'starting' && (
+            <div className="scan__msg">
+              <p>{t('food.scan.looking')}</p>
+            </div>
+          )}
           {looking && <p className="scan__status" role="status" data-testid="scan-looking">{t('food.scan.lookingUp')}</p>}
           {(msg || cam === 'insecure') && (
             <div className="scan__msg">

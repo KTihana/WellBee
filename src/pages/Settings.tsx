@@ -4,6 +4,7 @@ import { Apple, Bell, CalendarDays, CheckCircle2, Droplet, Heart, Leaf, Moon, Pi
 import '../features/reminders/strings';
 import { ensureReminders } from '../lib/reminders/permission';
 import { BeeWordmark } from '../components/brand/BeeMark.tsx';
+import { PinSwitch } from '../features/lock/PinSwitch';
 import { Button, Card, Disclosure, Segmented, SortableStack, SwitchRow } from '../components/ui';
 import { GROUPS } from '../components/layout/nav';
 import { TEXT_SIZES } from '../lib/a11y';
@@ -119,6 +120,7 @@ export function Settings() {
           <Segmented className="seg--2col" label={t('settings.theme')} value={s.theme} onChange={s.setTheme} options={THEME_CHOICES.map((c) => ({ value: c, label: t(`settings.${THEME_KEY[c]}`), testId: `theme-${c}` }))} />
           <Segmented<Lang> label={t('settings.language')} value={s.lang} onChange={s.setLang} options={(['hr', 'en'] as Lang[]).map((l) => ({ value: l, label: LANG_NAME[l], testId: `lang-${l}` }))} />
           <Segmented label={t('a11y.textSize')} value={s.textSize} onChange={s.setTextSize} options={TEXT_SIZES.map((z) => ({ value: z, label: t(`a11y.${z}`) }))} />
+          <PinSwitch />
         </Card>) },
       { id: 'order', node: <OrderCard /> },
       { id: 'dna', node: <DnaSettingsCard /> },
