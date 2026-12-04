@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
 import { Button, Card, Chip, CloseButton, DaySwitcher, Disclosure, RemoveButton, Segmented, SortableStack, SwipeRow } from '../../components/ui';
 import type { DateKey, PracticeSession } from '../../lib/db/entities.ts';
 import { logService, useLog } from '../../lib/log';
-import { clock, doneSeconds, intervalBells, isFinished, live, MIN_LOG_SEC, pauseTimer, perDay, remainingMs, resumeTimer, startTimer, weekTotals, type PracticeKind, type TimerState } from '../../lib/mind/practice.ts';
+import { clock, doneSeconds, isFinished, live, MIN_LOG_SEC, pauseTimer, perDay, remainingMs, resumeTimer, startTimer, weekTotals, type PracticeKind, type TimerState } from '../../lib/mind/practice.ts';
 import { COLD_TYPES, DRK, LEARN_TYPES, MEDITATION_CHIPS, PRESETS, SRC } from '../../lib/mind/practiceTypes.ts';
 import { webPermission } from '../../lib/reminders/web.ts';
 import { Dots, type DotOcc } from '../calendar/Dots.tsx';
@@ -42,12 +42,10 @@ function Timer({ kind, type, setType, bellOn, from, onLogged, day, onAdd }: { ki
   const { t } = useTranslation();
   const presets = PRESETS[kind];
   const [secs, setSecs] = useState<number>(presets[1]);
-  const [every, setEvery] = useState<0 | 300 | 600>(0);
   const [more, setMore] = useState(false);
   const [custom, setCustom] = useState(false); // the 'Custom' length with a stepper
   const [timer, setTimer] = useState<TimerState | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const rung = useRef(0);
   const finishing = useRef(false);
   useEffect(() => { // "Try it" from Learn: that type and its suggested length
     if (!from) return;
@@ -80,14 +78,13 @@ function Timer({ kind, type, setType, bellOn, from, onLogged, day, onAdd }: { ki
   useEffect(() => {
     if (!timer) return;
     if (isFinished(timer, now)) { void finish(timer, timer.plannedSec, true); return; }
-    if (bellOn && every) { const n = intervalBells(timer, now, every); if (n > rung.current) { rung.current = n; ringBell(true); } }
   }, [now, timer]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const stepBy = kind === 'meditation' ? 60 : 10, minSec = kind === 'meditation' ? 60 : 10, maxSec = kind === 'meditation' ? 3 * 3600 : 600;
   const seconds = secs, valid = secs >= minSec && secs <= maxSec;
   const start = () => {
     if (!valid) return;
-    prepareAudio(); void keepAwake(true); rung.current = 0; finishing.current = false;
+    prepareAudio(); void keepAwake(true); finishing.current = false;
     const s = startTimer(seconds, Date.now()); setNow(Date.now()); setTimer(s); persist(s);
   };
   const pause = () => { if (!timer) return; const s = pauseTimer(timer, Date.now()); setTimer(s); persist(s); void keepAwake(false); };
@@ -115,7 +112,6 @@ function Timer({ kind, type, setType, bellOn, from, onLogged, day, onAdd }: { ki
             <div className="ui-chips" role="group" aria-label={t('practice.type')}>
               {chips.map((c) => <Chip key={c} active={type === c} onClick={() => setType(type === c ? undefined : c)} data-testid={`type-${c}`}>{t(`practice.${kind}.chip.${c}`)}</Chip>)}
             </div>
-            {kind === 'meditation' && <Segmented label={t('practice.bell')} value={String(every)} onChange={(v) => setEvery(Number(v) as 0 | 300 | 600)} options={[{ value: '0', label: t('practice.off') }, { value: '300', label: t('practice.every5') }, { value: '600', label: t('practice.every10') }]} />}
             {onAdd && <Button onClick={onAdd} data-testid="practice-add"><Plus className="nav-icon" aria-hidden="true" />{t('practice.add')}</Button>}
           </>
         )}

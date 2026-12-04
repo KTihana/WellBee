@@ -11,6 +11,7 @@ import { BackupReminder } from '../features/backup/BackupReminder';
 import { CalmNudge } from '../features/calm/CalmNudge';
 import { EatenToday } from '../features/nutrition/EatenToday';
 import { FeelingCard, LastNightCard } from '../features/today/CheckInCard';
+import { CheckInExtras } from '../features/mind/CareCards';
 import { checkinFirst } from '../features/today/checkinLogic';
 import { LOW_ENERGY_CARD_IDS, useLowEnergyDay } from '../features/today/lowEnergy';
 import { QuickLogCard } from '../features/today/QuickLogCard';
@@ -62,7 +63,7 @@ export function Today() {
   const hidden = useHiddenSections();
   const sleepOn = useSectionOn('sleep');
   const checkin = [
-    { id: 'checkin', node: <FeelingCard now={now} date={day} onSuggest={setMoodSuggest} />, className: 'sortable-item--half' },
+    { id: 'checkin', node: <FeelingCard now={now} date={day} onSuggest={setMoodSuggest} extra={<CheckInExtras now={now} date={day} />} />, className: 'sortable-item--half' },
     ...(sleepOn ? [{ id: 'lastnight', node: <LastNightCard now={now} date={day} />, className: 'sortable-item--half' }] : []),
   ];
   const items: SortItem[] = [
