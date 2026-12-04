@@ -35,7 +35,7 @@ const en = {
   sched: { title: 'Schedule {{name}}', off: 'Take off the calendar', toast: '{{name}} scheduled: {{when}}' },
   strength: { title: 'Strength', best: '{{name}}, best {{kg}} kg', add: 'Exercise', empty: 'Finish a workout with weights and your strength line shows up here.', none: 'No sets with weight in this time.', range: 'Time range', r1M: '1M', r3M: '3M', r1Y: '1Y' },
   weight: { title: 'Body weight', label: 'Weight', kg: '{{kg}} kg', none: 'Not logged yet', avg: 'Weekly average {{kg}} kg', goal: 'Goal {{kg}} kg', goalLabel: 'Goal weight in kg (optional)', dayLabel: 'Day', less: 'Fewer kg', more: 'More kg', toast: 'Weight: {{kg}} kg' },
-  steps: { title: 'Steps', today: '{{n}} today', of: 'goal {{goal}} a day', add: '{{n}}', addAria: 'Add 1,000 steps', toast: 'Steps: +{{n}}', save: 'Save', cancel: 'Cancel' },
+  steps: { title: 'Steps', today: '{{n}} today', of: 'goal {{goal}} a day', add: '{{n}}', addAria: 'Add 1,000 steps', toast: 'Steps: +{{n}}', save: 'Save', cancel: 'Cancel', autoEnable: 'Auto-track steps from phone', autoOn: 'Auto-tracking from phone', autoDenied: 'Allow Physical activity in Android settings to auto-track steps.' },
   records: { title: 'Personal records', all: 'See all', less: 'Show fewer', empty: 'Your heaviest sets show up here.', value: '{{kg}} kg × {{reps}}' },
 };
 const hr = {
@@ -72,7 +72,7 @@ const hr = {
   sched: { title: 'Zakaži {{name}}', off: 'Skini s kalendara', toast: '{{name}} zakazano: {{when}}' },
   strength: { title: 'Snaga', best: '{{name}}, najbolje {{kg}} kg', add: 'Vježba', empty: 'Završi trening s utezima i tvoja linija snage pojavit će se ovdje.', none: 'Nema serija s utegom u ovom razdoblju.', range: 'Razdoblje', r1M: '1 mj', r3M: '3 mj', r1Y: '1 g' },
   weight: { title: 'Tjelesna težina', label: 'Težina', kg: '{{kg}} kg', none: 'Još nije zapisano', avg: 'Tjedni prosjek {{kg}} kg', goal: 'Cilj {{kg}} kg', goalLabel: 'Ciljna težina u kg (neobavezno)', dayLabel: 'Dan', less: 'Manje kg', more: 'Više kg', toast: 'Težina: {{kg}} kg' },
-  steps: { title: 'Koraci', today: '{{n}} danas', of: 'cilj {{goal}} dnevno', add: '{{n}}', addAria: 'Dodaj 1000 koraka', toast: 'Koraci: +{{n}}', save: 'Spremi', cancel: 'Odustani' },
+  steps: { title: 'Koraci', today: '{{n}} danas', of: 'cilj {{goal}} dnevno', add: '{{n}}', addAria: 'Dodaj 1000 koraka', toast: 'Koraci: +{{n}}', save: 'Spremi', cancel: 'Odustani', autoEnable: 'Automatski broji korake s mobitela', autoOn: 'Automatsko brojanje s mobitela', autoDenied: 'Dopusti Fizičku aktivnost u postavkama Androida za automatsko brojanje.' },
   records: { title: 'Osobni rekordi', all: 'Prikaži sve', less: 'Prikaži manje', empty: 'Tvoje najteže serije pojavit će se ovdje.', value: '{{kg}} kg × {{reps}}' },
 };
 i18n.addResourceBundle('en', 'translation', { fit: en }, true, true);

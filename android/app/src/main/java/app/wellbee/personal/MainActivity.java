@@ -6,8 +6,13 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -30,8 +35,11 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -39,10 +47,80 @@ public class MainActivity extends BridgeActivity {
   private static final int REQ_MEDIA_PERMS = 4091;
   private static final int REQ_GEO_PERMS = 4092;
   private static final int REQ_NOTIF_PERMS = 4093;
+  private static final int REQ_STEP_PERMS = 4094;
+  private static final String STEP_PREFS = "wellbee_steps";
   private PermissionRequest pendingWebPermission;
   private String pendingGeoOrigin;
   private GeolocationPermissions.Callback pendingGeoCallback;
   private ActivityResultLauncher<Intent> speechLauncher;
+  private SensorManager sensorManager;
+  private Sensor stepSensor;
+  private boolean stepListenerRegistered = false;
+
+  private final SensorEventListener stepListener = new SensorEventListener() {
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+      if (event == null || event.values == null || event.values.length == 0) return;
+      long total = (long) event.values[0];
+      int todaySteps = recordSensorSteps(total);
+      dispatchJs("window.__wellbeeSteps && window.__wellbeeSteps(" + todaySteps + ")");
+    }
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+  };
+
+  private String todayIso() {
+    return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+  }
+
+  private int recordSensorSteps(long sensorTotal) {
+    SharedPreferences sp = getSharedPreferences(STEP_PREFS, Context.MODE_PRIVATE);
+    String today = todayIso();
+    String savedDay = sp.getString("day", "");
+    long base = sp.getLong("base", -1L);
+    int offset = sp.getInt("offset", 0);
+    int savedSteps = sp.getInt("todaySteps", 0);
+    int todaySteps;
+    if (!today.equals(savedDay) || base < 0L) {
+      base = sensorTotal;
+      offset = 0;
+      todaySteps = 0;
+    } else if (sensorTotal < base) {
+      offset = savedSteps;
+      base = sensorTotal;
+      todaySteps = offset;
+    } else {
+      todaySteps = offset + (int) Math.max(0L, sensorTotal - base);
+    }
+    sp.edit()
+      .putString("day", today)
+      .putLong("base", base)
+      .putInt("offset", offset)
+      .putInt("todaySteps", todaySteps)
+      .apply();
+    return todaySteps;
+  }
+
+  private boolean hasStepPermissionGranted() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return true;
+    return ContextCompat.checkSelfPermission(this, Manifest.permission.ACTIVITY_RECOGNITION) == PackageManager.PERMISSION_GRANTED;
+  }
+
+  private void startStepSensorIfReady() {
+    if (sensorManager == null) {
+      sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+      if (sensorManager != null) stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+    }
+    if (stepSensor == null || !hasStepPermissionGranted() || stepListenerRegistered) return;
+    stepListenerRegistered = sensorManager.registerListener(stepListener, stepSensor, SensorManager.SENSOR_DELAY_UI);
+  }
+
+  private void stopStepSensor() {
+    if (sensorManager != null && stepListenerRegistered) {
+      sensorManager.unregisterListener(stepListener);
+      stepListenerRegistered = false;
+    }
+  }
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +155,19 @@ public class MainActivity extends BridgeActivity {
         }
       });
     }
+    startStepSensorIfReady();
+  }
+
+  @Override
+  public void onResume() {
+    super.onResume();
+    startStepSensorIfReady();
+  }
+
+  @Override
+  public void onPause() {
+    stopStepSensor();
+    super.onPause();
   }
 
   private void handleGeoPermissionRequest(String origin, GeolocationPermissions.Callback callback) {
@@ -147,6 +238,10 @@ public class MainActivity extends BridgeActivity {
     } else if (requestCode == REQ_NOTIF_PERMS) {
       boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
       dispatchJs("window.__wellbeeNotifPermResult && window.__wellbeeNotifPermResult(" + JSONObject.quote(granted ? "granted" : "denied") + ")");
+    } else if (requestCode == REQ_STEP_PERMS) {
+      boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+      if (granted) startStepSensorIfReady();
+      dispatchJs("window.__wellbeeStepPermResult && window.__wellbeeStepPermResult(" + JSONObject.quote(granted ? "granted" : "denied") + ")");
     }
   }
 
@@ -313,6 +408,45 @@ public class MainActivity extends BridgeActivity {
     }
 
     @JavascriptInterface
+    public String getStepPermission() {
+      if (sensorManager == null) {
+        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        if (sensorManager != null) stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+      }
+      if (stepSensor == null) return "unavailable";
+      return hasStepPermissionGranted() ? "granted" : "default";
+    }
+
+    @JavascriptInterface
+    public void requestStepPermission() {
+      runOnUiThread(() -> {
+        if (sensorManager == null) {
+          sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+          if (sensorManager != null) stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+        }
+        if (stepSensor == null) {
+          dispatchJs("window.__wellbeeStepPermResult && window.__wellbeeStepPermResult('unavailable')");
+          return;
+        }
+        if (hasStepPermissionGranted()) {
+          startStepSensorIfReady();
+          dispatchJs("window.__wellbeeStepPermResult && window.__wellbeeStepPermResult('granted')");
+          return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+          ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.ACTIVITY_RECOGNITION}, REQ_STEP_PERMS);
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public int getTodaySteps() {
+      SharedPreferences sp = getSharedPreferences(STEP_PREFS, Context.MODE_PRIVATE);
+      if (!todayIso().equals(sp.getString("day", ""))) return 0;
+      return sp.getInt("todaySteps", 0);
+    }
+
+    @JavascriptInterface
     public void openAppSettings() {
       runOnUiThread(() -> {
         Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
@@ -320,5 +454,18 @@ public class MainActivity extends BridgeActivity {
         startActivity(intent);
       });
     }
+    startStepSensorIfReady();
+  }
+
+  @Override
+  public void onResume() {
+    super.onResume();
+    startStepSensorIfReady();
+  }
+
+  @Override
+  public void onPause() {
+    stopStepSensor();
+    super.onPause();
   }
 }

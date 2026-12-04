@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pencil, Plus } from 'lucide-react';
+import { Footprints, Pencil, Plus } from 'lucide-react';
 import { Button, Card } from '../../components/ui';
+import { getStepPermissionStatus, requestAutoStepPermission, type StepPermStatus } from '../../lib/fitness/autoSteps.ts';
 import { addSteps, setSteps } from './actions.ts';
 import { useActivity } from './hooks.ts';
 import './strings.ts';
@@ -17,6 +18,11 @@ export function StepsCard({ day }: { day?: string }) {
   const a = useActivity(day);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [stepPerm, setStepPerm] = useState<StepPermStatus>(() => getStepPermissionStatus());
+  const enableAuto = async () => {
+    const res = await requestAutoStepPermission();
+    setStepPerm(res);
+  };
   const n = (v: number) => v.toLocaleString(i18n.language === 'hr' ? 'hr-HR' : 'en-GB');
   const openEdit = () => { setDraft(a.stepsToday ? String(a.stepsToday) : ''); setEditing(true); };
   const submit = (e: FormEvent) => {
@@ -66,6 +72,14 @@ export function StepsCard({ day }: { day?: string }) {
         </div>
       )}
       <Bar value={a.stepsToday} goal={a.stepsGoal} label={t('fit.steps.title')} />
+      {stepPerm === 'default' && (
+        <Button type="button" size="sm" variant="secondary" onClick={() => void enableAuto()} data-testid="steps-auto-enable">
+          <Footprints className="nav-icon" aria-hidden="true" />
+          {t('fit.steps.autoEnable')}
+        </Button>
+      )}
+      {stepPerm === 'granted' && <p className="ui-muted" data-testid="steps-auto-on">{t('fit.steps.autoOn')}</p>}
+      {stepPerm === 'denied' && <p className="ui-muted" data-testid="steps-auto-denied">{t('fit.steps.autoDenied')}</p>}
     </Card>
   );
 }
