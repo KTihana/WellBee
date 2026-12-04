@@ -57,7 +57,11 @@ jobs:
           tag_name: latest
           name: WellBee Latest APK
           body: |
+            [![Download WellBee.apk](https://img.shields.io/badge/Download-WellBee.apk_(Android)-151218?style=for-the-badge&logo=android&logoColor=white)](https://github.com/KTihana/WellBee/releases/download/latest/WellBee.apk)
+
+            👉 **[Direct Download WellBee.apk](https://github.com/KTihana/WellBee/releases/download/latest/WellBee.apk)**
+
             Clean Android APK build of WellBee (no personal data or DNA bundled).
-            Download **WellBee.apk** below on your Android phone to install.
+            Tap the button above on your Android phone to download and install (also listed under **Assets** below).
           files: WellBee.apk
           make_latest: true
