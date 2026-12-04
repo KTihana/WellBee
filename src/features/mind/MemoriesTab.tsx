@@ -163,6 +163,7 @@ function Lightbox({
                   onChange={(e) => onMove(e.target.value)}
                   data-testid="mem-lb-album"
                 >
+                  <option value="favorites">{t('mind.memories.favorites')}</option>
                   {albums.map((a) => (
                     <option key={a.id} value={a.id}>{a.name}</option>
                   ))}
@@ -233,11 +234,11 @@ export function MindMemories() {
       } catch {
         bytes = new Uint8Array(await file.arrayBuffer());
       }
-      const blobId = await blobs.put(bytes, mime);
+      const blobId = await blobs.put(bytes);
       await repos.photos.put({
         date: dayKey(),
         kind: 'memories',
-        boardId: targetAlbumId,
+        boardId: activeId === 'favorites' ? 'favorites' : targetAlbumId,
         itemKind: 'photo',
         blobId,
         mime,
@@ -273,8 +274,9 @@ export function MindMemories() {
         multiple
         hidden
         onChange={(e) => {
-          if (e.target.files?.length) void uploadFiles(e.target.files);
+          const picked = e.target.files ? Array.from(e.target.files) : [];
           e.target.value = '';
+          if (picked.length) void uploadFiles(picked);
         }}
       />
 
@@ -478,7 +480,12 @@ export function MindMemories() {
         onPrev={() => visible.length && setOpenId(visible[(openIdx - 1 + visible.length) % visible.length].id)}
         onNext={() => visible.length && setOpenId(visible[(openIdx + 1) % visible.length].id)}
         onToggleFav={() => openPhoto && toggleFav(openPhoto)}
-        onMove={(albumId) => openPhoto && void logUpdate('photos', openPhoto.id, { boardId: albumId })}
+        onMove={(albumId) => {
+          if (!openPhoto) return;
+          const cur = openPhoto.tags ?? [];
+          const tags = albumId === 'favorites' && !cur.includes(FAV_TAG) ? [...cur, FAV_TAG] : cur;
+          void logUpdate('photos', openPhoto.id, { boardId: albumId, tags });
+        }}
         onDelete={() => {
           if (!openPhoto) return;
           const next = visible[openIdx + 1]?.id ?? visible[openIdx - 1]?.id ?? null;

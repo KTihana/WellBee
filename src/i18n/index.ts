@@ -22,7 +22,7 @@ interpolator.format = (value, format, lng, options) => (!format && typeof value 
   ? value.toLocaleString('hr-HR', { useGrouping: false, maximumFractionDigits: 20 }) : baseFormat(value, format, lng, options));
 
 const sync = (lang: string) => {
-  document.documentElement.lang = lang;
+  if (typeof document !== 'undefined') document.documentElement.lang = lang;
 };
 sync(i18n.language);
 // Settings store is the source of truth; keep i18next in step (also after async rehydration).

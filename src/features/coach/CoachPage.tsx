@@ -4,6 +4,8 @@ import { Camera, RotateCcw, Send, SlidersHorizontal, Sparkles } from 'lucide-rea
 import { Button, Card, CloseButton, SectionHeader, SortableStack, SwitchRow } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { AI_DOMAINS, buildWellBeeContext, loadAiScope, saveAiScope, type AiDomain, type AiScope, type WellBeeSnapshot } from '../../lib/ai/context.ts';
+import { COACH_ACTIONS_PROMPT, executeCoachActions, extractCoachActions } from '../../lib/ai/coachActions.ts';
+import { useToast } from '../../lib/log';
 import '../scanner/strings.ts';
 import './strings.ts';
 import './coach.css';
@@ -14,6 +16,7 @@ interface ChatMsg {
   id: string;
   role: 'user' | 'model' | 'error';
   text: string;
+  logged?: string[];
 }
 
 const CHAT_KEY = 'wellbee:ai-chat';
@@ -158,16 +161,17 @@ export default function CoachPage() {
     setBusy(true);
     try {
       const snap = await refreshContext(scope);
+      const fullSystemPrompt = `${snap.systemPrompt}\n\n${COACH_ACTIONS_PROMPT}`;
       const cleanMsgs = nextMsgs.map((m) => ({ role: m.role, text: m.text }));
       let reply = '';
       if (apiKey.trim()) {
         try {
-          reply = await callGeminiDirect(apiKey.trim(), snap.systemPrompt, cleanMsgs);
+          reply = await callGeminiDirect(apiKey.trim(), fullSystemPrompt, cleanMsgs);
         } catch (directErr) {
           const res = await fetch('/api/ai/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-gemini-key': apiKey.trim() },
-            body: JSON.stringify({ systemPrompt: snap.systemPrompt, messages: cleanMsgs }),
+            body: JSON.stringify({ systemPrompt: fullSystemPrompt, messages: cleanMsgs }),
           });
           const data = (await res.json().catch(() => ({}))) as { reply?: string; message?: string };
           if (!res.ok || !data.reply) throw directErr;
@@ -177,7 +181,7 @@ export default function CoachPage() {
         const res = await fetch('/api/ai/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ systemPrompt: snap.systemPrompt, messages: cleanMsgs }),
+          body: JSON.stringify({ systemPrompt: fullSystemPrompt, messages: cleanMsgs }),
         });
         const data = (await res.json().catch(() => ({}))) as { reply?: string; message?: string; error?: string };
         if (!res.ok || !data.reply) {
@@ -186,7 +190,16 @@ export default function CoachPage() {
         }
         reply = data.reply;
       }
-      setMessages((m) => [...m, { id: `m-${Date.now()}`, role: 'model', text: reply }]);
+      const { cleanText, actions } = extractCoachActions(reply);
+      let logged: string[] = [];
+      if (actions.length) {
+        logged = await executeCoachActions(actions).catch(() => []);
+        if (logged.length) {
+          useToast.getState().show(lang === 'hr' ? `Spremljeno: ${logged.join(' · ')}` : `Saved: ${logged.join(' · ')}`);
+          void refreshContext(scope);
+        }
+      }
+      setMessages((m) => [...m, { id: `m-${Date.now()}`, role: 'model', text: cleanText || reply, ...(logged.length ? { logged } : {}) }]);
     } catch (err) {
       setMessages((m) => [...m, { id: `e-${Date.now()}`, role: 'error', text: err instanceof Error ? err.message : 'Network error.' }]);
     } finally {
@@ -268,6 +281,11 @@ export default function CoachPage() {
                     messages.map((m) => (
                       <div key={m.id} className={`coach-msg coach-msg--${m.role === 'error' ? 'err' : m.role}`}>
                         {m.role === 'model' ? <FormattedReply text={m.text} /> : m.text}
+                        {m.logged && m.logged.length > 0 && (
+                          <div className="coach-logged" data-testid="coach-logged">
+                            ✓ {m.logged.join(' · ')}
+                          </div>
+                        )}
                         {m.role === 'error' && (
                           <div className="coach-msg__action">
                             <Button type="button" size="sm" variant="primary" onClick={() => setSheetOpen(true)} data-testid="coach-err-key">
