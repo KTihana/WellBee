@@ -8,12 +8,13 @@ import { Sheet } from '../calendar/Sheet.tsx';
 import { fridgeSource } from '../../lib/products/storage.ts';
 import { fullName } from './draft.ts';
 import { IngredientList } from './IngredientList.tsx';
+import { usageInstructionsFor } from './usageGuide.ts';
 import { usePhoto } from './usePhoto.ts';
 import './strings.ts';
 
 interface Props {
   kind: CatalogKind; open: boolean; onClose: () => void;
-  name: string; info?: ProductInfo; /** the small line under the name (type) */ sub?: string;
+  name: string; type?: string; info?: ProductInfo; /** the small line under the name (type) */ sub?: string;
   /** a list read from a photo for a product that had none */
   onIngredients: (ingredients: string[]) => void;
   /** note, link and the shelf's own facts (opened on, patch test) */
@@ -29,9 +30,10 @@ export default function ProductView(p: Props) {
   return <Sheet open={p.open} onClose={p.onClose} labelledBy="prod-view-title"><View {...p} /></Sheet>;
 }
 
-function View({ kind, onClose, name, info, sub, onIngredients, details, warnings, actions }: Props) {
-  const { t } = useTranslation();
+function View({ kind, onClose, name, type, info, sub, onIngredients, details, warnings, actions }: Props) {
+  const { t, i18n } = useTranslation();
   const ings = info?.ingredients ?? [];
+  const howToUse = usageInstructionsFor(kind, type ?? info?.type, info?.directions, i18n.language);
   const fridge = fridgeSource(name, info?.brand);
   const photo = usePhoto(kind, onIngredients);
   const secure = typeof window === 'undefined' || window.isSecureContext !== false;
@@ -51,6 +53,10 @@ function View({ kind, onClose, name, info, sub, onIngredients, details, warnings
         <p className="ui-muted prod-note" data-testid="prod-fridge">{t('prod.box.fridgeLine')} <a href={fridge.url} target="_blank" rel="noopener noreferrer">{t('prod.box.source', { source: fridge.label })}</a></p>
       )}
       {warnings}
+      <div className="field" data-testid="prod-how-to-use">
+        <span className="field__label">{t('prod.howToUse')}</span>
+        <p className="prod-note">{howToUse}</p>
+      </div>
       {kind !== 'teeth' && (
       <div className="field">
         <span className="field__label">{ings.length ? t('prod.ingredientsN', { count: ings.length }) : t('prod.ingredients')}</span>

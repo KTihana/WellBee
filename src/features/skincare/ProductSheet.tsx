@@ -47,6 +47,7 @@ function Form({ product, today, onClose }: Omit<Props, 'open'>) {
   const [singleTouched, setSingleTouched] = useState<boolean | null>(product?.singleUse ?? null);
   const single = singleTouched ?? (product ? isSingleUse(product) : SHEET_NAME.test(name));
   const [brand, setBrand] = useState(product?.info?.brand ?? '');
+  const [directions, setDirections] = useState(product?.info?.directions ?? '');
   /** the stored SPF, else the one the name says (shown pre-filled, saved only when she saves) */
   const [sun, setSun] = useState<SpfValue>(() => { const n = product ? parseSpf(product.name) : null; return { spf: product?.info?.spf ?? n?.spf ?? null, plus: product?.info?.spf ? !!product.info.spfPlus : !!n?.plus, uva: product?.info?.uva ?? null }; });
   const [sunTouched, setSunTouched] = useState(!!product);
@@ -62,8 +63,8 @@ function Form({ product, today, onClose }: Omit<Props, 'open'>) {
 
   /** the product's info with the box she chose (nothing stored for a plain shelf product that had no info) */
   const info = () => {
-    const base = { ...product?.info, storage: box, brand: brand.trim() || undefined, spf: sun.spf ?? undefined, spfPlus: sun.spf && sun.plus ? true : undefined, uva: sun.uva ?? undefined };
-    const keep = !!product?.info || box === 'fridge' || !!base.brand || !!base.spf || !!base.uva;
+    const base = { ...product?.info, storage: box, brand: brand.trim() || undefined, directions: directions.trim() || undefined, spf: sun.spf ?? undefined, spfPlus: sun.spf && sun.plus ? true : undefined, uva: sun.uva ?? undefined };
+    const keep = !!product?.info || box === 'fridge' || !!base.brand || !!base.directions || !!base.spf || !!base.uva;
     return keep ? base : undefined;
   };
   const save = async (e: React.FormEvent) => {
@@ -117,6 +118,10 @@ function Form({ product, today, onClose }: Omit<Props, 'open'>) {
           <div className="field">
             <label htmlFor="skin-brand" className="field__label">{t('skin.sheet.brand')}</label>
             <input id="skin-brand" className="ui-input field__input" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder={t('skin.sheet.brandPh')} data-testid="skin-brand" />
+          </div>
+          <div className="field">
+            <label htmlFor="skin-directions" className="field__label">{t('prod.howToUse')}</label>
+            <input id="skin-directions" className="ui-input field__input" value={directions} onChange={(e) => setDirections(e.target.value)} placeholder={t('prod.directionsPh')} maxLength={200} data-testid="skin-directions" />
           </div>
           {type === 'mask' && <SwitchRow label={t('skin.mask.singleUse')} on={single} onToggle={() => setSingleTouched(!single)} testId="skin-single-use" />}
           {type !== 'spf' && <SpfField value={sun} onChange={(v) => { setSun(v); setSunTouched(true); }} />}

@@ -17,7 +17,7 @@ const en = {
     open: 'Open {{name}}', shoppingN: 'Shopping list ({{count}})', empty2: 'Nothing to buy.', bought: 'Bought {{name}}', removeFromList: 'Remove {{name}} from the list',
     ownRow: 'Add your own', ownFor: 'Add “{{name}}” as your own', ownTitle: 'Your own product', brandOpt: 'Brand (optional)', typeOpt: 'Type (optional)', ingSearch: 'Add an ingredient', ingAddOwn: 'Add “{{name}}”', removeIng: 'Remove {{name}}', addIngredients: 'Add ingredients',
     function: 'Role:', box: { shelf: 'Shelf', fridge: 'Fridge', where: 'Keep it in', fridgeLine: 'Store in the fridge after opening.', source: 'Source: {{source}}' },
-    from: 'From', type: 'Type', edit: 'Edit', remove: 'Remove', boughtBtn: 'Bought', notFor: 'Not while trying or pregnant', clashWith: 'Clashes with your {{with}}',
+    from: 'From', type: 'Type', edit: 'Edit', remove: 'Remove', boughtBtn: 'Bought', notFor: 'Not while trying or pregnant', clashWith: 'Clashes with your {{with}}', howToUse: 'How to use', directionsPh: 'e.g. Apply 2–3 drops at night before moisturiser',
   },
 };
 const hr = {
@@ -37,7 +37,7 @@ const hr = {
     ownRow: 'Dodaj svoj proizvod', ownFor: 'Dodaj “{{name}}” kao svoj proizvod', ownTitle: 'Tvoj proizvod', brandOpt: 'Marka (neobavezno)', typeOpt: 'Vrsta (neobavezno)', ingSearch: 'Dodaj sastojak', ingAddOwn: 'Dodaj “{{name}}”', removeIng: 'Ukloni {{name}}', addIngredients: 'Dodaj sastojke',
     function: 'Uloga:',
     box: { shelf: 'Polica', fridge: 'Hladnjak', where: 'Čuvaj u', fridgeLine: 'Nakon otvaranja čuvaj u hladnjaku.', source: 'Izvor: {{source}}' },
-    from: 'Iz', type: 'Vrsta', edit: 'Uredi', remove: 'Ukloni', boughtBtn: 'Kupljeno', notFor: 'Ne dok pokušavaš zatrudnjeti ili si trudna', clashWith: 'Ne slaže se s tvojim proizvodom: {{with}}',
+    from: 'Iz', type: 'Vrsta', edit: 'Uredi', remove: 'Ukloni', boughtBtn: 'Kupljeno', notFor: 'Ne dok pokušavaš zatrudnjeti ili si trudna', clashWith: 'Ne slaže se s tvojim proizvodom: {{with}}', howToUse: 'Kako koristiti', directionsPh: 'npr. Nanesi 2–3 kapi navečer prije kreme',
   },
 };
 i18n.addResourceBundle('en', 'translation', en, true, true);

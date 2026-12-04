@@ -64,7 +64,7 @@ export function useProductsPanel({ kind, prefix, products, shelf, edit, remove, 
     <>
       {adding && <Suspense fallback={null}><AddProductSheet kind={kind} open defaultTo={adding} type={addType} onClose={() => setAdding(null)} onAddShelf={(d) => addToShelf(kind, d)} /></Suspense>}
       <ProductView kind={kind} open={!!view} onClose={close}
-        name={p?.name ?? item?.name ?? ''} info={p?.info ?? (item?.product ? { ...item.product } : undefined)} sub={p?.sub}
+        name={p?.name ?? item?.name ?? ''} type={p?.type ?? item?.product?.type} info={p?.info ?? (item?.product ? { ...item.product } : undefined)} sub={p?.sub}
         onIngredients={(list) => { if (p) void saveShelfIngredients(kind, p.id, p.info, list); else if (item) void saveBuyIngredients(item, list); }}
         details={extra?.details ?? (item?.note || item?.product?.link ? (
           <p className="ui-muted prod-note" data-testid="prod-note">{item.note}{item.note && item.product?.link ? ' · ' : ''}{item.product?.link && /^https?:\/\//.test(item.product.link) ? <a href={item.product.link} target="_blank" rel="noopener noreferrer">{new URL(item.product.link).hostname.replace(/^www\./, '')}</a> : null}</p>

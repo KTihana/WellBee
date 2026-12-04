@@ -36,7 +36,7 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
         ingredientsUrl: p.ingredients.length ? '' : undefined,
         storage: p.domain !== 'teeth' && p.storage === 'fridge' ? 'fridge' : undefined,
         ...(p.domain === 'skin' && p.spf ? { spf: p.spf, spfPlus: p.spfPlus || undefined, uva: p.uva.trim() || undefined } : {}),
-        ...(p.domain === 'hair' && p.directions.trim() ? { directions: p.directions.trim() } : {}),
+        ...(p.directions.trim() ? { directions: p.directions.trim() } : {}),
         ...(p.domain === 'teeth' && p.teethType === 'interdental' && p.size.trim() ? { size: p.size.trim() } : {}),
       },
     };
