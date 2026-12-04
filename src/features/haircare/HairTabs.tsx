@@ -104,6 +104,7 @@ function PlanBody({ hair }: { hair: Hair }) {
     <>
       <div className="rt-plan" data-testid="hair-plan-wrap">
       <SortableStack pageId="haircare.plan" className="rt-cols" testId="hair-plan" items={[
+        { id: 'plan-ai', node: <PlanAiCard domain="hair" /> },
         ...groups.map((g) => ({ id: `routine-${g.id}`, node: <RoutineCard prefix="hair" group={g} dnd={dnd} /> })), // the routine cards are stack items too, so they pack with everything else (no hole under the shorter one)
         { id: 'wash', node: <WashDaysCard hair={hair} /> },
         { id: 'routines', node: <ExtrasCard prefix="hair" extras={extraRows} onOpenExtra={setOpenExtra} onAddRoutine={() => void addExtra().then((id) => { if (id) setOpenExtra(id); })} more={<HairRoutineMore hair={hair} />} /> },
