@@ -1,0 +1,50 @@
+// Peptides trial step-up plan, volume to draw, guide folds. HEADLESS ONLY.
+// Usage: node scripts/shots/peptides.mjs [light|mono] [webkit|chromium] [phone|desktop]
+import { chromium, webkit } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const [theme = 'light', eng = 'webkit', form = 'phone', lang = 'en'] = process.argv.slice(2);
+const OUT = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), 'screenshots');
+await mkdir(OUT, { recursive: true });
+const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+let failed = 0; const check = (n, ok, x = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'} ${n} ${x}`); };
+const browser = await (eng === 'webkit' ? webkit : chromium).launch({ headless: true });
+const page = await (await browser.newContext({ viewport: form === 'phone' ? { width: 390, height: 844 } : { width: 1280, height: 800 }, deviceScaleFactor: 2 })).newPage();
+page.on('pageerror', (e) => { failed++; console.log('PAGEERROR', String(e)); });
+const pin = async () => { for (const d of '246810') await page.locator('.keypad__key', { hasText: new RegExp(`^${d}$`) }).click(); await page.locator('.keypad__key--ok').click(); };
+await page.addInitScript((l) => localStorage.setItem('wellbee-settings', JSON.stringify({ state: { lang: l, hiddenSections: ['on:peptides'] }, version: 0 })), lang);
+await page.goto(`http://localhost:3000/?theme=${theme}#/`, { waitUntil: 'networkidle' });
+if (await page.locator('[data-testid=create-pin]').waitFor({ timeout: 15000 }).then(() => true, () => false)) { await pin(); await page.waitForTimeout(200); await pin(); await page.locator('.lock').waitFor({ state: 'detached' }); }
+const later = page.locator('[data-testid=setup-later]'); if (await later.waitFor({ timeout: 8000 }).then(() => true, () => false)) await later.click();
+await page.waitForTimeout(1200);
+const shot = async (n) => { const f = path.join(OUT, `peptides-plan-${n}-${theme}-${eng}-${form}-${lang}-${stamp}.png`); await page.screenshot({ path: f, fullPage: true }); console.log(f); };
+const tid = (x) => page.locator(`[data-testid="${x}"]`);
+const go = async (r) => { await page.evaluate((h) => { location.hash = h; }, `#/${r}`); await page.waitForTimeout(1200); };
+await go('peptides/today');
+await tid('pept-first').click(); await page.waitForTimeout(400);
+await tid('peptide-plan-switch').click(); await tid('peptide-plan-target-9').click(); await page.waitForTimeout(300);
+await shot('plan-sheet');
+check('9 mg target has four steps', (await page.locator('[data-testid^=peptide-plan-step-]').count()) === 4);
+await tid('peptide-plan-step-1').fill('3'); await tid('peptide-save').click(); await page.waitForTimeout(900);
+await page.evaluate(async () => { const log = await import('/src/lib/log/index.ts'); const pep = (await log.logService('peptideSetup').list()).find((x) => x.kind === 'peptide'); const { addDays } = await import('/src/lib/recurrence.ts'); const d = new Date(); const p = (n) => String(n).padStart(2, '0'); const today = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; await log.logService('peptideSetup').create({ kind: 'vial', peptideId: pep.id, strengthMg: 10, waterMl: 2, openedOn: addDays(today, -2) }); });
+await go('peptides/today');
+check('planned line', (await tid('pept-planned').textContent()).includes('2'), await tid('pept-planned').textContent());
+await shot('today-planned');
+await tid('pept-log').click(); await page.waitForTimeout(500);
+check('mg prefilled from plan', (await tid('dose-mg').inputValue()) === '2');
+check('volume shown', (await tid('dose-volume').textContent()).includes('0.4') || (await tid('dose-volume').textContent()).includes('0,4'), await tid('dose-volume').textContent());
+await shot('dose-volume');
+await tid('dose-mg').fill('0.1'); await page.waitForTimeout(200);
+check('tiny volume warns', (await tid('dose-volume').getAttribute('data-warn')) === 'tiny');
+const h1 = await page.evaluate(() => Math.round(document.querySelector('dialog[open]').getBoundingClientRect().height));
+await tid('dose-mg').fill('2'); await page.waitForTimeout(200);
+const h2 = await page.evaluate(() => Math.round(document.querySelector('dialog[open]').getBoundingClientRect().height));
+check('dose sheet does not resize with the warning', h1 === h2, `${h1} ${h2}`);
+await tid('dose-save').click(); await page.waitForTimeout(800);
+await go('peptides/guide');
+for (const id of ['trials', 'phase2', 'results', 'rules', 'compare', 'research', 'sources']) await tid(`pept-fold-${id}-toggle`).click();
+await page.waitForTimeout(400); await shot('guide-open');
+for (const id of ['status', 'trials', 'results', 'rules', 'compare', 'research']) { const f = path.join(OUT, `peptides-plan-fold-${id}-${theme}-${eng}-${form}-${lang}-${stamp}.png`); await tid(`pept-fold-${id}`).screenshot({ path: f }); console.log(f); }
+check('trial tables', (await page.locator('[data-testid^=pept-tbl-t]').count()) >= 3);
+console.log(failed ? `FAILED ${failed}` : 'ALL PASS'); await browser.close(); process.exit(failed ? 1 : 0);

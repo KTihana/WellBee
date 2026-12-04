@@ -1,0 +1,40 @@
+b12|Vitamin B12 (cyano/methylcobalamin)|Vitamin B12|supplements|60|caps|wide1|(b12|b-12|kobalamin)|mag|c\+|multi|sprej|kapi|ampul|kids|djec|juice|
+vit_d3|Vitamin D3 (1000-4000 IU)|Vitamin D3|supplements|60|caps|wide1|(vitamin d3?|vit\.? ?d3?|d3 )|k2|djec|sprej|mlijek|zvak|kalcij|ca |
+vit_d3_k2|Vitamin D3 + K2|Vitamin D3 + K2|supplements|30|caps|wide1|(k2d3|d3.*k2|k2.*d3|d3\+k2)|sprej|kapi|
+algae_omega3|Algae omega-3 (DHA/EPA)|Algino omega-3 (DHA/EPA)|supplements|60|caps|wide1|(alg.*(dha|epa|omega)|vegan.*omega|omega.*vegan|omega.*alg|dha.*vegan)|jaja|
+omega3_generic|Omega-3 capsules (generic, fish-oil class)|Omega-3 kapsule (generičke)|supplements|60|caps|wide1|omega ?-?3|jaja|krema|sprej|mlijek|ulje|balzam|ashw|baby|babytol|djec|kids|
+iron|Iron (bisglycinate/gluconate)|Željezo|supplements|30|caps|wide1|(zeljezo|iron|ferro)|iron ?man|ironman|kupaon|suncobran|plosnat|sumec|sum\.|perlice|vrece|direkt|shot|
+magnesium_caps|Magnesium (caps/tablets)|Magnezij (kapsule/tablete)|supplements|60|caps|wide1|magnezij|sum|gel|ulje|krema|tekuć|ampul|sol za|kupk|mlijek|sprej|b6.*kal|shot|direkt|
+magnesium_effervescent|Magnesium effervescent|Magnezij šumeće tablete|supplements|20|tabs|wide1|(sum|sumec).*magnezij|magnezij.*sum|
+creatine|Creatine monohydrate powder|Kreatin monohidrat (prah)|supplements|250|g|wide1|kreatin|nivea|kreatino|plastelin|gum|direkt|
+multivitamin|Multivitamin/mineral (tablets/caps)|Multivitamin|supplements|60|caps|wide1|multivit.*(kaps|tabl|tbl|min)|(kaps|tabl).*multivit|pic|nektar|sok|capri|juicy|sumec|sum\.|pastil|
+zinc|Zinc (tablets/caps)|Cink|supplements|60|caps|wide1|(cink|zinc)|palacink|debrecink|tava|agfa|baterij|krema|mast|kapi|
+vitamin_c|Vitamin C (tablets/caps)|Vitamin C|supplements|60|caps|wide1|(vitamin c|vit\. ?c).*(tabl|kaps|tbl|sum|zvak)|(tabl|kaps|sum).*(vitamin c|vit\. ?c)|garnier|serum|krema|maska|spf|voda|micel|gel|fluid|pulmoll|
+folic_acid|Folic acid / folate|Folna kiselina|supplements|100|tabs|wide1|(folna|folat|folic)|
+probiotic|Probiotic capsules|Probiotik (kapsule)|supplements|30|caps|wide1|probiot.*(kaps|kps|vrec|daily)|(kaps|kps).*probiot|jogurt|dolin|vita|zub|junior|
+selenium|Selenium|Selen|supplements|60|tabs|wide1|\bselen\b|
+iodine|Iodine / potassium iodide|Jod|supplements|60|tabs|wide1|(\bjod\b|kalij.*jodid|jodid)|sol|
+calcium|Calcium (+D3)|Kalcij|supplements|60|tabs|wide1|kalcij.*(tabl|kaps|sum|d3)|(tabl|kaps).*kalcij|gum|bom|
+pea_protein|Plant protein powder (pea/rice)|Biljni protein (grašak/riža)|supplements|450|g|wide1|(pea|grasak|riza|biljn).*(protein|rice)|protein.*(pea|vegan|biljn)|bar|snack|kreker|desert|cups|
+psyllium|Psyllium husk|Psilijum (ljuska)|supplements|200|g|wide1|(psilij|psyllium)|
+spf50_face|Face sunscreen SPF50|Krema za lice SPF50|skincare|50|ml|near1|(spf|zf|f) ?50.*|+lice.*(spf|zf) ?50|dijete|djec|kids|baby|tijelo|sprej|mlijeko|aftersun|nakon sunc|sunce.*200|
+spf50_body|Body sunscreen SPF50 (lotion/spray)|Zaštita od sunca za tijelo SPF50|skincare|200|ml|near1|(spf|zf|f) ?50|dijete|djec|kids|baby|lice|fluid|stick|
+spf30_face|Face sunscreen SPF30|Krema za lice SPF30|skincare|50|ml|near1|(spf|zf|f) ?30|dijete|djec|kids|baby|tijelo|sprej|mlijeko|aftersun|
+retinol_serum|Retinol serum|Retinol serum|skincare|30|ml|near1|retinol.*(serum|ser\.)|(serum|ser\.).*retinol|maska|
+retinol_cream|Retinol cream|Retinol krema|skincare|50|ml|near1|(retinol|retinal).*(krema|kr\.)|(krema|kr\.).*retinol|serum|
+vitamin_c_serum|Vitamin C serum|Vitamin C serum|skincare|30|ml|near1|(vitamin c|vit\.? c).*serum|serum.*(vitamin c|vit\.? c)|
+niacinamide_serum|Niacinamide serum|Niacinamid serum|skincare|30|ml|near1|niacinamid.*serum|serum.*niacinamid|
+hyaluronic_serum|Hyaluronic acid serum|Hijaluronski serum|skincare|30|ml|near1|hijaluron.*serum|serum.*hijaluron|
+face_moisturiser|Face moisturiser (day)|Hidratantna krema za lice (dnevna)|skincare|50|ml|near1|(hidrat|dnevna|krema za lice).*(krema|lice)|spf|nocna|noćna|oci|ociju|ruk|tijelo|
+night_cream|Night cream|Noćna krema|skincare|50|ml|near1|(nocna krema|krema.*nocna|nocna.*krema|noćna)|ruk|
+eye_cream|Eye cream|Krema za područje oko očiju|skincare|15|ml|near1|(oko ociju|krema za oci|za podrucje oka|eye cream|oci.*krema)|
+gentle_cleanser|Gentle face cleanser (gel/foam)|Nježni gel/pjena za čišćenje lica|skincare|150|ml|near1|(gel|pjena|emulzij).*(cisc|pranje).*lic|(cisc|pran).*lica.*(gel|pjena)|cleanser|micel|
+micellar_water|Micellar water|Micelarna voda|skincare|400|ml|near1|micelar|
+body_lotion|Body lotion|Losion za tijelo|skincare|400|ml|near1|(losion|mlijeko|krema|balzam).*(za )?tijelo|body lotion|sunc|spf|
+hand_cream|Hand cream|Krema za ruke|skincare|75|ml|near1|krema.*ruk|ruk.*krema|
+lip_balm|Lip balm|Balzam za usne|skincare|5|g|near1|(balzam|zastita|stick|melem).*usn|usn.*(balzam|stick)|
+aha_bha_exfoliant|AHA/BHA exfoliant|AHA/BHA piling|skincare|100|ml|near1|(salicil|aha|bha|glikol).*(piling|tonik|serum|gel|losion)|(piling|tonik).*(salicil|aha|bha)|
+face_tonic|Gentle face toner|Tonik za lice|skincare|200|ml|near1|tonik.*lic|lice.*tonik|
+aloe_gel|Aloe vera gel|Aloe vera gel|skincare|200|ml|near1|aloe.*gel|gel.*aloe|
+ceramide_moisturiser|Ceramide moisturiser (barrier cream)|Krema s ceramidima|skincare|50|ml|near1|ceramid|spf|
+

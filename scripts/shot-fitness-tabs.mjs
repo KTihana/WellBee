@@ -1,0 +1,52 @@
+// Fitness Today / Plan / Routines / Progress / Body (+ day sheet) shots, WebKit, headless. [MONO=1] [DESKTOP=1] [HR=1] node scripts/shot-fitness-tabs.mjs [tag]
+import { webkit } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const BASE = 'http://localhost:3000', PIN = '246810';
+const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'screenshots');
+await mkdir(OUT, { recursive: true });
+const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+const tag = process.argv[2] ?? 'ft';
+const th = process.env.MONO ? '?theme=mono' : '';
+const suf = `${process.env.DESKTOP ? 'desktop-' : ''}${process.env.HR ? 'hr-' : ''}${process.env.MONO ? 'mono-' : ''}${stamp}`;
+const browser = await webkit.launch({ headless: true });
+const ctx = await browser.newContext({ viewport: process.env.DESKTOP ? { width: 1280, height: 800 } : { width: 390, height: 844 }, ...(process.env.HR ? { locale: 'hr-HR' } : {}) });
+if (process.env.HR) await ctx.addInitScript(() => localStorage.setItem('wellbee-settings', JSON.stringify({ state: { lang: 'hr' }, version: 0 })));
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+const enter = async () => { for (const d of PIN) await page.locator('.keypad__key', { hasText: new RegExp(`^${d}$`) }).click(); await page.locator('.keypad__key--ok').click(); };
+const t = (id) => page.locator(`[data-testid=${id}]`);
+const shot = (n) => page.screenshot({ path: path.join(OUT, `${tag}-${n}-${suf}.png`), fullPage: true }).then(() => console.log(n));
+await page.goto(`${BASE}/${th}#/`, { waitUntil: 'networkidle' });
+if (await t('create-pin').isVisible().catch(() => false)) { await enter(); await page.waitForTimeout(200); await enter(); await page.locator('.lock').waitFor({ state: 'detached' }); }
+const later = t('setup-later');
+if (await later.waitFor({ timeout: 3000 }).then(() => true, () => false)) await later.click();
+await page.waitForTimeout(500);
+await page.goto(`${BASE}/${th}#/fitness/today`); await page.reload({ waitUntil: 'networkidle' });
+if (await t('unlock').isVisible().catch(() => false)) await enter();
+await t('fitness-page').waitFor({ timeout: 8000 });
+await page.waitForTimeout(1500);
+// strength history for the chart: a plateau, a few new bests, one dip
+await page.evaluate(async () => {
+  const { logService } = await import('/src/lib/log/index.ts');
+  const { addDays } = await import('/src/lib/recurrence.ts');
+  const { dayKey } = await import('/src/features/water/water.ts');
+  const today = dayKey();
+  const kgs = [40, 40, 42.5, 42.5, 42.5, 45, 45, 42.5, 45, 47.5, 47.5, 47.5, 50, 50, 50, 47.5, 50, 52.5];
+  for (const [i, kg] of kgs.entries()) await logService('workouts').create({ date: addDays(today, -(kgs.length - i) * 4), durationMin: 45, kind: 'strength', title: 'Strength', exercises: [{ name: 'Barbell back squat', sets: [{ reps: 8, weightKg: kg, done: true }] }, { name: 'Hip thrust', sets: [{ reps: 10, weightKg: kg + 10, done: true }] }] });
+});
+await page.waitForTimeout(500);
+await shot('1-today');
+await page.evaluate(() => { location.hash = '/fitness/plan'; }); await page.waitForTimeout(1200);
+await shot('2-plan');
+await t('fit-cell').nth(5).click(); await page.waitForTimeout(500);
+await page.screenshot({ path: path.join(OUT, `${tag}-3-daycard-${suf}.png`) }); console.log('3-daycard');
+await page.evaluate(() => { location.hash = '/fitness/routines'; }); await page.waitForTimeout(1200);
+await shot('4-routines');
+await page.evaluate(() => { location.hash = '/fitness/progress'; }); await page.waitForTimeout(1200);
+await shot('5-progress');
+await page.evaluate(() => { location.hash = '/fitness/body'; }); await page.waitForTimeout(1200);
+await shot('6-body');
+console.log('errors', errs.join(' | ') || 'none');
+await browser.close();

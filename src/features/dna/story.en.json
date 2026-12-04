@@ -1,0 +1,297 @@
+{
+  "mthfr": {
+    "title": "Folate may need a little help",
+    "what": "Your body's enzyme for using folate, a B vitamin, works more slowly. With enough folate in your food, it usually causes no trouble.",
+    "tip": "Eat leafy greens, beans and lentils every day. If you could become pregnant, the standard folic acid supplement is advised for everyone, this variant included. Otherwise add a supplement only if a blood test says so."
+  },
+  "lactose": {
+    "title": "Milk may sit heavy",
+    "what": "You probably stop digesting milk sugar well after childhood, so milk can feel heavy.",
+    "tip": "Try lactose-free milk, yoghurt, kefir or hard cheese. They still give you calcium. Your own tummy is the real test."
+  },
+  "caffeineSlow": {
+    "title": "Caffeine stays with you longer",
+    "what": "You may clear caffeine more slowly than most people, so a coffee can linger.",
+    "tip": "Keep coffee and tea to the morning and early afternoon."
+  },
+  "vitD": {
+    "title": "Vitamin D may run a little low",
+    "what": "Your genes lean towards lower vitamin D. Winter and where you live matter even more.",
+    "tip": "Get daylight outside, and ask for a vitamin D blood test before buying a supplement."
+  },
+  "iron": {
+    "title": "You may hold less iron",
+    "what": "Your blood may carry a bit less iron than average, which counts more on a vegetarian diet.",
+    "tip": "Eat lentils, tofu and pumpkin seeds with something rich in vitamin C, like peppers or lemon, and check your ferritin now and then."
+  },
+  "omega3": {
+    "title": "Plant omega-3 works less well for you",
+    "what": "Your body turns plant omega-3 (flax, walnuts) into the useful kind a bit less efficiently.",
+    "tip": "An algae-oil supplement gives you the useful kind directly."
+  },
+  "choline": {
+    "title": "You may need more choline",
+    "what": "You may need a bit more choline from food than average. It matters most before menopause.",
+    "tip": "Eggs, soy, beans and broccoli are good sources."
+  },
+  "vitA": {
+    "title": "Orange veg gives you less vitamin A",
+    "what": "Your body turns the beta-carotene in orange and green veg into vitamin A less easily.",
+    "tip": "Eggs and dairy give vitamin A ready-made. Keep the colourful veg too."
+  },
+  "lateMeals": {
+    "title": "Late dinners may spike your blood sugar",
+    "what": "Your blood sugar may react more to food late in the evening.",
+    "tip": "Finish dinner a few hours before bed, and make your biggest meal earlier."
+  },
+  "triglycerides": {
+    "title": "Blood fats may rise more easily",
+    "what": "Your blood fats (triglycerides) may run higher, especially with sweets, white starch and alcohol.",
+    "tip": "Choose oats, beans and whole grains more often, and keep alcohol low."
+  },
+  "appetite": {
+    "title": "Feeling full may take longer",
+    "what": "Your fullness signals may be a bit quieter, so snacking urges can come more often.",
+    "tip": "Protein and fibre at every meal, at regular times, help a lot."
+  },
+  "bloodSugar": {
+    "title": "Blood sugar cares about food quality",
+    "what": "Your blood sugar may react a bit more to what you eat and how much you move.",
+    "tip": "Whole grains, beans and a daily walk work in your favour."
+  },
+  "uricAcid": {
+    "title": "Gout is slightly more likely",
+    "what": "Your body clears uric acid less well, which makes gout slightly more likely.",
+    "tip": "Drink water and go easy on sugary drinks and beer. See a doctor for a hot, swollen joint."
+  },
+  "alcohol": {
+    "title": "Alcohol hits you harder",
+    "what": "Your body clears alcohol's by-product more slowly. Even a little may make you flush, feel sick or get a headache. Very rare in Europeans, and chips can misread rare variants.",
+    "tip": "Less is better: the build-up raises long-term throat and oesophagus risk even when the flush fades. If you drink, go small and slow."
+  },
+  "alcoholTwo": {
+    "title": "Alcohol is best avoided",
+    "what": "Your body can hardly clear alcohol's by-product. Very rare in Europeans, and chips can misread rare variants.",
+    "tip": "Avoiding alcohol is safest. If you flush or feel sick after a sip, take it as a clear sign to stop."
+  },
+  "salt": {
+    "title": "Salt may affect your blood pressure",
+    "what": "Your blood pressure may react a little more to salt.",
+    "tip": "Season with herbs, lemon and spices, and measure your blood pressure at home once in a while."
+  },
+  "celiac": {
+    "title": "A common celiac gene type",
+    "what": "You carry a gene type that about one in four people have. Most of them never develop celiac disease.",
+    "tip": "If you feel well, nothing to change. If bloating or tiredness lasts, ask for a celiac blood test before cutting out gluten."
+  },
+  "restlessLegs": {
+    "title": "Restless legs may visit in the evening",
+    "what": "Restless, twitchy legs in the evening may be slightly more likely for you.",
+    "tip": "Check your ferritin, since low iron makes it worse, and try a short evening walk or stretch."
+  },
+  "sun": {
+    "title": "You may burn more easily",
+    "what": "Your skin may burn more easily in the sun.",
+    "tip": "Wear SPF 30+ every day, get vitamin D from food (or a supplement if a test shows low), and show your doctor any mole that changes."
+  },
+  "skinBarrier": {
+    "title": "Your skin may dry out easily",
+    "what": "Your skin's protective layer may be thinner, so dry, itchy skin comes more easily.",
+    "tip": "Use a rich, fragrance-free moisturiser right after washing."
+  },
+  "liver": {
+    "title": "Your liver may store fat more easily",
+    "what": "Your liver may store fat more easily, mostly when weight is high or alcohol is regular.",
+    "tip": "A steady weight, regular movement and little alcohol help. A liver blood test now and then is an easy check."
+  },
+  "lipoproteinA": {
+    "title": "A blood fat that may run high",
+    "what": "Your genes point to a higher level of lipoprotein(a), a blood fat set mostly by genes.",
+    "tip": "One blood test gives a clear answer. It is mostly stable, so one test is usually enough."
+  },
+  "eyes": {
+    "title": "Look after your eyes for later",
+    "what": "Your genes point to a higher chance of age-related eye changes, which matter mostly later in life.",
+    "tip": "Eat leafy greens, skip smoking, wear sunglasses and get regular eye checks after 50."
+  },
+  "nightOwl": {
+    "title": "Your body clock runs late",
+    "what": "Your body clock may run later than average, so late nights and late mornings can feel natural. Chips can misread rare variants.",
+    "tip": "Get bright light soon after waking, dim screens in the evening and keep a steady wake-up time."
+  },
+  "bones": {
+    "title": "Your bones may be a little lighter",
+    "what": "Your bone density may be slightly lower than average.",
+    "tip": "Strength training, walking and calcium and vitamin D from food build bone at any age."
+  },
+  "muscleRecovery": {
+    "title": "Hard workouts may take longer to recover from",
+    "what": "After very hard exercise you may recover more slowly, and some people feel early tiredness or cramps.",
+    "tip": "Build up gradually and add extra rest days. Mention unusual cramps to your doctor."
+  },
+  "joints": {
+    "title": "Your joints may wear a little sooner",
+    "what": "The cartilage in your joints may wear slightly more over the years.",
+    "tip": "Strong muscles protect joints, so keep up strength training and raise the load slowly."
+  },
+  "endometriosis": {
+    "title": "Endometriosis odds",
+    "what": "Your genes make endometriosis slightly more likely. Most women with this variant never have it.",
+    "tip": "Note pain in your cycle log. Severe or worsening period pain deserves a doctor's visit, since it is common and can be treated."
+  },
+  "carrier": {
+    "title": "You carry a gene variant",
+    "what": "Your chip shows one copy of a variant in {{genes}}. Chip reads of rare variants are often wrong, so ask for a clinical test first.",
+    "tip": "Mention it to your doctor or a genetic counsellor. If it is confirmed, a partner's test shows whether it matters for children."
+  },
+  "carrierTwo": {
+    "title": "This one needs a proper check",
+    "what": "Your chip shows two copies of a variant in {{genes}}, or more than one variant in the same gene. Chips can misread rare variants, so this needs confirming before it means anything.",
+    "tip": "Talk it over with your doctor and ask for a clinical test."
+  },
+  "lactaseOk": {
+    "title": "Dairy is easy for you",
+    "what": "You keep digesting milk sugar as an adult, so milk and dairy are usually easy for you."
+  },
+  "hdl": {
+    "title": "Good cholesterol leans high",
+    "what": "Your genes lean towards higher HDL, the 'good' cholesterol."
+  },
+  "lpl": {
+    "title": "Blood fats lean in your favour",
+    "what": "Your genes lean towards lower triglycerides and higher 'good' cholesterol."
+  },
+  "pparg": {
+    "title": "Insulin works a bit better",
+    "what": "A variant linked to slightly better insulin sensitivity, and slightly lower odds of type 2 diabetes."
+  },
+  "ldlLow": {
+    "title": "'Bad' cholesterol leans low",
+    "what": "Your genes lean towards slightly lower LDL, the 'bad' cholesterol."
+  },
+  "eyesOk": {
+    "title": "Kinder odds for your eyes",
+    "what": "A variant linked to a lower chance of age-related eye changes."
+  },
+  "gutOk": {
+    "title": "Kinder odds for gut and skin",
+    "what": "A variant linked to lower odds of Crohn's disease, ulcerative colitis and psoriasis."
+  },
+  "uricLow": {
+    "title": "Gout is less likely",
+    "what": "Your body clears uric acid well, so gout is less likely."
+  },
+  "kidneyOk": {
+    "title": "Kinder odds for your kidneys",
+    "what": "A variant linked to lower odds of long-term kidney disease."
+  },
+  "adiponectin": {
+    "title": "A helpful hormone runs high",
+    "what": "Your genes tend towards higher adiponectin, a hormone linked to good insulin sensitivity."
+  },
+  "memory": {
+    "title": "Memory leans a little better",
+    "what": "A variant linked to slightly better memory for events. The effect is small."
+  },
+  "migraineLow": {
+    "title": "Migraines slightly less likely",
+    "what": "Your genes point to slightly lower odds of migraine than average."
+  },
+  "bitterHigh": {
+    "title": "Bitter veg tastes sharp to you",
+    "what": "You are a strong 'taster': broccoli, Brussels sprouts and bitter greens may taste sharper. Roast them with olive oil and lemon."
+  },
+  "bitterLow": {
+    "title": "Bitter veg tastes mild to you",
+    "what": "You barely notice bitter tastes, so broccoli and greens taste milder to you."
+  },
+  "coffeeMore": {
+    "title": "You may like a bit more coffee",
+    "what": "Your genes nudge you towards a tiny bit more coffee, about a third of a cup a day on average."
+  },
+  "caffeineFast": {
+    "title": "Caffeine clears fast",
+    "what": "You probably clear caffeine quicker than most people, so a morning coffee fits easily."
+  },
+  "actn3Power": {
+    "title": "Power-friendly muscle profile",
+    "what": "Your fast muscle fibres make a protein that suits sprints and power moves. It is a gentle lean, not destiny."
+  },
+  "actn3Endurance": {
+    "title": "Endurance-friendly muscle profile",
+    "what": "You lack a protein in fast muscle fibres (about 18% of Europeans), which leans slightly towards endurance. It is harmless and says nothing about what you can do."
+  },
+  "eyesBrown": {
+    "title": "Brown eyes, most likely",
+    "what": "Your genes point to brown eyes."
+  },
+  "eyesLight": {
+    "title": "Blue or light eyes, most likely",
+    "what": "Your genes point to blue or light eyes."
+  },
+  "eyesMixed": {
+    "title": "Brown is likely, green or hazel possible",
+    "what": "Your genes sit in between: brown is common, but green or hazel is possible."
+  },
+  "shortSleep": {
+    "title": "A rare short-sleeper variant",
+    "what": "You carry a rare 'natural short sleeper' variant. Chips often misread very rare variants, and you should not assume you need less sleep."
+  },
+  "adh1b": {
+    "title": "Alcohol is processed fast",
+    "what": "Your body converts alcohol quickly, which can cause flushing. It is not a reason to drink more."
+  },
+  "deepSleep": {
+    "title": "You may sleep deeply",
+    "what": "You may sleep deeper and feel sleepier after missing some. This rests on a small lab study."
+  },
+  "g6pd": {
+    "title": "Your chip shows a G6PD change",
+    "what": "G6PD is an enzyme that protects red blood cells. Chips often misread rare variants, so confirm with a clinical test. If it is real, fava (broad) beans may break down red blood cells.",
+    "tip": "Ask your doctor for a G6PD blood test, and until then it is simplest to skip fava beans."
+  },
+  "alpha1": {
+    "title": "Your chip shows a change in an alpha-1 gene",
+    "what": "Your chip shows a variant in the gene for alpha-1 antitrypsin, a protein that protects lungs and liver. Chips often misread rare variants, so confirm with a clinical test; one copy is usually mild.",
+    "tip": "Ask your doctor for an alpha-1 antitrypsin blood test, and keep smoke away from your lungs."
+  },
+  "glaucomaGene": {
+    "title": "Your chip shows a glaucoma-linked change",
+    "what": "Your chip shows a variant in MYOC, a gene linked to glaucoma, an eye-pressure condition. Chips often misread rare variants, so confirm with a clinical test.",
+    "tip": "Mention it to your doctor or an eye specialist; regular eye-pressure checks catch glaucoma early."
+  },
+  "trem2": {
+    "title": "Your chip shows a rare Alzheimer's-linked change",
+    "what": "Your chip shows a rare variant in TREM2 that goes with a somewhat higher chance of Alzheimer's later in life; many people with it never develop it. Chips often misread rare variants, so confirm with a clinical test.",
+    "tip": "Talk with a doctor or genetic counsellor before reading anything into it. Moving, sleeping and eating well look after your brain either way."
+  },
+  "apob": {
+    "title": "Your chip shows a cholesterol-linked change",
+    "what": "Your chip shows a variant in APOB that can cause very high LDL cholesterol running in families. Chips often misread rare variants, so confirm with a clinical test.",
+    "tip": "Ask your doctor for a cholesterol blood test, and for a clinical gene test to confirm it."
+  },
+  "vitDOk": {
+    "title": "Vitamin D carried as usual",
+    "what": "The gene that carries vitamin D around your body is the common type, so there is no extra push towards low levels."
+  },
+  "omega3Ok": {
+    "title": "Plant omega-3 converts well",
+    "what": "Your genes turn plant omega-3 (flax, walnuts) into the longer EPA and DHA at a typical rate, which suits a vegetarian diet."
+  },
+  "folateOk": {
+    "title": "Folate works as usual",
+    "what": "Your enzyme for using folate, a B vitamin, works at the usual speed."
+  },
+  "ironOk": {
+    "title": "Iron is held as usual",
+    "what": "The gene that tunes iron absorption is the common type, which helps on a vegetarian diet."
+  },
+  "lateMealsOk": {
+    "title": "Late meals sit easier",
+    "what": "Your melatonin-receptor gene is the common type, so a later dinner is less likely to push your blood sugar up."
+  },
+  "sunOk": {
+    "title": "No common sun-sensitivity variants",
+    "what": "None of the common MC1R variants linked to skin that burns easily were found. A daily SPF still protects every skin."
+  }
+}

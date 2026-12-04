@@ -1,0 +1,6374 @@
+{
+ "meta": {
+  "schema": "wellbee-evidence-research/1",
+  "releaseId": "evidence-2026.11.0",
+  "generated": "2026-11-08",
+  "gradeScale": {
+   "Strong": {
+    "meaning": "Official guideline value OR high/moderate-certainty evidence (GRADE) from RCT meta-analysis, a strong RCT, or very consistent dose-response evidence with large effects. May shape numbers within safe ceilings.",
+    "gradeCertainty": [
+     "high",
+     "moderate-high"
+    ],
+    "oxford": [
+     "1a",
+     "1b",
+     "guideline"
+    ],
+    "badgeColour": "green"
+   },
+   "Moderate": {
+    "meaning": "Consistent observational or limited-RCT evidence (GRADE low-moderate); effects credible but uncertain. May add or reorder advice (prefer/flag) and set a labelled soft target ONLY where no guideline value exists.",
+    "gradeCertainty": [
+     "moderate",
+     "low-moderate",
+     "low (consistent)"
+    ],
+    "oxford": [
+     "2a",
+     "2b",
+     "3a"
+    ],
+    "badgeColour": "amber"
+   },
+   "Emerging": {
+    "meaning": "Small studies, single trials, mechanistic or inconsistent evidence (GRADE very low/low). Appears only as an optional tip clearly labelled; never changes a target number, never overrides anything.",
+    "gradeCertainty": [
+     "low",
+     "very low"
+    ],
+    "oxford": [
+     "3b",
+     "4",
+     "5"
+    ],
+    "badgeColour": "blue"
+   }
+  },
+  "useValues": {
+   "shapeAdvice": "may influence displayed advice per grade rules in docs/evidence-engine.md",
+   "optionalTip": "shown in an 'Optional tips' list with Emerging/Moderate badge; no numeric effect",
+   "contextOnly": "kept for the Why panel and the evidence library; shown as a tip only when asked, never alters targets"
+  },
+  "verification": "Every PMID/DOI was resolved through the NCBI E-utilities and the title/first author/year matched the entry on 2026-11-08; effect numbers are as reported in the abstracts/our reading and should be re-checked by a clinician before release.",
+  "howNotToDie": {
+   "origin": "how-not-to-die",
+   "source": "Greger M. How Not to Die (2015) used only as an index of claims; every item is graded and cited from the primary studies, never the book.",
+   "view": "Filter items by origin=how-not-to-die for the Daily Dozen view; each has dailyDozen {category,gregerServing,evidenceBasedServing,whereBookOverstates} and shopping {inventoryCategories,examplesEN,examplesHR}.",
+   "alignedWithBook": [
+    "B12 supplementation for vegetarians",
+    "algae-oil DHA/EPA about 250 mg",
+    "iodine from iodised salt",
+    "vitamin D in winter (labs decide)",
+    "legumes, whole grains, nuts, berries, greens"
+   ],
+   "differsFromBook": [
+    "servings per category are the book's, not evidence thresholds (flax, turmeric, exercise, beans)",
+    "eggs/dairy: mixed evidence, not a clear avoid",
+    "very-low-fat diet reversal claim is Emerging"
+   ]
+  },
+  "note": "Number summaries are paraphrased from the public abstracts. Weiss 1988 (PMID 3336176) has no DOI in PubMed."
+ },
+ "items": [
+  {
+   "id": "res.nutr.protein-training",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "When she lifts weights regularly, daily protein of about 1.2-1.6 g/kg supports strength and lean-mass gains; benefit levels off around 1.6 g/kg/day."
+   },
+   "design": "Systematic review, meta-analysis and meta-regression of 49 RCTs",
+   "population": "general adults",
+   "finding": "Protein supplementation on top of resistance training increased fat-free mass and strength; plateau near 1.6 g/kg/day (95% CI 1.03-2.20).",
+   "limitations": "Mostly healthy trained/untrained adults, many men; protein from supplements; 1.2 g/kg floor is a product decision.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high (RCT meta-analysis)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "If you strength train 2+ days a week, aim for about 1.2-1.6 g protein per kg body weight (above the 0.83 g/kg baseline)."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.proteinGPerKg",
+     "op": "min",
+     "value": 1.2,
+     "basis": "research",
+     "when": "fitness.strengthDaysWeek>=2"
+    },
+    {
+     "target": "nutrition.targets.proteinGPerKg",
+     "op": "max",
+     "value": 1.6,
+     "basis": "research",
+     "when": "fitness.strengthDaysWeek>=2",
+     "note": "advice ceiling; not a safety limit"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Morton 2018, protein supplementation and resistance exercise training, Br J Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+     "pmid": "28698222",
+     "doi": "10.1136/bjsports-2017-097608",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.protein"
+   ],
+   "note": "Baseline 0.83 g/kg stays the floor; research only raises the displayed aim when training logs exist. Not applied when pregnant (EFSA additions apply instead)."
+  },
+  {
+   "id": "res.nutr.protein-distribution",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Spreading protein evenly across three meals (about 30 g each) may support muscle protein synthesis better than one large dinner portion."
+   },
+   "design": "Small controlled crossover feeding study (n=8)",
+   "population": "general adults",
+   "finding": "24-h muscle protein synthesis was about 25% higher with even distribution than with a skewed pattern.",
+   "limitations": "Eight healthy adults, one-day measurement, no long-term outcomes; later studies mixed.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "4"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: aim for 20-30 g of protein at each main meal (eggs, yoghurt, cottage cheese, tofu, legumes combined with grains)."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "even protein spread across meals",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Mamerow 2014, Dietary protein distribution and 24-h muscle protein synthesis, J Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24477298/",
+     "pmid": "24477298",
+     "doi": "10.3945/jn.113.185280",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.nutr.plant-protein-training",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "On a protein-matched high-protein plant diet, vegetarians/vegans gained strength and muscle with resistance training similar to omnivores."
+   },
+   "design": "RCT (12 weeks) in habitual vegans vs omnivores",
+   "population": "general adults",
+   "finding": "Strength and muscle-mass gains did not differ between groups when protein was matched around 1.6 g/kg/day with soy-based supplements.",
+   "limitations": "Small trial (n=38), young adults, soy-based protein; total protein, not source, was the driver.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "A vegetarian diet does not limit muscle gains if total protein is adequate: combine legumes, dairy, eggs, soy and grains across the day."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "soy, legumes, dairy, eggs combined across the day",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Hevia-Larrain 2021, High-protein plant-based vs omnivorous diet and resistance training, Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33599941/",
+     "pmid": "33599941",
+     "doi": "10.1007/s40279-021-01434-9",
+     "year": 2021
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.nutr.fibre",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Higher fibre (25-29 g/day or more) and whole-grain intake is linked with lower all-cause mortality, heart disease, type 2 diabetes and colorectal cancer."
+   },
+   "design": "Systematic reviews and meta-analyses of prospective studies and RCTs (WHO-commissioned)",
+   "population": "general adults",
+   "finding": "Risk reductions of roughly 15-30% comparing highest with lowest fibre/whole-grain intakes; dose-response with more benefit above 25-29 g/day.",
+   "limitations": "Observational data dominate; RCTs are short and about risk markers.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high (consistent, dose-response, mechanistic, RCT support)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Reach at least 25 g fibre a day; 30 g or more is associated with extra benefit. Choose whole grains, legumes, vegetables, fruit, nuts and seeds."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fiberG",
+     "op": "min",
+     "value": 25,
+     "basis": "research"
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "whole grains, legumes, vegetables, fruit",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Reynolds 2019, Carbohydrate quality and human health, Lancet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30638909/",
+     "pmid": "30638909",
+     "doi": "10.1016/S0140-6736(18)31809-9",
+     "year": 2019
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.fibre"
+   ],
+   "note": "Matches EFSA AI 25 g; DNA FTO/fibre rules may add on top within a cap."
+  },
+  {
+   "id": "res.nutr.whole-grain-dose",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "About 90 g of whole grains a day (about 3 servings) is associated with about 15-20% lower all-cause mortality and lower CVD risk."
+   },
+   "design": "Dose-response meta-analysis of 45 prospective studies",
+   "population": "general adults",
+   "finding": "Linear/non-linear inverse association for all-cause, CVD and cancer mortality; steepest up to ~ 90 g/day.",
+   "limitations": "Observational; residual confounding by healthy-user effect.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate (observational, dose-response)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Make about half of your grains whole: oats, whole-wheat bread, brown rice, buckwheat, barley (about 3 servings, 90 g)."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "whole grains (~90 g/day)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aune 2016, Whole grain consumption and risk of CVD, cancer and mortality, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27301975/",
+     "pmid": "27301975",
+     "doi": "10.1136/bmj.i2716",
+     "year": 2016
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Wheat/gluten: DNA/celiac markers can override."
+  },
+  {
+   "id": "res.nutr.fruit-veg",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Fruit and vegetable intake up to about 800 g/day is associated with the lowest mortality; benefit starts at 200-400 g."
+   },
+   "design": "Dose-response meta-analysis of 95 cohort studies",
+   "population": "general adults",
+   "finding": "All-cause mortality fell steadily up to ~800 g/day; WHO baseline of 400 g captures much of it.",
+   "limitations": "Observational; residual confounding; potato/starchy tubers excluded.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Beyond the 400 g/day baseline, more vegetables and fruit keep adding benefit; aim for a variety of colours."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fruitVegG",
+     "op": "min",
+     "value": 400,
+     "basis": "research"
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "vegetables and fruit, varied colours",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aune 2017, Fruit and vegetable intake and risk of CVD, cancer and all-cause mortality, Int J Epidemiol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/",
+     "pmid": "28338764",
+     "doi": "10.1093/ije/dyw319",
+     "year": 2017
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.limit.produce"
+   ]
+  },
+  {
+   "id": "res.nutr.legumes",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Eating legumes about 4 servings a week is associated with lower risk of coronary heart disease."
+   },
+   "design": "Systematic review and meta-analysis of prospective cohorts",
+   "population": "general adults",
+   "finding": "Legume intake of 4 servings/week associated with about 14% lower ischaemic heart disease risk.",
+   "limitations": "Observational; serving definitions vary; mixed evidence for stroke and diabetes.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Eat legumes (lentils, chickpeas, beans, tofu) at least 4 times a week; they also supply protein, iron, zinc and fibre."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.legumeServingsWeek",
+     "op": "min",
+     "value": 4,
+     "basis": "research",
+     "softTarget": true
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "legumes",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Afshin 2014, Consumption of nuts and legumes and risk of IHD, stroke, diabetes, Am J Clin Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24898241/",
+     "pmid": "24898241",
+     "doi": "10.3945/ajcn.113.076901",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "DNA/lactose/oxalate/histamine rules can reduce specific legumes; soak and cook to lower phytate."
+  },
+  {
+   "id": "res.nutr.nuts",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "A handful of nuts a day (about 28 g) is associated with about 20% lower all-cause mortality and lower CVD risk."
+   },
+   "design": "Dose-response meta-analysis of 29 cohort studies",
+   "population": "general adults",
+   "finding": "Inverse associations for CVD, cancer and all-cause mortality up to ~ 20 g/day (about 28 g) with little extra beyond.",
+   "limitations": "Observational; nuts replace less healthy snacks; allergy exclusion.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Eat a small handful (about 25-30 g) of unsalted nuts most days; walnuts add ALA, almonds add calcium and magnesium."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.nutsGDay",
+     "op": "set",
+     "value": 28,
+     "basis": "research",
+     "softTarget": true
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "unsalted nuts",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aune 2016, Nut consumption and risk of CVD, cancer and mortality, BMC Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27916000/",
+     "pmid": "27916000",
+     "doi": "10.1186/s12916-016-0730-3",
+     "year": 2016
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Hidden if nut allergy flag is set; about 170 kcal per 28 g counts toward energy."
+  },
+  {
+   "id": "res.nutr.predimed",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "A Mediterranean diet rich in extra-virgin olive oil or nuts cut major cardiovascular events by about 30% in high-risk adults."
+   },
+   "design": "Large RCT (PREDIMED, reanalysis after protocol correction)",
+   "population": "general adults",
+   "finding": "Hazard ratios about 0.69 (olive oil) and 0.72 (nuts) vs a low-fat control diet over a median ~5 years.",
+   "limitations": "Older Spanish adults at high cardiovascular risk (not young women); original paper retracted and republished after randomisation issues, results similar; indirectness for her age.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate (high-quality RCT, downgraded for indirectness)",
+    "oxford": "1b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "A Mediterranean-style pattern (vegetables, legumes, whole grains, olive oil, nuts, fruit, dairy, eggs, little processed food) is the best-supported eating pattern for long-term health."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "Mediterranean-style pattern with extra-virgin olive oil and nuts",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Estruch 2018, Primary prevention of CVD with a Mediterranean diet, N Engl J Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29897866/",
+     "pmid": "29897866",
+     "doi": "10.1056/NEJMoa1800389",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Vegetarian version drops fish/meat; evidence is for the pattern, not each item. Croatian coastal diet fits."
+  },
+  {
+   "id": "res.nutr.olive-oil",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "About 7 g (half a tablespoon) or more of olive oil daily is associated with lower total mortality, especially when it replaces butter, margarine or mayonnaise."
+   },
+   "design": "Two prospective cohorts (NHS, HPFS) with 28 years follow-up",
+   "population": "general adults",
+   "finding": "Highest vs lowest olive-oil intake: about 19% lower total mortality; substitution of margarine/butter/mayo/dairy fat lowered risk.",
+   "limitations": "Observational, US health professionals; extra-virgin vs refined not separated.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Use extra-virgin olive oil as your main added fat, in place of butter and margarine where practical."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "extra-virgin olive oil as main fat",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Guasch-Ferre 2022, Olive oil consumption and total and cause-specific mortality, J Am Coll Cardiol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35027106/",
+     "pmid": "35027106",
+     "doi": "10.1016/j.jacc.2021.10.041",
+     "year": 2022
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.nutr.meddiet",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Closer adherence to a Mediterranean diet is associated with lower mortality, CVD and cancer."
+   },
+   "design": "Meta-analysis of prospective cohorts and RCTs",
+   "population": "general adults",
+   "finding": "A 2-point higher adherence score (0-9) was associated with about 8% lower overall mortality.",
+   "limitations": "Scores differ across studies; observational confounding.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate (consistent)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Each step toward a Mediterranean pattern helps; small consistent changes matter more than perfection."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "Mediterranean-style pattern",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Sofi 2010, Accruing evidence on benefits of adherence to the Mediterranean diet, Am J Clin Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20810976/",
+     "pmid": "20810976",
+     "doi": "10.3945/ajcn.2010.29673",
+     "year": 2010
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.nutr.upf",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Diets high in ultra-processed food are associated with higher risk of cardiometabolic disease, common mental disorders and early death."
+   },
+   "design": "Umbrella review of meta-analyses (45 pooled analyses)",
+   "population": "general adults",
+   "finding": "Direct associations with about 32 adverse health outcomes; convincing evidence for CVD mortality, type 2 diabetes and common mental disorders in the highest-quality tier.",
+   "limitations": "Observational; NOVA classification is coarse; healthy-user bias; most certainty low.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low (observational, consistent, dose-response)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Choose mostly minimally processed foods; limit sweet snacks, sugary drinks, ready meals, processed meat substitutes and packaged snacks."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "minimally processed foods",
+     "basis": "research"
+    },
+    {
+     "target": "diet.watch",
+     "op": "flag",
+     "value": "ultra-processed food (NOVA 4) as a food DB badge",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Lane 2024, Ultra-processed food exposure and adverse health outcomes, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38418082/",
+     "pmid": "38418082",
+     "doi": "10.1136/bmj-2023-077310",
+     "year": 2024
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Not every NOVA 4 food is unhealthy (e.g. some fortified plant milks, wholegrain breads); the badge is a prompt, not a ban."
+  },
+  {
+   "id": "res.nutr.plant-diversity",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Eating 30 or more different plant foods a week is associated with a more diverse gut microbiome."
+   },
+   "design": "Cross-sectional citizen-science cohort (American Gut, n about 1,800)",
+   "population": "general adults",
+   "finding": "People eating 30+ plant types/week had more diverse gut bacteria than those eating 10 or fewer.",
+   "limitations": "Cross-sectional, self-reported diet, microbiome diversity is not a proven health outcome.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "4"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: try to eat 30 different plants a week (vegetables, fruit, legumes, grains, nuts, seeds, herbs, spices); each herb or seed counts."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.plantsPerWeek",
+     "op": "set",
+     "value": 30,
+     "basis": "research",
+     "softTarget": true,
+     "label": "optional tip, not a rule",
+     "optional": true,
+     "informational": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "McDonald 2018, American Gut, mSystems",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29795809/",
+     "pmid": "29795809",
+     "doi": "10.1128/mSystems.00031-18",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Plan Nutrition depth lists '30/week plant diversity' as a goal: show it as an optional streak, not a target."
+  },
+  {
+   "id": "res.nutr.polyphenols",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Higher habitual polyphenol intake (berries, olive oil, tea, coffee, cocoa, legumes) is associated with fewer cardiovascular events."
+   },
+   "design": "Observational analysis within the PREDIMED RCT cohort",
+   "population": "general adults",
+   "finding": "Highest polyphenol quintile had fewer CVD events in older Spanish adults at high risk.",
+   "limitations": "Observational; FFQ-based estimates; polyphenols correlate with the overall healthy diet.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "3"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: choose colourful plant foods, berries, cocoa (70%+), tea and extra-virgin olive oil; no supplement needed."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "polyphenol-rich foods (berries, EVOO, tea, cocoa)",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Tresserra-Rimbau 2014, Polyphenol intake and CVD events in PREDIMED, Nutr Metab Cardiovasc Dis",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24552647/",
+     "pmid": "24552647",
+     "doi": "10.1016/j.numecd.2013.12.014",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Do not recommend polyphenol supplements (no outcome evidence)."
+  },
+  {
+   "id": "res.nutr.coffee",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Moderate coffee (3-4 cups a day) is associated with lower all-cause mortality in adults, but with harm signals in pregnancy and for fractures in women."
+   },
+   "design": "Umbrella review of 201 meta-analyses (mostly observational)",
+   "population": "general adults",
+   "finding": "Largest benefit at 3-4 cups/day; pregnancy: higher risk of low birth weight, preterm and pregnancy loss; in women, higher fracture risk.",
+   "limitations": "Observational with confounding; most evidence low quality; effect depends on caffeine sensitivity (CYP1A2).",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "2a"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Coffee within the 400 mg caffeine limit is fine; do not start drinking it for health reasons."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.note",
+     "op": "flag",
+     "value": "coffee within EFSA limit is not harmful; no health reason to start",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Poole 2017, Coffee consumption and health: umbrella review, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29167102/",
+     "pmid": "29167102",
+     "doi": "10.1136/bmj.j5024",
+     "year": 2017
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.limit.caffeine"
+   ],
+   "note": "Pregnancy/trying: baseline 200 mg limit applies."
+  },
+  {
+   "id": "res.nutr.ala-conversion",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "The body converts only a small share of plant omega-3 (ALA) into EPA and DHA, so flax or walnuts alone may not meet long-chain omega-3 needs."
+   },
+   "design": "Narrative review of human tracer studies",
+   "population": "general adults",
+   "finding": "Conversion of ALA to DHA is low (a few percent) and higher in young women than men, but still limited.",
+   "limitations": "Tracer studies are small; conversion varies with diet and FADS genotype.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate (consistent small studies)",
+    "oxford": "3"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Without fish, reaching the 250 mg EPA+DHA target is easiest with an algae-oil supplement or DHA-enriched foods."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "supplements.suggest",
+     "op": "suggest",
+     "value": "algae-oil DHA+EPA (to meet the 250 mg EFSA AI)",
+     "basis": "research",
+     "when": "diet in [lacto-ovo,vegetarian,vegan]"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Burdge & Calder 2005, Conversion of ALA to longer-chain PUFA in humans, Reprod Nutr Dev",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16188209/",
+     "pmid": "16188209",
+     "doi": "10.1051/rnd:2005047",
+     "year": 2005
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.epadha"
+   ],
+   "note": "FADS1/FADS2 markers (DNA) can raise priority; supplement suggestion honours the guideline target only."
+  },
+  {
+   "id": "res.nutr.algae-dha",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Algae-oil DHA is absorbed as well as DHA from cooked salmon."
+   },
+   "design": "RCT, double-blind crossover/parallel (n=32)",
+   "population": "general adults",
+   "finding": "Algal-oil capsules and cooked salmon produced equivalent plasma DHA response.",
+   "limitations": "Small, short, industry-linked; DHA only (little EPA).",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Algae-oil DHA is a suitable vegetarian source of DHA."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "supplements.suggest",
+     "op": "suggest",
+     "value": "algae-oil DHA (vegetarian-suitable)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Arterburn 2008, Algal-oil capsules and cooked salmon, J Am Diet Assoc",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18589030/",
+     "pmid": "18589030",
+     "doi": "10.1016/j.jada.2008.04.020",
+     "year": 2008
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "res.nutr.ala-conversion"
+   ]
+  },
+  {
+   "id": "res.nutr.omega3-cv",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Omega-3 supplements make little or no difference to total mortality or major cardiovascular events in people without a clear need; they are not a longevity shortcut."
+   },
+   "design": "Cochrane systematic review of 86 RCTs",
+   "population": "general adults",
+   "finding": "High-certainty evidence of little or no effect on all-cause and CV mortality; slight reduction in coronary events.",
+   "limitations": "Trials mostly in older or high-risk adults; dose and formulation vary.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high",
+    "oxford": "1a"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Take algae-oil omega-3 to meet the 250 mg EPA+DHA target (or in pregnancy), not to prevent heart disease."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.note",
+     "op": "flag",
+     "value": "omega-3 supplements are not proven to prevent CVD in healthy adults",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Abdelhamid 2020, Omega-3 fatty acids for prevention of CVD, Cochrane",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32114706/",
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "year": 2020
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.nutr.creatine",
+   "domain": "supplements",
+   "type": "research",
+   "statement": {
+    "en": "Vegetarians have lower muscle creatine stores and may gain more from creatine monohydrate (3-5 g/day) for strength and possibly memory."
+   },
+   "design": "Systematic review (vegetarian vs omnivore) plus position stand and women's health review",
+   "population": "general adults",
+   "finding": "Supplementation raises muscle creatine more in vegetarians; ISSN: 3-5 g/day creatine monohydrate is safe and effective in healthy adults; women have lower baseline stores.",
+   "limitations": "Small trials; cognitive findings preliminary; long-term safety data in pregnancy/lactation are lacking.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional for a vegetarian who lifts weights: creatine monohydrate 3-5 g a day. Not a baseline need; drink enough water."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "supplements.suggest",
+     "op": "suggest",
+     "value": "creatine monohydrate 3-5 g/day",
+     "basis": "research",
+     "label": "optional",
+     "when": "strengthDaysWeek>=2 and diet in [lacto-ovo,vegetarian,vegan]",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Kaviani 2020, Creatine for vegetarians vs omnivorous athletes, Int J Environ Res Public Health",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32349356/",
+     "pmid": "32349356",
+     "doi": "10.3390/ijerph17093041",
+     "year": 2020
+    },
+    {
+     "label": "Kreider 2017, ISSN position stand on creatine, J Int Soc Sports Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/",
+     "pmid": "28615996",
+     "doi": "10.1186/s12970-017-0173-z",
+     "year": 2017
+    },
+    {
+     "label": "Smith-Ryan 2021, Creatine in women's health, Nutrients",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33800439/",
+     "pmid": "33800439",
+     "doi": "10.3390/nu13030877",
+     "year": 2021
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Hidden when trying/pregnant; kidney disease contraindication; supplements-with-no-baseline stay optional."
+  },
+  {
+   "id": "res.nutr.tre",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Time-restricted eating (for example 16:8) has not shown benefits beyond ordinary calorie control in randomised trials; evidence for longevity is mixed."
+   },
+   "design": "Two RCTs (12-week and 12-month)",
+   "population": "general adults",
+   "finding": "16:8 produced no greater weight loss or metabolic improvement than usual meal timing (JAMA IM) or than calorie restriction alone (NEJM).",
+   "limitations": "Few trials in women, short, weight-loss populations; no long-term outcome data; lean mass concerns.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "2"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: a regular 10-12 hour eating window with an earlier dinner is reasonable, but strict fasting has no proven longevity benefit and is not advised when trying or pregnant, underweight, or with a history of disordered eating."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.lateMealCutoffHoursBeforeBed",
+     "op": "min",
+     "value": 3,
+     "basis": "research",
+     "label": "optional; DNA/sleep rules may extend",
+     "optional": true,
+     "informational": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Lowe 2020, Time-restricted eating and weight loss (TREAT), JAMA Intern Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32986097/",
+     "pmid": "32986097",
+     "doi": "10.1001/jamainternmed.2020.4153",
+     "year": 2020
+    },
+    {
+     "label": "Liu 2022, Calorie restriction with or without time-restricted eating, N Engl J Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35443107/",
+     "pmid": "35443107",
+     "doi": "10.1056/NEJMoa2114833",
+     "year": 2022
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Women/cycle: no direct evidence of harm, but the app does not push fasting. The 3-hour late-meal gap is an existing DNA-engine default and a product choice here."
+  },
+  {
+   "id": "res.nutr.late-dinner",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "A late dinner (about 22:00, close to sleep) gave higher blood glucose after the meal and the next morning than the same dinner at 18:00 in healthy adults."
+   },
+   "design": "Randomised crossover trial (lab, 20 healthy adults)",
+   "population": "healthy adults, 18-30 years",
+   "finding": "Dinner at 22:00 vs 18:00 with sleep fixed at 23:00-07:00: higher glucose area under the curve after dinner and at breakfast, and lower overnight fat oxidation.",
+   "limitations": "Small, one lab night per condition, surrogate outcomes (glucose, fat oxidation), not long-term health.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Finishing dinner a few hours before bed is a gentle way to keep blood sugar steadier overnight."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.lateMealCutoffHoursBeforeBed",
+     "op": "min",
+     "value": 3,
+     "basis": "research",
+     "label": "3 h before lights out is the WellBee default; DNA may extend"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Gu 2020, Metabolic effects of late dinner in healthy volunteers, J Clin Endocrinol Metab",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32525525/",
+     "pmid": "32525525",
+     "doi": "10.1210/clinem/dgaa354",
+     "year": 2020
+    }
+   ],
+   "lastReviewed": "2026-11-10",
+   "reviewDue": "2027-11-10",
+   "status": "active",
+   "note": "Backs the 3 h last-meal gap on the Sleep page and the end of the Eating window. No fasting is implied."
+  },
+  {
+   "id": "res.nutr.mtnr1b-dinner",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "In carriers of the MTNR1B rs10830963 G allele, a late dinner impairs glucose tolerance more than in non-carriers, so an earlier last meal may help them most."
+   },
+   "design": "Two randomised crossover trials (40 women; 845 adults)",
+   "population": "adults, genotyped for MTNR1B rs10830963",
+   "finding": "Late vs early dinner worsened glucose tolerance and insulin secretion, with the effect concentrated in G-allele carriers.",
+   "limitations": "Short-term glucose outcomes, mostly European-ancestry volunteers; no trial shows that moving dinner changes disease outcomes.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "With your MTNR1B variant, finishing dinner a bit earlier may be kind to your blood sugar."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.lateMealCutoffHoursBeforeBed",
+     "op": "set",
+     "value": 3,
+     "basis": "dna",
+     "label": "set by the DNA engine for G-allele carriers (same 3 h as the default; DNA may only extend it); this item is the study behind it"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Garaulet 2022, Interplay of dinner timing and MTNR1B type 2 diabetes risk variant, Diabetes Care",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35015083/",
+     "pmid": "35015083",
+     "doi": "10.2337/dc21-1314",
+     "year": 2022
+    },
+    {
+     "label": "Lopez-Minguez 2018, Late dinner impairs glucose tolerance in MTNR1B risk allele carriers, Clin Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28455106/",
+     "pmid": "28455106",
+     "doi": "10.1016/j.clnu.2017.04.003",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-10",
+   "reviewDue": "2027-11-10",
+   "status": "active",
+   "note": "Explains the DNA-engine target nutrition.lateMealCutoffHoursBeforeBed. The engine decides the number (3 h for G carriers today)."
+  },
+  {
+   "id": "res.nutr.veg-fracture",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "In a large UK cohort, vegetarians had somewhat higher hip-fracture risk than meat eaters, mostly linked to lower BMI and nutrient intakes."
+   },
+   "design": "Prospective cohort (EPIC-Oxford, about 55,000 adults)",
+   "population": "general adults",
+   "finding": "Vegetarians: about 25% higher hip-fracture risk; vegans higher for several sites; reduced when BMI and calcium/protein were adequate.",
+   "limitations": "Observational; older ages dominate the fractures; her age 29 is about bone-building years.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "As a vegetarian, keep calcium (950 mg), vitamin D, protein and B12 adequate and include weight-bearing and strength work to build peak bone mass."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "dairy/fortified calcium sources, protein",
+     "basis": "research"
+    },
+    {
+     "target": "fitness.emphasis",
+     "op": "prefer",
+     "value": "weight-bearing and strength training for bone",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Tong 2020, Vegetarian and vegan diets and fractures (EPIC-Oxford), BMC Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33222682/",
+     "pmid": "33222682",
+     "doi": "10.1186/s12916-020-01815-3",
+     "year": 2020
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.calcium"
+   ]
+  },
+  {
+   "id": "res.nutr.b12-veg",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Low vitamin B12 status is common among vegetarians, including lacto-ovo vegetarians, so a reliable source or supplement and periodic testing are advised."
+   },
+   "design": "Systematic review of cross-sectional studies",
+   "population": "general adults",
+   "finding": "Deficiency prevalence among vegetarians ranged widely (about 0-86% depending on group and marker), consistently higher than omnivores.",
+   "limitations": "Different markers/cut-offs; mostly cross-sectional.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high (consistent across studies, plausible mechanism, guideline concordant)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Vegetarians should take a B12 source they trust (fortified foods or a supplement) and check B12 yearly; dairy and eggs alone often are not enough."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "supplements.suggest",
+     "op": "suggest",
+     "value": "vitamin B12 (fortified food or supplement)",
+     "basis": "research",
+     "when": "diet in [lacto-ovo,vegetarian,vegan] and b12Intake<AI"
+    },
+    {
+     "target": "labs.watch",
+     "op": "flag",
+     "value": "B12 (holoTC or MMA)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Pawlak 2013, How prevalent is vitamin B12 deficiency among vegetarians?, Nutr Rev",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23356638/",
+     "pmid": "23356638",
+     "doi": "10.1111/nure.12001",
+     "year": 2013
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.b12",
+    "bl.screen.ferritin-b12"
+   ],
+   "note": "Labs override: normal B12/holoTC suppresses the supplement tip; FUT2 DNA marker changes lab interpretation."
+  },
+  {
+   "id": "res.nutr.iron-veg",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Vegetarian diets give lower iron stores because non-haem iron is absorbed poorly; vitamin C-rich foods with iron-rich plant meals and a ferritin check help."
+   },
+   "design": "Review of vegetarian iron status plus absorption review",
+   "population": "general adults",
+   "finding": "Vegetarians have lower ferritin; non-haem absorption is raised by vitamin C and lowered by phytate and polyphenols.",
+   "limitations": "Anaemia prevalence differs less than ferritin; menstrual losses dominate in women.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "3"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Pair iron-rich plant foods (lentils, tofu, pumpkin seeds, oats) with vitamin C foods, and check ferritin yearly; do not take iron supplements unless your ferritin or doctor says so."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "vitamin C foods with iron-rich plant meals",
+     "basis": "research"
+    },
+    {
+     "target": "labs.watch",
+     "op": "flag",
+     "value": "ferritin",
+     "basis": "research"
+    },
+    {
+     "target": "nutrition.targets.ironMg",
+     "op": "max",
+     "value": 40,
+     "basis": "research",
+     "note": "safe level clamp"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Pawlak 2018, Iron status of vegetarian adults, Am J Lifestyle Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30783404/",
+     "pmid": "30783404",
+     "doi": "10.1177/1559827616682933",
+     "year": 2018
+    },
+    {
+     "label": "Hurrell & Egli 2010, Iron bioavailability and dietary reference values, Am J Clin Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20200263/",
+     "pmid": "20200263",
+     "doi": "10.3945/ajcn.2010.28674F",
+     "year": 2010
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.iron"
+   ],
+   "note": "HFE genotype and ferritin override; menstrual flow log scales priority."
+  },
+  {
+   "id": "res.nutr.iodine-veg",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Vegetarians often have lower iodine intake because they avoid fish; dairy and iodised salt are the main sources."
+   },
+   "design": "Systematic review",
+   "population": "general adults",
+   "finding": "Vegetarian and vegan diets had lower iodine intakes and higher risk of low status than omnivores.",
+   "limitations": "Mostly European cross-sectional data; intake varies with iodised salt use.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Use iodised salt (Croatian table salt is iodised), eat dairy regularly; avoid kelp supplements; consider an iodine supplement if trying to conceive."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "iodised salt, dairy",
+     "basis": "research"
+    },
+    {
+     "target": "supplements.avoid",
+     "op": "avoid",
+     "value": "kelp/seaweed supplements (variable, high iodine)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Eveleigh 2020, Vegans, vegetarians and omnivores: iodine intake, Nutrients",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32486114/",
+     "pmid": "32486114",
+     "doi": "10.3390/nu12061606",
+     "year": 2020
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.iodine"
+   ]
+  },
+  {
+   "id": "res.nutr.alcohol",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Drinking more than about 100 g of alcohol a week (roughly 10 standard drinks) is associated with lower life expectancy; risk rises steadily with intake."
+   },
+   "design": "Individual-participant data analysis of 83 prospective studies (599,912 drinkers)",
+   "population": "general adults",
+   "finding": "Lowest mortality risk at the lowest intakes; the threshold for higher mortality was about 100 g/week; no protective J-curve after correction.",
+   "limitations": "Current drinkers only; observational.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Less alcohol is better for longevity and skin; stay well under 7 drinks a week and keep alcohol-free days."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.alcoholDrinksPerWeekMax",
+     "op": "max",
+     "value": 7,
+     "basis": "research",
+     "note": "same as baseline product cap"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Wood 2018, Risk thresholds for alcohol consumption, Lancet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29676281/",
+     "pmid": "29676281",
+     "doi": "10.1016/S0140-6736(18)30134-X",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.limit.alcohol"
+   ]
+  },
+  {
+   "id": "res.fit.cardiorespiratory",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "Higher cardiorespiratory fitness (VO2max) is one of the strongest predictors of lower all-cause mortality; each 1-MET gain relates to about 13% lower mortality."
+   },
+   "design": "Meta-analysis of 33 cohorts plus large clinical cohort (122,007 patients)",
+   "population": "general adults",
+   "finding": "Each 1-MET higher fitness: about 13% lower all-cause and 15% lower CVD risk; elite vs low fitness: about 5x lower mortality risk.",
+   "limitations": "Observational; fitness reflects genetics and health; clinical (treadmill) cohort is older and mostly men; association not proof that raising VO2max by training causes the same reduction.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high (dose-response, large effect, consistent)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Cardio fitness matters for long life: keep a regular aerobic habit and include some harder intervals (up to the weekly 75-150 vigorous minutes) as comfort allows."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.emphasis",
+     "op": "prefer",
+     "value": "cardiorespiratory fitness (aerobic base plus some intervals)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Kodama 2009, Cardiorespiratory fitness and all-cause mortality and CV events, JAMA",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19454641/",
+     "pmid": "19454641",
+     "doi": "10.1001/jama.2009.681",
+     "year": 2009
+    },
+    {
+     "label": "Mandsager 2018, Cardiorespiratory fitness and long-term mortality, JAMA Netw Open",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30646252/",
+     "pmid": "30646252",
+     "doi": "10.1001/jamanetworkopen.2018.3605",
+     "year": 2018
+    },
+    {
+     "label": "Ross 2016, Importance of assessing cardiorespiratory fitness (AHA statement), Circulation",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27881567/",
+     "pmid": "27881567",
+     "doi": "10.1161/CIR.0000000000000461",
+     "year": 2016
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.pa.aerobic"
+   ]
+  },
+  {
+   "id": "res.fit.strength-mortality",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "Muscle-strengthening activity is linked to about 10-20% lower all-cause mortality, with most of the benefit at 30-60 minutes a week."
+   },
+   "design": "Meta-analyses of prospective cohort studies",
+   "population": "general adults",
+   "finding": "Lower all-cause, CVD and total cancer mortality with strength training; non-linear dose-response with benefit leveling at 30-60 min/week.",
+   "limitations": "Observational; self-reported strength training; healthy-user bias.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Strength training twice a week (30-60 minutes in total) is enough to get most of the longevity benefit."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.targets.strengthDaysWeek",
+     "op": "min",
+     "value": 2,
+     "basis": "research"
+    },
+    {
+     "target": "fitness.targets.strengthMinWeek",
+     "op": "set",
+     "value": 45,
+     "basis": "research",
+     "softTarget": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Momma 2022, Muscle-strengthening activities and mortality, Br J Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35228201/",
+     "pmid": "35228201",
+     "doi": "10.1136/bjsports-2021-105061",
+     "year": 2022
+    },
+    {
+     "label": "Shailendra 2022, Resistance training and mortality risk, Am J Prev Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35599175/",
+     "pmid": "35599175",
+     "doi": "10.1016/j.amepre.2022.03.020",
+     "year": 2022
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.pa.strength"
+   ]
+  },
+  {
+   "id": "res.fit.strength-frequency",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "Training each muscle group at least twice a week builds muscle better than once a week when total sets are matched."
+   },
+   "design": "Systematic review and meta-analysis of RCTs/controlled trials",
+   "population": "general adults",
+   "finding": "Higher training frequency per muscle gave greater hypertrophy mostly because of more weekly volume; at least two sessions per muscle group is a safe default.",
+   "limitations": "Mostly young men; trained participants; volume confounding.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "1b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Plan strength sessions so each major muscle group is trained about twice a week."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.emphasis",
+     "op": "prefer",
+     "value": "each muscle group about 2 times per week",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Schoenfeld 2019, How many times per week should a muscle be trained?, J Sports Sci",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30558493/",
+     "pmid": "30558493",
+     "doi": "10.1080/02640414.2018.1555906",
+     "year": 2019
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.fit.progression",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "To keep getting stronger, raise the load a little (about 2-10%) once you can do the current load for one or two reps over the target; progression needs gradual overload."
+   },
+   "design": "Position stand (expert review of the resistance-training literature)",
+   "population": "general adults",
+   "finding": "ACSM recommends a gradual, individualised increase in load or reps over time, and a 2-10% load increase once 1-2 reps beyond the target can be done at the current load.",
+   "limitations": "Expert consensus, not a trial of one specific rule; most evidence from young adults.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "When every set reaches the top of your rep range, a small step up in weight is the usual next move."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.note",
+     "op": "flag",
+     "value": "raise the load about 2-10% once the top of the rep range is reached on every set",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "ACSM 2009, Progression models in resistance training for healthy adults, Med Sci Sports Exerc",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
+     "pmid": "19204579",
+     "doi": "10.1249/MSS.0b013e3181915670",
+     "year": 2009
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.fit.pa-dose",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "Some activity is better than none: health benefits start well below guideline levels and continue to rise above them."
+   },
+   "design": "Dose-response meta-analysis of large cohort studies",
+   "population": "general adults",
+   "finding": "Mortality, CVD and cancer risk fall steeply at low volumes and flatten near 2-4x the guideline.",
+   "limitations": "Self-reported activity; reverse causation.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate (consistent)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "On a busy day, even 10 minutes of brisk movement counts; more is better up to about 300 minutes of moderate activity a week."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.note",
+     "op": "flag",
+     "value": "short bouts count; no all-or-nothing",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Garcia 2023, Non-occupational physical activity and CVD, cancer and mortality, Br J Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36854652/",
+     "pmid": "36854652",
+     "doi": "10.1136/bjsports-2022-105669",
+     "year": 2023
+    },
+    {
+     "label": "Arem 2015, Leisure time physical activity and mortality, JAMA Intern Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25844730/",
+     "pmid": "25844730",
+     "doi": "10.1001/jamainternmed.2015.0533",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.pa.aerobic"
+   ]
+  },
+  {
+   "id": "res.fit.sitting",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "About 60-75 minutes of moderate activity a day offsets the higher mortality linked with long sitting."
+   },
+   "design": "Harmonised meta-analysis of 16 cohorts (more than one million adults)",
+   "population": "general adults",
+   "finding": "Highest sitting group had higher mortality except when also doing 60-75 min/day of moderate activity.",
+   "limitations": "Self-reported; moderate activity level is high compared with the WHO baseline.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Break up long sitting with a 2-5 minute walk every 30-60 minutes; desk workers benefit most from extra daily movement."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.note",
+     "op": "flag",
+     "value": "break up sitting every 30-60 minutes",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Ekelund 2016, Physical activity and sitting time with mortality, Lancet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27475271/",
+     "pmid": "27475271",
+     "doi": "10.1016/S0140-6736(16)30370-1",
+     "year": 2016
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.pa.sedentary"
+   ]
+  },
+  {
+   "id": "res.fit.steps",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "Walking about 7,000-10,000 steps a day is associated with substantially lower mortality; for adults under 60 the benefit plateaus at about 8,000-10,000 steps."
+   },
+   "design": "Meta-analyses of 15 and 17 international cohorts",
+   "population": "general adults",
+   "finding": "Risk of death fell steeply up to ~ 8,000 steps and flattened after; every 1,000 extra steps was linked to about 15% lower all-cause mortality in the second meta-analysis.",
+   "limitations": "Accelerometer/pedometer observational data; fewer young women; intensity matters less.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Aim for about 8,000 steps a day (7,000-10,000 is a good range); more steps still help but with diminishing returns."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.targets.stepsPerDay",
+     "op": "set",
+     "value": 8000,
+     "basis": "research",
+     "softTarget": true
+    },
+    {
+     "target": "fitness.targets.stepsPerDayRange",
+     "op": "set",
+     "value": [
+      7000,
+      10000
+     ],
+     "basis": "research",
+     "softTarget": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Paluch 2022, Daily steps and all-cause mortality, Lancet Public Health",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35247352/",
+     "pmid": "35247352",
+     "doi": "10.1016/S2468-2667(21)00302-9",
+     "year": 2022
+    },
+    {
+     "label": "Banach 2023, Daily step count and all-cause and CV mortality, Eur J Prev Cardiol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37555441/",
+     "pmid": "37555441",
+     "doi": "10.1093/eurjpc/zwad229",
+     "year": 2023
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "No WHO step target exists; this soft target is labelled Moderate and shown beside WHO minutes."
+  },
+  {
+   "id": "res.sleep.regularity",
+   "domain": "sleep",
+   "type": "research",
+   "statement": {
+    "en": "Regular bed and wake times predicted mortality better than sleep duration in a UK Biobank cohort."
+   },
+   "design": "Prospective cohort (UK Biobank, 60,977 adults with accelerometer data)",
+   "population": "general adults",
+   "finding": "The most regular sleepers had about 20-48% lower all-cause mortality than the least regular; regularity was a stronger predictor than duration.",
+   "limitations": "Observational; wearable-derived; confounded by health and shift work.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Go to bed and wake up at about the same time every day (within about an hour), even on weekends."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "sleep.targets.regularityMaxDriftMin",
+     "op": "set",
+     "value": 60,
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Windred 2024, Sleep regularity and mortality, Sleep",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37738616/",
+     "pmid": "37738616",
+     "doi": "10.1093/sleep/zsad253",
+     "year": 2024
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.sleep.regularity"
+   ]
+  },
+  {
+   "id": "res.sleep.duration",
+   "domain": "sleep",
+   "type": "research",
+   "statement": {
+    "en": "Both short (under about 6 h) and long (over about 9 h) sleep are associated with higher mortality, a U-shaped curve around 7-8 hours."
+   },
+   "design": "Systematic review and meta-analysis of 16 prospective cohorts",
+   "population": "general adults",
+   "finding": "Short sleep RR about 1.12 and long sleep RR about 1.30 for all-cause mortality.",
+   "limitations": "Self-reported duration; long sleep may reflect illness; U-shape does not prove sleeping more or less changes risk.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Aim for 7-9 hours; if you consistently need much more or less, tell your doctor."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "sleep.targets.durationMinH",
+     "op": "min",
+     "value": 7,
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Cappuccio 2010, Sleep duration and all-cause mortality, Sleep",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20469800/",
+     "pmid": "20469800",
+     "doi": "10.1093/sleep/33.5.585",
+     "year": 2010
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.sleep.duration"
+   ]
+  },
+  {
+   "id": "res.sleep.caffeine",
+   "domain": "sleep",
+   "type": "research",
+   "statement": {
+    "en": "Caffeine shortens and fragments sleep, even when taken 6 hours before bedtime."
+   },
+   "design": "Systematic review and meta-analysis (RCTs) plus a placebo-controlled crossover study (n=12)",
+   "population": "general adults",
+   "finding": "Caffeine reduced total sleep time and sleep efficiency; 400 mg taken 6 h before bed reduced sleep by about 1 hour.",
+   "limitations": "Small trial, relatively high dose; individual sensitivity differs by CYP1A2/ADORA2A genotype and age.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "1b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Have your last coffee or tea at least 8 hours before bedtime; later caffeine can cost sleep even if you fall asleep fine."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "sleep.caffeineCutoffHoursBeforeBed",
+     "op": "set",
+     "value": 8,
+     "basis": "research",
+     "note": "default; DNA CYP1A2/ADORA2A rules may only lengthen it"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Gardiner 2023, The effect of caffeine on subsequent sleep, Sleep Med Rev",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36870101/",
+     "pmid": "36870101",
+     "doi": "10.1016/j.smrv.2023.101764",
+     "year": 2023
+    },
+    {
+     "label": "Drake 2013, Caffeine taken 0, 3 or 6 hours before bed, J Clin Sleep Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24235903/",
+     "pmid": "24235903",
+     "doi": "10.5664/jcsm.3170",
+     "year": 2013
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.limit.caffeine"
+   ],
+   "note": "EFSA only says about 3 h; the 8 h default is a product decision on research support."
+  },
+  {
+   "id": "res.sleep.evening-light",
+   "domain": "sleep",
+   "type": "research",
+   "statement": {
+    "en": "Evening reading on a light-emitting tablet delayed melatonin, circadian timing and next-morning alertness compared with a printed book."
+   },
+   "design": "Randomised crossover study (n=12)",
+   "population": "general adults",
+   "finding": "Tablet reading suppressed melatonin, delayed sleep onset and reduced morning alertness.",
+   "limitations": "Very small, 5 evenings, high-brightness device; real-world effect size is uncertain.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "2"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: dim lights and put screens away 30-60 minutes before bed; use warm light in the evening."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "sleep.windDown",
+     "op": "prefer",
+     "value": "screens off 30-60 minutes before bed",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Chang 2015, Evening use of light-emitting eReaders, PNAS",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25535358/",
+     "pmid": "25535358",
+     "doi": "10.1073/pnas.1418490112",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.sleep.alcohol",
+   "domain": "sleep",
+   "type": "research",
+   "statement": {
+    "en": "Alcohol helps people fall asleep faster but disrupts the second half of the night and REM sleep."
+   },
+   "design": "Review of laboratory studies",
+   "population": "general adults",
+   "finding": "Dose-dependent reduction in REM and more awakenings and light sleep later in the night.",
+   "limitations": "Mostly small lab studies in young adults.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "2"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "For better sleep, avoid alcohol in the last 3-4 hours before bed."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "sleep.note",
+     "op": "flag",
+     "value": "alcohol within 3-4 h of bed disrupts sleep",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Ebrahim 2013, Alcohol and sleep I: effects on normal sleep, Alcohol Clin Exp Res",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23347102/",
+     "pmid": "23347102",
+     "doi": "10.1111/acer.12006",
+     "year": 2013
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.mind.social",
+   "domain": "mind",
+   "type": "research",
+   "statement": {
+    "en": "Stronger social relationships are associated with about 50% greater likelihood of survival, comparable to quitting smoking."
+   },
+   "design": "Meta-analysis of 148 studies (308,849 participants)",
+   "population": "general adults",
+   "finding": "Odds of survival 1.50 for people with stronger social ties; effect strongest for complex integration and functional support.",
+   "limitations": "Observational; self-reported measures; reverse causation.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate (consistent across studies)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Plan at least one regular social activity a week; time with people you trust is a real longevity factor."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "mind.stressTips",
+     "op": "prefer",
+     "value": "regular social contact",
+     "basis": "research"
+    },
+    {
+     "target": "lifestyle.prevent",
+     "op": "prefer",
+     "value": "avoid social isolation",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Holt-Lunstad 2010, Social relationships and mortality risk, PLoS Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20668659/",
+     "pmid": "20668659",
+     "doi": "10.1371/journal.pmed.1000316",
+     "year": 2010
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.mind.sauna",
+   "domain": "mind",
+   "type": "research",
+   "statement": {
+    "en": "Frequent sauna bathing in Finnish middle-aged men was associated with lower cardiovascular and all-cause mortality."
+   },
+   "design": "Prospective cohort (Finland, 2,315 men, 20-year follow-up)",
+   "population": "general adults",
+   "finding": "4-7 sessions/week vs 1/week: about 40% lower all-cause mortality (observational).",
+   "limitations": "Finnish men, a sauna culture; no trials; not generalisable to a 29-year-old woman; heat is unsafe in pregnancy.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "2b"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: a short sauna session after exercise can be relaxing; keep it short, hydrate, and skip it when pregnant or trying, ill, or with low blood pressure."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "lifestyle.prevent",
+     "op": "prefer",
+     "value": "regular sauna (optional)",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Laukkanen 2015, Sauna bathing and fatal cardiovascular and all-cause mortality, JAMA Intern Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25705824/",
+     "pmid": "25705824",
+     "doi": "10.1001/jamainternmed.2014.8187",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Hidden when trying/pregnant; no sauna 'targets'."
+  },
+  {
+   "id": "res.mind.breathing",
+   "domain": "mind",
+   "type": "research",
+   "statement": {
+    "en": "Slow breathing (about 5-6 breaths per minute) and brief cyclic sighing lower acute stress and improve mood."
+   },
+   "design": "Systematic review of slow-breathing studies plus a randomised trial (n=108, 5 min/day for 1 month)",
+   "population": "general adults",
+   "finding": "Slow breathing increased vagal tone/HRV and lowered anxiety; 5 min/day cyclic sighing beat mindfulness meditation for mood and breathing rate.",
+   "limitations": "Short trials, self-reported mood; long-term health outcomes unknown.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "For stress or before sleep, try 5 minutes of slow breathing (inhale 4, long exhale 6) or cyclic sighing."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "mind.stressTips",
+     "op": "prefer",
+     "value": "5 min slow breathing / cyclic sighing",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Zaccaro 2018, Slow breathing: psycho-physiological correlates, Front Hum Neurosci",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30245619/",
+     "pmid": "30245619",
+     "doi": "10.3389/fnhum.2018.00353",
+     "year": 2018
+    },
+    {
+     "label": "Balban 2023, Brief structured respiration practices, Cell Rep Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/",
+     "pmid": "36630953",
+     "doi": "10.1016/j.xcrm.2022.100895",
+     "year": 2023
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Breathing module guided timers follow these rates."
+  },
+  {
+   "id": "res.mind.exercise-mood",
+   "domain": "mind",
+   "type": "research",
+   "statement": {
+    "en": "Physical activity reduces symptoms of depression, anxiety and distress with moderate to large effects across populations."
+   },
+   "design": "Umbrella review of 97 systematic reviews (1,039 trials)",
+   "population": "general adults",
+   "finding": "Exercise lowered depression (median effect moderate), anxiety and distress; short interventions (up to 12 weeks) and higher intensity were most effective.",
+   "limitations": "Heterogeneity; low-quality primary trials; not a replacement for treatment.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high (consistent across trials)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "When stress or mood is low, a 20-30 minute brisk walk or workout is one of the best-supported fixes; ask a doctor if low mood lasts over two weeks."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "mind.stressTips",
+     "op": "prefer",
+     "value": "exercise for mood and stress",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Singh 2023, Physical activity interventions for depression, anxiety and distress: umbrella review, Br J Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36796860/",
+     "pmid": "36796860",
+     "doi": "10.1136/bjsports-2022-106195",
+     "year": 2023
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.skin.sunscreen-cancer",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Regular daily sunscreen use reduces squamous cell carcinoma and long-term melanoma risk."
+   },
+   "design": "RCT (Nambour, Queensland, 1,621 adults) with long-term follow-up",
+   "population": "general adults",
+   "finding": "Daily application cut squamous cell carcinoma by about 40% and invasive melanoma by about 73% in 10-year follow-up.",
+   "limitations": "Australian adults 25-75, SPF 15+ (older product); no young European women specifically; skin-type differences.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high (RCT)",
+    "oxford": "1b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Wear SPF 30+ sunscreen every day: it is the best-proven way to prevent skin cancer."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.spfMin",
+     "op": "min",
+     "value": 30,
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Green 1999, Daily sunscreen and betacarotene in skin cancer prevention (Nambour), Lancet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10475183/",
+     "pmid": "10475183",
+     "doi": "10.1016/S0140-6736(98)12168-2",
+     "year": 1999
+    },
+    {
+     "label": "Green 2011, Reduced melanoma after regular sunscreen use, J Clin Oncol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21135266/",
+     "pmid": "21135266",
+     "doi": "10.1200/JCO.2010.28.7078",
+     "year": 2011
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.skin.spf"
+   ]
+  },
+  {
+   "id": "res.skin.sunscreen-aging",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Daily sunscreen use prevents photoaging: after 4.5 years, daily users showed no detectable increase in skin aging."
+   },
+   "design": "RCT (Nambour, 903 adults under 55)",
+   "population": "general adults",
+   "finding": "Daily sunscreen group had about 24% less increase in skin aging (microtopography) than the discretionary-use group.",
+   "limitations": "Australian adults under 55; laboratory skin-aging score.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high (RCT)",
+    "oxford": "1b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Daily SPF is also the best anti-ageing product; apply it every morning, including cloudy days."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.routine",
+     "op": "prefer",
+     "value": "daily broad-spectrum SPF 30+",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Hughes 2013, Sunscreen and prevention of skin aging, Ann Intern Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23732711/",
+     "pmid": "23732711",
+     "doi": "10.7326/0003-4819-158-11-201306040-00002",
+     "year": 2013
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.skin.spf"
+   ]
+  },
+  {
+   "id": "res.skin.tretinoin",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Prescription topical tretinoin improves fine and coarse wrinkles, roughness and pigmentation in photoaged skin."
+   },
+   "design": "Double-blind vehicle-controlled RCT (and subsequent trials)",
+   "population": "general adults",
+   "finding": "Tretinoin 0.1% cream significantly improved wrinkles and roughness vs vehicle over 24 weeks; irritation common.",
+   "limitations": "Older, heavily photoaged participants; prescription drug; irritation; teratogenic concern.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high (multiple RCTs)",
+    "oxford": "1b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "If you want proven anti-ageing, a retinoid applied in the evening (start 2-3 nights a week) is the best-supported option, with daily SPF. Not while trying or pregnant."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.routine",
+     "op": "prefer",
+     "value": "retinoid PM, 2-3 nights/week start",
+     "basis": "research",
+     "when": "pregnancy==not_pregnant"
+    },
+    {
+     "target": "skin.avoid",
+     "op": "avoid",
+     "value": "retinoids",
+     "basis": "research",
+     "when": "pregnancy in [trying,pregnant,lactating]"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Weiss 1988, Topical tretinoin improves photoaged skin, JAMA",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/3336176/",
+     "pmid": "3336176",
+     "year": 1988
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Prescription drug in EU; OTC retinol is a separate item. Cycle phase: skin can be more reactive premenstrually (clinical observation, no cited trial)."
+  },
+  {
+   "id": "res.skin.retinol",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Over-the-counter retinol 0.4% improves fine wrinkles in naturally aged skin, with less irritation than prescription retinoids."
+   },
+   "design": "Randomised vehicle-controlled trial (n=36, 24 weeks)",
+   "population": "general adults",
+   "finding": "Retinol improved wrinkle severity vs vehicle; mild irritation.",
+   "limitations": "Small trial, older participants, manufacturer products; cosmetic retinol potency varies.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "A gentle retinol serum used in the evening is a reasonable anti-ageing step; avoid when trying to conceive or pregnant."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.routine",
+     "op": "prefer",
+     "value": "retinol PM",
+     "basis": "research",
+     "when": "pregnancy==not_pregnant"
+    },
+    {
+     "target": "skin.avoid",
+     "op": "avoid",
+     "value": "retinol",
+     "basis": "research",
+     "when": "pregnancy in [trying,pregnant,lactating]"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Kafi 2007, Improvement of naturally aged skin with vitamin A (retinol), Arch Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17515510/",
+     "pmid": "17515510",
+     "doi": "10.1001/archderm.143.5.606",
+     "year": 2007
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.skin.vitc",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Topical vitamin C (L-ascorbic acid) may modestly improve photodamage, but trials are small and formulation matters."
+   },
+   "design": "Small double-blind RCT (n=20, 6 months)",
+   "population": "general adults",
+   "finding": "5% L-ascorbic acid cream improved wrinkles/skin topography vs vehicle on one arm; effect small.",
+   "limitations": "Small, short, formulation-dependent (stable L-ascorbic acid 10-20%, pH under 3.5), industry links.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "2"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: a stable vitamin C serum in the morning under SPF may brighten skin; patch test first."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.routine",
+     "op": "prefer",
+     "value": "vitamin C serum AM (optional)",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Humbert 2003, Topical ascorbic acid on photoaged skin, Exp Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12823436/",
+     "pmid": "12823436",
+     "doi": "10.1034/j.1600-0625.2003.00008.x",
+     "year": 2003
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Safe in pregnancy at cosmetic concentrations (policy po.skinOther)."
+  },
+  {
+   "id": "res.skin.niacinamide",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Topical 5% niacinamide improves fine lines, redness, uneven pigmentation and barrier function, with good tolerability."
+   },
+   "design": "Randomised double-blind split-face trials",
+   "population": "general adults",
+   "finding": "Niacinamide 5% for 12 weeks improved hyperpigmentation, fine lines and elasticity vs vehicle.",
+   "limitations": "Mostly sponsor-funded; short follow-up; effects modest.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Niacinamide (2-5%) is a well-tolerated serum for uneven tone, oiliness and barrier support; it also fits pregnancy."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.routine",
+     "op": "prefer",
+     "value": "niacinamide serum",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Bissett 2005, Niacinamide improves aging facial skin appearance, Dermatol Surg",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16029679/",
+     "pmid": "16029679",
+     "doi": "10.1111/j.1524-4725.2005.31732",
+     "year": 2005
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.skin.smoking",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Smoking accelerates skin ageing: more wrinkles, dull complexion and slower wound healing."
+   },
+   "design": "Cohort and experimental studies, review",
+   "population": "general adults",
+   "finding": "Tobacco smoke upregulates collagen-degrading enzymes and reduces collagen; smokers have more wrinkles than age-matched non-smokers.",
+   "limitations": "Observational; confounded by sun and alcohol.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate (consistent, mechanistic)",
+    "oxford": "2b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Not smoking (including passive smoke) protects skin and health; if you smoke, quitting is the top skin and longevity change."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "lifestyle.prevent",
+     "op": "prefer",
+     "value": "no smoking",
+     "basis": "research"
+    },
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "smoking accelerates skin ageing",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Morita 2007, Tobacco smoke causes premature skin aging, J Dermatol Sci",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17951030/",
+     "pmid": "17951030",
+     "doi": "10.1016/j.jdermsci.2007.06.015",
+     "year": 2007
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.skin.alcohol-rosacea",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Higher alcohol intake was associated with higher risk of rosacea in women."
+   },
+   "design": "Prospective cohort (Nurses' Health Study II, 82,737 women)",
+   "population": "general adults",
+   "finding": "Risk of rosacea rose with increasing alcohol intake, mainly white wine and liquor.",
+   "limitations": "Observational; self-reported; rosacea diagnosis by self-report.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "2b"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: if your skin flushes or is prone to redness/rosacea, cutting back on alcohol may help."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "alcohol can aggravate rosacea/flushing",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Li 2017, Alcohol intake and risk of rosacea in US women, J Am Acad Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28434611/",
+     "pmid": "28434611",
+     "doi": "10.1016/j.jaad.2017.02.040",
+     "year": 2017
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.skin.sleep",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Poor sleep quality is associated with more intrinsic skin ageing signs and slower recovery of the skin barrier."
+   },
+   "design": "Small observational study (n=60)",
+   "population": "general adults",
+   "finding": "Poor sleepers had more signs of ageing, lower skin barrier recovery and lower satisfaction with appearance.",
+   "limitations": "Small, cross-sectional; confounding.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "4"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: good sleep may support skin barrier recovery; pair your PM skincare with a consistent wind-down."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "sleep quality and skin barrier (optional)",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Oyetakin-White 2015, Does poor sleep quality affect skin ageing?, Clin Exp Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25266053/",
+     "pmid": "25266053",
+     "doi": "10.1111/ced.12455",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.skin.dairy-acne",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Higher dairy intake, especially milk, is associated with more acne in young people; evidence is weak and causal direction unclear."
+   },
+   "design": "Systematic review and meta-analysis of observational studies (78,529 participants)",
+   "population": "general adults",
+   "finding": "Dairy intake was associated with higher odds of acne (milk more than yoghurt/cheese).",
+   "limitations": "Mostly children and teens, recall bias, low-certainty evidence; she is a lacto-ovo vegetarian so dairy matters nutritionally.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "3"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: if you have persistent acne, try swapping some milk for fermented dairy or fortified plant drinks for 8 weeks and see; do not cut dairy without covering calcium and iodine."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "dairy-acne link: low-certainty, optional trial",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Juhl 2018, Dairy intake and acne vulgaris, Nutrients",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30096883/",
+     "pmid": "30096883",
+     "doi": "10.3390/nu10081049",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Never lowers calcium/iodine targets."
+  },
+  {
+   "id": "res.skin.menstrual-acne",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "About 4 in 10 women notice acne flares in the days before their period."
+   },
+   "design": "Questionnaire survey (400 women aged 12-52)",
+   "population": "women with acne",
+   "finding": "177 of 400 women (44%) reported premenstrual flares; oral contraceptive use and severity did not change the rate.",
+   "limitations": "Self-reported, one clinic population, no control group.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "3b"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Premenstrual flares are common; your own check-ins show whether you are one of them."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "premenstrual acne flare is common (survey); shown as a general line only",
+     "basis": "research",
+     "label": "general"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Stoll 2001, The effect of the menstrual cycle on acne, J Am Acad Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11712049/",
+     "pmid": "11712049",
+     "doi": "10.1067/mjd.2001.117382",
+     "year": 2001
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Used for the general line in Skincare > Insights (Skin this week), shown only when she has no personal pattern yet."
+  },
+  {
+   "id": "res.skin.sugar-acne",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Frequent fatty and sugary products, sugary drinks and milk are associated with current acne in adults."
+   },
+   "design": "Cross-sectional analysis of a large web-based cohort (24,452 adults, NutriNet-Sante)",
+   "population": "general adults",
+   "finding": "Fatty and sugary products (aOR 1.54), sugary drinks (aOR 1.18) and milk (aOR 1.12) were associated with current acne.",
+   "limitations": "Self-reported diet and acne, cross-sectional: no cause can be shown; mostly women aged 50+.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "3b"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Food and skin patterns in your own log are only a pattern, not proof of cause."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "sugary food and acne: observational link only",
+     "basis": "research",
+     "label": "optional"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Penso 2020, Association between adult acne and dietary behaviors, NutriNet-Sante, JAMA Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32520303/",
+     "pmid": "32520303",
+     "doi": "10.1001/jamadermatol.2020.1602",
+     "year": 2020
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Backs the wording of the Skincare food and skin patterns card."
+  },
+  {
+   "id": "res.skin.acne-guideline",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Topical retinoids are recommended for acne; azelaic acid is an option; salicylic acid is of limited benefit."
+   },
+   "design": "Clinical practice guideline (American Academy of Dermatology)",
+   "population": "general adults",
+   "finding": "The guideline recommends topical retinoids and benzoyl peroxide as core treatment, azelaic acid as an option, and rates salicylic acid as of limited benefit.",
+   "limitations": "Guideline written for clinicians; prescription retinoids are not for pregnancy.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "For acne, a retinoid is the first-line leave-on; not while trying or pregnant."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "acne: retinoid first-line, azelaic acid an option, salicylic acid limited",
+     "basis": "research",
+     "label": "general"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Zaenglein 2016, Guidelines of care for the management of acne vulgaris, J Am Acad Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26897386/",
+     "pmid": "26897386",
+     "doi": "10.1016/j.jaad.2015.12.037",
+     "year": 2016
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Skin goal rows (Acne)."
+  },
+  {
+   "id": "res.skin.azelaic-pih",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Azelaic acid 15% gel twice daily reduced acne and the dark marks left by it in a small pilot study."
+   },
+   "design": "Open-label pilot study (16 weeks)",
+   "population": "general adults",
+   "finding": "Acne lesions and post-inflammatory hyperpigmentation both improved from baseline.",
+   "limitations": "Small, no control group, darker skin types, partly industry-funded.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "4"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Azelaic acid may fade dark marks left by spots (early evidence)."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "azelaic acid and post-acne dark marks: pilot evidence",
+     "basis": "research",
+     "label": "optional"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Kircik 2011, Azelaic acid gel 15% for post-inflammatory hyperpigmentation and acne, J Drugs Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21637899/",
+     "pmid": "21637899",
+     "year": 2011
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Skin goal rows (Pigmentation)."
+  },
+  {
+   "id": "res.skin.niacinamide-pigment",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Niacinamide reduced facial hyperpigmentation after 4 weeks in two small vehicle-controlled trials."
+   },
+   "design": "Two small controlled trials plus laboratory models",
+   "population": "general adults",
+   "finding": "Niacinamide 5% (and 2% with sunscreen) reduced hyperpigmentation and increased skin lightness versus vehicle.",
+   "limitations": "Small trials in Japanese women, short, manufacturer-linked.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "3b"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Niacinamide may lessen dark marks (early evidence)."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "niacinamide and hyperpigmentation: small trials",
+     "basis": "research",
+     "label": "optional"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Hakozaki 2002, The effect of niacinamide on reducing cutaneous pigmentation, Br J Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12100180/",
+     "pmid": "12100180",
+     "doi": "10.1046/j.1365-2133.2002.04834.x",
+     "year": 2002
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Skin goal rows (Pigmentation)."
+  },
+  {
+   "id": "res.skin.spf-melasma",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "A broad-spectrum sunscreen used in pregnancy was followed by far fewer new melasma cases than expected."
+   },
+   "design": "Uncontrolled 12-month clinical study (200 pregnant women)",
+   "population": "general adults",
+   "finding": "Only 5 of 185 women developed melasma (2.7%), well below the usual rate.",
+   "limitations": "No control group; pregnant women only; SPF 50+ with UVA protection.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "4"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Daily broad-spectrum SPF may help keep melasma from appearing or deepening (early evidence)."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "sunscreen and melasma: uncontrolled study",
+     "basis": "research",
+     "label": "optional"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Lakhdar 2007, Effectiveness of a broad-spectrum sunscreen in preventing chloasma in pregnant women, J Eur Acad Dermatol Venereol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17567299/",
+     "pmid": "17567299",
+     "doi": "10.1111/j.1468-3083.2007.02185.x",
+     "year": 2007
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Skin goal rows (Pigmentation)."
+  },
+  {
+   "id": "res.skin.uv-index",
+   "domain": "skin",
+   "type": "research",
+   "statement": {
+    "en": "Sun protection is recommended from a UV index of 3 upwards."
+   },
+   "design": "International health-agency guidance (WHO, with WMO, UNEP and ICNIRP)",
+   "population": "general adults",
+   "finding": "At UV index 3 and above there is an increased risk of skin damage and protective measures are recommended.",
+   "limitations": "A guidance table, not a trial; skin type changes how fast skin burns.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "UV is 3 or more today: sun protection is recommended."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.note",
+     "op": "flag",
+     "value": "UV index 3 or more: sun protection recommended",
+     "basis": "research",
+     "label": "general"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO, Global solar UV index: a practical guide, 2002; WHO Q&A on the UV index",
+     "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index",
+     "year": 2002
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Used for the UV line in Skincare > Insights (Weather today), shown only with the online weather switch on. Humidity and temperature give no advice: no source."
+  },
+  {
+   "id": "res.cycle.training",
+   "domain": "cycle",
+   "type": "research",
+   "statement": {
+    "en": "Menstrual-cycle phase has at most small, inconsistent effects on exercise performance; the evidence is low quality, so rigid phase-based training plans are not justified."
+   },
+   "design": "Systematic review and meta-analysis of 78 studies",
+   "population": "general adults",
+   "finding": "Performance was possibly slightly lower in the early follicular phase; effects trivial and inconsistent; most studies low quality.",
+   "limitations": "Low-quality, heterogeneous studies; phase confirmation rare.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "2a"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Cycle-based training is optional: use your own energy and sleep logs to decide, not a fixed plan."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "cycle.note",
+     "op": "flag",
+     "value": "phase-based training is low-evidence; follow own logs",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "McNulty 2020, Menstrual cycle phase and exercise performance, Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32661839/",
+     "pmid": "32661839",
+     "doi": "10.1007/s40279-020-01319-3",
+     "year": 2020
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Keeps the cycle module's phase adjustments as optional suggestions flagged 'Emerging'."
+  },
+  {
+   "id": "res.cycle.strength",
+   "domain": "cycle",
+   "type": "research",
+   "statement": {
+    "en": "Resistance-training gains and acute strength do not appear to differ by cycle phase."
+   },
+   "design": "Systematic review of cycle phase and strength training",
+   "population": "general adults",
+   "finding": "No consistent effect of phase on acute strength performance or on training adaptations.",
+   "limitations": "Few high-quality trials; small samples.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "2a"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "You can train hard in any phase if you feel good; adjust on days of low energy, pain or poor sleep."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.note",
+     "op": "flag",
+     "value": "strength training is not phase-dependent; adjust by symptoms",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Colenso-Semple 2023, Menstrual cycle phase and strength performance and adaptations, Front Sports Act Living",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37033884/",
+     "pmid": "37033884",
+     "doi": "10.3389/fspor.2023.1054542",
+     "year": 2023
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "res.preg.folate",
+   "domain": "pregnancy",
+   "type": "research",
+   "statement": {
+    "en": "Periconceptional folic acid prevents neural tube defects, reducing occurrence and recurrence by about two thirds."
+   },
+   "design": "Cochrane systematic review of RCTs",
+   "population": "general adults",
+   "finding": "Folic acid supplementation reduced neural tube defects (RR about 0.31 for occurrence).",
+   "limitations": "Doses and populations vary; effect on other outcomes unclear.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high (Cochrane, RCTs)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "If you might get pregnant, take 400 micrograms of folic acid every day from at least 4 weeks before conception until week 12."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "trying",
+     "pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "supplements.suggest",
+     "op": "suggest",
+     "value": "folic acid 400 ug",
+     "basis": "research",
+     "when": "pregnancy in [trying,pregnant] and weeks<=12"
+    }
+   ],
+   "sources": [
+    {
+     "label": "De-Regil 2015, Periconceptional oral folate supplementation, Cochrane",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26662928/",
+     "pmid": "26662928",
+     "doi": "10.1002/14651858.CD007950.pub3",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "po.folate"
+   ]
+  },
+  {
+   "id": "res.preg.dha",
+   "domain": "pregnancy",
+   "type": "research",
+   "statement": {
+    "en": "Extra omega-3 (EPA/DHA) in pregnancy reduces early preterm birth and low birth weight."
+   },
+   "design": "Cochrane systematic review of 70 RCTs",
+   "population": "general adults",
+   "finding": "Omega-3 LCPUFA reduced preterm birth under 37 weeks by about 11% and under 34 weeks by about 42%.",
+   "limitations": "Doses and populations vary; effects on childhood outcomes unclear.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high-moderate (Cochrane, RCTs)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "In pregnancy, get about 350-450 mg DHA-containing omega-3 a day; algae oil suits vegetarians. Ask your doctor about dose."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "trying",
+     "pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "supplements.suggest",
+     "op": "suggest",
+     "value": "algae-oil DHA (vegetarian)",
+     "basis": "research",
+     "when": "pregnancy in [trying,pregnant]"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Middleton 2018, Omega-3 fatty acid addition during pregnancy, Cochrane",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30480773/",
+     "pmid": "30480773",
+     "doi": "10.1002/14651858.CD003402.pub3",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "po.dha"
+   ]
+  },
+  {
+   "id": "res.preg.caffeine",
+   "domain": "pregnancy",
+   "type": "research",
+   "statement": {
+    "en": "Evidence from randomised trials on restricting caffeine in pregnancy is sparse; the 200 mg/day limit rests mainly on observational data and EFSA's assessment."
+   },
+   "design": "Cochrane review (2 RCTs, mostly decaffeinated coffee swap)",
+   "population": "general adults",
+   "finding": "Insufficient evidence from trials to confirm that restricting caffeine changes birth outcomes; observational studies suggest risk with higher intakes.",
+   "limitations": "Very few trials; observational confounding.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low (RCT) / low (observational)",
+    "oxford": "1b"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "The 200 mg caffeine limit (about 2 small coffees) is a cautious official limit; trial evidence is thin."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "trying",
+     "pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.caffeineMgMax",
+     "op": "max",
+     "value": 200,
+     "basis": "research",
+     "when": "pregnancy in [trying,pregnant]",
+     "informational": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jahanfar 2015, Restricted caffeine intake by mother, Cochrane",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26058966/",
+     "pmid": "26058966",
+     "doi": "10.1002/14651858.CD006965.pub4",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "po.caffeine"
+   ]
+  },
+  {
+   "id": "res.preg.retinoid-topical",
+   "domain": "pregnancy",
+   "type": "research",
+   "statement": {
+    "en": "Topical retinoid use in the first trimester has not been shown to raise malformation risk, but data are limited, so avoidance is the cautious advice."
+   },
+   "design": "Systematic review and meta-analysis of cohort studies",
+   "population": "general adults",
+   "finding": "No significant increase in major malformations, spontaneous abortion or other outcomes after first-trimester exposure to topical retinoids.",
+   "limitations": "Few studies, small exposed numbers, topical tretinoin mostly; oral retinoids are contraindicated.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Stop retinoid serums when you start trying; if you used one by accident, don't panic, but tell your doctor."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "trying",
+     "pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "skin.avoid",
+     "op": "avoid",
+     "value": "retinoids",
+     "basis": "research",
+     "when": "pregnancy in [trying,pregnant,lactating]"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Kaplan 2015, Pregnancy outcomes after first-trimester exposure to topical retinoids, Br J Dermatol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26215715/",
+     "pmid": "26215715",
+     "doi": "10.1111/bjd.14053",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "po.vitA"
+   ]
+  },
+  {
+   "id": "res.preg.choline",
+   "domain": "pregnancy",
+   "type": "research",
+   "statement": {
+    "en": "One small trial found higher choline intake in the third trimester improved infant information-processing speed, but the doses (930 mg) exceed the app's cap and the official intake."
+   },
+   "design": "Randomised controlled feeding trial (n=26)",
+   "population": "general adults",
+   "finding": "930 vs 480 mg/day choline in third trimester improved infant processing speed at 4-13 months.",
+   "limitations": "Very small, pilot; high dose beyond EFSA AI; no replication.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "2"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Meet the 480 mg/day choline target in pregnancy (eggs, soy, quinoa, broccoli); higher doses are not recommended outside medical advice."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "trying",
+     "pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.cholineMg",
+     "op": "max",
+     "value": 550,
+     "basis": "research",
+     "when": "pregnancy in [trying,pregnant]",
+     "note": "engine safety rail kept",
+     "informational": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Caudill 2018, Maternal choline supplementation in third trimester, FASEB J",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29217669/",
+     "pmid": "29217669",
+     "doi": "10.1096/fj.201700692RR",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "po.choline"
+   ]
+  },
+  {
+   "id": "res.dd.beans",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'beans': eating legumes regularly improves LDL cholesterol and blood sugar control and is linked to lower heart disease risk; the evidence supports at least 4 servings a week, not specifically 3 a day."
+   },
+   "design": "Meta-analyses of RCTs (lipids, glycaemic control) and of cohorts (CHD)",
+   "population": "general adults",
+   "finding": "Pulse-rich diets lowered LDL cholesterol (modestly, about 5%) and improved HbA1c/fasting glucose in RCT meta-analyses; cohort meta-analysis: 4 servings/week about 14% lower IHD.",
+   "limitations": "RCT effects are modest; trials mostly 3-12 weeks; gas/bloating limits adherence; phytate lowers zinc/iron absorption unless soaked/cooked.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate (RCT meta-analyses with small effects plus cohort data)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Eat beans, lentils, chickpeas or tofu at least 4 times a week and ideally most days; soak and cook well."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.legumeServingsWeek",
+     "op": "min",
+     "value": 4,
+     "basis": "research",
+     "softTarget": true
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "beans, lentils, chickpeas, peas, soy",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Afshin 2014, Nuts and legumes and risk of IHD, stroke, diabetes, Am J Clin Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24898241/",
+     "pmid": "24898241",
+     "doi": "10.3945/ajcn.113.076901",
+     "year": 2014
+    },
+    {
+     "label": "Sievenpiper 2009, Non-oil-seed pulses and glycaemic control, Diabetologia",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19526214/",
+     "pmid": "19526214",
+     "doi": "10.1007/s00125-009-1395-7",
+     "year": 2009
+    },
+    {
+     "label": "Ha 2014, Dietary pulse intake and therapeutic lipid targets, CMAJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24710915/",
+     "pmid": "24710915",
+     "doi": "10.1503/cmaj.131727",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Combines with legumes item res.nutr.legumes; same soft target, no double counting.",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "beans",
+    "gregerServing": "3 servings a day (1/2 cup cooked beans, 1/4 cup hummus or 4 oz tofu/tempeh)",
+    "evidenceBasedServing": "at least 4 servings a week (cohort data); every day is reasonable",
+    "whereBookOverstates": "The 3/day amount is not tested as a threshold; the lipid benefit is small."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "legumes_dry",
+     "legumes_canned",
+     "soy_tofu_tempeh",
+     "hummus"
+    ],
+    "examplesEN": [
+     "lentils",
+     "chickpeas",
+     "white/black/kidney beans",
+     "green peas",
+     "tofu",
+     "tempeh",
+     "hummus"
+    ],
+    "examplesHR": [
+     "leća",
+     "slanutak",
+     "grah (bijeli, crni, crveni)",
+     "grašak",
+     "tofu",
+     "tempeh",
+     "humus"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.legumes"
+   ]
+  },
+  {
+   "id": "res.dd.berries",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'berries': higher intake of anthocyanin-rich berries is associated with lower risk of heart attack and hypertension, including in young and middle-aged women; evidence is mainly observational."
+   },
+   "design": "Prospective cohorts (Nurses' Health Study II and others)",
+   "population": "general adults",
+   "finding": "Highest vs lowest anthocyanin intake: about 32% lower risk of myocardial infarction in women aged 25-42 at baseline (observational); anthocyanin intake associated with lower hypertension risk.",
+   "limitations": "Observational; FFQ estimates; berries correlate with a healthy lifestyle; RCTs of berries/anthocyanins are small and short; no proof they are better than other fruit.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Include a handful of berries (fresh or frozen) most days; frozen berries are as good and cheaper."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "berries (fresh or frozen)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Cassidy 2013, Anthocyanin intake and MI risk in young and middle-aged women, Circulation",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23319811/",
+     "pmid": "23319811",
+     "doi": "10.1161/CIRCULATIONAHA.112.122408",
+     "year": 2013
+    },
+    {
+     "label": "Cassidy 2011, Flavonoid subclasses and incident hypertension, Am J Clin Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21106916/",
+     "pmid": "21106916",
+     "doi": "10.3945/ajcn.110.006783",
+     "year": 2011
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "berries",
+    "gregerServing": "1 serving a day (1/2 cup fresh/frozen or 1/4 cup dried)",
+    "evidenceBasedServing": "a daily handful is plausible and low-risk; dried berries add free sugar",
+    "whereBookOverstates": "Describing berries as uniquely protective goes beyond the data; any fruit counts toward the 400 g baseline."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "berries_frozen",
+     "berries_fresh"
+    ],
+    "examplesEN": [
+     "blueberries",
+     "strawberries",
+     "raspberries",
+     "blackberries",
+     "sour cherries"
+    ],
+    "examplesHR": [
+     "borovnice",
+     "jagode",
+     "maline",
+     "kupine",
+     "višnje"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.polyphenols",
+    "res.nutr.fruit-veg"
+   ]
+  },
+  {
+   "id": "res.dd.fruit",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'other fruits': whole fruit intake is associated with lower all-cause, CVD and cancer mortality, with the largest benefit up to about 5 portions of fruit and vegetables a day."
+   },
+   "design": "Systematic review and dose-response meta-analysis of 16 cohorts",
+   "population": "general adults",
+   "finding": "Each extra daily portion of fruit and vegetables was associated with about 5% lower all-cause mortality, flattening after 5 portions; fruit juice not protective.",
+   "limitations": "Observational; the shape of the curve differs between meta-analyses (800 g in another).",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Aim for about 2-3 portions of whole fruit a day as part of the 400+ g fruit and vegetable baseline; juice counts as free sugar."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fruitVegG",
+     "op": "min",
+     "value": 400,
+     "basis": "research"
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "whole fruit",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Wang 2014, Fruit and vegetable consumption and mortality, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25073782/",
+     "pmid": "25073782",
+     "doi": "10.1136/bmj.g4490",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.limit.produce"
+   ],
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "other fruits",
+    "gregerServing": "3 servings a day (a medium fruit, 1/2 cup chopped, 1/4 cup dried)",
+    "evidenceBasedServing": "2-3 whole fruits a day within the WHO 400 g baseline; skip juice",
+    "whereBookOverstates": "Servings per category are the book's; the data support total produce, not this split."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "fruit_fresh",
+     "fruit_frozen"
+    ],
+    "examplesEN": [
+     "apple",
+     "orange",
+     "pear",
+     "banana",
+     "plums",
+     "grapes",
+     "kiwi"
+    ],
+    "examplesHR": [
+     "jabuka",
+     "naranča",
+     "kruška",
+     "banana",
+     "šljive",
+     "grožđe",
+     "kivi"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.fruit-veg"
+   ]
+  },
+  {
+   "id": "res.dd.cruciferous",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'cruciferous vegetables': higher intake is associated with fewer vascular deaths and modestly lower colorectal cancer risk, but data are observational and heterogeneous."
+   },
+   "design": "Prospective cohort (older Australian women) and meta-analysis of observational studies",
+   "population": "general adults",
+   "finding": "Women eating more cruciferous vegetables had fewer atherosclerotic vascular disease deaths over 15 years; meta-analysis shows a modest inverse association with colorectal cancer.",
+   "limitations": "Observational, heterogeneity, small cohort for CVD (n=1,226, older women); special 'anticancer' claims for sulforaphane are largely mechanistic.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "2b"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: eat broccoli, cabbage, kale, cauliflower or Brussels sprouts several times a week; chop and wait a few minutes before cooking lightly."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "cruciferous vegetables",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Blekkenhorst 2017, Cruciferous and allium vegetables and vascular disease deaths, J Am Heart Assoc",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29066442/",
+     "pmid": "29066442",
+     "doi": "10.1161/JAHA.117.006558",
+     "year": 2017
+    },
+    {
+     "label": "Wu 2013, Cruciferous vegetables and colorectal cancer risk, Ann Oncol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23211939/",
+     "pmid": "23211939",
+     "doi": "10.1093/annonc/mds601",
+     "year": 2013
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Large raw amounts with low iodine can affect thyroid function (goitrogens), so keep iodised salt and cook regularly.",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "cruciferous vegetables",
+    "gregerServing": "1 serving a day (1/2 cup chopped, 1/4 cup broccoli sprouts)",
+    "evidenceBasedServing": "several servings a week is reasonable; evidence is Emerging",
+    "whereBookOverstates": "'Anticancer' framing is stronger than the human data."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "cruciferous"
+    ],
+    "examplesEN": [
+     "broccoli",
+     "cauliflower",
+     "cabbage",
+     "kale",
+     "Brussels sprouts",
+     "kohlrabi",
+     "rocket"
+    ],
+    "examplesHR": [
+     "brokula",
+     "cvjetača",
+     "kupus",
+     "kelj",
+     "prokulica",
+     "koraba",
+     "rikola"
+    ],
+    "recommendBuying": true
+   }
+  },
+  {
+   "id": "res.dd.greens",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'greens': nitrate-rich vegetables can lower blood pressure by a few mmHg; the RCT evidence is largely from beetroot juice, not leafy greens."
+   },
+   "design": "Meta-analysis of RCTs (nitrate/beetroot juice) and a randomised crossover trial in hypertensive patients; cohort data for vegetables",
+   "population": "general adults",
+   "finding": "Nitrate supplementation lowered systolic BP by about 3-5 mmHg in adults; in drug-treated hypertensives dietary nitrate gave sustained BP lowering (about 8 mmHg systolic).",
+   "limitations": "Trials used beetroot juice at doses higher than typical salad portions; evidence for leafy greens as such is indirect; oxalate in spinach/chard is a problem for kidney-stone risk.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate (indirect)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Eat leafy greens (rocket, lettuce, kale, chard, spinach) daily; a beetroot or leafy-green side helps blood pressure."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "leafy greens",
+     "basis": "research"
+    },
+    {
+     "target": "diet.watch",
+     "op": "flag",
+     "value": "oxalate: high in spinach and chard; DNA CASR/CLDN14 rule may swap to rocket/kale",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Siervo 2013, Inorganic nitrate and beetroot juice reduce blood pressure, J Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23596162/",
+     "pmid": "23596162",
+     "doi": "10.3945/jn.112.170233",
+     "year": 2013
+    },
+    {
+     "label": "Kapil 2015, Dietary nitrate and BP in hypertensive patients, Hypertension",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25421976/",
+     "pmid": "25421976",
+     "doi": "10.1161/HYPERTENSIONAHA.114.04675",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Conflict rule: oxalate safety rule (DNA) wins over this tip, engine suggests rocket/kale.",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "greens",
+    "gregerServing": "2 servings a day (1 cup raw or 1/2 cup cooked)",
+    "evidenceBasedServing": "1-2 servings daily is plausible; beetroot is the better-tested nitrate source",
+    "whereBookOverstates": "Blood-pressure claim extrapolates from beetroot-juice trials to greens."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "leafy_greens",
+     "beetroot"
+    ],
+    "examplesEN": [
+     "rocket",
+     "lettuce",
+     "kale",
+     "Swiss chard",
+     "spinach",
+     "beetroot",
+     "cabbage greens"
+    ],
+    "examplesHR": [
+     "rikola",
+     "salata",
+     "kelj",
+     "blitva",
+     "špinat",
+     "cikla",
+     "kupus"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.fruit-veg"
+   ]
+  },
+  {
+   "id": "res.dd.vegetables",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'other vegetables': a high vegetable intake is associated with lower mortality; any colour and variety count."
+   },
+   "design": "Dose-response meta-analysis of cohort studies",
+   "population": "general adults",
+   "finding": "Each extra daily portion of fruit and vegetables was associated with about 5% lower all-cause mortality; benefit flattens after about 5 portions.",
+   "limitations": "Observational; separate vegetable-only estimates are weaker than combined produce.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Fill half your plate with vegetables of different colours; frozen vegetables count."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fruitVegG",
+     "op": "min",
+     "value": 400,
+     "basis": "research"
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "vegetables of different colours",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Wang 2014, Fruit and vegetable consumption and mortality, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25073782/",
+     "pmid": "25073782",
+     "doi": "10.1136/bmj.g4490",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.limit.produce"
+   ],
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "other vegetables",
+    "gregerServing": "2 servings a day (1/2 cup non-leafy, 1 cup raw leafy, 1/2 cup vegetable juice, 1/4 cup dried)",
+    "evidenceBasedServing": "2-3 portions of vegetables as part of 400+ g produce",
+    "whereBookOverstates": "Vegetable-only splitting is a book convention."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "vegetables_fresh",
+     "vegetables_frozen"
+    ],
+    "examplesEN": [
+     "carrot",
+     "tomato",
+     "pepper",
+     "courgette",
+     "pumpkin",
+     "onion",
+     "mushrooms",
+     "aubergine"
+    ],
+    "examplesHR": [
+     "mrkva",
+     "rajčica",
+     "paprika",
+     "tikvice",
+     "bundeva",
+     "luk",
+     "gljive",
+     "patlidžan"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.fruit-veg"
+   ]
+  },
+  {
+   "id": "res.dd.flax",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'flaxseeds': flaxseed lowers blood pressure slightly in trials, but the effective doses (about 30 g/day for months) are much higher than the book's 1 tablespoon."
+   },
+   "design": "Meta-analysis of 15 RCTs and a double-blind RCT in patients with peripheral arterial disease",
+   "population": "general adults",
+   "finding": "Flaxseed lowered systolic/diastolic BP modestly (larger when taken at least 12 weeks); 30 g/day milled flaxseed lowered BP by about 10/7 mmHg in a hypertensive RCT (n=110).",
+   "limitations": "Trials used 30 g/day (roughly 3-4 tbsp); effect at 1 tbsp not shown; heterogeneity; patient population with PAD.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "1a"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: 1-2 tablespoons of ground flaxseed a day on porridge or yoghurt adds fibre and ALA; the blood-pressure benefit seen in trials used larger amounts."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "ground flaxseed",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Khalesi 2015, Flaxseed consumption may reduce blood pressure, J Nutr",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25740909/",
+     "pmid": "25740909",
+     "doi": "10.3945/jn.114.205302",
+     "year": 2015
+    },
+    {
+     "label": "Rodriguez-Leyva 2013, Antihypertensive action of dietary flaxseed, Hypertension",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24126178/",
+     "pmid": "24126178",
+     "doi": "10.1161/HYPERTENSIONAHA.113.02094",
+     "year": 2013
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Grind for absorption; keep ground flax refrigerated. High-dose flax in pregnancy: no solid safety data (precaution, not a cited limit). Counts toward ALA AI 0.5% energy; not a substitute for DHA.",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "flaxseeds",
+    "gregerServing": "1 tablespoon ground a day",
+    "evidenceBasedServing": "1-2 tablespoons ground (fibre/ALA); BP trial doses were about 30 g",
+    "whereBookOverstates": "Greger's 1 tbsp is well below the doses that lowered blood pressure in trials."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "seeds_flax_ground",
+     "seeds_other"
+    ],
+    "examplesEN": [
+     "ground flaxseed",
+     "chia",
+     "hemp seeds"
+    ],
+    "examplesHR": [
+     "mljeveno laneno sjeme",
+     "chia",
+     "konopljino sjeme"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.ala-conversion"
+   ]
+  },
+  {
+   "id": "res.dd.nuts",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'nuts and seeds': a small handful of nuts a day is associated with lower cardiovascular and all-cause mortality."
+   },
+   "design": "Dose-response meta-analyses of cohort studies and the PREDIMED RCT (nuts arm)",
+   "population": "general adults",
+   "finding": "About 28 g/day nuts: roughly 20% lower all-cause mortality; PREDIMED nut arm had about 28% fewer major CV events.",
+   "limitations": "Observational; PREDIMED in older high-risk adults; calorie-dense.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "moderate",
+    "oxford": "1b"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "A small handful (about 25-30 g) of unsalted nuts or seeds most days."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.nutsGDay",
+     "op": "set",
+     "value": 28,
+     "basis": "research",
+     "softTarget": true
+    },
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "unsalted nuts and seeds",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aune 2016, Nut consumption and mortality, BMC Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27916000/",
+     "pmid": "27916000",
+     "doi": "10.1186/s12916-016-0730-3",
+     "year": 2016
+    },
+    {
+     "label": "Estruch 2018, Mediterranean diet with olive oil or nuts, N Engl J Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29897866/",
+     "pmid": "29897866",
+     "doi": "10.1056/NEJMoa1800389",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Brazil nuts are very rich in selenium: limit to 1-2 a day (EFSA UL 255 ug/day).",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "nuts and seeds",
+    "gregerServing": "1 serving a day (1/4 cup nuts/seeds or 2 tbsp nut butter)",
+    "evidenceBasedServing": "about 28 g/day (a small handful)",
+    "whereBookOverstates": "Servings match the evidence reasonably."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "nuts",
+     "seeds",
+     "nut_butter"
+    ],
+    "examplesEN": [
+     "walnuts",
+     "almonds",
+     "hazelnuts",
+     "pumpkin seeds",
+     "sunflower seeds",
+     "peanut butter"
+    ],
+    "examplesHR": [
+     "orasi",
+     "bademi",
+     "lješnjaci",
+     "sjemenke bundeve",
+     "sjemenke suncokreta",
+     "maslac od kikirikija"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.nuts"
+   ]
+  },
+  {
+   "id": "res.dd.spices",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'herbs and spices (turmeric)': culinary turmeric is safe and pleasant, but curcumin is poorly absorbed and the clinical evidence for health effects is weak."
+   },
+   "design": "Meta-analysis of RCTs (arthritis symptoms) and medicinal-chemistry review",
+   "population": "general adults",
+   "finding": "Curcumin/turmeric extracts gave modest pain relief in small arthritis trials; curcumin has very low bioavailability and unstable, assay-interfering chemistry; no outcome data for 1/4 tsp of spice.",
+   "limitations": "Small, short, supplement-dose trials; bioavailability needs piperine/formulations; interference in lab assays; high-dose supplements can harm the liver in rare cases (not in culinary use).",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "1b"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: cook with turmeric, ginger, cinnamon, garlic and herbs for flavour with less salt; do not expect medicinal effects from the spice, and avoid high-dose curcumin supplements unless a doctor agrees."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "herbs and spices (culinary use)",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    },
+    {
+     "target": "supplements.avoid",
+     "op": "avoid",
+     "value": "high-dose curcumin/turmeric extract without medical advice",
+     "basis": "research",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Daily 2016, Turmeric extracts and curcumin for joint arthritis symptoms, J Med Food",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27533649/",
+     "pmid": "27533649",
+     "doi": "10.1089/jmf.2016.3705",
+     "year": 2016
+    },
+    {
+     "label": "Nelson 2017, The essential medicinal chemistry of curcumin, J Med Chem",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28074653/",
+     "pmid": "28074653",
+     "doi": "10.1021/acs.jmedchem.6b00975",
+     "year": 2017
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Pregnancy: culinary amounts fine; supplements avoided (policy po.creatine).",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "herbs and spices",
+    "gregerServing": "1/4 teaspoon turmeric a day plus other spices",
+    "evidenceBasedServing": "culinary turmeric is fine; no evidence at 1/4 tsp",
+    "whereBookOverstates": "The book presents turmeric as an anti-inflammatory 'must'; clinical evidence is weak and bioavailability poor."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "spices_turmeric",
+     "herbs_fresh",
+     "spices_other"
+    ],
+    "examplesEN": [
+     "turmeric",
+     "black pepper",
+     "ginger",
+     "cinnamon",
+     "garlic",
+     "basil",
+     "parsley",
+     "oregano"
+    ],
+    "examplesHR": [
+     "kurkuma",
+     "crni papar",
+     "đumbir",
+     "cimet",
+     "češnjak",
+     "bosiljak",
+     "peršin",
+     "origano"
+    ],
+    "recommendBuying": true
+   }
+  },
+  {
+   "id": "res.dd.wholegrains",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'whole grains': whole grains are linked to lower all-cause mortality, heart disease and colorectal cancer risk; about 3 servings (90 g) a day matches the evidence."
+   },
+   "design": "Dose-response meta-analyses of cohorts and WHO-commissioned reviews incl. RCT data",
+   "population": "general adults",
+   "finding": "About 90 g/day whole grains: about 17% lower all-cause mortality; fibre 25-29 g/day lowers risk of CVD, diabetes and colorectal cancer.",
+   "limitations": "Observational; healthy-user bias; refined/whole definitions vary.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Choose whole grains for about half your grain foods: oats, brown rice, buckwheat, barley, whole-wheat bread, quinoa."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "whole grains (~90 g/day)",
+     "basis": "research"
+    },
+    {
+     "target": "nutrition.targets.fiberG",
+     "op": "min",
+     "value": 25,
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aune 2016, Whole grain consumption and mortality, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27301975/",
+     "pmid": "27301975",
+     "doi": "10.1136/bmj.i2716",
+     "year": 2016
+    },
+    {
+     "label": "Reynolds 2019, Carbohydrate quality and human health, Lancet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30638909/",
+     "pmid": "30638909",
+     "doi": "10.1016/S0140-6736(18)31809-9",
+     "year": 2019
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "whole grains",
+    "gregerServing": "3 servings a day (1/2 cup cooked, 1 slice bread, 1 oz cold cereal)",
+    "evidenceBasedServing": "about 90 g/day (3 servings)",
+    "whereBookOverstates": "Matches the evidence."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "grains_whole",
+     "bread_whole",
+     "oats"
+    ],
+    "examplesEN": [
+     "rolled oats",
+     "brown rice",
+     "buckwheat",
+     "barley",
+     "quinoa",
+     "whole-wheat bread"
+    ],
+    "examplesHR": [
+     "zobene pahuljice",
+     "smeđa riža",
+     "heljda",
+     "ječam",
+     "kvinoja",
+     "integralni kruh"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.whole-grain-dose",
+    "res.nutr.fibre"
+   ]
+  },
+  {
+   "id": "res.dd.beverages",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'beverages': water and unsweetened tea are the best-supported drinks; moderate tea intake is associated with lower cardiovascular risk, while sugary drinks should be avoided."
+   },
+   "design": "Meta-analysis of prospective cohorts (tea) and EFSA water AI",
+   "population": "general adults",
+   "finding": "Higher tea intake was associated with lower CVD events and total mortality in cohorts; EFSA total water AI 2.0 L/day includes food water.",
+   "limitations": "Observational for tea; Greger's 5 glasses (about 1.8 L) of drinks is close to, but above, the drinks-only share of the EFSA AI (food gives 20-30%).",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Drink water as your main drink, add unsweetened tea (green, black, herbal); skip sugary drinks and juice."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "water, unsweetened tea",
+     "basis": "research"
+    },
+    {
+     "target": "diet.avoid",
+     "op": "avoid",
+     "value": "sugary drinks (free sugars)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Zhang 2015, Tea consumption and CV outcomes and total mortality, Eur J Epidemiol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25354990/",
+     "pmid": "25354990",
+     "doi": "10.1007/s10654-014-9960-x",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.water",
+    "bl.limit.sugars"
+   ],
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "beverages",
+    "gregerServing": "5 glasses (12 oz) a day, mainly water, green tea, hibiscus tea",
+    "evidenceBasedServing": "water first, tea if wanted; total water AI 2.0 L incl. food",
+    "whereBookOverstates": "Specific number of glasses is the book's; EFSA's AI is for total water including food."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "water_tea"
+    ],
+    "examplesEN": [
+     "still/sparkling water",
+     "green tea",
+     "black tea",
+     "herbal teas (mint, chamomile)",
+     "hibiscus tea"
+    ],
+    "examplesHR": [
+     "voda",
+     "zeleni čaj",
+     "crni čaj",
+     "biljni čajevi (menta, kamilica)",
+     "čaj od hibiskusa"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "bl.nutr.water"
+   ]
+  },
+  {
+   "id": "res.dd.exercise",
+   "domain": "fitness",
+   "type": "research",
+   "statement": {
+    "en": "Daily Dozen 'exercise': physical activity lowers mortality and chronic disease risk, but the book's 90 minutes of moderate (or 40 minutes of vigorous) activity every day is well above official guidelines."
+   },
+   "design": "WHO 2020 guidelines and dose-response meta-analyses of cohort studies",
+   "population": "general adults",
+   "finding": "WHO: 150-300 min moderate or 75-150 min vigorous a week plus strength twice weekly; cohort data show benefits continuing to about 2-4 times the minimum, with diminishing returns.",
+   "limitations": "The daily 90 min (630 min/week) exceeds the cited WHO range and the evidence for added benefit; overtraining and injury risk not discussed.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high-moderate (official guideline + consistent cohorts)",
+    "oxford": "1a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Follow WHO 150-300 minutes of moderate activity a week plus strength twice; more is fine if you recover well."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "fitness.targets.aerobicModerateMinWeek",
+     "op": "min",
+     "value": 150,
+     "basis": "research"
+    },
+    {
+     "target": "fitness.targets.strengthDaysWeek",
+     "op": "min",
+     "value": 2,
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Bull 2020, WHO 2020 guidelines on physical activity and sedentary behaviour, Br J Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33239350/",
+     "pmid": "33239350",
+     "doi": "10.1136/bjsports-2020-102955",
+     "year": 2020
+    },
+    {
+     "label": "Garcia 2023, Non-occupational physical activity and mortality, Br J Sports Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36854652/",
+     "pmid": "36854652",
+     "doi": "10.1136/bjsports-2022-105669",
+     "year": 2023
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.pa.aerobic",
+    "bl.pa.strength"
+   ],
+   "origin": "how-not-to-die",
+   "dailyDozen": {
+    "category": "exercise",
+    "gregerServing": "90 minutes of moderate or 40 minutes of vigorous activity daily",
+    "evidenceBasedServing": "150-300 min moderate or 75-150 min vigorous a week (WHO) plus 2 strength days",
+    "whereBookOverstates": "Book's daily amount is roughly 2-4 times the WHO maximum."
+   },
+   "shopping": {
+    "inventoryCategories": [
+     "sports_equipment_optional"
+    ],
+    "examplesEN": [
+     "not a food item: optional resistance bands/dumbbells"
+    ],
+    "examplesHR": [
+     "nije namirnica: elastične trake/bučice po želji"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.fit.pa-dose"
+   ]
+  },
+  {
+   "id": "res.dd.hibiscus",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Hibiscus tea may lower blood pressure by several mmHg in small trials, but the evidence is limited and tea should not replace treatment."
+   },
+   "design": "Meta-analysis of 5 RCTs",
+   "population": "general adults",
+   "finding": "Hibiscus tea lowered systolic BP by about 7 mmHg and diastolic by about 3 mmHg versus control in short trials.",
+   "limitations": "Few small trials, heterogeneity, short duration; drug interactions (e.g. hydrochlorothiazide); pregnancy: avoid (uterotonic concerns, precaution).",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "low",
+    "oxford": "1b"
+   },
+   "use": "optionalTip",
+   "tip": {
+    "en": "Optional: a cup or two of hibiscus tea a day (unsweetened) can be a pleasant, caffeine-free option; skip it when trying or pregnant."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "hibiscus tea (optional)",
+     "basis": "research",
+     "label": "optional",
+     "optional": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Serban 2015, Hibiscus sabdariffa and arterial hypertension, J Hypertens",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25875025/",
+     "pmid": "25875025",
+     "doi": "10.1097/HJH.0000000000000585",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "origin": "how-not-to-die",
+   "bookClaim": "Hibiscus tea lowers blood pressure",
+   "shopping": {
+    "inventoryCategories": [
+     "hibiscus_tea"
+    ],
+    "examplesEN": [
+     "dried hibiscus tea"
+    ],
+    "examplesHR": [
+     "čaj od hibiskusa"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.dd.beverages"
+   ]
+  },
+  {
+   "id": "res.dd.cad-lowfat",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Claim: a very-low-fat whole-food plant-based diet can reverse coronary heart disease. Evidence comes from one small RCT and a case series; the diets also included stress management, exercise and statins."
+   },
+   "design": "Small RCT (n=48, Lifestyle Heart Trial) and a clinician case series",
+   "population": "general adults",
+   "finding": "Intensive lifestyle programme (very-low-fat vegetarian diet, exercise, stress management) was associated with regression of coronary stenosis over 1-5 years; the case series reported symptom improvement.",
+   "limitations": "Tiny samples, multi-component interventions (cannot attribute to diet), selection bias, patients already on drugs in the series; no large RCT confirms 'reversal'; not relevant for a healthy 29-year-old.",
+   "grade": {
+    "badge": "Emerging",
+    "gradeCertainty": "very low",
+    "oxford": "2b"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "The best evidence for heart health is the whole Mediterranean-style plant-rich pattern, fibre, nuts, olive oil and exercise, not a fat-free diet."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.note",
+     "op": "flag",
+     "value": "very-low-fat diet reversal claim: Emerging; fats from nuts/olive oil are protective",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Ornish 1998, Intensive lifestyle changes for reversal of coronary heart disease, JAMA",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/9863851/",
+     "pmid": "9863851",
+     "doi": "10.1001/jama.280.23.2001",
+     "year": 1998
+    },
+    {
+     "label": "Esselstyn 2014, A way to reverse CAD?, J Fam Pract",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25198208/",
+     "pmid": "25198208",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "App never applies a very-low-fat target; baseline fat RI is 20-35 E%.",
+   "origin": "how-not-to-die",
+   "bookClaim": "Reverse heart disease with a very-low-fat plant diet",
+   "shopping": {
+    "inventoryCategories": [
+     "nuts",
+     "olive_oil"
+    ],
+    "examplesEN": [
+     "extra-virgin olive oil",
+     "nuts",
+     "avocado"
+    ],
+    "examplesHR": [
+     "maslinovo ulje",
+     "orašasti plodovi",
+     "avokado"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.predimed"
+   ]
+  },
+  {
+   "id": "res.dd.colorectal-fibre",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Claim: fibre and whole grains protect against colorectal cancer. Supported: each 10 g/day fibre was associated with about 10% lower colorectal cancer risk and 90 g/day whole grains with about 17% lower risk."
+   },
+   "design": "Dose-response meta-analysis of prospective cohorts (25 studies)",
+   "population": "general adults",
+   "finding": "Inverse dose-response for fibre (about 10% per 10 g/day) and whole grains (about 17% per 90 g/day).",
+   "limitations": "Observational; fibre sources differ; benefit not proven in RCTs of fibre supplements for adenoma recurrence.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate (consistent)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Reach 25-30 g fibre a day from whole grains, legumes, fruit, vegetables and seeds."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fiberG",
+     "op": "min",
+     "value": 25,
+     "basis": "research"
+    },
+    {
+     "target": "labs.watch",
+     "op": "flag",
+     "value": "faecal calprotectin/iron only on symptoms (doctor)",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aune 2011, Dietary fibre, whole grains and colorectal cancer, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22074852/",
+     "pmid": "22074852",
+     "doi": "10.1136/bmj.d6617",
+     "year": 2011
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.fibre"
+   ],
+   "origin": "how-not-to-die",
+   "bookClaim": "Fibre prevents colorectal cancer",
+   "shopping": {
+    "inventoryCategories": [
+     "grains_whole",
+     "legumes_dry"
+    ],
+    "examplesEN": [
+     "oats",
+     "lentils",
+     "chickpeas",
+     "wholegrain bread",
+     "vegetables"
+    ],
+    "examplesHR": [
+     "zob",
+     "leća",
+     "slanutak",
+     "integralni kruh",
+     "povrće"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.dd.wholegrains"
+   ]
+  },
+  {
+   "id": "res.dd.processed-meat",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Claim: processed meat raises colorectal cancer risk. Supported (IARC Group 1) but moot for a lacto-ovo vegetarian; meat substitutes are ultra-processed food, not carcinogens, and should be judged by fibre, salt and saturated fat."
+   },
+   "design": "IARC Monographs working group review of more than 800 epidemiological studies",
+   "population": "general adults",
+   "finding": "50 g/day processed meat is associated with about 18% higher colorectal cancer risk; classified as carcinogenic to humans (Group 1).",
+   "limitations": "Classification is about strength of evidence, not size of risk; no evidence that meat analogues share this risk.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high-moderate (classification)",
+    "oxford": "1a"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "You eat no meat; for veggie sausages and burgers, read the salt and saturated fat on the label and keep them occasional."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.watch",
+     "op": "flag",
+     "value": "processed meat substitutes: check salt, saturated fat, UPF",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Bouvard 2015, Carcinogenicity of consumption of red and processed meat, Lancet Oncol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26514947/",
+     "pmid": "26514947",
+     "doi": "10.1016/S1470-2045(15)00444-1",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "origin": "how-not-to-die",
+   "bookClaim": "Processed meat causes colorectal cancer",
+   "shopping": {
+    "inventoryCategories": [
+     "meat_substitutes_check_labels"
+    ],
+    "examplesEN": [
+     "tofu, tempeh, seitan, beans in place of processed products"
+    ],
+    "examplesHR": [
+     "tofu, tempeh, seitan, grah umjesto prerađenih proizvoda"
+    ],
+    "recommendBuying": true
+   }
+  },
+  {
+   "id": "res.dd.eggs",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Claim: avoid eggs because of cholesterol and TMAO. Evidence is mixed: up to about one egg a day shows no clear association with cardiovascular disease in large cohorts, while some analyses link dietary cholesterol/egg intake to higher risk; eggs are also a main choline source for a lacto-ovo vegetarian."
+   },
+   "design": "Three large US cohorts plus meta-analysis, pooled cohort analysis, and a mechanistic human study (TMAO)",
+   "population": "general adults",
+   "finding": "Drouin-Chartier 2020: no association with CVD up to 1 egg/day in US cohorts, inverse in Asian cohorts; Zhong 2019: higher egg/cholesterol intake associated with higher CVD/mortality (about 6% per half egg/day); Tang 2013: dietary phosphatidylcholine raises TMAO, a CVD risk marker.",
+   "limitations": "Observational; confounding by overall diet; TMAO causality not proven; EFSA sets no cholesterol limit; people with diabetes/high LDL may react differently.",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low (mixed)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "Up to about one egg a day is reasonable for most healthy people; if you have high LDL, diabetes or a family history, ask your doctor. Replace some eggs with soy or legumes if your LDL is high."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.eggsPerWeekMax",
+     "op": "max",
+     "value": 7,
+     "basis": "research",
+     "softTarget": true
+    },
+    {
+     "target": "labs.watch",
+     "op": "flag",
+     "value": "LDL cholesterol and ApoB when eating > 1 egg/day",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Drouin-Chartier 2020, Egg consumption and CVD risk, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32132002/",
+     "pmid": "32132002",
+     "doi": "10.1136/bmj.m513",
+     "year": 2020
+    },
+    {
+     "label": "Zhong 2019, Dietary cholesterol or egg consumption and CVD and mortality, JAMA",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30874756/",
+     "pmid": "30874756",
+     "doi": "10.1001/jama.2019.1572",
+     "year": 2019
+    },
+    {
+     "label": "Tang 2013, Intestinal microbial metabolism of phosphatidylcholine and CV risk, N Engl J Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23614584/",
+     "pmid": "23614584",
+     "doi": "10.1056/NEJMoa1109400",
+     "year": 2013
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.choline"
+   ],
+   "note": "Conflict resolution: choline AI 400 mg (EFSA) takes priority over avoiding eggs; lab LDL and APOE e4 DNA rule can lower the soft cap. 1 egg is about 125-150 mg choline.",
+   "origin": "how-not-to-die",
+   "bookClaim": "Avoid eggs (cholesterol, TMAO, choline)",
+   "shopping": {
+    "inventoryCategories": [
+     "eggs"
+    ],
+    "examplesEN": [
+     "eggs (free-range)"
+    ],
+    "examplesHR": [
+     "jaja"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.nutr.protein-distribution"
+   ]
+  },
+  {
+   "id": "res.dd.dairy",
+   "domain": "nutrition",
+   "type": "research",
+   "statement": {
+    "en": "Claim: avoid dairy. Evidence is mixed: dairy is not clearly harmful for heart disease or all-cause mortality in meta-analyses; fermented dairy may be neutral to slightly beneficial; one Swedish cohort linked very high milk intake (3+ glasses/day) to higher mortality in women."
+   },
+   "design": "Dose-response meta-analysis of cohorts and two Swedish cohorts",
+   "population": "general adults",
+   "finding": "Milk/dairy intake not associated with CVD or all-cause mortality in meta-analysis; in one cohort, 3+ glasses/day was associated with higher mortality in women (not in men), with galactose hypothesised.",
+   "limitations": "Observational; the Swedish finding is inconsistent with other cohorts; calcium/iodine/B12 come largely from dairy in her diet; acne link is weak (separate item).",
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low (mixed)",
+    "oxford": "2a"
+   },
+   "use": "shapeAdvice",
+   "tip": {
+    "en": "For a lacto-ovo diet, 2-3 servings of dairy a day are fine; prefer yoghurt, kefir and cheese in moderation over large amounts of milk."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "diet.prefer",
+     "op": "prefer",
+     "value": "fermented dairy (yoghurt, kefir)",
+     "basis": "research"
+    },
+    {
+     "target": "nutrition.targets.dairyServingsDayMax",
+     "op": "max",
+     "value": 3,
+     "basis": "research",
+     "softTarget": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Guo 2017, Milk and dairy consumption and CVD and all-cause mortality, Eur J Epidemiol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28374228/",
+     "pmid": "28374228",
+     "doi": "10.1007/s10654-017-0243-1",
+     "year": 2017
+    },
+    {
+     "label": "Michaelsson 2014, Milk intake and risk of mortality and fractures, BMJ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25352269/",
+     "pmid": "25352269",
+     "doi": "10.1136/bmj.g6015",
+     "year": 2014
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "supports": [
+    "bl.nutr.calcium",
+    "bl.nutr.iodine"
+   ],
+   "note": "Conflict rule: calcium PRI 950 mg and iodine AI beat 'avoid dairy'; DNA lactose-intolerance markers can reduce dairy.",
+   "origin": "how-not-to-die",
+   "bookClaim": "Avoid dairy",
+   "shopping": {
+    "inventoryCategories": [
+     "dairy_fermented",
+     "dairy"
+    ],
+    "examplesEN": [
+     "yoghurt",
+     "kefir",
+     "cheese",
+     "milk"
+    ],
+    "examplesHR": [
+     "jogurt",
+     "kefir",
+     "sir",
+     "mlijeko"
+    ],
+    "recommendBuying": true
+   },
+   "relatedItems": [
+    "res.skin.dairy-acne",
+    "res.nutr.veg-fracture"
+   ]
+  },
+  {
+   "id": "res.cycle.figo-normal",
+   "domain": "cycle",
+   "type": "research",
+   "statement": {
+    "en": "A normal menstrual cycle in the reproductive years comes every 24-38 days, bleeding lasts up to 8 days, and the shortest-to-longest cycle varies by no more than about 7-9 days."
+   },
+   "design": "Consensus classification (FIGO Menstrual Disorders Committee, Delphi voting)",
+   "population": "general adults",
+   "finding": "FIGO AUB System 1 defines normal frequency 24-38 days, regularity (shortest to longest cycle) within about 7-9 days, duration up to 8 days, and normal flow as what the person finds normal; outside these is described as frequent/infrequent, irregular or prolonged.",
+   "limitations": "Consensus definitions for the reproductive years; the regularity limit depends on age (the paper gives a wider band for under 26 and over 41); a pattern is not a diagnosis.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "A cycle that is often shorter than 24 or longer than 38 days, or that varies by more than about 8 days, is worth mentioning at a check-up."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "cycle.note",
+     "op": "flag",
+     "value": "cycles outside 24-38 days, or varying by more than about 8 days",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Munro 2018, The two FIGO systems for normal and abnormal uterine bleeding symptoms and classification of causes of AUB in the reproductive years: 2018 revisions, Int J Gynaecol Obstet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30198563/",
+     "pmid": "30198563",
+     "doi": "10.1002/ijgo.12666",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Drives the irregular flag (src/lib/cycleFlags.ts: 24/38 days, spread > 8 days). The app uses 8 as the middle of FIGO 7-9. Heavy-period length flag uses > 7 days (ACOG 651); FIGO normal duration is up to 8 days, so the app is slightly more cautious."
+  },
+  {
+   "id": "res.cycle.vital-sign",
+   "domain": "cycle",
+   "type": "research",
+   "statement": {
+    "en": "The menstrual cycle is a vital sign: a gap of more than 90 days between periods, cycles shorter than 21 or longer than 45 days (adolescents), or bleeding heavier or longer than 7 days should prompt a check-up."
+   },
+   "design": "Committee opinion (ACOG Adolescent Health Care Committee)",
+   "population": "general adults",
+   "finding": "Most cycles fall within 21-45 days in adolescents (90th percentile); more than 90 days without a period is statistically uncommon (95th percentile) and is listed as a reason to evaluate; bleeding beyond 7 days or soaking a pad or tampon every 1-2 hours is also listed.",
+   "limitations": "Written for girls and adolescents; adult thresholds come from FIGO. Reaffirmed, not updated since 2015.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "A period that is more than 3 months late (and not pregnancy) is worth a check-up."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "cycle.note",
+     "op": "flag",
+     "value": "no period for more than 90 days",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "ACOG Committee Opinion No. 651: Menstruation in Girls and Adolescents: Using the Menstrual Cycle as a Vital Sign, Obstet Gynecol 2015",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26595586/",
+     "pmid": "26595586",
+     "doi": "10.1097/AOG.0000000000001215",
+     "year": 2015
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Drives the missed flag (more than 90 days since the last start, never while pregnant) and the > 7 day period length part of the heavy flag."
+  },
+  {
+   "id": "res.cycle.dysmenorrhea",
+   "domain": "cycle",
+   "type": "research",
+   "statement": {
+    "en": "Painful periods are common and usually primary; pain that persists despite NSAIDs or hormonal treatment (3-6 months) should be checked for secondary causes such as endometriosis."
+   },
+   "design": "Committee opinion (ACOG Adolescent Health Care Committee)",
+   "population": "general adults",
+   "finding": "Most dysmenorrhea is primary and treated empirically; if there is no improvement within 3-6 months, look for secondary causes and check adherence; endometriosis is the leading cause of secondary dysmenorrhea.",
+   "limitations": "Written for adolescents; the app's cramps-on-most-days rule is a simple pattern flag, not the opinion's criteria.",
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "use": "contextOnly",
+   "tip": {
+    "en": "Strong cramps that come back every cycle are worth a conversation with a doctor, especially if pain relief does not help."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "affects": [
+    {
+     "target": "cycle.note",
+     "op": "flag",
+     "value": "recurring strong period pain",
+     "basis": "research"
+    }
+   ],
+   "sources": [
+    {
+     "label": "ACOG Committee Opinion No. 760: Dysmenorrhea and Endometriosis in the Adolescent, Obstet Gynecol 2018",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30461694/",
+     "pmid": "30461694",
+     "doi": "10.1097/AOG.0000000000002978",
+     "year": 2018
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Drives the pain flag (cramps on most days of 2 of the last 3 periods, together with the heavy flag)."
+  }
+ ]
+}

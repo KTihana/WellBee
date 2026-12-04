@@ -1,0 +1,10 @@
+/* Habits: Today card and sheet. Tokens only. */
+@layer components {
+  .habits__chips { gap: var(--space-3); }
+  .habits__chip { gap: var(--space-2); }
+  .habits__n { display: inline-block; min-width: 1ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .habit-sheet__note { margin: 0; font-size: var(--text-chip); }
+  .habit-sheet__note a { color: inherit; text-decoration: underline; }
+  .habit-sheet__history { display: grid; gap: var(--gap-inner); margin: 0; padding: 0; list-style: none; font-size: var(--text-chip); }
+  .habit-sheet__history li { display: flex; justify-content: space-between; gap: var(--space-4); }
+}

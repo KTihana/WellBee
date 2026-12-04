@@ -1,0 +1,5830 @@
+{
+ "meta": {
+  "schema": "wellbee-evidence-baseline/1",
+  "releaseId": "evidence-2026.11.0",
+  "generated": "2026-11-08",
+  "language": "en",
+  "hrStatus": "Croatian strings (statement.hr) are NOT yet written; keys are `id`-based i18n lookups",
+  "profile": {
+   "sex": "female",
+   "age": 29,
+   "heightCm": 160,
+   "diet": "lacto-ovo vegetarian",
+   "country": "HR",
+   "latitudeApprox": 45,
+   "pregnancyStates": [
+    "not_pregnant",
+    "trying",
+    "pregnant",
+    "lactating"
+   ],
+   "ageBand": "adult woman 18-50 (EFSA 18-24 and >=25 sub-bands where they differ; premenopausal)"
+  },
+  "authorityOrder": [
+   "EFSA/SCF (DRVs, ULs)",
+   "WHO",
+   "NIH/IOM DRIs (only where EFSA is silent: iron vegetarian factor)",
+   "AASM/NSF (sleep)",
+   "ACSM/WHO (activity)",
+   "AHA/ACC and ESC/EAS/ESH (cardio)",
+   "Dermatology consensus (AAD, EU Commission recommendation)",
+   "Croatian HZJZ/Ministry of Health for national programmes"
+  ],
+  "unitNotes": {
+   "vitD": "EFSA gives ug; engine target is IU (1 ug = 40 IU)",
+   "energy": "EFSA gives MJ; engine kcal (1 MJ = 238.83 kcal)",
+   "folate": "ug DFE = ug food folate + 1.7 x ug folic acid"
+  },
+  "howToReadItems": "`value` is the non-pregnant baseline for her profile; `variants` give pregnant/lactating; `upperLimit` is clamped by the engine on the SUPPLEMENTAL or TOTAL basis stated in `appliesTo`; `affects` uses the same target paths as the DNA rules (op set/add/min/max/prefer/avoid/flag/suggest).",
+  "verification": "EFSA values cross-checked against the EFSA DRV summary v4 (2017) and UL summary v11 (Aug 2025) PDFs; WHO/ISBN pages and PubMed IDs checked; items marked verified:false in nationalSpecific need local confirmation."
+ },
+ "items": [
+  {
+   "id": "bl.nutr.energy",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Energy",
+   "statement": {
+    "en": "Energy need = resting energy expenditure (REE) x physical activity level (PAL). EFSA Average Requirement for women 18-29 y is 7.9 / 9.0 / 10.1 / 11.2 MJ/day at PAL 1.4 / 1.6 / 1.8 / 2.0 (30-39 y: 7.6 / 8.7 / 9.8 / 10.8)."
+   },
+   "value": {
+    "kind": "AR",
+    "method": "REE x PAL",
+    "palLevels": {
+     "1.4": "low active (sedentary)",
+     "1.6": "moderately active",
+     "1.8": "active",
+     "2.0": "very active"
+    },
+    "tableMJperDay": {
+     "18-29": {
+      "1.4": 7.9,
+      "1.6": 9.0,
+      "1.8": 10.1,
+      "2.0": 11.2
+     },
+     "30-39": {
+      "1.4": 7.6,
+      "1.6": 8.7,
+      "1.8": 9.8,
+      "2.0": 10.8
+     },
+     "40-49": {
+      "1.4": 7.5,
+      "1.6": 8.6,
+      "1.8": 9.7,
+      "2.0": 10.7
+     }
+    },
+    "mjToKcal": 238.83
+   },
+   "calculator": {
+    "ree": "Implementation choice: Mifflin-St Jeor, REE(kcal) = 10*kg + 6.25*cm - 5*age - 161. EFSA derived its table from REE predictive equations on EU anthropometry (Henry 2005 type); the app must cross-check its result against the table row for her age/PAL and log the difference in the trace.",
+    "pal": "Start at 1.6 (moderately active, table default) and let the activity/steps logs move her between 1.4 and 1.8 in steps of 0.05.",
+    "fallbackWeight": "Logged weight; if none, weight at BMI 22 for her height (160 cm gives ~56 kg). App default, not an EFSA value.",
+    "referenceCheck": "For a 160 cm, 56 kg, 29 y woman Mifflin gives REE ~1,290 kcal; x1.6 = ~2,060 kcal vs EFSA 9.0 MJ = 2,150 kcal. Agreement within ~5%."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "variants": {
+    "pregnant": {
+     "unit": "MJ/day added to non-pregnant AR",
+     "t1": 0.29,
+     "t2": 1.1,
+     "t3": 2.1,
+     "kcalApprox": {
+      "t1": 70,
+      "t2": 260,
+      "t3": 500
+     }
+    },
+    "lactating": {
+     "unit": "MJ/day added",
+     "amount": 2.1,
+     "months": "0-6"
+    }
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.energyKcal",
+     "op": "set",
+     "value": "calc:REE*PAL",
+     "basis": "default"
+    }
+   ],
+   "safetyRails": {
+    "kcalFloor": 1200,
+    "floorNote": "App safety floor for weight-loss goals (product decision; not EFSA): never display a target below max(1200 kcal, 1.0 x REE). Not applied when pregnant or lactating (floor = baseline AR).",
+    "logAdjustBound": "Weight-trend adjustment of the target is bounded to +/-15% of the baseline AR."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2013) DRV for energy",
+     "url": "https://doi.org/10.2903/j.efsa.2013.3005",
+     "doi": "10.2903/j.efsa.2013.3005",
+     "year": "2013",
+     "publisher": "EFSA",
+     "id": "efsa-energy"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.protein",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Protein",
+   "statement": {
+    "en": "Protein: PRI 0.83 g/kg body weight/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 0.83,
+    "unit": "g/kg body weight/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.proteinGPerKg",
+     "op": "set",
+     "value": 0.83,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "addG": {
+      "t1": 1,
+      "t2": 9,
+      "t3": 28
+     },
+     "unit": "g/day added to PRI"
+    },
+    "lactating": {
+     "addG": {
+      "0-6mo": 19,
+      ">6mo": 13
+     },
+     "unit": "g/day added to PRI"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "No UL for protein (EFSA 2012)."
+   },
+   "vegetarianNote": "EFSA's PRI is for mixed diets (digestibility-corrected). Plant-protein digestibility is a little lower; research items (Morton 2018, Hevia-Larrain 2021) inform optional higher intakes for training, not the baseline.",
+   "derived": {
+    "targetGramsPerDay": "0.83 x weight in kg (e.g. 56 kg gives ~46.5 g)",
+    "engineTarget": "nutrition.targets.proteinG"
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2012) DRV for protein",
+     "url": "https://doi.org/10.2903/j.efsa.2012.2557",
+     "doi": "10.2903/j.efsa.2012.2557",
+     "year": "2012",
+     "publisher": "EFSA",
+     "id": "efsa-protein"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.fat",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Total fat",
+   "statement": {
+    "en": "Total fat: Reference Intake range 20-35 % of energy for adults."
+   },
+   "value": {
+    "kind": "RI",
+    "min": 20,
+    "max": 35,
+    "unit": "% of energy"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; RI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fatPctRange",
+     "op": "set",
+     "value": [
+      20,
+      35
+     ],
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "No UL for total fat."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for fats",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+     "doi": "10.2903/j.efsa.2010.1461",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-fats"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.satfat",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Saturated fat",
+   "statement": {
+    "en": "Saturated fat: keep as low as possible (EFSA); WHO caps at under 10 % of energy."
+   },
+   "value": {
+    "kind": "limit",
+    "amount": 10,
+    "unit": "% of energy (max)"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; limit are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.satFatGMaxPct",
+     "op": "set",
+     "value": 10,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA: as low as possible within a nutritionally adequate diet; no UL. WHO figure used for the numeric cap."
+   },
+   "note": "EFSA gives no numeric cap (ALARA). The numeric 10 % cap is the WHO healthy-diet recommendation; both are cited.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for fats",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+     "doi": "10.2903/j.efsa.2010.1461",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-fats"
+    },
+    {
+     "label": "WHO fact sheet: Healthy diet",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-diet"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.trans",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Trans fat",
+   "statement": {
+    "en": "Trans fat: as low as possible (EFSA); WHO under 1 % of energy."
+   },
+   "value": {
+    "kind": "limit",
+    "amount": 1,
+    "unit": "% of energy (max)"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; limit are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.transFatPctMax",
+     "op": "set",
+     "value": 1,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA: as low as possible."
+   },
+   "note": "WHO: under 1 % of energy.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for fats",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+     "doi": "10.2903/j.efsa.2010.1461",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-fats"
+    },
+    {
+     "label": "WHO fact sheet: Healthy diet",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-diet"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.la",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Linoleic acid (omega-6)",
+   "statement": {
+    "en": "Linoleic acid (omega-6): AI 4 % of energy for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 4,
+    "unit": "% of energy"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.laPct",
+     "op": "set",
+     "value": 4,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for fats",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+     "doi": "10.2903/j.efsa.2010.1461",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-fats"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.ala",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Alpha-linolenic acid (omega-3)",
+   "statement": {
+    "en": "Alpha-linolenic acid (omega-3): AI 0.5 % of energy for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 0.5,
+    "unit": "% of energy"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.alaPct",
+     "op": "set",
+     "value": 0.5,
+     "basis": "default"
+    }
+   ],
+   "vegetarianNote": "ALA converts poorly to EPA/DHA (see research item res.nutr.ala-conversion); EPA+DHA AI is therefore best met with algae oil for a vegetarian who does not eat fish.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for fats",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+     "doi": "10.2903/j.efsa.2010.1461",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-fats"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.epadha",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "EPA + DHA (long-chain omega-3)",
+   "statement": {
+    "en": "EPA + DHA (long-chain omega-3): AI 250 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 250,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.dhaEpaMg",
+     "op": "set",
+     "value": 250,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 350,
+     "unit": "mg/day",
+     "rule": "250 mg EPA+DHA plus an additional 100-200 mg DHA (EFSA states the addition on top of 250 mg; engine target 350 mg midpoint, display range 350-450)"
+    },
+    "lactating": {
+     "amount": 350,
+     "unit": "mg/day",
+     "rule": "same as pregnancy"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA (2012): supplemental EPA+DHA up to 5 g/day, EPA alone up to 1.8 g/day, DHA alone up to 1 g/day is not a safety concern; no formal UL."
+   },
+   "vegetarianNote": "Lacto-ovo vegetarians eat no fish: aim for algae-oil DHA/EPA or fortified eggs; Academy of Nutrition and Dietetics recognises this.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for fats",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+     "doi": "10.2903/j.efsa.2010.1461",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-fats"
+    },
+    {
+     "label": "Melina 2016, Position of the Academy of Nutrition and Dietetics: Vegetarian diets",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+     "pmid": "27886704",
+     "doi": "10.1016/j.jand.2016.09.025",
+     "year": 2016,
+     "publisher": "Academy of Nutrition and Dietetics",
+     "id": "melina16"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.carb",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Carbohydrate",
+   "statement": {
+    "en": "Carbohydrate: Reference Intake range 45-60 % of energy for adults."
+   },
+   "value": {
+    "kind": "RI",
+    "min": 45,
+    "max": 60,
+    "unit": "% of energy"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; RI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.carbPctRange",
+     "op": "set",
+     "value": [
+      45,
+      60
+     ],
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA found insufficient data to set a UL."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for carbohydrates and dietary fibre",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1462",
+     "doi": "10.2903/j.efsa.2010.1462",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-carb"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.fibre",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Dietary fibre",
+   "statement": {
+    "en": "Dietary fibre: AI 25 g/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 25,
+    "unit": "g/day",
+    "engineAmount": 25,
+    "engineUnit": "g/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fiberG",
+     "op": "set",
+     "value": 25,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "No UL."
+   },
+   "note": "Research suggests 25-29 g or more is associated with lower disease risk (Reynolds 2019); used as an upper tier of advice, not as baseline.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for carbohydrates and dietary fibre",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1462",
+     "doi": "10.2903/j.efsa.2010.1462",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-carb"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.water",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Water (total, from drinks and food)",
+   "statement": {
+    "en": "Water (total, from drinks and food): AI 2.0 L/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 2.0,
+    "unit": "L/day",
+    "engineAmount": 2000,
+    "engineUnit": "mL/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.waterMl",
+     "op": "set",
+     "value": 2000,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 2.3,
+     "unit": "L/day",
+     "rule": "2.3 L/day total water",
+     "engineAmount": 2300
+    },
+    "lactating": {
+     "amount": 2.7,
+     "unit": "L/day",
+     "rule": "2.7 L/day total water",
+     "engineAmount": 2700
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "No UL for water."
+   },
+   "note": "Includes water from food (about 20-30 % of intake); drinks target is therefore lower than 2.0 L. Hot weather, workouts and cycle phase add to it (engine).",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2010) DRV for water",
+     "url": "https://doi.org/10.2903/j.efsa.2010.1459",
+     "doi": "10.2903/j.efsa.2010.1459",
+     "year": "2010",
+     "publisher": "EFSA",
+     "id": "efsa-water"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.vitA",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Vitamin A",
+   "statement": {
+    "en": "Vitamin A: PRI 650 ug RE/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 650,
+    "unit": "ug RE/day",
+    "engineAmount": 650,
+    "engineUnit": "ug RE/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.vitAMcgRae",
+     "op": "set",
+     "value": 650,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 700,
+     "unit": "ug RE/day",
+     "rule": "PRI 700 ug RE/day"
+    },
+    "lactating": {
+     "amount": 1300,
+     "unit": "ug RE/day",
+     "rule": "PRI 1300 ug RE/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 3000,
+    "unit": "ug RE/day",
+    "appliesTo": "preformed-only",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.vitAMcgRae",
+    "engineAmount": 3000,
+    "note": "UL applies to preformed vitamin A (retinol, retinyl esters), not to beta-carotene (EFSA 2024). Pregnancy UL is also 3000, but the app does not recommend any stand-alone retinol supplement when trying/pregnant (see pregnancyOverrides)."
+   },
+   "vegetarianNote": "RE = 1 ug retinol = 6 ug beta-carotene. A lacto-ovo vegetarian gets retinol from dairy/eggs plus carotenoids; very high preformed intake is unlikely from food.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for vitamin A",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4028",
+     "doi": "10.2903/j.efsa.2015.4028",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-vita"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.vitD",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Vitamin D",
+   "statement": {
+    "en": "Vitamin D: AI 15 ug/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 15,
+    "unit": "ug/day",
+    "engineAmount": 600,
+    "engineUnit": "IU/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.vitDIu",
+     "op": "set",
+     "value": 600,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 15,
+     "unit": "ug/day",
+     "rule": "unchanged"
+    },
+    "lactating": {
+     "amount": 15,
+     "unit": "ug/day",
+     "rule": "unchanged"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 100,
+    "unit": "ug/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.vitDIu",
+    "engineAmount": 4000,
+    "note": "100 ug = 4000 IU; EFSA 2012/2023 for adults, also pregnancy and lactation."
+   },
+   "note": "AI assumes minimal cutaneous synthesis; in Croatia (about 45 N) winter sun (Oct-Mar) does not make vitamin D, so food/supplement matters in winter. 25(OH)D lab overrides.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2016) DRV for vitamin D",
+     "url": "https://doi.org/10.2903/j.efsa.2016.4547",
+     "doi": "10.2903/j.efsa.2016.4547",
+     "year": "2016",
+     "publisher": "EFSA",
+     "id": "efsa-vitd"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.vitE",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Vitamin E (alpha-tocopherol)",
+   "statement": {
+    "en": "Vitamin E (alpha-tocopherol): AI 11 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 11,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.vitEMg",
+     "op": "set",
+     "value": 11,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 11,
+     "unit": "mg/day",
+     "rule": "unchanged"
+    },
+    "lactating": {
+     "amount": 11,
+     "unit": "mg/day",
+     "rule": "unchanged"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 300,
+    "unit": "mg/day",
+    "appliesTo": "supplemental",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.vitEMg",
+    "engineAmount": 300,
+    "note": "SCF 2003 UL; EFSA review ongoing."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for vitamin E as alpha-tocopherol",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4149",
+     "doi": "10.2903/j.efsa.2015.4149",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-vite"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.vitK",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Vitamin K (phylloquinone)",
+   "statement": {
+    "en": "Vitamin K (phylloquinone): AI 70 ug/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 70,
+    "unit": "ug/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.vitKMcg",
+     "op": "set",
+     "value": 70,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "No UL."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2017) DRV for vitamin K",
+     "url": "https://doi.org/10.2903/j.efsa.2017.4780",
+     "doi": "10.2903/j.efsa.2017.4780",
+     "year": "2017",
+     "publisher": "EFSA",
+     "id": "efsa-vitk"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.thiamin",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Thiamin (B1)",
+   "statement": {
+    "en": "Thiamin (B1): PRI 0.1 mg per MJ energy for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 0.1,
+    "unit": "mg per MJ energy"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.thiaminMg",
+     "op": "set",
+     "value": 0.1,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA found insufficient data to set a UL."
+   },
+   "derived": {
+    "targetMgPerDay": "0.1 x energy in MJ (e.g. 9.0 MJ gives 0.9 mg)"
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2016) DRV for thiamin",
+     "url": "https://doi.org/10.2903/j.efsa.2016.4653",
+     "doi": "10.2903/j.efsa.2016.4653",
+     "year": "2016",
+     "publisher": "EFSA",
+     "id": "efsa-thiamin"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.riboflavin",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Riboflavin (B2)",
+   "statement": {
+    "en": "Riboflavin (B2): PRI 1.6 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 1.6,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.riboflavinMg",
+     "op": "set",
+     "value": 1.6,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 1.9,
+     "unit": "mg/day",
+     "rule": "PRI 1.9 mg/day"
+    },
+    "lactating": {
+     "amount": 2.0,
+     "unit": "mg/day",
+     "rule": "PRI 2.0 mg/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA found insufficient data to set a UL."
+   },
+   "vegetarianNote": "Dairy and eggs are good riboflavin sources for lacto-ovo vegetarians.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2017) DRV for riboflavin",
+     "url": "https://doi.org/10.2903/j.efsa.2017.4919",
+     "doi": "10.2903/j.efsa.2017.4919",
+     "year": "2017",
+     "publisher": "EFSA",
+     "id": "efsa-riboflavin"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.niacin",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Niacin",
+   "statement": {
+    "en": "Niacin: PRI 1.6 mg NE per MJ energy for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 1.6,
+    "unit": "mg NE per MJ energy"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.niacinMgNe",
+     "op": "set",
+     "value": 1.6,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 900,
+    "unit": "mg/day (nicotinamide); 10 mg/day (nicotinic acid)",
+    "appliesTo": "supplemental",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.niacinMgNe",
+    "note": "UL applies to supplements: nicotinamide 900 mg/day, nicotinic acid 10 mg/day (flushing)."
+   },
+   "derived": {
+    "targetMgNePerDay": "1.6 x energy in MJ (e.g. 9.0 MJ gives 14.4 mg NE)"
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for niacin",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3759",
+     "doi": "10.2903/j.efsa.2014.3759",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-niacin"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.pantothenic",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Pantothenic acid (B5)",
+   "statement": {
+    "en": "Pantothenic acid (B5): AI 5 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 5,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.pantothenicMg",
+     "op": "set",
+     "value": 5,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "lactating": {
+     "amount": 7,
+     "unit": "mg/day",
+     "rule": "AI 7 mg/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA found insufficient data to set a UL."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for pantothenic acid",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3581",
+     "doi": "10.2903/j.efsa.2014.3581",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-pantothenic"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.b6",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Vitamin B6",
+   "statement": {
+    "en": "Vitamin B6: PRI 1.6 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 1.6,
+    "unit": "mg/day",
+    "engineAmount": 1.6,
+    "engineUnit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.vitB6Mg",
+     "op": "set",
+     "value": 1.6,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 1.8,
+     "unit": "mg/day",
+     "rule": "PRI 1.8 mg/day"
+    },
+    "lactating": {
+     "amount": 1.7,
+     "unit": "mg/day",
+     "rule": "PRI 1.7 mg/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 12,
+    "unit": "mg/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.vitB6Mg",
+    "engineAmount": 12,
+    "note": "EFSA 2023: 12 mg/day for adults including pregnancy and lactation."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2016) DRV for vitamin B6",
+     "url": "https://doi.org/10.2903/j.efsa.2016.4485",
+     "doi": "10.2903/j.efsa.2016.4485",
+     "year": "2016",
+     "publisher": "EFSA",
+     "id": "efsa-b6"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.biotin",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Biotin (B7)",
+   "statement": {
+    "en": "Biotin (B7): AI 40 ug/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 40,
+    "unit": "ug/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.biotinMcg",
+     "op": "set",
+     "value": 40,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "lactating": {
+     "amount": 45,
+     "unit": "ug/day",
+     "rule": "AI 45 ug/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA found insufficient data to set a UL."
+   },
+   "note": "Biotin supplements can falsely alter some lab assays (thyroid, troponin); pause 2-3 days before blood tests if taking more than a multivitamin dose (general lab guidance, not an EFSA statement).",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for biotin",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3580",
+     "doi": "10.2903/j.efsa.2014.3580",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-biotin"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.folate",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Folate",
+   "statement": {
+    "en": "Folate: PRI 330 ug DFE/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 330,
+    "unit": "ug DFE/day",
+    "engineAmount": 330,
+    "engineUnit": "ug DFE/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.folateDfeMcg",
+     "op": "set",
+     "value": 330,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 600,
+     "unit": "ug DFE/day",
+     "rule": "PRI 600 ug DFE/day"
+    },
+    "lactating": {
+     "amount": 500,
+     "unit": "ug DFE/day",
+     "rule": "PRI 500 ug DFE/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 1000,
+    "unit": "ug/day",
+    "appliesTo": "supplemental",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.folicAcidSuppMcg",
+    "engineAmount": 1000,
+    "note": "UL applies to folic acid / 5-MTHF salts from supplements and fortified foods, not naturally occurring food folate (EFSA 2023)."
+   },
+   "note": "1 ug folic acid = 1.7 ug DFE. Women trying to conceive: 400 ug folic acid/day supplement from at least 4 weeks before conception until week 12 (see pregnancyOverrides).",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for folate",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3893",
+     "doi": "10.2903/j.efsa.2014.3893",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-folate"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.b12",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Vitamin B12 (cobalamin)",
+   "statement": {
+    "en": "Vitamin B12 (cobalamin): AI 4 ug/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 4,
+    "unit": "ug/day",
+    "engineAmount": 4,
+    "engineUnit": "ug/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.b12Mcg",
+     "op": "set",
+     "value": 4,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 4.5,
+     "unit": "ug/day",
+     "rule": "AI 4.5 ug/day"
+    },
+    "lactating": {
+     "amount": 5,
+     "unit": "ug/day",
+     "rule": "AI 5 ug/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "No defined adverse effects (SCF 2000)."
+   },
+   "vegetarianNote": "EFSA does not give a vegetarian-specific value. Vegetarians, including lacto-ovo, have a documented risk of low B12 status (Pawlak 2013 review); the Academy of Nutrition and Dietetics recommends a reliable source (fortified food or supplement) and periodic B12 status checks. Engine: add `supplements.suggest` B12 for any vegetarian whose logged dairy/egg/fortified B12 is below the AI; lab (B12, holoTC or MMA) overrides.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for cobalamin (vitamin B12)",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4150",
+     "doi": "10.2903/j.efsa.2015.4150",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-b12"
+    },
+    {
+     "label": "Melina 2016, Position of the Academy of Nutrition and Dietetics: Vegetarian diets",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+     "pmid": "27886704",
+     "doi": "10.1016/j.jand.2016.09.025",
+     "year": 2016,
+     "publisher": "Academy of Nutrition and Dietetics",
+     "id": "melina16"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.vitC",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Vitamin C",
+   "statement": {
+    "en": "Vitamin C: PRI 95 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 95,
+    "unit": "mg/day",
+    "engineAmount": 95,
+    "engineUnit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.vitCMg",
+     "op": "set",
+     "value": 95,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 105,
+     "unit": "mg/day",
+     "rule": "PRI 105 mg/day"
+    },
+    "lactating": {
+     "amount": 155,
+     "unit": "mg/day",
+     "rule": "PRI 155 mg/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA (2004) found insufficient data for a UL; supplements up to 1000 mg/day showed no adverse effects in healthy adults (EFSA 2024 guidance)."
+   },
+   "vegetarianNote": "Vitamin C taken with meals raises non-haem iron absorption; engine can surface this in iron advice.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2013) DRV for vitamin C",
+     "url": "https://doi.org/10.2903/j.efsa.2013.3418",
+     "doi": "10.2903/j.efsa.2013.3418",
+     "year": "2013",
+     "publisher": "EFSA",
+     "id": "efsa-vitc"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.choline",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Choline",
+   "statement": {
+    "en": "Choline: AI 400 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 400,
+    "unit": "mg/day",
+    "engineAmount": 400,
+    "engineUnit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.cholineMg",
+     "op": "set",
+     "value": 400,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 480,
+     "unit": "mg/day",
+     "rule": "AI 480 mg/day"
+    },
+    "lactating": {
+     "amount": 520,
+     "unit": "mg/day",
+     "rule": "AI 520 mg/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA set no UL; engine safety rail from dna-engine.md (<= 550 mg/day from DNA add-ons) stays."
+   },
+   "note": "NOTE: docs/dna-engine.md quotes 425 mg (US NIH AI). EFSA, Europe first, is 400 mg for adults (480 pregnancy). Use 400; DNA PEMT/MTHFD1 `add` rules apply on top.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2016) DRV for choline",
+     "url": "https://doi.org/10.2903/j.efsa.2016.4484",
+     "doi": "10.2903/j.efsa.2016.4484",
+     "year": "2016",
+     "publisher": "EFSA",
+     "id": "efsa-choline"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.calcium",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Calcium",
+   "statement": {
+    "en": "Calcium: PRI 950 mg/day (age >= 25) for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 950,
+    "unit": "mg/day (age >= 25)",
+    "engineAmount": 950,
+    "engineUnit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.calciumMg",
+     "op": "set",
+     "value": 950,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 950,
+     "unit": "mg/day (age >= 25)",
+     "rule": "unchanged (age >= 25); 1000 if 18-24"
+    },
+    "lactating": {
+     "amount": 950,
+     "unit": "mg/day (age >= 25)",
+     "rule": "unchanged"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 2500,
+    "unit": "mg/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.calciumMg",
+    "engineAmount": 2500,
+    "note": "Total from food and supplements."
+   },
+   "vegetarianNote": "Lacto-ovo vegetarians usually reach this with dairy; EPIC-Oxford shows slightly higher fracture risk in vegetarians (research item), so keep calcium + vitamin D + protein adequate.",
+   "ageNote": "18-24 y: 1000 mg/day.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for calcium",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4101",
+     "doi": "10.2903/j.efsa.2015.4101",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-calcium"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.phosphorus",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Phosphorus",
+   "statement": {
+    "en": "Phosphorus: AI 550 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 550,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.phosphorusMg",
+     "op": "set",
+     "value": 550,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA (2005) found insufficient data for a UL."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for phosphorus",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4185",
+     "doi": "10.2903/j.efsa.2015.4185",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-phosphorus"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.magnesium",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Magnesium",
+   "statement": {
+    "en": "Magnesium: AI 300 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 300,
+    "unit": "mg/day",
+    "engineAmount": 300,
+    "engineUnit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.magnesiumMg",
+     "op": "set",
+     "value": 300,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 250,
+    "unit": "mg/day",
+    "appliesTo": "supplemental",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.magnesiumSuppMg",
+    "engineAmount": 250,
+    "note": "UL applies to readily dissociable Mg salts in supplements, fortified foods and water; Mg naturally in food does not count."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for magnesium",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4186",
+     "doi": "10.2903/j.efsa.2015.4186",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-magnesium"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.potassium",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Potassium",
+   "statement": {
+    "en": "Potassium: AI 3500 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 3500,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.potassiumMg",
+     "op": "set",
+     "value": 3500,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA found insufficient data to set a UL."
+   },
+   "note": "WHO also advises at least 3.5 g/day (WHO healthy diet fact sheet).",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2016) DRV for potassium",
+     "url": "https://doi.org/10.2903/j.efsa.2016.4592",
+     "doi": "10.2903/j.efsa.2016.4592",
+     "year": "2016",
+     "publisher": "EFSA",
+     "id": "efsa-potassium"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.sodium",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Sodium",
+   "statement": {
+    "en": "Sodium: safe-and-adequate 2000 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "safe-and-adequate / WHO limit",
+    "amount": 2000,
+    "unit": "mg/day",
+    "engineAmount": 2000,
+    "engineUnit": "mg/day (max)"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; safe-and-adequate are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.sodiumMgMax",
+     "op": "set",
+     "value": 2000,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "No UL; 2.0 g/day is the 'safe and adequate intake' (about 5 g salt)."
+   },
+   "note": "WHO: reduce sodium to under 2 g/day (under 5 g salt). The two agree.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2019) DRV for sodium",
+     "url": "https://doi.org/10.2903/j.efsa.2019.5778",
+     "doi": "10.2903/j.efsa.2019.5778",
+     "year": "2019",
+     "publisher": "EFSA",
+     "id": "efsa-sodium"
+    },
+    {
+     "label": "WHO Guideline: sodium intake for adults and children (2012)",
+     "url": "https://www.who.int/publications/i/item/9789241504836",
+     "year": 2012,
+     "publisher": "WHO",
+     "id": "who-sodium"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.chloride",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Chloride",
+   "statement": {
+    "en": "Chloride: safe-and-adequate 3100 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "safe-and-adequate",
+    "amount": 3100,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; safe-and-adequate are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.chlorideMg",
+     "op": "set",
+     "value": 3100,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "none",
+    "note": "EFSA found insufficient data to set a UL."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2019) DRV for chloride",
+     "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+     "doi": "10.2903/j.efsa.2019.5779",
+     "year": "2019",
+     "publisher": "EFSA",
+     "id": "efsa-chloride"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.iron",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Iron",
+   "statement": {
+    "en": "Iron: PRI 16 mg/day (premenopausal women) for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 16,
+    "unit": "mg/day (premenopausal women)",
+    "engineAmount": 16,
+    "engineUnit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.ironMg",
+     "op": "set",
+     "value": 16,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 16,
+     "unit": "mg/day (premenopausal women)",
+     "rule": "PRI unchanged at 16 mg/day (EFSA 2015); ferritin lab decides supplementation"
+    },
+    "lactating": {
+     "amount": 16,
+     "unit": "mg/day (premenopausal women)",
+     "rule": "unchanged"
+    }
+   },
+   "upperLimit": {
+    "kind": "safe-level",
+    "amount": 40,
+    "unit": "mg/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.ironMg",
+    "engineAmount": 40,
+    "note": "EFSA 2024 could not set a UL; the 'safe level of intake' for adults, including pregnancy, is 40 mg/day (EFSA summary table 2). The engine also applies it to the sum of diet goal + any supplement dose. Not a recommendation to take iron."
+   },
+   "vegetarianNote": "EFSA's 16 mg assumes ~15 % absorption (mixed diet). Vegetarian diets absorb ~10 % or less (Hurrell & Egli 2010). NIH/IOM (not EFSA) applies a 1.8 x factor for vegetarians. Engine: `vegetarianFactor` 1.8 gives a food-intake goal of 28.8 mg/day (16 x 1.8), shown as 'aim for' with the EFSA 16 mg as the reference. Clamp: never above the 40 mg safe level; never push supplements, because ferritin (lab) overrides and HFE genotype can forbid iron.",
+   "vegetarianAdjustment": {
+    "factor": 1.8,
+    "authority": "IOM 2001 (NIH ODS), Academy of Nutrition and Dietetics 2016",
+    "resultMg": 28.8,
+    "appliesWhen": "diet in [lacto-ovo, vegetarian, vegan]",
+    "caveat": "Factor is an IOM estimate; EFSA does not endorse it. Labs (ferritin; WHO threshold < 15 ug/L = depleted stores) override."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for iron",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4254",
+     "doi": "10.2903/j.efsa.2015.4254",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-iron"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    },
+    {
+     "label": "IOM (2001) DRIs for vitamin A, ..., iron, ... zinc: iron in vegetarians (1.8x factor), Ch. 9",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK222310/",
+     "year": 2001,
+     "publisher": "NIH/NASEM (IOM)",
+     "id": "iom-iron"
+    },
+    {
+     "label": "Hurrell & Egli 2010, Iron bioavailability and dietary reference values",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20200263/",
+     "pmid": "20200263",
+     "doi": "10.3945/ajcn.2010.28674F",
+     "year": 2010,
+     "publisher": "Am J Clin Nutr",
+     "id": "hurrell10"
+    },
+    {
+     "label": "Melina 2016, Position of the Academy of Nutrition and Dietetics: Vegetarian diets",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+     "pmid": "27886704",
+     "doi": "10.1016/j.jand.2016.09.025",
+     "year": 2016,
+     "publisher": "Academy of Nutrition and Dietetics",
+     "id": "melina16"
+    },
+    {
+     "label": "WHO guideline on use of ferritin concentrations to assess iron status (2020)",
+     "url": "https://www.who.int/publications/i/item/9789240000124",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-ferritin"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.zinc",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Zinc",
+   "statement": {
+    "en": "Zinc: PRI 11.0 mg/day (at 900 mg/day phytate intake) for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "PRI",
+    "amount": 11.0,
+    "unit": "mg/day (at 900 mg/day phytate intake)",
+    "engineAmount": 11.0,
+    "engineUnit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; PRI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.zincMg",
+     "op": "set",
+     "value": 11.0,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 12.6,
+     "unit": "mg/day (at 900 mg/day phytate intake)",
+     "rule": "PRI +1.6 mg/day"
+    },
+    "lactating": {
+     "amount": 13.9,
+     "unit": "mg/day (at 900 mg/day phytate intake)",
+     "rule": "PRI +2.9 mg/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 25,
+    "unit": "mg/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.zincMg",
+    "engineAmount": 25,
+    "note": "SCF 2003."
+   },
+   "vegetarianNote": "EFSA's zinc PRI depends on phytate intake (the vegetarian-specific mechanism): women 7.5 mg at 300 mg/day phytate, 9.3 at 600, 11.0 at 900, 12.7 at 1200. Default for a lacto-ovo vegetarian who eats legumes/whole grains: 900 mg phytate level = 11.0 mg. User can choose 600 (more refined foods). Soaking, sprouting and fermenting lowers phytate.",
+   "phytateTable": {
+    "300": 7.5,
+    "600": 9.3,
+    "900": 11.0,
+    "1200": 12.7,
+    "unit": "mg zinc/day at mg phytate/day"
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for zinc",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3844",
+     "doi": "10.2903/j.efsa.2014.3844",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-zinc"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.copper",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Copper",
+   "statement": {
+    "en": "Copper: AI 1.3 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 1.3,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.copperMg",
+     "op": "set",
+     "value": 1.3,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 1.5,
+     "unit": "mg/day",
+     "rule": "AI 1.5 mg/day"
+    },
+    "lactating": {
+     "amount": 1.5,
+     "unit": "mg/day",
+     "rule": "AI 1.5 mg/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 5,
+    "unit": "mg/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.copperMg",
+    "engineAmount": 5,
+    "note": "SCF 2003; note EFSA SC 2023 ADI 0.07 mg/kg bw."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2015) DRV for copper",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4253",
+     "doi": "10.2903/j.efsa.2015.4253",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-copper"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.selenium",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Selenium",
+   "statement": {
+    "en": "Selenium: AI 70 ug/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 70,
+    "unit": "ug/day",
+    "engineAmount": 70,
+    "engineUnit": "ug/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.seleniumMcg",
+     "op": "set",
+     "value": 70,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "lactating": {
+     "amount": 85,
+     "unit": "ug/day",
+     "rule": "AI 85 ug/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 255,
+    "unit": "ug/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.seleniumMcg",
+    "engineAmount": 255,
+    "note": "EFSA 2023 (updated from 300)."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for selenium",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3846",
+     "doi": "10.2903/j.efsa.2014.3846",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-selenium"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.iodine",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Iodine",
+   "statement": {
+    "en": "Iodine: AI 150 ug/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 150,
+    "unit": "ug/day",
+    "engineAmount": 150,
+    "engineUnit": "ug/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.iodineMcg",
+     "op": "set",
+     "value": 150,
+     "basis": "default"
+    }
+   ],
+   "variants": {
+    "pregnant": {
+     "amount": 200,
+     "unit": "ug/day",
+     "rule": "AI 200 ug/day"
+    },
+    "lactating": {
+     "amount": 200,
+     "unit": "ug/day",
+     "rule": "AI 200 ug/day"
+    }
+   },
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 600,
+    "unit": "ug/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.iodineMcg",
+    "engineAmount": 600,
+    "note": "SCF 2002; same in pregnancy."
+   },
+   "vegetarianNote": "Vegetarians who skip fish have lower iodine intakes (Eveleigh 2020 review); dairy and iodised salt are the main sources. Croatia iodises table salt; advice: use iodised salt.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for iodine",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3660",
+     "doi": "10.2903/j.efsa.2014.3660",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-iodine"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.manganese",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Manganese",
+   "statement": {
+    "en": "Manganese: AI 3 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 3,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.manganeseMg",
+     "op": "set",
+     "value": 3,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "safe-level",
+    "amount": 8,
+    "unit": "mg/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.manganeseMg",
+    "engineAmount": 8,
+    "note": "EFSA 2023 could not set a UL; safe level 8 mg/day for adults including pregnancy."
+   },
+   "vegetarianNote": "Whole grains and nuts are rich in manganese; supplement-free diets rarely approach 8 mg.",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2013) DRV for manganese",
+     "url": "https://doi.org/10.2903/j.efsa.2013.3419",
+     "doi": "10.2903/j.efsa.2013.3419",
+     "year": "2013",
+     "publisher": "EFSA",
+     "id": "efsa-manganese"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.molybdenum",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Molybdenum",
+   "statement": {
+    "en": "Molybdenum: AI 65 ug/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 65,
+    "unit": "ug/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.molybdenumMcg",
+     "op": "set",
+     "value": 65,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "UL",
+    "amount": 600,
+    "unit": "ug/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.molybdenumMcg",
+    "engineAmount": 600,
+    "note": "SCF 2000 (0.6 mg/day)."
+   },
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2013) DRV for molybdenum",
+     "url": "https://doi.org/10.2903/j.efsa.2013.3333",
+     "doi": "10.2903/j.efsa.2013.3333",
+     "year": "2013",
+     "publisher": "EFSA",
+     "id": "efsa-molybdenum"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.fluoride",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Fluoride",
+   "statement": {
+    "en": "Fluoride: AI 2.9 mg/day for adult women (18-50 y)."
+   },
+   "value": {
+    "kind": "AI",
+    "amount": 2.9,
+    "unit": "mg/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline",
+    "note": "Official EFSA DRV; AI are derived values, not trial outcomes."
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fluorideMg",
+     "op": "set",
+     "value": 2.9,
+     "basis": "default"
+    }
+   ],
+   "upperLimit": {
+    "kind": "safe-level",
+    "amount": 3.3,
+    "unit": "mg/day",
+    "appliesTo": "total",
+    "source": "efsa-ul",
+    "engineTarget": "nutrition.targets.fluorideMg",
+    "engineAmount": 3.3,
+    "note": "EFSA SC 2025 safe level of intake for adults (not a UL)."
+   },
+   "note": "Chromium: EFSA judged setting an AI or PRI not appropriate (no DRV).",
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA NDA Panel (2013) DRV for fluoride",
+     "url": "https://doi.org/10.2903/j.efsa.2013.3332",
+     "doi": "10.2903/j.efsa.2013.3332",
+     "year": "2013",
+     "publisher": "EFSA",
+     "id": "efsa-fluoride"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.nutr.chromium",
+   "domain": "nutrition",
+   "type": "guideline",
+   "nutrient": "Chromium",
+   "statement": {
+    "en": "EFSA set no Dietary Reference Value for chromium (and no UL); the app shows no chromium target."
+   },
+   "value": {
+    "kind": "none"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [],
+   "sources": [
+    {
+     "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+     "year": 2017,
+     "publisher": "EFSA",
+     "id": "efsa-drv"
+    },
+    {
+     "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+     "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+     "year": 2025,
+     "publisher": "EFSA",
+     "id": "efsa-ul"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.limit.caffeine",
+   "domain": "nutrition",
+   "type": "safety",
+   "statement": {
+    "en": "Caffeine: up to 400 mg/day from all sources is not a safety concern for healthy adults (single doses up to 200 mg); pregnant and breast-feeding women should stay at or below 200 mg/day."
+   },
+   "value": {
+    "kind": "limit",
+    "amount": 400,
+    "unit": "mg/day",
+    "singleDoseMg": 200
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.caffeineMgMax",
+     "op": "set",
+     "value": 400,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "EFSA NDA Panel (2015) Scientific opinion on the safety of caffeine",
+     "url": "https://doi.org/10.2903/j.efsa.2015.4102",
+     "doi": "10.2903/j.efsa.2015.4102",
+     "year": "2015",
+     "publisher": "EFSA",
+     "id": "efsa-caffeine"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "variants": {
+    "trying": {
+     "amount": 200,
+     "rule": "App policy: apply the 200 mg pregnancy limit while trying (precautionary)"
+    },
+    "pregnant": {
+     "amount": 200,
+     "rule": "EFSA: 200 mg/day"
+    },
+    "lactating": {
+     "amount": 200
+    }
+   },
+   "note": "EFSA: 200 mg taken within 2 hours before intense exercise, or ~3 hours before bedtime, may affect sleep/performance. DNA CYP1A2/ADORA2A rules may only LOWER this limit (strictest wins, `min` op). 1 espresso ~ 60-80 mg, filter coffee 200 ml ~ 90 mg, black tea ~ 40 mg, 330 ml cola ~ 30-35 mg, 50 g dark chocolate ~ 25 mg (approximate typical values; food DB is authoritative)."
+  },
+  {
+   "id": "bl.limit.alcohol",
+   "domain": "nutrition",
+   "type": "safety",
+   "statement": {
+    "en": "Alcohol: WHO Europe states no level of alcohol consumption is safe for health. If she drinks, the app caps advice at 7 standard drinks (10 g alcohol each) per week with at least 2 alcohol-free days; none when trying or pregnant."
+   },
+   "value": {
+    "kind": "limit",
+    "amount": 7,
+    "unit": "standard drinks (10 g) per week",
+    "hardCeilingGramsPerWeek": 100
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high (no-safe-level statement) / moderate (numeric cap)",
+    "oxford": "1a-2a"
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.alcoholDrinksPerWeekMax",
+     "op": "set",
+     "value": 7,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO Europe: No level of alcohol consumption is safe for our health (2023)",
+     "url": "https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health",
+     "year": 2023,
+     "publisher": "WHO Europe",
+     "id": "who-alcohol-eu"
+    },
+    {
+     "label": "Wood 2018, Risk thresholds for alcohol consumption (599,912 drinkers), Lancet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29676281/",
+     "pmid": "29676281",
+     "doi": "10.1016/S0140-6736(18)30134-X",
+     "year": 2018,
+     "publisher": "Lancet",
+     "id": "wood18"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "variants": {
+    "trying": {
+     "amount": 0
+    },
+    "pregnant": {
+     "amount": 0,
+     "rule": "No alcohol at any stage of pregnancy"
+    },
+    "lactating": {
+     "amount": 0,
+     "rule": "Avoid; if drinking, wait 2+ hours per drink before feeding (general guidance)"
+    }
+   },
+   "note": "PRODUCT DECISION: the 7-drink soft cap is below the 100 g/week (about 10 drinks) mortality-risk threshold of Wood 2018 and the 14 UK-unit figure; it is a conservative longevity default, not an official limit. WHO says no safe level exists, so the UI wording is 'less is better'. Croatia: a standard drink is taken as 10 g pure alcohol (0.33 l beer 5 %, 1.25 dl wine 12 %, 4 cl spirits 40 %)."
+  },
+  {
+   "id": "bl.limit.sugars",
+   "domain": "nutrition",
+   "type": "guideline",
+   "statement": {
+    "en": "Free sugars: under 10 % of total energy (strong WHO recommendation); under 5 % (about 25 g at 2000 kcal) gives additional benefit (conditional). EFSA found insufficient data for a UL and advises intake as low as possible."
+   },
+   "value": {
+    "kind": "limit",
+    "amount": 10,
+    "unit": "% of energy (free sugars)",
+    "idealPct": 5
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.addedSugarGMax",
+     "op": "set",
+     "value": "pct:10*energyKcal/4/100",
+     "basis": "default"
+    },
+    {
+     "target": "nutrition.targets.addedSugarGIdeal",
+     "op": "set",
+     "value": "pct:5*energyKcal/4/100",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO Guideline: sugars intake for adults and children (2015)",
+     "url": "https://www.who.int/publications/i/item/9789241549028",
+     "year": 2015,
+     "publisher": "WHO",
+     "id": "who-sugars"
+    },
+    {
+     "label": "EFSA NDA Panel (2022) Tolerable upper intake level for dietary sugars",
+     "url": "https://doi.org/10.2903/j.efsa.2022.7074",
+     "doi": "10.2903/j.efsa.2022.7074",
+     "year": "2022",
+     "publisher": "EFSA",
+     "id": "efsa-sugars"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Free sugars include added sugars plus sugars in honey, syrups, fruit juices and concentrates; not sugars in whole fruit or milk. g = pct x kcal / 4 / 100."
+  },
+  {
+   "id": "bl.limit.salt",
+   "domain": "nutrition",
+   "type": "guideline",
+   "statement": {
+    "en": "Salt: under 5 g/day (sodium under 2 g/day)."
+   },
+   "value": {
+    "kind": "limit",
+    "amount": 5,
+    "unit": "g salt/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.saltGMax",
+     "op": "set",
+     "value": 5,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO Guideline: sodium intake for adults and children (2012)",
+     "url": "https://www.who.int/publications/i/item/9789241504836",
+     "year": 2012,
+     "publisher": "WHO",
+     "id": "who-sodium"
+    },
+    {
+     "label": "EFSA NDA Panel (2019) DRV for sodium",
+     "url": "https://doi.org/10.2903/j.efsa.2019.5778",
+     "doi": "10.2903/j.efsa.2019.5778",
+     "year": "2019",
+     "publisher": "EFSA",
+     "id": "efsa-sodium"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.limit.produce",
+   "domain": "nutrition",
+   "type": "guideline",
+   "statement": {
+    "en": "At least 400 g of fruit and vegetables a day (five portions), excluding starchy roots."
+   },
+   "value": {
+    "kind": "minimum",
+    "amount": 400,
+    "unit": "g/day"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "nutrition.targets.fruitVegG",
+     "op": "set",
+     "value": 400,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO fact sheet: Healthy diet",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-diet"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.pa.aerobic",
+   "domain": "fitness",
+   "type": "guideline",
+   "statement": {
+    "en": "Adults 18-64: 150-300 minutes of moderate-intensity aerobic activity a week, or 75-150 minutes vigorous, or an equivalent mix. Beyond 300 minutes gives additional benefit."
+   },
+   "value": {
+    "kind": "range",
+    "minModerateMinWeek": 150,
+    "maxModerateMinWeek": 300,
+    "vigorousMinWeek": [
+     75,
+     150
+    ],
+    "vigorousEquivalent": "1 vigorous minute = 2 moderate minutes"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "moderate-high",
+    "oxford": "1a-2a",
+    "note": "WHO: strong recommendation, moderate certainty of evidence."
+   },
+   "affects": [
+    {
+     "target": "fitness.targets.aerobicModerateMinWeek",
+     "op": "set",
+     "value": 150,
+     "basis": "default"
+    },
+    {
+     "target": "fitness.targets.aerobicModerateMinWeekUpper",
+     "op": "set",
+     "value": 300,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO guidelines on physical activity and sedentary behaviour (2020)",
+     "url": "https://www.who.int/publications/i/item/9789240015128",
+     "doi": "10.1136/bjsports-2020-102955",
+     "pmid": "33239350",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-pa"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "variants": {
+    "pregnant": {
+     "rule": "At least 150 minutes of moderate aerobic activity a week plus strength and light stretching; if previously inactive, build up gradually; stop and seek care on bleeding, dizziness, chest pain, reduced foetal movement.",
+     "minModerateMinWeek": 150
+    },
+    "trying": {
+     "rule": "Same as baseline"
+    }
+   }
+  },
+  {
+   "id": "bl.pa.strength",
+   "domain": "fitness",
+   "type": "guideline",
+   "statement": {
+    "en": "Muscle-strengthening activities of moderate or greater intensity involving all major muscle groups on 2 or more days a week."
+   },
+   "value": {
+    "kind": "minimum",
+    "daysPerWeek": 2
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "fitness.targets.strengthDaysWeek",
+     "op": "set",
+     "value": 2,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO guidelines on physical activity and sedentary behaviour (2020)",
+     "url": "https://www.who.int/publications/i/item/9789240015128",
+     "doi": "10.1136/bjsports-2020-102955",
+     "pmid": "33239350",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-pa"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.pa.sedentary",
+   "domain": "fitness",
+   "type": "guideline",
+   "statement": {
+    "en": "Limit sedentary time; replace sitting with physical activity of any intensity."
+   },
+   "value": {
+    "kind": "qualitative"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "official-reference-value",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "fitness.note",
+     "op": "flag",
+     "value": "limitSitting",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO guidelines on physical activity and sedentary behaviour (2020)",
+     "url": "https://www.who.int/publications/i/item/9789240015128",
+     "doi": "10.1136/bjsports-2020-102955",
+     "pmid": "33239350",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-pa"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.sleep.duration",
+   "domain": "sleep",
+   "type": "guideline",
+   "statement": {
+    "en": "Adults should sleep 7 or more hours a night regularly (AASM/SRS); the National Sleep Foundation range for adults 18-64 is 7-9 hours."
+   },
+   "value": {
+    "kind": "range",
+    "minH": 7,
+    "maxH": 9,
+    "unit": "h/night"
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 64,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "expert-panel consensus (systematic evidence review)",
+    "oxford": "2a",
+    "note": "AASM/SRS used RAND/UCLA appropriateness method on systematic review; consensus, not RCT."
+   },
+   "affects": [
+    {
+     "target": "sleep.targets.durationMinH",
+     "op": "set",
+     "value": 7,
+     "basis": "default"
+    },
+    {
+     "target": "sleep.targets.durationMaxH",
+     "op": "set",
+     "value": 9,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Watson 2015, Recommended amount of sleep for a healthy adult: AASM and SRS consensus statement",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25979105/",
+     "pmid": "25979105",
+     "doi": "10.5664/jcsm.4758",
+     "year": 2015,
+     "publisher": "AASM/SRS",
+     "id": "aasm-sleep"
+    },
+    {
+     "label": "Hirshkowitz 2015, National Sleep Foundation sleep time duration recommendations",
+     "url": "https://doi.org/10.1016/j.sleh.2014.12.010",
+     "doi": "10.1016/j.sleh.2014.12.010",
+     "year": 2015,
+     "publisher": "NSF",
+     "id": "nsf-sleep"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Pregnancy: need often rises in T1 and T3; no separate official figure; keep 7-9 h and flag persistent insomnia to a doctor."
+  },
+  {
+   "id": "bl.sleep.regularity",
+   "domain": "sleep",
+   "type": "guideline",
+   "statement": {
+    "en": "Keep a consistent sleep schedule: bedtime and wake time within about 60 minutes of each other across the week, including weekends (AASM sleep hygiene advice; the 60-minute band is the app's operationalisation of cohort evidence, see research item res.sleep.regularity)."
+   },
+   "value": {
+    "kind": "limit",
+    "maxBedtimeDriftMin": 60,
+    "maxWakeDriftMin": 60
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "low-moderate (observational) plus guideline wording",
+    "oxford": "2b",
+    "note": "No official numeric regularity threshold exists; the numeric band is a product decision."
+   },
+   "affects": [
+    {
+     "target": "sleep.targets.regularityMaxDriftMin",
+     "op": "set",
+     "value": 60,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Watson 2015, Recommended amount of sleep for a healthy adult: AASM and SRS consensus statement",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25979105/",
+     "pmid": "25979105",
+     "doi": "10.5664/jcsm.4758",
+     "year": 2015,
+     "publisher": "AASM/SRS",
+     "id": "aasm-sleep"
+    },
+    {
+     "label": "Windred 2024, Sleep regularity is a stronger predictor of mortality risk than sleep duration, Sleep",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37738616/",
+     "pmid": "37738616",
+     "doi": "10.1093/sleep/zsad253",
+     "year": 2024
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.skin.spf",
+   "domain": "skin",
+   "type": "guideline",
+   "statement": {
+    "en": "Use broad-spectrum sunscreen SPF 30 or higher every day on exposed skin; reapply every 2 hours when outdoors or after swimming/sweating; choose water-resistant products for sport. Under the EU Recommendation, a product must label UVA protection of at least one third of the SPF; 'high protection' is SPF 30-50."
+   },
+   "value": {
+    "kind": "minimum",
+    "spfMin": 30,
+    "reapplyHours": 2,
+    "uvaFraction": "UVAPF >= SPF/3 (EU 2006/647/EC)",
+    "note": "WHO: protection mandatory from UV index 3; use all year in Croatia, where UVI is >= 3 roughly from March to October."
+   },
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "not_pregnant",
+     "trying",
+     "pregnant",
+     "lactating"
+    ],
+    "diet": [
+     "any"
+    ],
+    "cyclePhase": [
+     "any"
+    ]
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "high (RCT: Nambour) / consensus (dermatology)",
+    "oxford": "1b"
+   },
+   "affects": [
+    {
+     "target": "skin.spfMin",
+     "op": "set",
+     "value": 30,
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "AAD: How to select a sunscreen (broad-spectrum, SPF 30+, water resistant)",
+     "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen",
+     "year": 2024,
+     "publisher": "AAD",
+     "id": "aad-sunscreen"
+    },
+    {
+     "label": "European Commission Recommendation 2006/647/EC on the efficacy of sunscreen products",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006H0647",
+     "year": 2006,
+     "publisher": "European Commission",
+     "id": "eu-sun"
+    },
+    {
+     "label": "WHO Q&A: The ultraviolet (UV) index",
+     "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index",
+     "year": 2022,
+     "publisher": "WHO",
+     "id": "who-uvi"
+    },
+    {
+     "label": "WHO fact sheet: Ultraviolet radiation",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation",
+     "year": 2022,
+     "publisher": "WHO",
+     "id": "who-uv"
+    },
+    {
+     "label": "Hughes 2013, Sunscreen and prevention of skin aging: a randomized trial",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23732711/",
+     "pmid": "23732711",
+     "doi": "10.7326/0003-4819-158-11-201306040-00002",
+     "year": 2013,
+     "publisher": "Ann Intern Med",
+     "id": "hughes13"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "variants": {
+    "pregnant": {
+     "spfMin": 30,
+     "rule": "Unchanged; melasma risk rises with UV exposure so daily SPF matters more"
+    }
+   },
+   "note": "DNA skin rules may raise spfMin (`max`), never lower it. Pregnancy: unchanged (SPF is safe); prefer products without oxybenzone is optional preference, not a safety requirement."
+  }
+ ],
+ "screening": [
+  {
+   "id": "bl.screen.cervical",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Cervical cancer screening",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 20,
+    "ageMax": 64
+   },
+   "interval": {
+    "intervalMonths": 36,
+    "test": "Pap (cytology) at age 25-64: every 3 years at 25-49 and every 5 years at 50-64 when earlier results were normal; HPV testing is recommended after age 30 (Croatian programme)"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "Nacionalni program ranog otkrivanja raka vrata maternice - Neću rak! (HZJZ): all women in Croatia aged 25-64 are covered (first round started 1 Dec 2012). The 2023 HZJZ protocol of the reorganised programme (age 20-29 Pap, age 30-64 Pap + HPV co-testing) was run as a regional pilot and is not confirmed as nationwide.",
+    "verified": "verified 2026-11-12 on necurak.hzjz.hr (ages 25-64; Pap interval 3 y at 25-49 and 5 y at 50-64; HPV recommended after 30); nationwide HPV co-testing interval NOT confirmed",
+    "note": "Her age (29): Pap every 3 years. Confirm invitation status with her chosen gynaecologist (HZZO-covered)."
+   },
+   "appDefault": {
+    "firstDueAge": 25,
+    "remindEveryMonths": 36,
+    "flagIfNeverLogged": true
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "organised-programme guidance",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.cervical",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "HZJZ, Neću rak! national cervical cancer screening programme: who is covered (women 25-64) and Pap test intervals (3 years at 25-49, 5 years at 50-64)",
+     "url": "https://necurak.hzjz.hr/za-zene/papa-test/",
+     "year": 2026,
+     "publisher": "HZJZ",
+     "id": "hzjz-necurak"
+    },
+    {
+     "label": "HZJZ, Neću rak!: HPV test (recommended after age 30)",
+     "url": "https://necurak.hzjz.hr/za-zene/hpv-test/",
+     "year": 2026,
+     "publisher": "HZJZ",
+     "id": "hzjz-hpv"
+    },
+    {
+     "label": "HZJZ (Croatian Institute of Public Health), Protocol of the reorganised national cervical cancer screening programme (30.06.2023)",
+     "url": "https://necurak.hzjz.hr/wp-content/uploads/2020/11/Protokol_reorganiziranog_programa_30.06.23.pdf",
+     "year": 2023,
+     "publisher": "HZJZ",
+     "id": "hzjz-cervix"
+    },
+    {
+     "label": "Council Recommendation of 9 December 2022 on strengthening prevention through early detection (EU cancer screening)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022H1209(01)",
+     "year": 2022,
+     "publisher": "Council of the EU",
+     "id": "eu-screening"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.screen.bp",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Blood pressure",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 120
+   },
+   "interval": {
+    "intervalMonths": 24,
+    "test": "Office or home BP measurement"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "No Croatian population programme verified; BP is part of GP check-ups.",
+    "verified": "unverified"
+   },
+   "appDefault": {
+    "remindEveryMonths": 12,
+    "rule": "Check at any doctor visit; at least every 12-24 months when normal (< 130/85), every 12 months if 130-139/85-89, and a home-BP series if repeatedly >= 140/90 (consult doctor)."
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.bp",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "2023 ESH Guidelines for the management of arterial hypertension",
+     "url": "https://doi.org/10.1097/HJH.0000000000003480",
+     "doi": "10.1097/HJH.0000000000003480",
+     "year": 2023,
+     "publisher": "ESH",
+     "id": "esh23"
+    },
+    {
+     "label": "2021 ESC Guidelines on cardiovascular disease prevention in clinical practice",
+     "url": "https://doi.org/10.1093/eurheartj/ehab484",
+     "doi": "10.1093/eurheartj/ehab484",
+     "year": 2021,
+     "publisher": "ESC",
+     "id": "esc21"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active",
+   "note": "Exact screening interval for normotensive young adults differs across guidelines; the app uses a conservative 12-24 month default (product decision)."
+  },
+  {
+   "id": "bl.screen.lipids",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Lipid profile (total, LDL, HDL, triglycerides, +/- Lp(a) once)",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 20,
+    "ageMax": 120
+   },
+   "interval": {
+    "intervalMonths": 60,
+    "test": "Fasting or non-fasting lipid panel"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "None verified; GP can order.",
+    "verified": "unverified"
+   },
+   "appDefault": {
+    "remindEveryMonths": 60,
+    "rule": "Once in her 20s/30s, then every 4-6 years if normal (ACC/AHA); earlier or more often with family history of early CVD or familial hypercholesterolaemia, obesity, or DNA/lab flags (ESC/EAS risk-based). Lp(a): once in a lifetime is advised by ESC/EAS 2019 (measure at least once)."
+   },
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "guideline (risk-based in Europe)",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.lipids",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease",
+     "url": "https://doi.org/10.1161/CIR.0000000000000678",
+     "doi": "10.1161/CIR.0000000000000678",
+     "year": 2019,
+     "publisher": "ACC/AHA",
+     "id": "acc-aha19"
+    },
+    {
+     "label": "2019 ESC/EAS Guidelines for the management of dyslipidaemias",
+     "url": "https://doi.org/10.1093/eurheartj/ehz455",
+     "doi": "10.1093/eurheartj/ehz455",
+     "year": 2019,
+     "publisher": "ESC/EAS",
+     "id": "escEas19"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.screen.glucose",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Fasting glucose / HbA1c",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 120
+   },
+   "interval": {
+    "intervalMonths": 36,
+    "test": "Fasting glucose or HbA1c"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "None verified.",
+    "verified": "unverified"
+   },
+   "appDefault": {
+    "startAge": 35,
+    "rule": "Routine from 35 (ADA); earlier with BMI >= 25 plus a risk factor, PCOS, gestational diabetes history or family history. If trying/pregnant: OGTT at 24-28 weeks per obstetrician."
+   },
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.glucose",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "ADA Standards of Care in Diabetes 2025, Section 2 (screening)",
+     "url": "https://doi.org/10.2337/dc25-S002",
+     "doi": "10.2337/dc25-S002",
+     "year": 2025,
+     "publisher": "ADA",
+     "id": "ada25"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.screen.skin",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Skin check (self-exam and dermatologist)",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 120
+   },
+   "interval": {
+    "intervalMonths": 12,
+    "test": "Monthly self-exam (ABCDE, ugly-duckling sign); full-body dermatologist exam"
+   },
+   "nationalSpecific": {
+    "country": "EU/HR",
+    "programme": "No organised national skin-cancer screening verified for Croatia.",
+    "verified": "unverified"
+   },
+   "appDefault": {
+    "selfExamMonths": 1,
+    "dermatologistMonths": 12,
+    "rule": "Self-check monthly. Dermatologist visit yearly if fair skin, > 50 moles, atypical moles, sunburn history, sunbed use, or family history of melanoma; otherwise when a lesion changes. Evidence for population screening is insufficient (USPSTF I statement) so this is shown as a Moderate/optional prompt, not as a requirement."
+   },
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "I statement: evidence insufficient for population screening",
+    "oxford": "5"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.skin",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "USPSTF 2023, Screening for skin cancer (I statement, adults)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37071089/",
+     "pmid": "37071089",
+     "doi": "10.1001/jama.2023.4342",
+     "year": 2023,
+     "publisher": "USPSTF",
+     "id": "uspstf-skin"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.screen.ferritin-b12",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Vegetarian nutrient labs: ferritin + CBC, vitamin B12 (holotranscobalamin or MMA), 25(OH)D",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "diet": [
+     "lacto-ovo",
+     "vegetarian",
+     "vegan"
+    ]
+   },
+   "interval": {
+    "intervalMonths": 12,
+    "test": "Ferritin, haemoglobin, B12 (holoTC/MMA), 25(OH)D"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "Private/GP lab order; not a screening programme.",
+    "verified": "n/a"
+   },
+   "appDefault": {
+    "remindEveryMonths": 12,
+    "rule": "Yearly while vegetarian, 6 months after any change of supplements, and before conception. WHO threshold: ferritin < 15 ug/L = depleted iron stores in healthy adults (higher cut-offs with inflammation)."
+   },
+   "grade": {
+    "badge": "Moderate",
+    "gradeCertainty": "professional-body position",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.ferritin-b12",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Melina 2016, Position of the Academy of Nutrition and Dietetics: Vegetarian diets",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+     "pmid": "27886704",
+     "doi": "10.1016/j.jand.2016.09.025",
+     "year": 2016,
+     "publisher": "Academy of Nutrition and Dietetics",
+     "id": "melina16"
+    },
+    {
+     "label": "WHO guideline on use of ferritin concentrations to assess iron status (2020)",
+     "url": "https://www.who.int/publications/i/item/9789240000124",
+     "year": 2020,
+     "publisher": "WHO",
+     "id": "who-ferritin"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.screen.preconception",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Preconception visit (only when the trying switch is on)",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 18,
+    "ageMax": 50,
+    "pregnancy": [
+     "trying"
+    ]
+   },
+   "interval": {
+    "intervalMonths": null,
+    "test": "Gynaecologist visit before conception"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "HZZO-covered gynaecologist visit.",
+    "verified": "unverified"
+   },
+   "appDefault": {
+    "rule": "At least 1-3 months before trying: review medicines, folic acid 400 ug/day from >= 4 weeks before conception, rubella/varicella immunity, Pap up to date, ferritin/B12/TSH as advised, stop alcohol and review skincare (retinoids)."
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "guideline",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.preconception",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WHO, Preconception care to reduce maternal and childhood mortality and morbidity (2013)",
+     "url": "https://www.who.int/publications/i/item/9789241505000",
+     "year": 2013,
+     "publisher": "WHO",
+     "id": "who-precon"
+    },
+    {
+     "label": "EFSA NDA Panel (2014) DRV for folate",
+     "url": "https://doi.org/10.2903/j.efsa.2014.3893",
+     "doi": "10.2903/j.efsa.2014.3893",
+     "year": "2014",
+     "publisher": "EFSA",
+     "id": "efsa-folate"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.screen.breast",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Breast cancer screening (not yet due)",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 49,
+    "ageMax": 70
+   },
+   "interval": {
+    "intervalMonths": 24,
+    "test": "Mammography"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "Nacionalni program ranog otkrivanja raka dojke (HZJZ): all women in Croatia aged 49-70 are invited to a mammogram every two years. (Older sources, and the earlier text of this file, say 50-69; the HZJZ page and 2025 leaflet say 49-70.)",
+    "verified": "verified 2026-11-12 on hzjz.hr (age 49-70, every two years)"
+   },
+   "appDefault": {
+    "firstDueAge": 49,
+    "remindEveryMonths": 24,
+    "rule": "Not due at 29. Breast self-awareness; earlier clinical review if a BRCA/high-risk DNA flag or strong family history is present (DNA module decides, doctor confirms)."
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "organised-programme guidance",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.breast",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "HZJZ, National programme for early detection of breast cancer: women aged 49-70 invited to mammography every two years",
+     "url": "https://www.hzjz.hr/nacionalni-programi/rano-otkrivanje-raka-dojke/",
+     "year": 2026,
+     "publisher": "HZJZ",
+     "id": "hzjz-dojka"
+    },
+    {
+     "label": "Council Recommendation of 9 December 2022 on strengthening prevention through early detection (EU cancer screening)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022H1209(01)",
+     "year": 2022,
+     "publisher": "Council of the EU",
+     "id": "eu-screening"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  },
+  {
+   "id": "bl.screen.colorectal",
+   "domain": "checkups",
+   "type": "guideline",
+   "name": "Colorectal cancer screening (not yet due)",
+   "applicability": {
+    "sex": [
+     "female"
+    ],
+    "ageMin": 50,
+    "ageMax": 74
+   },
+   "interval": {
+    "intervalMonths": 24,
+    "test": "Stool test for hidden blood, sent by post (the programme page does not name the test type)"
+   },
+   "nationalSpecific": {
+    "country": "HR",
+    "programme": "Nacionalni program ranog otkrivanja raka debelog crijeva (HZJZ): people of both sexes aged 50-74 receive a stool-test kit by post; after a negative result the invitation is repeated after 2 years; a positive result leads to colonoscopy.",
+    "verified": "verified 2026-11-12 on rak-debelog-crijeva.hr (age 50-74, repeat after 2 years)"
+   },
+   "appDefault": {
+    "firstDueAge": 50,
+    "remindEveryMonths": 24,
+    "rule": "Not due at 29; earlier if family history/Lynch DNA flag (doctor decides)."
+   },
+   "grade": {
+    "badge": "Strong",
+    "gradeCertainty": "organised-programme guidance",
+    "oxford": "guideline"
+   },
+   "affects": [
+    {
+     "target": "screening.note",
+     "op": "flag",
+     "value": "bl.screen.colorectal",
+     "basis": "default"
+    }
+   ],
+   "sources": [
+    {
+     "label": "HZJZ, National programme for early detection of colorectal cancer: people aged 50-74, stool test by post, repeated every 2 years",
+     "url": "https://rak-debelog-crijeva.hr/o-programu/",
+     "year": 2026,
+     "publisher": "HZJZ",
+     "id": "hzjz-dc"
+    },
+    {
+     "label": "Council Recommendation of 9 December 2022 on strengthening prevention through early detection (EU cancer screening)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022H1209(01)",
+     "year": 2022,
+     "publisher": "Council of the EU",
+     "id": "eu-screening"
+    }
+   ],
+   "lastReviewed": "2026-11-08",
+   "reviewDue": "2027-11-08",
+   "status": "active"
+  }
+ ],
+ "pregnancyOverrides": {
+  "states": {
+   "not_pregnant": "default baseline",
+   "trying": "switch on: planning conception or in the first weeks before a positive test; uses the trying variant",
+   "pregnant": "positive test; adds trimester (t1: weeks 1-13, t2: 14-27, t3: 28+) and uses the pregnant variant",
+   "lactating": "reserved for a later release; values included where EFSA gives them"
+  },
+  "precedence": "Pregnancy/trying overrides replace the baseline variant BEFORE research, DNA, labs and logs are applied, and their hard stops cannot be overridden by any later layer (they sit in the safety clamp).",
+  "overrides": [
+   {
+    "id": "po.folate",
+    "domain": "nutrition",
+    "title": "Folate / folic acid",
+    "trying": {
+     "suppFolicAcidMcg": 400,
+     "duration": "from at least 4 weeks before conception until week 12",
+     "dietFolateDfeMcg": 330
+    },
+    "pregnant": {
+     "folateDfeMcg": 600,
+     "suppFolicAcidMcg": 400,
+     "until": "week 12 of pregnancy, then diet-based PRI 600 ug DFE"
+    },
+    "ceiling": {
+     "folicAcidSuppMcg": 1000,
+     "note": "EFSA UL 1000 ug/day for supplemental forms"
+    },
+    "escalation": "If a previous neural-tube-defect pregnancy, epilepsy medication or obesity: higher doses (e.g. 4-5 mg) are a DOCTOR decision; the app only flags.",
+    "affects": [
+     {
+      "target": "nutrition.targets.folateDfeMcg",
+      "op": "set",
+      "value": 600
+     },
+     {
+      "target": "supplements.suggest",
+      "op": "suggest",
+      "value": "folic acid 400 ug (trying/first trimester)"
+     }
+    ],
+    "sources": [
+     {
+      "label": "EFSA NDA Panel (2014) DRV for folate",
+      "url": "https://doi.org/10.2903/j.efsa.2014.3893",
+      "doi": "10.2903/j.efsa.2014.3893",
+      "year": "2014",
+      "publisher": "EFSA",
+      "id": "efsa-folate"
+     },
+     {
+      "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+      "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+      "year": 2025,
+      "publisher": "EFSA",
+      "id": "efsa-ul"
+     },
+     {
+      "label": "De-Regil 2015, Periconceptional oral folate supplementation, Cochrane",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26662928/",
+      "pmid": "26662928",
+      "doi": "10.1002/14651858.CD007950.pub3",
+      "year": 2015
+     }
+    ],
+    "grade": "Strong"
+   },
+   {
+    "id": "po.vitA",
+    "domain": "nutrition",
+    "title": "Vitamin A and retinoids",
+    "trying": {
+     "vitAMcgRae": 650,
+     "policy": "no stand-alone preformed vitamin A supplements; avoid topical and oral retinoids"
+    },
+    "pregnant": {
+     "vitAMcgRae": 700,
+     "policy": "no stand-alone retinol supplements; prenatal vitamin only; no oral retinoids ever; avoid topical retinoids"
+    },
+    "ceiling": {
+     "vitAMcgRaePreformed": 3000,
+     "note": "EFSA 2024 UL 3000 ug RE/day preformed vitamin A; beta-carotene is not counted"
+    },
+    "affects": [
+     {
+      "target": "supplements.avoid",
+      "op": "avoid",
+      "value": "preformed vitamin A (retinol) supplements beyond a prenatal multivitamin"
+     },
+     {
+      "target": "skin.avoid",
+      "op": "avoid",
+      "value": "retinol, retinal, tretinoin, adapalene, tazarotene, isotretinoin (oral)"
+     },
+     {
+      "target": "skin.routine",
+      "op": "prefer",
+      "value": "azelaic acid, niacinamide, vitamin C, daily SPF"
+     }
+    ],
+    "sources": [
+     {
+      "label": "EFSA NDA Panel (2015) DRV for vitamin A",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4028",
+      "doi": "10.2903/j.efsa.2015.4028",
+      "year": "2015",
+      "publisher": "EFSA",
+      "id": "efsa-vita"
+     },
+     {
+      "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+      "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+      "year": 2025,
+      "publisher": "EFSA",
+      "id": "efsa-ul"
+     },
+     {
+      "label": "Kaplan 2015, Pregnancy outcomes following first-trimester exposure to topical retinoids, Br J Dermatol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26215715/",
+      "pmid": "26215715",
+      "doi": "10.1111/bjd.14053",
+      "year": 2015
+     }
+    ],
+    "grade": "Strong",
+    "note": "Oral retinoids (isotretinoin, acitretin) are teratogenic: contraindicated. Topical retinoids: a meta-analysis found no clear malformation signal but data are limited, so the app applies the precautionary 'avoid' (policy, flagged Moderate). Ingredient list is in the skin shelf DB."
+   },
+   {
+    "id": "po.choline",
+    "domain": "nutrition",
+    "title": "Choline",
+    "trying": {
+     "cholineMg": 480,
+     "note": "aim to reach 480 mg before conception (product decision; EFSA AI 480 applies in pregnancy)"
+    },
+    "pregnant": {
+     "cholineMg": 480
+    },
+    "ceiling": {
+     "cholineMg": 550,
+     "note": "engine safety rail (docs/dna-engine.md); EFSA set no UL"
+    },
+    "affects": [
+     {
+      "target": "nutrition.targets.cholineMg",
+      "op": "set",
+      "value": 480
+     }
+    ],
+    "sources": [
+     {
+      "label": "EFSA NDA Panel (2016) DRV for choline",
+      "url": "https://doi.org/10.2903/j.efsa.2016.4484",
+      "doi": "10.2903/j.efsa.2016.4484",
+      "year": "2016",
+      "publisher": "EFSA",
+      "id": "efsa-choline"
+     }
+    ],
+    "grade": "Strong",
+    "note": "For lacto-ovo vegetarians eggs are the main source; soy, quinoa, peanuts, broccoli add."
+   },
+   {
+    "id": "po.caffeine",
+    "domain": "nutrition",
+    "title": "Caffeine",
+    "trying": {
+     "caffeineMgMax": 200
+    },
+    "pregnant": {
+     "caffeineMgMax": 200
+    },
+    "ceiling": {
+     "caffeineMgMax": 200
+    },
+    "affects": [
+     {
+      "target": "nutrition.targets.caffeineMgMax",
+      "op": "set",
+      "value": 200
+     }
+    ],
+    "sources": [
+     {
+      "label": "EFSA NDA Panel (2015) Scientific opinion on the safety of caffeine",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4102",
+      "doi": "10.2903/j.efsa.2015.4102",
+      "year": "2015",
+      "publisher": "EFSA",
+      "id": "efsa-caffeine"
+     }
+    ],
+    "grade": "Strong"
+   },
+   {
+    "id": "po.iodine",
+    "domain": "nutrition",
+    "title": "Iodine",
+    "trying": {
+     "iodineMcg": 200,
+     "supplementMcg": 150,
+     "note": "ETA: 150 ug/day iodine supplement for women planning pregnancy unless iodine-rich diet; check with doctor if thyroid disease"
+    },
+    "pregnant": {
+     "iodineMcg": 200,
+     "supplementMcg": 150
+    },
+    "ceiling": {
+     "iodineMcg": 600,
+     "note": "EFSA UL 600 ug/day total"
+    },
+    "affects": [
+     {
+      "target": "nutrition.targets.iodineMcg",
+      "op": "set",
+      "value": 200
+     },
+     {
+      "target": "supplements.suggest",
+      "op": "suggest",
+      "value": "iodine 150 ug (ETA) if dairy/iodised-salt intake is low"
+     }
+    ],
+    "sources": [
+     {
+      "label": "EFSA NDA Panel (2014) DRV for iodine",
+      "url": "https://doi.org/10.2903/j.efsa.2014.3660",
+      "doi": "10.2903/j.efsa.2014.3660",
+      "year": "2014",
+      "publisher": "EFSA",
+      "id": "efsa-iodine"
+     },
+     {
+      "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+      "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+      "year": 2025,
+      "publisher": "EFSA",
+      "id": "efsa-ul"
+     },
+     {
+      "label": "Lazarus 2014, European Thyroid Association guidelines (iodine supplementation in pregnancy)",
+      "url": "https://doi.org/10.1159/000362597",
+      "doi": "10.1159/000362597",
+      "pmid": "25114871",
+      "year": 2014,
+      "publisher": "ETA",
+      "id": "eta14"
+     }
+    ],
+    "grade": "Strong",
+    "note": "Use iodised salt; do not take kelp supplements (iodine content very variable)."
+   },
+   {
+    "id": "po.dha",
+    "domain": "nutrition",
+    "title": "DHA / omega-3",
+    "trying": {
+     "dhaEpaMg": 250
+    },
+    "pregnant": {
+     "dhaEpaMg": 350,
+     "displayRangeMg": [
+      350,
+      450
+     ]
+    },
+    "ceiling": {
+     "note": "EFSA: no concern up to 1 g DHA/day supplemental"
+    },
+    "affects": [
+     {
+      "target": "nutrition.targets.dhaEpaMg",
+      "op": "set",
+      "value": 350
+     },
+     {
+      "target": "supplements.suggest",
+      "op": "suggest",
+      "value": "algae-oil DHA (vegetarian)"
+     }
+    ],
+    "sources": [
+     {
+      "label": "EFSA NDA Panel (2010) DRV for fats",
+      "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+      "doi": "10.2903/j.efsa.2010.1461",
+      "year": "2010",
+      "publisher": "EFSA",
+      "id": "efsa-fats"
+     },
+     {
+      "label": "Melina 2016, Position of the Academy of Nutrition and Dietetics: Vegetarian diets",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+      "pmid": "27886704",
+      "doi": "10.1016/j.jand.2016.09.025",
+      "year": 2016,
+      "publisher": "Academy of Nutrition and Dietetics",
+      "id": "melina16"
+     },
+     {
+      "label": "Middleton 2018, Omega-3 fatty acid addition during pregnancy, Cochrane",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30480773/",
+      "pmid": "30480773",
+      "doi": "10.1002/14651858.CD003402.pub3",
+      "year": 2018
+     }
+    ],
+    "grade": "Strong"
+   },
+   {
+    "id": "po.energyProtein",
+    "domain": "nutrition",
+    "title": "Energy, protein, water",
+    "pregnant": {
+     "energyAddKcal": {
+      "t1": 70,
+      "t2": 260,
+      "t3": 500
+     },
+     "proteinAddG": {
+      "t1": 1,
+      "t2": 9,
+      "t3": 28
+     },
+     "waterL": 2.3
+    },
+    "affects": [],
+    "sources": [
+     {
+      "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+      "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+      "year": 2017,
+      "publisher": "EFSA",
+      "id": "efsa-drv"
+     }
+    ],
+    "grade": "Strong",
+    "note": "Weight-loss goals are disabled when pregnant."
+   },
+   {
+    "id": "po.otherNutrients",
+    "domain": "nutrition",
+    "title": "Other nutrient changes",
+    "pregnant": {
+     "vitCMg": 105,
+     "b6Mg": 1.8,
+     "riboflavinMg": 1.9,
+     "b12Mcg": 4.5,
+     "zincMg": 12.6,
+     "copperMg": 1.5
+    },
+    "unchanged": [
+     "iron 16 mg (ferritin decides supplements)",
+     "calcium 950 mg",
+     "vitamin D 15 ug",
+     "magnesium 300 mg",
+     "selenium 70 ug"
+    ],
+    "affects": [],
+    "sources": [
+     {
+      "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+      "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+      "year": 2017,
+      "publisher": "EFSA",
+      "id": "efsa-drv"
+     }
+    ],
+    "grade": "Strong"
+   },
+   {
+    "id": "po.alcohol",
+    "domain": "nutrition",
+    "title": "Alcohol",
+    "trying": {
+     "alcoholDrinksPerWeekMax": 0
+    },
+    "pregnant": {
+     "alcoholDrinksPerWeekMax": 0
+    },
+    "affects": [
+     {
+      "target": "nutrition.targets.alcoholDrinksPerWeekMax",
+      "op": "set",
+      "value": 0
+     }
+    ],
+    "sources": [
+     {
+      "label": "WHO Europe: No level of alcohol consumption is safe for our health (2023)",
+      "url": "https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health",
+      "year": 2023,
+      "publisher": "WHO Europe",
+      "id": "who-alcohol-eu"
+     }
+    ],
+    "grade": "Strong"
+   },
+   {
+    "id": "po.foodSafety",
+    "domain": "nutrition",
+    "title": "Food safety (lacto-ovo specific)",
+    "pregnant": {
+     "avoid": [
+      "unpasteurised milk and soft cheeses",
+      "mould-ripened or blue soft cheeses unless cooked",
+      "raw or runny eggs",
+      "raw sprouts",
+      "unwashed raw vegetables",
+      "pate and ready-to-eat deli salads kept for days"
+     ],
+     "note": "Listeria risk; pasteurised hard cheeses, yoghurt and fully cooked eggs are fine."
+    },
+    "affects": [
+     {
+      "target": "diet.avoid",
+      "op": "avoid",
+      "value": "listeria-risk foods"
+     }
+    ],
+    "sources": [
+     {
+      "label": "ECDC: Listeriosis",
+      "url": "https://www.ecdc.europa.eu/en/listeriosis",
+      "year": 2024,
+      "publisher": "ECDC",
+      "id": "ecdc-listeria"
+     }
+    ],
+    "grade": "Strong"
+   },
+   {
+    "id": "po.activity",
+    "domain": "fitness",
+    "title": "Physical activity",
+    "pregnant": {
+     "aerobicModerateMinWeek": 150,
+     "avoid": [
+      "contact sports",
+      "hot yoga and sauna over 15 minutes (hyperthermia)",
+      "long supine exercise after the first trimester",
+      "scuba diving"
+     ]
+    },
+    "affects": [
+     {
+      "target": "fitness.note",
+      "op": "flag",
+      "value": "pregnancy-safe training"
+     }
+    ],
+    "sources": [
+     {
+      "label": "WHO guidelines on physical activity and sedentary behaviour (2020)",
+      "url": "https://www.who.int/publications/i/item/9789240015128",
+      "doi": "10.1136/bjsports-2020-102955",
+      "pmid": "33239350",
+      "year": 2020,
+      "publisher": "WHO",
+      "id": "who-pa"
+     }
+    ],
+    "grade": "Strong",
+    "note": "Avoid list is a precaution; sauna item rests on emerging evidence, hence conservative."
+   },
+   {
+    "id": "po.skinOther",
+    "domain": "skin",
+    "title": "Other skin ingredients",
+    "pregnant": {
+     "avoid": [
+      "hydroquinone",
+      "oral isotretinoin/acitretin",
+      "high-concentration or large-area salicylic acid (> 2 % leave-on over large areas; peels)",
+      "chemical peels with high-dose acids"
+     ],
+     "ok": [
+      "azelaic acid",
+      "niacinamide",
+      "vitamin C",
+      "glycolic/lactic acid at cosmetic strengths",
+      "benzoyl peroxide (small areas)",
+      "mineral and chemical SPF"
+     ]
+    },
+    "affects": [
+     {
+      "target": "skin.avoid",
+      "op": "avoid",
+      "value": "pregnancy-unsafe ingredients"
+     }
+    ],
+    "sources": [
+     {
+      "label": "AAD: How to select a sunscreen (broad-spectrum, SPF 30+, water resistant)",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen",
+      "year": 2024,
+      "publisher": "AAD",
+      "id": "aad-sunscreen"
+     }
+    ],
+    "grade": "Moderate",
+    "note": "Dermatology practice guidance (precautionary); the app's ingredient DB records the reasoning per ingredient. Not an EU regulatory list."
+   },
+   {
+    "id": "po.creatine",
+    "domain": "supplements",
+    "title": "Creatine and optional supplements",
+    "pregnant": {
+     "avoid": "creatine and any non-prenatal 'optional tip' supplement unless the doctor agrees"
+    },
+    "affects": [
+     {
+      "target": "supplements.avoid",
+      "op": "avoid",
+      "value": "optional supplements while pregnant/trying (insufficient safety data)"
+     }
+    ],
+    "sources": [
+     {
+      "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+      "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+      "year": 2017,
+      "publisher": "EFSA",
+      "id": "efsa-drv"
+     }
+    ],
+    "grade": "Moderate",
+    "note": "Absence-of-data policy: optional research tips are switched off when trying/pregnant."
+   }
+  ],
+  "researchGate": "All items with use=optionalTip and domain supplements or training intensity are hidden when pregnancy state is trying or pregnant unless their applicability.pregnancy includes that state."
+ },
+ "sources": {
+  "efsa-drv": {
+   "label": "EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017",
+   "url": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf",
+   "year": 2017,
+   "publisher": "EFSA"
+  },
+  "efsa-ul": {
+   "label": "EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025",
+   "url": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+   "year": 2025,
+   "publisher": "EFSA"
+  },
+  "efsa-energy": {
+   "label": "EFSA NDA Panel (2013) DRV for energy",
+   "url": "https://doi.org/10.2903/j.efsa.2013.3005",
+   "doi": "10.2903/j.efsa.2013.3005",
+   "year": "2013",
+   "publisher": "EFSA"
+  },
+  "efsa-protein": {
+   "label": "EFSA NDA Panel (2012) DRV for protein",
+   "url": "https://doi.org/10.2903/j.efsa.2012.2557",
+   "doi": "10.2903/j.efsa.2012.2557",
+   "year": "2012",
+   "publisher": "EFSA"
+  },
+  "efsa-fats": {
+   "label": "EFSA NDA Panel (2010) DRV for fats",
+   "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+   "doi": "10.2903/j.efsa.2010.1461",
+   "year": "2010",
+   "publisher": "EFSA"
+  },
+  "efsa-carb": {
+   "label": "EFSA NDA Panel (2010) DRV for carbohydrates and dietary fibre",
+   "url": "https://doi.org/10.2903/j.efsa.2010.1462",
+   "doi": "10.2903/j.efsa.2010.1462",
+   "year": "2010",
+   "publisher": "EFSA"
+  },
+  "efsa-water": {
+   "label": "EFSA NDA Panel (2010) DRV for water",
+   "url": "https://doi.org/10.2903/j.efsa.2010.1459",
+   "doi": "10.2903/j.efsa.2010.1459",
+   "year": "2010",
+   "publisher": "EFSA"
+  },
+  "efsa-vita": {
+   "label": "EFSA NDA Panel (2015) DRV for vitamin A",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4028",
+   "doi": "10.2903/j.efsa.2015.4028",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-vitd": {
+   "label": "EFSA NDA Panel (2016) DRV for vitamin D",
+   "url": "https://doi.org/10.2903/j.efsa.2016.4547",
+   "doi": "10.2903/j.efsa.2016.4547",
+   "year": "2016",
+   "publisher": "EFSA"
+  },
+  "efsa-vite": {
+   "label": "EFSA NDA Panel (2015) DRV for vitamin E as alpha-tocopherol",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4149",
+   "doi": "10.2903/j.efsa.2015.4149",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-vitk": {
+   "label": "EFSA NDA Panel (2017) DRV for vitamin K",
+   "url": "https://doi.org/10.2903/j.efsa.2017.4780",
+   "doi": "10.2903/j.efsa.2017.4780",
+   "year": "2017",
+   "publisher": "EFSA"
+  },
+  "efsa-thiamin": {
+   "label": "EFSA NDA Panel (2016) DRV for thiamin",
+   "url": "https://doi.org/10.2903/j.efsa.2016.4653",
+   "doi": "10.2903/j.efsa.2016.4653",
+   "year": "2016",
+   "publisher": "EFSA"
+  },
+  "efsa-riboflavin": {
+   "label": "EFSA NDA Panel (2017) DRV for riboflavin",
+   "url": "https://doi.org/10.2903/j.efsa.2017.4919",
+   "doi": "10.2903/j.efsa.2017.4919",
+   "year": "2017",
+   "publisher": "EFSA"
+  },
+  "efsa-niacin": {
+   "label": "EFSA NDA Panel (2014) DRV for niacin",
+   "url": "https://doi.org/10.2903/j.efsa.2014.3759",
+   "doi": "10.2903/j.efsa.2014.3759",
+   "year": "2014",
+   "publisher": "EFSA"
+  },
+  "efsa-pantothenic": {
+   "label": "EFSA NDA Panel (2014) DRV for pantothenic acid",
+   "url": "https://doi.org/10.2903/j.efsa.2014.3581",
+   "doi": "10.2903/j.efsa.2014.3581",
+   "year": "2014",
+   "publisher": "EFSA"
+  },
+  "efsa-b6": {
+   "label": "EFSA NDA Panel (2016) DRV for vitamin B6",
+   "url": "https://doi.org/10.2903/j.efsa.2016.4485",
+   "doi": "10.2903/j.efsa.2016.4485",
+   "year": "2016",
+   "publisher": "EFSA"
+  },
+  "efsa-biotin": {
+   "label": "EFSA NDA Panel (2014) DRV for biotin",
+   "url": "https://doi.org/10.2903/j.efsa.2014.3580",
+   "doi": "10.2903/j.efsa.2014.3580",
+   "year": "2014",
+   "publisher": "EFSA"
+  },
+  "efsa-folate": {
+   "label": "EFSA NDA Panel (2014) DRV for folate",
+   "url": "https://doi.org/10.2903/j.efsa.2014.3893",
+   "doi": "10.2903/j.efsa.2014.3893",
+   "year": "2014",
+   "publisher": "EFSA"
+  },
+  "efsa-b12": {
+   "label": "EFSA NDA Panel (2015) DRV for cobalamin (vitamin B12)",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4150",
+   "doi": "10.2903/j.efsa.2015.4150",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-vitc": {
+   "label": "EFSA NDA Panel (2013) DRV for vitamin C",
+   "url": "https://doi.org/10.2903/j.efsa.2013.3418",
+   "doi": "10.2903/j.efsa.2013.3418",
+   "year": "2013",
+   "publisher": "EFSA"
+  },
+  "efsa-choline": {
+   "label": "EFSA NDA Panel (2016) DRV for choline",
+   "url": "https://doi.org/10.2903/j.efsa.2016.4484",
+   "doi": "10.2903/j.efsa.2016.4484",
+   "year": "2016",
+   "publisher": "EFSA"
+  },
+  "efsa-calcium": {
+   "label": "EFSA NDA Panel (2015) DRV for calcium",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4101",
+   "doi": "10.2903/j.efsa.2015.4101",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-phosphorus": {
+   "label": "EFSA NDA Panel (2015) DRV for phosphorus",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4185",
+   "doi": "10.2903/j.efsa.2015.4185",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-magnesium": {
+   "label": "EFSA NDA Panel (2015) DRV for magnesium",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4186",
+   "doi": "10.2903/j.efsa.2015.4186",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-potassium": {
+   "label": "EFSA NDA Panel (2016) DRV for potassium",
+   "url": "https://doi.org/10.2903/j.efsa.2016.4592",
+   "doi": "10.2903/j.efsa.2016.4592",
+   "year": "2016",
+   "publisher": "EFSA"
+  },
+  "efsa-sodium": {
+   "label": "EFSA NDA Panel (2019) DRV for sodium",
+   "url": "https://doi.org/10.2903/j.efsa.2019.5778",
+   "doi": "10.2903/j.efsa.2019.5778",
+   "year": "2019",
+   "publisher": "EFSA"
+  },
+  "efsa-chloride": {
+   "label": "EFSA NDA Panel (2019) DRV for chloride",
+   "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+   "doi": "10.2903/j.efsa.2019.5779",
+   "year": "2019",
+   "publisher": "EFSA"
+  },
+  "efsa-iron": {
+   "label": "EFSA NDA Panel (2015) DRV for iron",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4254",
+   "doi": "10.2903/j.efsa.2015.4254",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-zinc": {
+   "label": "EFSA NDA Panel (2014) DRV for zinc",
+   "url": "https://doi.org/10.2903/j.efsa.2014.3844",
+   "doi": "10.2903/j.efsa.2014.3844",
+   "year": "2014",
+   "publisher": "EFSA"
+  },
+  "efsa-copper": {
+   "label": "EFSA NDA Panel (2015) DRV for copper",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4253",
+   "doi": "10.2903/j.efsa.2015.4253",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-selenium": {
+   "label": "EFSA NDA Panel (2014) DRV for selenium",
+   "url": "https://doi.org/10.2903/j.efsa.2014.3846",
+   "doi": "10.2903/j.efsa.2014.3846",
+   "year": "2014",
+   "publisher": "EFSA"
+  },
+  "efsa-iodine": {
+   "label": "EFSA NDA Panel (2014) DRV for iodine",
+   "url": "https://doi.org/10.2903/j.efsa.2014.3660",
+   "doi": "10.2903/j.efsa.2014.3660",
+   "year": "2014",
+   "publisher": "EFSA"
+  },
+  "efsa-manganese": {
+   "label": "EFSA NDA Panel (2013) DRV for manganese",
+   "url": "https://doi.org/10.2903/j.efsa.2013.3419",
+   "doi": "10.2903/j.efsa.2013.3419",
+   "year": "2013",
+   "publisher": "EFSA"
+  },
+  "efsa-molybdenum": {
+   "label": "EFSA NDA Panel (2013) DRV for molybdenum",
+   "url": "https://doi.org/10.2903/j.efsa.2013.3333",
+   "doi": "10.2903/j.efsa.2013.3333",
+   "year": "2013",
+   "publisher": "EFSA"
+  },
+  "efsa-fluoride": {
+   "label": "EFSA NDA Panel (2013) DRV for fluoride",
+   "url": "https://doi.org/10.2903/j.efsa.2013.3332",
+   "doi": "10.2903/j.efsa.2013.3332",
+   "year": "2013",
+   "publisher": "EFSA"
+  },
+  "efsa-caffeine": {
+   "label": "EFSA NDA Panel (2015) Scientific opinion on the safety of caffeine",
+   "url": "https://doi.org/10.2903/j.efsa.2015.4102",
+   "doi": "10.2903/j.efsa.2015.4102",
+   "year": "2015",
+   "publisher": "EFSA"
+  },
+  "efsa-sugars": {
+   "label": "EFSA NDA Panel (2022) Tolerable upper intake level for dietary sugars",
+   "url": "https://doi.org/10.2903/j.efsa.2022.7074",
+   "doi": "10.2903/j.efsa.2022.7074",
+   "year": "2022",
+   "publisher": "EFSA"
+  },
+  "who-pa": {
+   "label": "WHO guidelines on physical activity and sedentary behaviour (2020)",
+   "url": "https://www.who.int/publications/i/item/9789240015128",
+   "doi": "10.1136/bjsports-2020-102955",
+   "pmid": "33239350",
+   "year": 2020,
+   "publisher": "WHO"
+  },
+  "who-sodium": {
+   "label": "WHO Guideline: sodium intake for adults and children (2012)",
+   "url": "https://www.who.int/publications/i/item/9789241504836",
+   "year": 2012,
+   "publisher": "WHO"
+  },
+  "who-sugars": {
+   "label": "WHO Guideline: sugars intake for adults and children (2015)",
+   "url": "https://www.who.int/publications/i/item/9789241549028",
+   "year": 2015,
+   "publisher": "WHO"
+  },
+  "who-diet": {
+   "label": "WHO fact sheet: Healthy diet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+   "year": 2020,
+   "publisher": "WHO"
+  },
+  "who-alcohol-eu": {
+   "label": "WHO Europe: No level of alcohol consumption is safe for our health (2023)",
+   "url": "https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health",
+   "year": 2023,
+   "publisher": "WHO Europe"
+  },
+  "who-uv": {
+   "label": "WHO fact sheet: Ultraviolet radiation",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation",
+   "year": 2022,
+   "publisher": "WHO"
+  },
+  "who-uvi": {
+   "label": "WHO Q&A: The ultraviolet (UV) index",
+   "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index",
+   "year": 2022,
+   "publisher": "WHO"
+  },
+  "who-ferritin": {
+   "label": "WHO guideline on use of ferritin concentrations to assess iron status (2020)",
+   "url": "https://www.who.int/publications/i/item/9789240000124",
+   "year": 2020,
+   "publisher": "WHO"
+  },
+  "who-precon": {
+   "label": "WHO, Preconception care to reduce maternal and childhood mortality and morbidity (2013)",
+   "url": "https://www.who.int/publications/i/item/9789241505000",
+   "year": 2013,
+   "publisher": "WHO"
+  },
+  "aasm-sleep": {
+   "label": "Watson 2015, Recommended amount of sleep for a healthy adult: AASM and SRS consensus statement",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25979105/",
+   "pmid": "25979105",
+   "doi": "10.5664/jcsm.4758",
+   "year": 2015,
+   "publisher": "AASM/SRS"
+  },
+  "nsf-sleep": {
+   "label": "Hirshkowitz 2015, National Sleep Foundation sleep time duration recommendations",
+   "url": "https://doi.org/10.1016/j.sleh.2014.12.010",
+   "doi": "10.1016/j.sleh.2014.12.010",
+   "year": 2015,
+   "publisher": "NSF"
+  },
+  "aad-sunscreen": {
+   "label": "AAD: How to select a sunscreen (broad-spectrum, SPF 30+, water resistant)",
+   "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen",
+   "year": 2024,
+   "publisher": "AAD"
+  },
+  "eu-sun": {
+   "label": "European Commission Recommendation 2006/647/EC on the efficacy of sunscreen products",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006H0647",
+   "year": 2006,
+   "publisher": "European Commission"
+  },
+  "melina16": {
+   "label": "Melina 2016, Position of the Academy of Nutrition and Dietetics: Vegetarian diets",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+   "pmid": "27886704",
+   "doi": "10.1016/j.jand.2016.09.025",
+   "year": 2016,
+   "publisher": "Academy of Nutrition and Dietetics"
+  },
+  "iom-iron": {
+   "label": "IOM (2001) DRIs for vitamin A, ..., iron, ... zinc: iron in vegetarians (1.8x factor), Ch. 9",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK222310/",
+   "year": 2001,
+   "publisher": "NIH/NASEM (IOM)"
+  },
+  "hurrell10": {
+   "label": "Hurrell & Egli 2010, Iron bioavailability and dietary reference values",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20200263/",
+   "pmid": "20200263",
+   "doi": "10.3945/ajcn.2010.28674F",
+   "year": 2010,
+   "publisher": "Am J Clin Nutr"
+  },
+  "eta14": {
+   "label": "Lazarus 2014, European Thyroid Association guidelines (iodine supplementation in pregnancy)",
+   "url": "https://doi.org/10.1159/000362597",
+   "doi": "10.1159/000362597",
+   "pmid": "25114871",
+   "year": 2014,
+   "publisher": "ETA"
+  },
+  "ecdc-listeria": {
+   "label": "ECDC: Listeriosis",
+   "url": "https://www.ecdc.europa.eu/en/listeriosis",
+   "year": 2024,
+   "publisher": "ECDC"
+  },
+  "esh23": {
+   "label": "2023 ESH Guidelines for the management of arterial hypertension",
+   "url": "https://doi.org/10.1097/HJH.0000000000003480",
+   "doi": "10.1097/HJH.0000000000003480",
+   "year": 2023,
+   "publisher": "ESH"
+  },
+  "esc21": {
+   "label": "2021 ESC Guidelines on cardiovascular disease prevention in clinical practice",
+   "url": "https://doi.org/10.1093/eurheartj/ehab484",
+   "doi": "10.1093/eurheartj/ehab484",
+   "year": 2021,
+   "publisher": "ESC"
+  },
+  "escEas19": {
+   "label": "2019 ESC/EAS Guidelines for the management of dyslipidaemias",
+   "url": "https://doi.org/10.1093/eurheartj/ehz455",
+   "doi": "10.1093/eurheartj/ehz455",
+   "year": 2019,
+   "publisher": "ESC/EAS"
+  },
+  "acc-aha19": {
+   "label": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease",
+   "url": "https://doi.org/10.1161/CIR.0000000000000678",
+   "doi": "10.1161/CIR.0000000000000678",
+   "year": 2019,
+   "publisher": "ACC/AHA"
+  },
+  "ada25": {
+   "label": "ADA Standards of Care in Diabetes 2025, Section 2 (screening)",
+   "url": "https://doi.org/10.2337/dc25-S002",
+   "doi": "10.2337/dc25-S002",
+   "year": 2025,
+   "publisher": "ADA"
+  },
+  "uspstf-skin": {
+   "label": "USPSTF 2023, Screening for skin cancer (I statement, adults)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37071089/",
+   "pmid": "37071089",
+   "doi": "10.1001/jama.2023.4342",
+   "year": 2023,
+   "publisher": "USPSTF"
+  },
+  "hzjz-cervix": {
+   "label": "HZJZ (Croatian Institute of Public Health), Protocol of the reorganised national cervical cancer screening programme (30.06.2023)",
+   "url": "https://necurak.hzjz.hr/wp-content/uploads/2020/11/Protokol_reorganiziranog_programa_30.06.23.pdf",
+   "year": 2023,
+   "publisher": "HZJZ"
+  },
+  "hzjz-necurak": {
+   "label": "HZJZ, Neću rak! national cervical cancer screening programme: who is covered (women 25-64) and Pap test intervals (3 years at 25-49, 5 years at 50-64)",
+   "url": "https://necurak.hzjz.hr/za-zene/papa-test/",
+   "year": 2026,
+   "publisher": "HZJZ"
+  },
+  "hzjz-hpv": {
+   "label": "HZJZ, Neću rak!: HPV test (recommended after age 30)",
+   "url": "https://necurak.hzjz.hr/za-zene/hpv-test/",
+   "year": 2026,
+   "publisher": "HZJZ"
+  },
+  "hzjz-dojka": {
+   "label": "HZJZ, National programme for early detection of breast cancer: women aged 49-70 invited to mammography every two years",
+   "url": "https://www.hzjz.hr/nacionalni-programi/rano-otkrivanje-raka-dojke/",
+   "year": 2026,
+   "publisher": "HZJZ"
+  },
+  "hzjz-dc": {
+   "label": "HZJZ, National programme for early detection of colorectal cancer: people aged 50-74, stool test by post, repeated every 2 years",
+   "url": "https://rak-debelog-crijeva.hr/o-programu/",
+   "year": 2026,
+   "publisher": "HZJZ"
+  },
+  "eu-screening": {
+   "label": "Council Recommendation of 9 December 2022 on strengthening prevention through early detection (EU cancer screening)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022H1209(01)",
+   "year": 2022,
+   "publisher": "Council of the EU"
+  },
+  "wood18": {
+   "label": "Wood 2018, Risk thresholds for alcohol consumption (599,912 drinkers), Lancet",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29676281/",
+   "pmid": "29676281",
+   "doi": "10.1016/S0140-6736(18)30134-X",
+   "year": 2018,
+   "publisher": "Lancet"
+  },
+  "gardiner23": {
+   "label": "Gardiner 2023, The effect of caffeine on subsequent sleep: systematic review and meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36870101/",
+   "pmid": "36870101",
+   "doi": "10.1016/j.smrv.2023.101764",
+   "year": 2023,
+   "publisher": "Sleep Med Rev"
+  },
+  "hughes13": {
+   "label": "Hughes 2013, Sunscreen and prevention of skin aging: a randomized trial",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23732711/",
+   "pmid": "23732711",
+   "doi": "10.7326/0003-4819-158-11-201306040-00002",
+   "year": 2013,
+   "publisher": "Ann Intern Med"
+  }
+ }
+}

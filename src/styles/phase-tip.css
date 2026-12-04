@@ -1,0 +1,29 @@
+/* Phase tip (one card on Nutrition, Fitness, Sleep, Skincare) and the Cycle patterns card. Tokens only (npm run check:spacing). */
+@layer components {
+  .phase-tip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .phase-tip__icon { display: grid; place-items: center; width: var(--tap); height: var(--tap); border: var(--border); border-radius: 50%; background: var(--color-chip-cycle); box-sizing: border-box; }
+  .phase-tip__body { display: grid; gap: var(--space-1); min-width: 0; }
+  .phase-tip__kind { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .phase-tip__text { margin: 0; font-size: var(--text-body); }
+  .phase-tip__why { display: grid; justify-items: start; gap: var(--space-3); }
+  .phase-tip__why p { margin: 0; }
+  .phase-tip .sheet__more { justify-self: start; padding-inline: 0; }
+  /* card-final Disclosure: same trick as `.ui-card > .sheet__more:last-child` (log.css), one level deeper */
+  .phase-tip__body > .sheet__more:last-child { margin-block-end: calc(-1 * (var(--tap) - var(--icon)) / 2); }
+  .phase-tip__why:last-child { margin-block-end: 0; }
+  @media (max-width: 899px) { .diary-tip { order: 6; } }
+
+  .heads-up { display: grid; gap: var(--space-3); }
+  .heads-up__touch { margin: 0; }
+  .heads-up__actions { display: grid; }
+
+  .cycle-patterns { display: grid; gap: var(--space-4); align-content: start; }
+  .cycle-patterns__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .cycle-patterns__item { display: grid; gap: var(--space-1); }
+  .cycle-patterns__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  .cycle-patterns__name { font-weight: 600; font-size: var(--text-body); }
+  .cycle-patterns__strength { flex: none; font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .cycle-patterns__strength[data-strength='clear'] { color: var(--color-ink); }
+  .cycle-patterns__why { display: grid; gap: var(--space-3); }
+  .cycle-patterns__why p { margin: 0; }
+}

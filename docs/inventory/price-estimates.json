@@ -1,0 +1,6600 @@
+{
+ "meta": {
+  "title": "WellBee Inventory price estimates (EUR, Croatia)",
+  "currency": "EUR",
+  "country": "HR",
+  "data_date": "2026-11-08",
+  "generated": "2026-11-08",
+  "chain_data_dates": {
+   "konzum": "2026-11-08",
+   "lidl": "2026-11-08",
+   "spar": "2026-11-08",
+   "plodine": "2026-11-08",
+   "tommy": "2026-11-08",
+   "studenac": "2026-11-08",
+   "eurospin": "2026-11-08",
+   "dm": "2026-11-05",
+   "kaufland": "2026-11-05"
+  },
+  "disclaimer": "ALL PRICES ARE ESTIMATES, not exact or current shelf prices. They are typical values on the data date, rounded to EUR 0.05. The user can correct them in the app.",
+  "methods": {
+   "price_list_median": "Computed from the mandatory daily Croatian retailer price lists: per chain, the median of matching products (normalised to the package size), then the median across chains; low/high are the cheapest/most expensive chain medians (widened when only 1-2 chains matched).",
+   "manual_estimate": "No usable price-list data (or too thin/ambiguous); rough estimate from the developer's general knowledge of Croatian retail/drugstore prices. Low confidence, wide range."
+  },
+  "confidence_levels": {
+   "high": ">=6 chains, >=30 matching products",
+   "medium": ">=4 chains (or skincare/supplements with >=4 chains)",
+   "low": "few chains/products or manual estimate"
+  },
+  "source_note": "See docs/price-sources.md. Raw data: cijene.dev archives of the retailer price lists published under NN 75/2025."
+ },
+ "items": [
+  {
+   "id": "banana",
+   "name_en": "Bananas",
+   "name_hr": "Banane",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.5,
+    "low": 1.25,
+    "high": 2.25
+   },
+   "per_store_eur": {
+    "Konzum": 1.5,
+    "Spar": 2.25,
+    "Tommy": 1.25
+   },
+   "per_kg_or_l_eur": 1.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 7
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "apple",
+   "name_en": "Apples",
+   "name_hr": "Jabuke",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 0.95,
+    "high": 1.85
+   },
+   "per_store_eur": {
+    "Eurospin": 1.85,
+    "Kaufland": 1.7,
+    "Konzum": 1.7,
+    "Lidl": 1.1,
+    "Plodine": 1.1,
+    "Spar": 1.7,
+    "Studenac": 0.95,
+    "Tommy": 1.7
+   },
+   "per_kg_or_l_eur": 1.7,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 101
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "orange",
+   "name_en": "Oranges",
+   "name_hr": "Naranče",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.45,
+    "low": 1.05,
+    "high": 1.9
+   },
+   "per_store_eur": {
+    "Eurospin": 1.3,
+    "Kaufland": 1.35,
+    "Konzum": 1.9,
+    "Lidl": 1.5,
+    "Plodine": 1.35,
+    "Spar": 1.75,
+    "Studenac": 1.05,
+    "Tommy": 1.5
+   },
+   "per_kg_or_l_eur": 1.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 8,
+    "products": 29
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "mandarin",
+   "name_en": "Mandarins",
+   "name_hr": "Mandarine",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.2,
+    "low": 0.8,
+    "high": 1.35
+   },
+   "per_store_eur": {
+    "Eurospin": 1.35,
+    "Kaufland": 1.2,
+    "Konzum": 1.15,
+    "Plodine": 1.15,
+    "Spar": 1.2,
+    "Tommy": 0.8
+   },
+   "per_kg_or_l_eur": 1.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 17
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "lemon",
+   "name_en": "Lemons",
+   "name_hr": "Limuni",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.4,
+    "low": 1.7,
+    "high": 3.1
+   },
+   "per_store_eur": {
+    "Eurospin": 1.7,
+    "Kaufland": 2.6,
+    "Konzum": 2.4,
+    "Lidl": 2.2,
+    "Spar": 2.0,
+    "Studenac": 3.1,
+    "Tommy": 2.4
+   },
+   "per_kg_or_l_eur": 2.4,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 20
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "kiwi",
+   "name_en": "Kiwi",
+   "name_hr": "Kivi",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.2,
+    "low": 2.05,
+    "high": 2.75
+   },
+   "per_store_eur": {
+    "Kaufland": 2.75,
+    "Studenac": 2.2,
+    "Tommy": 2.05
+   },
+   "per_kg_or_l_eur": 2.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "pear",
+   "name_en": "Pears",
+   "name_hr": "Kruške",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.0,
+    "low": 1.95,
+    "high": 2.95
+   },
+   "per_store_eur": {
+    "Eurospin": 2.0,
+    "Kaufland": 2.0,
+    "Konzum": 1.95,
+    "Plodine": 2.95,
+    "Spar": 2.0,
+    "Tommy": 2.1
+   },
+   "per_kg_or_l_eur": 2.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 43
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "grapes",
+   "name_en": "Grapes",
+   "name_hr": "Grožđe",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 4.0,
+    "low": 3.0,
+    "high": 5.35
+   },
+   "per_store_eur": {
+    "Plodine": 4.0
+   },
+   "per_kg_or_l_eur": 4.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 8
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Range widened because only one chain matched."
+  },
+  {
+   "id": "blueberries_fresh",
+   "name_en": "Blueberries (fresh)",
+   "name_hr": "Borovnice (svježe)",
+   "category": "produce",
+   "package": {
+    "size": 125,
+    "unit": "g",
+    "label": "125 g"
+   },
+   "price_eur": {
+    "estimate": 1.95,
+    "low": 1.65,
+    "high": 2.25
+   },
+   "per_store_eur": {
+    "Spar": 1.85,
+    "Studenac": 2.05
+   },
+   "per_kg_or_l_eur": 15.55,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "strawberries_fresh",
+   "name_en": "Strawberries (fresh)",
+   "name_hr": "Jagode (svježe)",
+   "category": "produce",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 3.5,
+    "low": 2.95,
+    "high": 4.0
+   },
+   "per_store_eur": {
+    "Spar": 3.0,
+    "Tommy": 4.0
+   },
+   "per_kg_or_l_eur": 6.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "avocado",
+   "name_en": "Avocado (per piece)",
+   "name_hr": "Avokado (komad)",
+   "category": "produce",
+   "package": {
+    "size": 1,
+    "unit": "pcs",
+    "label": "1 pc"
+   },
+   "price_eur": {
+    "estimate": 1.4,
+    "low": 0.9,
+    "high": 1.95
+   },
+   "per_store_eur": {
+    "Spar": 1.95,
+    "Tommy": 0.9
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "tomato",
+   "name_en": "Tomatoes",
+   "name_hr": "Rajčica",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 4.15,
+    "low": 3.3,
+    "high": 6.75
+   },
+   "per_store_eur": {
+    "Eurospin": 3.65,
+    "Kaufland": 4.0,
+    "Konzum": 3.6,
+    "Lidl": 6.75,
+    "Plodine": 3.3,
+    "Spar": 4.75,
+    "Studenac": 4.4,
+    "Tommy": 4.3
+   },
+   "per_kg_or_l_eur": 4.15,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 257
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "cucumber",
+   "name_en": "Cucumber (salad, per piece)",
+   "name_hr": "Krastavac (salatar, komad)",
+   "category": "produce",
+   "package": {
+    "size": 1,
+    "unit": "pcs",
+    "label": "1 pc"
+   },
+   "price_eur": {
+    "estimate": 1.1,
+    "low": 0.95,
+    "high": 1.3
+   },
+   "per_store_eur": {
+    "Spar": 1.15,
+    "Studenac": 1.1
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "bell_pepper",
+   "name_en": "Bell peppers",
+   "name_hr": "Paprika (svježa)",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 4.5,
+    "low": 3.6,
+    "high": 7.0
+   },
+   "per_store_eur": {
+    "Eurospin": 3.65,
+    "Kaufland": 4.1,
+    "Konzum": 6.5,
+    "Lidl": 7.0,
+    "Plodine": 5.3,
+    "Spar": 4.55,
+    "Studenac": 3.6,
+    "Tommy": 4.45
+   },
+   "per_kg_or_l_eur": 4.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 119
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "carrot",
+   "name_en": "Carrots",
+   "name_hr": "Mrkva",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.75,
+    "low": 1.15,
+    "high": 2.85
+   },
+   "per_store_eur": {
+    "Eurospin": 1.3,
+    "Kaufland": 1.3,
+    "Konzum": 2.85,
+    "Lidl": 1.65,
+    "Plodine": 2.25,
+    "Spar": 2.55,
+    "Studenac": 1.15,
+    "Tommy": 1.9
+   },
+   "per_kg_or_l_eur": 1.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 36
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "broccoli",
+   "name_en": "Broccoli",
+   "name_hr": "Brokula",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 5.45,
+    "low": 3.5,
+    "high": 7.7
+   },
+   "per_store_eur": {
+    "Eurospin": 3.5,
+    "Konzum": 4.3,
+    "Lidl": 7.7,
+    "Plodine": 5.45,
+    "Spar": 6.85,
+    "Studenac": 4.1,
+    "Tommy": 5.45
+   },
+   "per_kg_or_l_eur": 5.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 38
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "cauliflower",
+   "name_en": "Cauliflower",
+   "name_hr": "Cvjetača",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 4.0,
+    "low": 3.2,
+    "high": 7.0
+   },
+   "per_store_eur": {
+    "Eurospin": 3.6,
+    "Konzum": 3.2,
+    "Plodine": 4.0,
+    "Spar": 7.0,
+    "Tommy": 4.2
+   },
+   "per_kg_or_l_eur": 4.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 15
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "white_cabbage",
+   "name_en": "White cabbage",
+   "name_hr": "Bijeli kupus",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.25,
+    "low": 1.2,
+    "high": 3.45
+   },
+   "per_store_eur": {
+    "Eurospin": 2.9,
+    "Kaufland": 1.25,
+    "Konzum": 1.2,
+    "Plodine": 2.2,
+    "Spar": 3.45,
+    "Tommy": 2.35
+   },
+   "per_kg_or_l_eur": 2.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 29
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "red_cabbage",
+   "name_en": "Red cabbage",
+   "name_hr": "Crveni kupus",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 1.2,
+    "high": 2.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. Seasonal; price per kg."
+  },
+  {
+   "id": "kale",
+   "name_en": "Kale",
+   "name_hr": "Kelj",
+   "category": "produce",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.1,
+    "low": 0.5,
+    "high": 1.35
+   },
+   "per_store_eur": {
+    "Eurospin": 1.35,
+    "Konzum": 0.5,
+    "Spar": 1.1,
+    "Studenac": 1.2,
+    "Tommy": 0.9
+   },
+   "per_kg_or_l_eur": 2.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 13
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "spinach_fresh",
+   "name_en": "Fresh spinach",
+   "name_hr": "Špinat (svježi)",
+   "category": "produce",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 1.15,
+    "low": 1.05,
+    "high": 1.65
+   },
+   "per_store_eur": {
+    "Kaufland": 1.65,
+    "Konzum": 1.2,
+    "Plodine": 1.1,
+    "Spar": 1.25,
+    "Studenac": 1.1,
+    "Tommy": 1.05
+   },
+   "per_kg_or_l_eur": 4.65,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 42
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "arugula",
+   "name_en": "Rocket (arugula)",
+   "name_hr": "Rikola",
+   "category": "produce",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 1.4,
+    "low": 1.0,
+    "high": 2.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 3
+   },
+   "note": "Rough manual estimate, not computed from price lists. Only 1 chain with a few matches (about EUR 1.3 per 100 g)."
+  },
+  {
+   "id": "lettuce",
+   "name_en": "Lettuce (head)",
+   "name_hr": "Zelena salata (glavica)",
+   "category": "produce",
+   "package": {
+    "size": 1,
+    "unit": "pcs",
+    "label": "1 pc"
+   },
+   "price_eur": {
+    "estimate": 0.95,
+    "low": 0.6,
+    "high": 1.2
+   },
+   "per_store_eur": {
+    "Eurospin": 0.6,
+    "Kaufland": 1.0,
+    "Konzum": 0.95,
+    "Lidl": 0.95,
+    "Plodine": 0.95,
+    "Spar": 1.2,
+    "Studenac": 1.05,
+    "Tommy": 1.1
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 44
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "onion",
+   "name_en": "Onions",
+   "name_hr": "Luk crveni/bijeli",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.25,
+    "low": 0.8,
+    "high": 1.9
+   },
+   "per_store_eur": {
+    "Eurospin": 1.05,
+    "Kaufland": 0.8,
+    "Konzum": 1.7,
+    "Lidl": 1.0,
+    "Plodine": 1.2,
+    "Spar": 1.3,
+    "Studenac": 1.85,
+    "Tommy": 1.9
+   },
+   "per_kg_or_l_eur": 1.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 38
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "garlic",
+   "name_en": "Garlic",
+   "name_hr": "Češnjak",
+   "category": "produce",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 1.4,
+    "low": 1.25,
+    "high": 2.5
+   },
+   "per_store_eur": {
+    "Eurospin": 1.25,
+    "Kaufland": 2.0,
+    "Konzum": 2.5,
+    "Plodine": 2.25,
+    "Spar": 1.4,
+    "Studenac": 1.35,
+    "Tommy": 1.35
+   },
+   "per_kg_or_l_eur": 5.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 22
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "ginger_root",
+   "name_en": "Fresh ginger",
+   "name_hr": "Đumbir (svježi)",
+   "category": "produce",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 1.25,
+    "high": 2.3
+   },
+   "per_store_eur": {
+    "Plodine": 1.7
+   },
+   "per_kg_or_l_eur": 16.9,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Range widened because only one chain matched."
+  },
+  {
+   "id": "potato",
+   "name_en": "Potatoes",
+   "name_hr": "Krumpir",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.0,
+    "low": 0.8,
+    "high": 1.2
+   },
+   "per_store_eur": {
+    "Eurospin": 0.9,
+    "Kaufland": 1.0,
+    "Konzum": 1.1,
+    "Lidl": 0.8,
+    "Plodine": 1.05,
+    "Spar": 1.0,
+    "Studenac": 1.0,
+    "Tommy": 1.2
+   },
+   "per_kg_or_l_eur": 1.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 79
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "sweet_potato",
+   "name_en": "Sweet potato",
+   "name_hr": "Batat",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.5,
+    "low": 2.15,
+    "high": 2.7
+   },
+   "per_store_eur": {
+    "Eurospin": 2.15,
+    "Kaufland": 2.5,
+    "Tommy": 2.7
+   },
+   "per_kg_or_l_eur": 2.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 8
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "zucchini",
+   "name_en": "Zucchini",
+   "name_hr": "Tikvice",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.35,
+    "low": 1.25,
+    "high": 2.85
+   },
+   "per_store_eur": {
+    "Konzum": 2.85,
+    "Spar": 2.35,
+    "Tommy": 1.25
+   },
+   "per_kg_or_l_eur": 2.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "eggplant",
+   "name_en": "Eggplant",
+   "name_hr": "Patlidžan",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 3.8,
+    "low": 2.5,
+    "high": 5.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Seasonal; price per kg."
+  },
+  {
+   "id": "mushrooms",
+   "name_en": "Button mushrooms",
+   "name_hr": "Šampinjoni",
+   "category": "produce",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.6,
+    "low": 1.95,
+    "high": 2.8
+   },
+   "per_store_eur": {
+    "Eurospin": 2.8,
+    "Kaufland": 2.6,
+    "Konzum": 1.95,
+    "Lidl": 2.2,
+    "Plodine": 2.75,
+    "Spar": 2.6,
+    "Studenac": 2.25,
+    "Tommy": 2.7
+   },
+   "per_kg_or_l_eur": 5.15,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 76
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "beetroot",
+   "name_en": "Beetroot",
+   "name_hr": "Cikla",
+   "category": "produce",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 1.25,
+    "high": 2.7
+   },
+   "per_store_eur": {
+    "Eurospin": 1.7,
+    "Kaufland": 1.55,
+    "Konzum": 2.7,
+    "Lidl": 1.9,
+    "Plodine": 1.85,
+    "Spar": 1.7,
+    "Studenac": 1.6,
+    "Tommy": 1.25
+   },
+   "per_kg_or_l_eur": 3.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 63
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "celery_root",
+   "name_en": "Celery root",
+   "name_hr": "Celer",
+   "category": "produce",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 3.15,
+    "low": 2.85,
+    "high": 3.5
+   },
+   "per_store_eur": {
+    "Konzum": 3.0,
+    "Plodine": 3.25,
+    "Spar": 3.5,
+    "Tommy": 2.85
+   },
+   "per_kg_or_l_eur": 3.15,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 10
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "leek",
+   "name_en": "Leek",
+   "name_hr": "Poriluk",
+   "category": "produce",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 1.2,
+    "high": 2.4
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 500 g; seasonal."
+  },
+  {
+   "id": "brussels_sprouts",
+   "name_en": "Brussels sprouts",
+   "name_hr": "Prokulice",
+   "category": "produce",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.45,
+    "low": 2.4,
+    "high": 2.7
+   },
+   "per_store_eur": {
+    "Konzum": 2.7,
+    "Spar": 2.4,
+    "Studenac": 2.45
+   },
+   "per_kg_or_l_eur": 4.9,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "parsley_fresh",
+   "name_en": "Fresh parsley",
+   "name_hr": "Peršin (svježi)",
+   "category": "produce",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 0.8,
+    "low": 0.6,
+    "high": 1.35
+   },
+   "per_store_eur": {
+    "Eurospin": 1.0,
+    "Kaufland": 0.65,
+    "Konzum": 0.6,
+    "Lidl": 0.65,
+    "Plodine": 1.3,
+    "Spar": 0.95,
+    "Studenac": 1.35,
+    "Tommy": 0.6
+   },
+   "per_kg_or_l_eur": 7.9,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 8,
+    "products": 22
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "dates",
+   "name_en": "Dried dates",
+   "name_hr": "Datulje",
+   "category": "produce",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 2.75,
+    "low": 1.75,
+    "high": 4.85
+   },
+   "per_store_eur": {
+    "dm": 2.1,
+    "Kaufland": 4.85,
+    "Konzum": 2.85,
+    "Plodine": 2.85,
+    "Spar": 1.75,
+    "Studenac": 2.75,
+    "Tommy": 1.8
+   },
+   "per_kg_or_l_eur": 10.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 50
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "raisins",
+   "name_en": "Raisins",
+   "name_hr": "Grožđice",
+   "category": "produce",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 1.9,
+    "low": 1.6,
+    "high": 2.5
+   },
+   "per_store_eur": {
+    "Eurospin": 1.65,
+    "Kaufland": 2.2,
+    "Konzum": 2.35,
+    "Plodine": 1.6,
+    "Spar": 2.5,
+    "Studenac": 1.65,
+    "Tommy": 1.9
+   },
+   "per_kg_or_l_eur": 7.7,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 22
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "prunes",
+   "name_en": "Dried prunes",
+   "name_hr": "Suhe šljive",
+   "category": "produce",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 4.35,
+    "low": 3.2,
+    "high": 5.5
+   },
+   "per_store_eur": {
+    "Plodine": 5.5,
+    "Spar": 4.35,
+    "Tommy": 3.2
+   },
+   "per_kg_or_l_eur": 17.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 8
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "dried_apricots",
+   "name_en": "Dried apricots",
+   "name_hr": "Suhe marelice",
+   "category": "produce",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 3.6,
+    "low": 2.5,
+    "high": 4.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Only 1 chain with few matches."
+  },
+  {
+   "id": "dried_figs",
+   "name_en": "Dried figs",
+   "name_hr": "Suhe smokve",
+   "category": "produce",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 3.55,
+    "low": 2.75,
+    "high": 4.05
+   },
+   "per_store_eur": {
+    "Konzum": 3.9,
+    "Plodine": 3.5,
+    "Spar": 2.75,
+    "Studenac": 4.05,
+    "Tommy": 3.55
+   },
+   "per_kg_or_l_eur": 14.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 32
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_mixed_berries",
+   "name_en": "Frozen mixed berries",
+   "name_hr": "Smrznuto šumsko voće",
+   "category": "frozen",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 4.1,
+    "low": 3.5,
+    "high": 4.7
+   },
+   "per_store_eur": {
+    "Plodine": 3.85,
+    "Tommy": 4.35
+   },
+   "per_kg_or_l_eur": 9.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_blueberries",
+   "name_en": "Frozen blueberries",
+   "name_hr": "Smrznute borovnice",
+   "category": "frozen",
+   "package": {
+    "size": 300,
+    "unit": "g",
+    "label": "300 g"
+   },
+   "price_eur": {
+    "estimate": 3.0,
+    "low": 2.55,
+    "high": 3.45
+   },
+   "per_store_eur": {
+    "Kaufland": 2.75,
+    "Tommy": 3.25
+   },
+   "per_kg_or_l_eur": 10.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_strawberries",
+   "name_en": "Frozen strawberries",
+   "name_hr": "Smrznute jagode",
+   "category": "frozen",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 2.7,
+    "low": 2.35,
+    "high": 3.1
+   },
+   "per_store_eur": {
+    "Kaufland": 2.7,
+    "Plodine": 3.1,
+    "Tommy": 2.35
+   },
+   "per_kg_or_l_eur": 6.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 12
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_raspberries",
+   "name_en": "Frozen raspberries",
+   "name_hr": "Smrznute maline",
+   "category": "frozen",
+   "package": {
+    "size": 300,
+    "unit": "g",
+    "label": "300 g"
+   },
+   "price_eur": {
+    "estimate": 3.35,
+    "low": 2.85,
+    "high": 3.85
+   },
+   "per_store_eur": {
+    "Plodine": 3.25,
+    "Tommy": 3.5
+   },
+   "per_kg_or_l_eur": 11.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_spinach",
+   "name_en": "Frozen spinach",
+   "name_hr": "Smrznuti špinat",
+   "category": "frozen",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 1.55,
+    "low": 1.15,
+    "high": 2.1
+   },
+   "per_store_eur": {
+    "Tommy": 1.55
+   },
+   "per_kg_or_l_eur": 3.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 12
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Range widened because only one chain matched."
+  },
+  {
+   "id": "frozen_broccoli",
+   "name_en": "Frozen broccoli",
+   "name_hr": "Smrznuta brokula",
+   "category": "frozen",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 2.2,
+    "low": 1.9,
+    "high": 2.6
+   },
+   "per_store_eur": {
+    "Plodine": 1.9,
+    "Studenac": 2.2,
+    "Tommy": 2.6
+   },
+   "per_kg_or_l_eur": 4.85,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 12
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_peas",
+   "name_en": "Frozen peas",
+   "name_hr": "Smrznuti grašak",
+   "category": "frozen",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 1.3,
+    "low": 0.75,
+    "high": 2.15
+   },
+   "per_store_eur": {
+    "Kaufland": 2.15,
+    "Plodine": 0.75,
+    "Studenac": 1.25,
+    "Tommy": 1.35
+   },
+   "per_kg_or_l_eur": 2.9,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 26
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_veg_mix",
+   "name_en": "Frozen mixed vegetables",
+   "name_hr": "Smrznuto miješano povrće",
+   "category": "frozen",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 2.75,
+    "low": 2.0,
+    "high": 3.7
+   },
+   "per_store_eur": {
+    "Kaufland": 2.8,
+    "Plodine": 2.0,
+    "Studenac": 3.7,
+    "Tommy": 2.7
+   },
+   "per_kg_or_l_eur": 6.15,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 48
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "frozen_edamame",
+   "name_en": "Edamame (pods/beans)",
+   "name_hr": "Edamame",
+   "category": "frozen",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 2.3,
+    "low": 1.8,
+    "high": 3.2
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. Only 1 chain with few matches."
+  },
+  {
+   "id": "frozen_cauliflower",
+   "name_en": "Frozen cauliflower",
+   "name_hr": "Smrznuta cvjetača",
+   "category": "frozen",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 1.45,
+    "high": 1.95
+   },
+   "per_store_eur": {
+    "Plodine": 1.5,
+    "Tommy": 1.9
+   },
+   "per_kg_or_l_eur": 3.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 5
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "lentils_red",
+   "name_en": "Red lentils (dry)",
+   "name_hr": "Crvena leća (suha)",
+   "category": "legumes",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.15,
+    "low": 1.75,
+    "high": 2.3
+   },
+   "per_store_eur": {
+    "Kaufland": 1.75,
+    "Konzum": 2.1,
+    "Plodine": 2.3,
+    "Spar": 2.0,
+    "Studenac": 2.25,
+    "Tommy": 2.2
+   },
+   "per_kg_or_l_eur": 4.3,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 24
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "lentils_green",
+   "name_en": "Green/brown lentils (dry)",
+   "name_hr": "Zelena/smeđa leća (suha)",
+   "category": "legumes",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.9,
+    "low": 1.15,
+    "high": 3.15
+   },
+   "per_store_eur": {
+    "dm": 3.15,
+    "Eurospin": 1.15,
+    "Kaufland": 1.8,
+    "Konzum": 1.6,
+    "Plodine": 2.25,
+    "Spar": 2.0,
+    "Studenac": 2.4,
+    "Tommy": 1.7
+   },
+   "per_kg_or_l_eur": 3.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 65
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "chickpeas_dry",
+   "name_en": "Chickpeas (dry)",
+   "name_hr": "Slanutak (suhi)",
+   "category": "legumes",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.8,
+    "low": 1.15,
+    "high": 2.15
+   },
+   "per_store_eur": {
+    "Eurospin": 1.15,
+    "Kaufland": 1.9,
+    "Konzum": 2.15,
+    "Lidl": 1.55,
+    "Plodine": 2.15,
+    "Spar": 2.0,
+    "Studenac": 1.75,
+    "Tommy": 1.65
+   },
+   "per_kg_or_l_eur": 3.65,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 73
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "chickpeas_canned",
+   "name_en": "Chickpeas (canned)",
+   "name_hr": "Slanutak (konzerva)",
+   "category": "legumes",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 1.2,
+    "low": 0.9,
+    "high": 1.7
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Only 1 chain with few matches."
+  },
+  {
+   "id": "white_beans_dry",
+   "name_en": "White beans (dry)",
+   "name_hr": "Bijeli grah (suhi)",
+   "category": "legumes",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.4,
+    "low": 0.85,
+    "high": 1.7
+   },
+   "per_store_eur": {
+    "Eurospin": 0.85,
+    "Kaufland": 1.35,
+    "Konzum": 1.45,
+    "Lidl": 1.25,
+    "Plodine": 1.7,
+    "Spar": 1.4,
+    "Studenac": 1.7,
+    "Tommy": 1.2
+   },
+   "per_kg_or_l_eur": 2.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 66
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "white_beans_canned",
+   "name_en": "White beans (canned)",
+   "name_hr": "Bijeli grah (konzerva)",
+   "category": "legumes",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 1.1,
+    "low": 0.7,
+    "high": 1.35
+   },
+   "per_store_eur": {
+    "Eurospin": 0.7,
+    "Kaufland": 1.1,
+    "Konzum": 1.3,
+    "Plodine": 0.95,
+    "Spar": 1.2,
+    "Studenac": 1.35,
+    "Tommy": 0.95
+   },
+   "per_kg_or_l_eur": 2.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 59
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "kidney_beans_canned",
+   "name_en": "Red kidney beans (canned)",
+   "name_hr": "Crveni grah (konzerva)",
+   "category": "legumes",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 1.35,
+    "low": 1.15,
+    "high": 1.65
+   },
+   "per_store_eur": {
+    "Kaufland": 1.3,
+    "Konzum": 1.65,
+    "Plodine": 1.15,
+    "Spar": 1.55,
+    "Studenac": 1.35,
+    "Tommy": 1.3
+   },
+   "per_kg_or_l_eur": 3.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 34
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "black_beans",
+   "name_en": "Black beans (canned)",
+   "name_hr": "Crni grah (konzerva)",
+   "category": "legumes",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 1.5,
+    "low": 1.0,
+    "high": 2.2
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches, mixed pack sizes (can vs. pouch)."
+  },
+  {
+   "id": "dry_peas",
+   "name_en": "Dried peas",
+   "name_hr": "Suhi grašak",
+   "category": "legumes",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.5,
+    "low": 1.0,
+    "high": 2.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "green_peas_canned",
+   "name_en": "Green peas (canned)",
+   "name_hr": "Grašak (konzerva)",
+   "category": "legumes",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 1.4,
+    "low": 0.95,
+    "high": 1.75
+   },
+   "per_store_eur": {
+    "Eurospin": 0.95,
+    "Kaufland": 1.6,
+    "Lidl": 1.35,
+    "Plodine": 1.4,
+    "Spar": 1.75,
+    "Tommy": 0.95
+   },
+   "per_kg_or_l_eur": 3.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 12
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "tofu_natural",
+   "name_en": "Tofu (plain)",
+   "name_hr": "Tofu (natur)",
+   "category": "legumes",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 1.6,
+    "high": 1.9
+   },
+   "per_store_eur": {
+    "Konzum": 1.7,
+    "Plodine": 1.9,
+    "Spar": 1.6
+   },
+   "per_kg_or_l_eur": 8.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 7
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "tempeh",
+   "name_en": "Tempeh",
+   "name_hr": "Tempeh",
+   "category": "legumes",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.8,
+    "low": 3.3,
+    "high": 4.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 3
+   },
+   "note": "Rough manual estimate, not computed from price lists. Sold in only 3 chains (Konzum, Lidl, Spar) in the price lists; about EUR 3.3-3.8 per 200 g there."
+  },
+  {
+   "id": "hummus",
+   "name_en": "Hummus",
+   "name_hr": "Humus",
+   "category": "legumes",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 2.5,
+    "low": 1.6,
+    "high": 3.4
+   },
+   "per_store_eur": {
+    "dm": 1.6,
+    "Kaufland": 2.25,
+    "Konzum": 2.5,
+    "Plodine": 2.5,
+    "Spar": 2.5,
+    "Studenac": 3.4,
+    "Tommy": 2.6
+   },
+   "per_kg_or_l_eur": 12.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 93
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "soy_chunks",
+   "name_en": "Textured soy protein",
+   "name_hr": "Sojini granuli/komadići",
+   "category": "legumes",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.0,
+    "low": 2.0,
+    "high": 3.8
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "oats_rolled",
+   "name_en": "Rolled oats",
+   "name_hr": "Zobene pahuljice",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.1,
+    "low": 1.4,
+    "high": 3.95
+   },
+   "per_store_eur": {
+    "dm": 2.5,
+    "Kaufland": 3.8,
+    "Konzum": 1.4,
+    "Plodine": 2.1,
+    "Spar": 3.95,
+    "Studenac": 1.75,
+    "Tommy": 1.85
+   },
+   "per_kg_or_l_eur": 4.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 70
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "buckwheat",
+   "name_en": "Buckwheat groats",
+   "name_hr": "Heljda",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 3.75,
+    "low": 2.65,
+    "high": 5.3
+   },
+   "per_store_eur": {
+    "dm": 3.25,
+    "Eurospin": 2.65,
+    "Kaufland": 4.25,
+    "Konzum": 4.25,
+    "Plodine": 2.9,
+    "Spar": 5.3,
+    "Studenac": 4.95,
+    "Tommy": 3.2
+   },
+   "per_kg_or_l_eur": 7.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 44
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "barley",
+   "name_en": "Pearl barley",
+   "name_hr": "Ječam (kaša)",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.25,
+    "low": 0.85,
+    "high": 2.4
+   },
+   "per_store_eur": {
+    "dm": 2.4,
+    "Eurospin": 0.9,
+    "Kaufland": 1.4,
+    "Konzum": 0.85,
+    "Plodine": 0.95,
+    "Spar": 1.1,
+    "Studenac": 1.6,
+    "Tommy": 1.6
+   },
+   "per_kg_or_l_eur": 2.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 43
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "brown_rice",
+   "name_en": "Brown rice",
+   "name_hr": "Smeđa riža",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.4,
+    "low": 2.0,
+    "high": 2.95
+   },
+   "per_store_eur": {
+    "Eurospin": 2.0,
+    "Kaufland": 2.15,
+    "Konzum": 2.65,
+    "Plodine": 2.9,
+    "Spar": 2.95,
+    "Studenac": 2.3,
+    "Tommy": 2.4
+   },
+   "per_kg_or_l_eur": 4.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 33
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "quinoa",
+   "name_en": "Quinoa",
+   "name_hr": "Kvinoja",
+   "category": "grains",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 2.25,
+    "low": 1.6,
+    "high": 3.15
+   },
+   "per_store_eur": {
+    "Eurospin": 1.6,
+    "Kaufland": 2.5,
+    "Konzum": 2.25,
+    "Plodine": 2.25,
+    "Spar": 3.15,
+    "Studenac": 2.05,
+    "Tommy": 2.95
+   },
+   "per_kg_or_l_eur": 9.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 31
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "millet",
+   "name_en": "Millet",
+   "name_hr": "Proso",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.65,
+    "low": 1.9,
+    "high": 4.35
+   },
+   "per_store_eur": {
+    "dm": 2.75,
+    "Konzum": 4.35,
+    "Plodine": 1.9,
+    "Spar": 2.55
+   },
+   "per_kg_or_l_eur": 5.3,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 10
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "bulgur",
+   "name_en": "Bulgur",
+   "name_hr": "Bulgur",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 3.85,
+    "low": 3.05,
+    "high": 4.0
+   },
+   "per_store_eur": {
+    "dm": 3.1,
+    "Eurospin": 3.05,
+    "Konzum": 3.85,
+    "Plodine": 4.0,
+    "Spar": 3.85,
+    "Tommy": 4.0
+   },
+   "per_kg_or_l_eur": 7.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 24
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "wholewheat_pasta",
+   "name_en": "Whole-wheat pasta",
+   "name_hr": "Integralna tjestenina",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.8,
+    "low": 1.3,
+    "high": 2.35
+   },
+   "per_store_eur": {
+    "Kaufland": 1.3,
+    "Plodine": 2.35
+   },
+   "per_kg_or_l_eur": 3.65,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 9
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "wholegrain_bread",
+   "name_en": "Whole-grain bread",
+   "name_hr": "Integralni kruh",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.85,
+    "low": 1.55,
+    "high": 2.1
+   },
+   "per_store_eur": {
+    "dm": 1.8,
+    "Eurospin": 1.65,
+    "Kaufland": 1.55,
+    "Konzum": 2.1,
+    "Plodine": 1.95,
+    "Spar": 1.8,
+    "Studenac": 1.9,
+    "Tommy": 1.95
+   },
+   "per_kg_or_l_eur": 3.7,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 242
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "rye_bread",
+   "name_en": "Rye bread",
+   "name_hr": "Raženi kruh",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.85,
+    "low": 1.1,
+    "high": 2.05
+   },
+   "per_store_eur": {
+    "Eurospin": 1.3,
+    "Kaufland": 1.1,
+    "Konzum": 2.05,
+    "Plodine": 1.85,
+    "Spar": 1.65,
+    "Studenac": 1.9,
+    "Tommy": 1.95
+   },
+   "per_kg_or_l_eur": 3.7,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 109
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "spelt_bread",
+   "name_en": "Spelt bread",
+   "name_hr": "Kruh od pira",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.85,
+    "low": 1.6,
+    "high": 2.2
+   },
+   "per_store_eur": {
+    "Plodine": 1.8,
+    "Spar": 1.6,
+    "Studenac": 2.2,
+    "Tommy": 1.9
+   },
+   "per_kg_or_l_eur": 3.7,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 24
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "wholewheat_flour",
+   "name_en": "Whole-wheat flour",
+   "name_hr": "Integralno brašno",
+   "category": "grains",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 1.85,
+    "low": 1.0,
+    "high": 2.35
+   },
+   "per_store_eur": {
+    "dm": 1.85,
+    "Eurospin": 2.35,
+    "Kaufland": 1.2,
+    "Konzum": 2.1,
+    "Plodine": 2.1,
+    "Spar": 1.0,
+    "Tommy": 1.5
+   },
+   "per_kg_or_l_eur": 1.85,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 40
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "spelt_flour",
+   "name_en": "Spelt flour",
+   "name_hr": "Pirovo brašno",
+   "category": "grains",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.5,
+    "low": 2.0,
+    "high": 3.4
+   },
+   "per_store_eur": {
+    "dm": 2.5,
+    "Kaufland": 2.0,
+    "Konzum": 2.5,
+    "Plodine": 2.45,
+    "Spar": 2.5,
+    "Studenac": 3.4,
+    "Tommy": 2.8
+   },
+   "per_kg_or_l_eur": 2.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 31
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "oat_bran",
+   "name_en": "Oat bran",
+   "name_hr": "Zobene mekinje",
+   "category": "grains",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 1.8,
+    "low": 1.2,
+    "high": 2.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "muesli_nosugar",
+   "name_en": "Muesli (no added sugar)",
+   "name_hr": "Müsli (bez dodanog šećera)",
+   "category": "grains",
+   "package": {
+    "size": 375,
+    "unit": "g",
+    "label": "375 g"
+   },
+   "price_eur": {
+    "estimate": 4.15,
+    "low": 3.15,
+    "high": 5.65
+   },
+   "per_store_eur": {
+    "Spar": 4.15
+   },
+   "per_kg_or_l_eur": 11.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 8
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Range widened because only one chain matched."
+  },
+  {
+   "id": "popcorn_kernels",
+   "name_en": "Popcorn kernels",
+   "name_hr": "Kokice (zrno)",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.1,
+    "low": 1.5,
+    "high": 3.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 3
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "rice_cakes_whole",
+   "name_en": "Whole-grain rice cakes",
+   "name_hr": "Rižini krekeri (integralni)",
+   "category": "grains",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 1.15,
+    "low": 0.85,
+    "high": 2.35
+   },
+   "per_store_eur": {
+    "dm": 2.35,
+    "Kaufland": 0.85,
+    "Plodine": 1.15
+   },
+   "per_kg_or_l_eur": 11.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 13
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "couscous",
+   "name_en": "Wholemeal couscous",
+   "name_hr": "Couscous",
+   "category": "grains",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 4.5,
+    "low": 2.85,
+    "high": 7.55
+   },
+   "per_store_eur": {
+    "dm": 3.5,
+    "Eurospin": 5.4,
+    "Kaufland": 3.7,
+    "Konzum": 4.75,
+    "Plodine": 2.85,
+    "Spar": 4.85,
+    "Studenac": 7.55,
+    "Tommy": 4.3
+   },
+   "per_kg_or_l_eur": 9.05,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 40
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "walnuts",
+   "name_en": "Walnuts (shelled)",
+   "name_hr": "Orasi (jezgre)",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.3,
+    "low": 2.6,
+    "high": 3.7
+   },
+   "per_store_eur": {
+    "Konzum": 3.6,
+    "Plodine": 3.7,
+    "Spar": 3.25,
+    "Studenac": 2.6,
+    "Tommy": 3.3
+   },
+   "per_kg_or_l_eur": 16.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 24
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "almonds",
+   "name_en": "Almonds",
+   "name_hr": "Bademi",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 2.9,
+    "low": 2.6,
+    "high": 3.5
+   },
+   "per_store_eur": {
+    "dm": 2.6,
+    "Eurospin": 2.7,
+    "Kaufland": 2.65,
+    "Konzum": 3.5,
+    "Plodine": 3.0,
+    "Spar": 2.9,
+    "Studenac": 2.95,
+    "Tommy": 3.35
+   },
+   "per_kg_or_l_eur": 14.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 155
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "hazelnuts",
+   "name_en": "Hazelnuts",
+   "name_hr": "Lješnjaci",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.65,
+    "low": 2.2,
+    "high": 4.35
+   },
+   "per_store_eur": {
+    "dm": 4.35,
+    "Eurospin": 2.25,
+    "Kaufland": 2.2,
+    "Konzum": 2.85,
+    "Plodine": 3.3,
+    "Spar": 4.0,
+    "Studenac": 4.2,
+    "Tommy": 4.0
+   },
+   "per_kg_or_l_eur": 18.3,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 142
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "cashews",
+   "name_en": "Cashews",
+   "name_hr": "Indijski oraščići",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.9,
+    "low": 3.5,
+    "high": 5.95
+   },
+   "per_store_eur": {
+    "Kaufland": 4.0,
+    "Konzum": 3.85,
+    "Plodine": 3.65,
+    "Spar": 5.95,
+    "Studenac": 3.5,
+    "Tommy": 4.1
+   },
+   "per_kg_or_l_eur": 19.55,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 47
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "pistachios",
+   "name_en": "Pistachios",
+   "name_hr": "Pistacije",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 150,
+    "unit": "g",
+    "label": "150 g"
+   },
+   "price_eur": {
+    "estimate": 3.8,
+    "low": 2.75,
+    "high": 4.65
+   },
+   "per_store_eur": {
+    "dm": 3.95,
+    "Eurospin": 2.75,
+    "Kaufland": 3.35,
+    "Konzum": 4.65,
+    "Plodine": 3.75,
+    "Spar": 4.35,
+    "Studenac": 3.8,
+    "Tommy": 3.8
+   },
+   "per_kg_or_l_eur": 25.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 93
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "brazil_nuts",
+   "name_en": "Brazil nuts",
+   "name_hr": "Brazilski orasi",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 150,
+    "unit": "g",
+    "label": "150 g"
+   },
+   "price_eur": {
+    "estimate": 5.2,
+    "low": 4.1,
+    "high": 5.65
+   },
+   "per_store_eur": {
+    "dm": 4.1,
+    "Kaufland": 5.1,
+    "Konzum": 5.3,
+    "Plodine": 5.65
+   },
+   "per_kg_or_l_eur": 34.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 15
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "peanuts",
+   "name_en": "Peanuts (unsalted)",
+   "name_hr": "Kikiriki",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 2.75,
+    "low": 2.0,
+    "high": 3.05
+   },
+   "per_store_eur": {
+    "dm": 2.35,
+    "Eurospin": 2.0,
+    "Kaufland": 2.7,
+    "Konzum": 2.8,
+    "Plodine": 2.95,
+    "Spar": 2.7,
+    "Studenac": 2.85,
+    "Tommy": 3.05
+   },
+   "per_kg_or_l_eur": 11.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 274
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "peanut_butter",
+   "name_en": "Peanut butter",
+   "name_hr": "Maslac od kikirikija",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 350,
+    "unit": "g",
+    "label": "350 g"
+   },
+   "price_eur": {
+    "estimate": 4.45,
+    "low": 2.4,
+    "high": 5.35
+   },
+   "per_store_eur": {
+    "dm": 5.35,
+    "Eurospin": 2.4,
+    "Kaufland": 4.0,
+    "Konzum": 4.5,
+    "Plodine": 4.3,
+    "Spar": 4.45,
+    "Studenac": 4.45,
+    "Tommy": 4.5
+   },
+   "per_kg_or_l_eur": 12.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 64
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "nut_mix",
+   "name_en": "Mixed nuts (unsalted)",
+   "name_hr": "Orašasti plodovi (miks)",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.75,
+    "low": 3.1,
+    "high": 5.3
+   },
+   "per_store_eur": {
+    "Kaufland": 3.55,
+    "Konzum": 3.95,
+    "Plodine": 3.1,
+    "Spar": 5.3
+   },
+   "per_kg_or_l_eur": 18.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 21
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "pumpkin_seeds",
+   "name_en": "Pumpkin seeds",
+   "name_hr": "Sjemenke bundeve",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 3.5,
+    "low": 2.5,
+    "high": 5.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 3
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches; sold per 250 g."
+  },
+  {
+   "id": "sunflower_seeds",
+   "name_en": "Sunflower seeds",
+   "name_hr": "Sjemenke suncokreta",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 1.75,
+    "low": 1.45,
+    "high": 1.95
+   },
+   "per_store_eur": {
+    "Plodine": 1.75,
+    "Studenac": 1.95,
+    "Tommy": 1.45
+   },
+   "per_kg_or_l_eur": 6.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 8
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "flaxseed_whole",
+   "name_en": "Flaxseed (whole)",
+   "name_hr": "Laneno sjeme (cijelo)",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 1.25,
+    "low": 1.0,
+    "high": 1.5
+   },
+   "per_store_eur": {
+    "Kaufland": 1.5,
+    "Plodine": 1.0
+   },
+   "per_kg_or_l_eur": 4.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "flaxseed_ground",
+   "name_en": "Ground flaxseed",
+   "name_hr": "Mljeveno laneno sjeme",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 300,
+    "unit": "g",
+    "label": "300 g"
+   },
+   "price_eur": {
+    "estimate": 2.45,
+    "low": 1.8,
+    "high": 3.15
+   },
+   "per_store_eur": {
+    "Kaufland": 3.15,
+    "Plodine": 1.8
+   },
+   "per_kg_or_l_eur": 8.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "chia",
+   "name_en": "Chia seeds",
+   "name_hr": "Chia sjemenke",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 2.0,
+    "low": 1.35,
+    "high": 2.2
+   },
+   "per_store_eur": {
+    "dm": 1.9,
+    "Eurospin": 1.35,
+    "Kaufland": 2.05,
+    "Konzum": 1.95,
+    "Plodine": 2.2,
+    "Spar": 1.95,
+    "Studenac": 2.2,
+    "Tommy": 2.05
+   },
+   "per_kg_or_l_eur": 10.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 72
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "sesame",
+   "name_en": "Sesame seeds",
+   "name_hr": "Sezam",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 2.05,
+    "low": 1.6,
+    "high": 2.55
+   },
+   "per_store_eur": {
+    "dm": 2.55,
+    "Eurospin": 1.95,
+    "Kaufland": 1.6,
+    "Konzum": 2.1,
+    "Plodine": 1.85,
+    "Spar": 2.4,
+    "Studenac": 1.95,
+    "Tommy": 2.15
+   },
+   "per_kg_or_l_eur": 10.15,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 78
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "hemp_seeds",
+   "name_en": "Hemp seeds (hulled)",
+   "name_hr": "Konopljino sjeme (oljušteno)",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 5.5,
+    "low": 4.0,
+    "high": 8.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "tahini",
+   "name_en": "Tahini",
+   "name_hr": "Tahini",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 300,
+    "unit": "g",
+    "label": "300 g"
+   },
+   "price_eur": {
+    "estimate": 3.85,
+    "low": 2.9,
+    "high": 5.2
+   },
+   "per_store_eur": {
+    "Plodine": 3.85
+   },
+   "per_kg_or_l_eur": 12.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Range widened because only one chain matched."
+  },
+  {
+   "id": "almond_butter",
+   "name_en": "Almond butter",
+   "name_hr": "Maslac od badema",
+   "category": "nuts_seeds",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 4.5,
+    "low": 3.5,
+    "high": 6.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "greek_yogurt",
+   "name_en": "Greek yogurt (plain)",
+   "name_hr": "Grčki jogurt (nezaslađeni)",
+   "category": "dairy",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.85,
+    "low": 2.55,
+    "high": 3.5
+   },
+   "per_store_eur": {
+    "Eurospin": 2.55,
+    "Kaufland": 2.95,
+    "Konzum": 3.5,
+    "Plodine": 2.85,
+    "Spar": 2.65,
+    "Studenac": 2.55,
+    "Tommy": 3.25
+   },
+   "per_kg_or_l_eur": 5.7,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 109
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "plain_yogurt",
+   "name_en": "Plain yogurt",
+   "name_hr": "Jogurt (nezaslađeni)",
+   "category": "dairy",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.25,
+    "low": 0.95,
+    "high": 1.55
+   },
+   "per_store_eur": {
+    "Eurospin": 0.95,
+    "Konzum": 1.25,
+    "Plodine": 1.55,
+    "Spar": 1.25,
+    "Studenac": 1.25,
+    "Tommy": 1.25
+   },
+   "per_kg_or_l_eur": 2.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 38
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "kefir_plain",
+   "name_en": "Kefir (plain)",
+   "name_hr": "Kefir",
+   "category": "dairy",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 2.95,
+    "low": 2.5,
+    "high": 3.95
+   },
+   "per_store_eur": {
+    "Eurospin": 2.5,
+    "Konzum": 3.2,
+    "Plodine": 2.75,
+    "Spar": 2.7,
+    "Studenac": 3.95,
+    "Tommy": 3.2
+   },
+   "per_kg_or_l_eur": 2.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 65
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "skyr",
+   "name_en": "Skyr / high-protein yogurt",
+   "name_hr": "Skyr",
+   "category": "dairy",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 2.3,
+    "low": 2.15,
+    "high": 2.8
+   },
+   "per_store_eur": {
+    "Eurospin": 2.3,
+    "Kaufland": 2.8,
+    "Konzum": 2.3,
+    "Plodine": 2.6,
+    "Spar": 2.15,
+    "Tommy": 2.3
+   },
+   "per_kg_or_l_eur": 5.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 35
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "cottage_cheese",
+   "name_en": "Cottage cheese",
+   "name_hr": "Svježi sir",
+   "category": "dairy",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 2.1,
+    "low": 2.05,
+    "high": 3.1
+   },
+   "per_store_eur": {
+    "Kaufland": 2.1,
+    "Plodine": 3.1,
+    "Studenac": 2.05
+   },
+   "per_kg_or_l_eur": 8.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 11
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "quark",
+   "name_en": "Fresh cheese (curd)",
+   "name_hr": "Sir (svježi, posni)",
+   "category": "dairy",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 1.75,
+    "low": 1.5,
+    "high": 2.0
+   },
+   "per_store_eur": {
+    "Kaufland": 1.5,
+    "Konzum": 1.75,
+    "Plodine": 2.0,
+    "Spar": 1.75,
+    "Tommy": 1.85
+   },
+   "per_kg_or_l_eur": 6.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 30
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "feta",
+   "name_en": "Feta cheese",
+   "name_hr": "Feta sir",
+   "category": "dairy",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.45,
+    "low": 2.75,
+    "high": 5.1
+   },
+   "per_store_eur": {
+    "dm": 2.75,
+    "Eurospin": 3.65,
+    "Kaufland": 3.3,
+    "Konzum": 4.55,
+    "Plodine": 3.3,
+    "Spar": 3.6,
+    "Studenac": 5.1,
+    "Tommy": 2.8
+   },
+   "per_kg_or_l_eur": 17.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 39
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "mozzarella",
+   "name_en": "Mozzarella",
+   "name_hr": "Mozzarella",
+   "category": "dairy",
+   "package": {
+    "size": 125,
+    "unit": "g",
+    "label": "125 g"
+   },
+   "price_eur": {
+    "estimate": 2.1,
+    "low": 1.4,
+    "high": 2.65
+   },
+   "per_store_eur": {
+    "Eurospin": 1.4,
+    "Kaufland": 1.9,
+    "Konzum": 2.3,
+    "Plodine": 2.1,
+    "Spar": 1.8,
+    "Studenac": 2.65,
+    "Tommy": 2.15
+   },
+   "per_kg_or_l_eur": 16.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 103
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "hard_cheese",
+   "name_en": "Hard cheese (Edam/Gouda)",
+   "name_hr": "Tvrdi sir (Edamer/Gauda)",
+   "category": "dairy",
+   "package": {
+    "size": 300,
+    "unit": "g",
+    "label": "300 g"
+   },
+   "price_eur": {
+    "estimate": 4.6,
+    "low": 3.2,
+    "high": 4.85
+   },
+   "per_store_eur": {
+    "dm": 3.2,
+    "Eurospin": 3.7,
+    "Kaufland": 4.65,
+    "Konzum": 4.5,
+    "Plodine": 4.6,
+    "Spar": 4.6,
+    "Studenac": 4.85,
+    "Tommy": 4.7
+   },
+   "per_kg_or_l_eur": 15.3,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 418
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "parmesan",
+   "name_en": "Parmesan-style hard cheese",
+   "name_hr": "Parmezan",
+   "category": "dairy",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 2.95,
+    "low": 2.35,
+    "high": 3.65
+   },
+   "per_store_eur": {
+    "Kaufland": 2.35,
+    "Konzum": 3.65,
+    "Plodine": 2.95,
+    "Spar": 2.4,
+    "Tommy": 3.0
+   },
+   "per_kg_or_l_eur": 29.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 23
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "cream_cheese",
+   "name_en": "Cream cheese",
+   "name_hr": "Svježi krem sir",
+   "category": "dairy",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 3.85,
+    "low": 2.5,
+    "high": 4.1
+   },
+   "per_store_eur": {
+    "Kaufland": 3.85,
+    "Konzum": 4.1,
+    "Plodine": 3.85,
+    "Spar": 2.5,
+    "Studenac": 3.65,
+    "Tommy": 3.95
+   },
+   "per_kg_or_l_eur": 19.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 34
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "ricotta",
+   "name_en": "Ricotta",
+   "name_hr": "Rikota",
+   "category": "dairy",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 2.55,
+    "low": 2.5,
+    "high": 2.9
+   },
+   "per_store_eur": {
+    "Kaufland": 2.6,
+    "Konzum": 2.5,
+    "Plodine": 2.5,
+    "Spar": 2.55,
+    "Studenac": 2.9,
+    "Tommy": 2.55
+   },
+   "per_kg_or_l_eur": 10.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 44
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "milk_2_8",
+   "name_en": "Cow milk 2.8%",
+   "name_hr": "Mlijeko 2,8% m.m.",
+   "category": "dairy",
+   "package": {
+    "size": 1000,
+    "unit": "ml",
+    "label": "1 L"
+   },
+   "price_eur": {
+    "estimate": 1.0,
+    "low": 0.7,
+    "high": 1.0
+   },
+   "per_store_eur": {
+    "Eurospin": 0.7,
+    "Konzum": 1.0,
+    "Plodine": 1.0,
+    "Spar": 1.0,
+    "Studenac": 1.0,
+    "Tommy": 1.0
+   },
+   "per_kg_or_l_eur": 1.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 98
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "butter",
+   "name_en": "Butter",
+   "name_hr": "Maslac",
+   "category": "dairy",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 3.2,
+    "low": 2.5,
+    "high": 3.75
+   },
+   "per_store_eur": {
+    "Eurospin": 2.5,
+    "Konzum": 3.75,
+    "Plodine": 3.5,
+    "Spar": 3.0,
+    "Studenac": 3.05,
+    "Tommy": 3.35
+   },
+   "per_kg_or_l_eur": 12.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 90
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "sour_cream",
+   "name_en": "Sour cream",
+   "name_hr": "Kiselo vrhnje",
+   "category": "dairy",
+   "package": {
+    "size": 180,
+    "unit": "g",
+    "label": "180 g"
+   },
+   "price_eur": {
+    "estimate": 1.2,
+    "low": 0.85,
+    "high": 1.3
+   },
+   "per_store_eur": {
+    "dm": 1.0,
+    "Eurospin": 0.9,
+    "Kaufland": 1.25,
+    "Konzum": 1.2,
+    "Lidl": 0.85,
+    "Plodine": 1.2,
+    "Spar": 1.15,
+    "Studenac": 1.3,
+    "Tommy": 1.25
+   },
+   "per_kg_or_l_eur": 6.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 9,
+    "products": 397
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "eggs_10",
+   "name_en": "Eggs (10 pack, size M/L)",
+   "name_hr": "Jaja (10 kom, M/L)",
+   "category": "eggs",
+   "package": {
+    "size": 10,
+    "unit": "pcs",
+    "label": "10 pcs"
+   },
+   "price_eur": {
+    "estimate": 3.0,
+    "low": 3.0,
+    "high": 3.5
+   },
+   "per_store_eur": {
+    "Eurospin": 3.0,
+    "Kaufland": 3.0,
+    "Konzum": 3.35,
+    "Lidl": 3.0,
+    "Plodine": 3.0,
+    "Spar": 3.2,
+    "Studenac": 3.0,
+    "Tommy": 3.5
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 200
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "eggs_freerange",
+   "name_en": "Free-range eggs (10 pack)",
+   "name_hr": "Jaja iz slobodnog uzgoja (10 kom)",
+   "category": "eggs",
+   "package": {
+    "size": 10,
+    "unit": "pcs",
+    "label": "10 pcs"
+   },
+   "price_eur": {
+    "estimate": 3.8,
+    "low": 3.1,
+    "high": 4.4
+   },
+   "per_store_eur": {
+    "Eurospin": 3.95,
+    "Kaufland": 3.3,
+    "Konzum": 3.8,
+    "Plodine": 3.1,
+    "Studenac": 4.4
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 21
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "eggs_organic",
+   "name_en": "Organic eggs (6-10 pack)",
+   "name_hr": "Ekološka jaja",
+   "category": "eggs",
+   "package": {
+    "size": 10,
+    "unit": "pcs",
+    "label": "10 pcs"
+   },
+   "price_eur": {
+    "estimate": 4.5,
+    "low": 3.8,
+    "high": 5.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. Organic eggs are often sold in packs of 6; price scaled to 10."
+  },
+  {
+   "id": "soy_milk_fortified",
+   "name_en": "Soy milk, unsweetened (B12 + calcium fortified)",
+   "name_hr": "Sojino mlijeko nezaslađeno (obogaćeno)",
+   "category": "plant_milk",
+   "package": {
+    "size": 1000,
+    "unit": "ml",
+    "label": "1 L"
+   },
+   "price_eur": {
+    "estimate": 3.2,
+    "low": 2.5,
+    "high": 3.9
+   },
+   "per_store_eur": {
+    "Kaufland": 3.0,
+    "Konzum": 3.85,
+    "Plodine": 3.0,
+    "Spar": 2.5,
+    "Studenac": 3.45,
+    "Tommy": 3.9
+   },
+   "per_kg_or_l_eur": 3.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 45
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "oat_milk",
+   "name_en": "Oat drink (fortified)",
+   "name_hr": "Zobeno mlijeko",
+   "category": "plant_milk",
+   "package": {
+    "size": 1000,
+    "unit": "ml",
+    "label": "1 L"
+   },
+   "price_eur": {
+    "estimate": 3.35,
+    "low": 2.8,
+    "high": 3.6
+   },
+   "per_store_eur": {
+    "dm": 3.35,
+    "Kaufland": 3.5,
+    "Konzum": 2.9,
+    "Plodine": 3.5,
+    "Spar": 2.9,
+    "Studenac": 2.8,
+    "Tommy": 3.6
+   },
+   "per_kg_or_l_eur": 3.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 106
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "almond_milk",
+   "name_en": "Almond drink, unsweetened",
+   "name_hr": "Bademovo mlijeko nezaslađeno",
+   "category": "plant_milk",
+   "package": {
+    "size": 1000,
+    "unit": "ml",
+    "label": "1 L"
+   },
+   "price_eur": {
+    "estimate": 3.3,
+    "low": 2.5,
+    "high": 3.8
+   },
+   "per_store_eur": {
+    "dm": 2.95,
+    "Kaufland": 3.8,
+    "Konzum": 3.4,
+    "Plodine": 3.0,
+    "Spar": 2.5,
+    "Studenac": 3.3,
+    "Tommy": 3.5
+   },
+   "per_kg_or_l_eur": 3.3,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 102
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "rice_milk",
+   "name_en": "Rice drink",
+   "name_hr": "Rižino mlijeko",
+   "category": "plant_milk",
+   "package": {
+    "size": 1000,
+    "unit": "ml",
+    "label": "1 L"
+   },
+   "price_eur": {
+    "estimate": 3.6,
+    "low": 2.9,
+    "high": 4.45
+   },
+   "per_store_eur": {
+    "Kaufland": 3.95,
+    "Konzum": 4.45,
+    "Plodine": 3.3,
+    "Spar": 2.9,
+    "Studenac": 3.15,
+    "Tommy": 4.45
+   },
+   "per_kg_or_l_eur": 3.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 45
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "turmeric",
+   "name_en": "Ground turmeric",
+   "name_hr": "Kurkuma (mljevena)",
+   "category": "spices",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 1.75,
+    "low": 1.45,
+    "high": 2.45
+   },
+   "per_store_eur": {
+    "Kaufland": 1.95,
+    "Konzum": 1.45,
+    "Plodine": 2.45,
+    "Studenac": 1.55
+   },
+   "per_kg_or_l_eur": 43.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 17
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "black_pepper",
+   "name_en": "Black pepper (ground)",
+   "name_hr": "Crni papar (mljeveni)",
+   "category": "spices",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 1.9,
+    "low": 0.95,
+    "high": 2.05
+   },
+   "per_store_eur": {
+    "Eurospin": 0.95,
+    "Kaufland": 1.8,
+    "Konzum": 1.9,
+    "Plodine": 2.05,
+    "Spar": 1.85,
+    "Studenac": 1.9,
+    "Tommy": 2.0
+   },
+   "per_kg_or_l_eur": 47.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 65
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "cinnamon",
+   "name_en": "Cinnamon (ground)",
+   "name_hr": "Cimet (mljeveni)",
+   "category": "spices",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 1.75,
+    "low": 1.4,
+    "high": 2.15
+   },
+   "per_store_eur": {
+    "dm": 1.4,
+    "Kaufland": 1.8,
+    "Konzum": 1.7,
+    "Plodine": 1.75,
+    "Spar": 1.45,
+    "Studenac": 1.95,
+    "Tommy": 2.15
+   },
+   "per_kg_or_l_eur": 44.2,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 57
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "cumin",
+   "name_en": "Cumin (ground, small jar)",
+   "name_hr": "Kumin (mljeveni, mala vrećica)",
+   "category": "spices",
+   "package": {
+    "size": 15,
+    "unit": "g",
+    "label": "15 g"
+   },
+   "price_eur": {
+    "estimate": 1.7,
+    "low": 1.5,
+    "high": 1.7
+   },
+   "per_store_eur": {
+    "Konzum": 1.7,
+    "Plodine": 1.5,
+    "Spar": 1.7,
+    "Tommy": 1.7
+   },
+   "per_kg_or_l_eur": 112.65,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "paprika_ground",
+   "name_en": "Ground paprika",
+   "name_hr": "Paprika (mljevena)",
+   "category": "spices",
+   "package": {
+    "size": 50,
+    "unit": "g",
+    "label": "50 g"
+   },
+   "price_eur": {
+    "estimate": 1.4,
+    "low": 1.25,
+    "high": 1.7
+   },
+   "per_store_eur": {
+    "Eurospin": 1.25,
+    "Kaufland": 1.4,
+    "Konzum": 1.3,
+    "Plodine": 1.55,
+    "Spar": 1.4,
+    "Studenac": 1.55,
+    "Tommy": 1.7
+   },
+   "per_kg_or_l_eur": 28.3,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 43
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "oregano",
+   "name_en": "Oregano",
+   "name_hr": "Origano",
+   "category": "spices",
+   "package": {
+    "size": 10,
+    "unit": "g",
+    "label": "10 g"
+   },
+   "price_eur": {
+    "estimate": 1.25,
+    "low": 1.15,
+    "high": 1.45
+   },
+   "per_store_eur": {
+    "Kaufland": 1.15,
+    "Konzum": 1.35,
+    "Plodine": 1.45,
+    "Spar": 1.45,
+    "Studenac": 1.15,
+    "Tommy": 1.2
+   },
+   "per_kg_or_l_eur": 126.65,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 30
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "ginger_ground",
+   "name_en": "Ground ginger",
+   "name_hr": "Đumbir (mljeveni)",
+   "category": "spices",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 2.6,
+    "low": 1.8,
+    "high": 3.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "garlic_powder",
+   "name_en": "Garlic powder",
+   "name_hr": "Češnjak (u prahu)",
+   "category": "spices",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 1.8,
+    "low": 0.9,
+    "high": 2.1
+   },
+   "per_store_eur": {
+    "Eurospin": 0.9,
+    "Kaufland": 2.1,
+    "Konzum": 1.95,
+    "Plodine": 1.8,
+    "Spar": 1.5,
+    "Studenac": 1.7,
+    "Tommy": 1.85
+   },
+   "per_kg_or_l_eur": 44.85,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 22
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "chili_flakes",
+   "name_en": "Chili flakes / cayenne",
+   "name_hr": "Čili (pahuljice/mljeveni)",
+   "category": "spices",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 1.95,
+    "low": 1.35,
+    "high": 2.55
+   },
+   "per_store_eur": {
+    "Kaufland": 1.35,
+    "Plodine": 2.55
+   },
+   "per_kg_or_l_eur": 48.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "basil_dried",
+   "name_en": "Dried basil",
+   "name_hr": "Bosiljak (sušeni)",
+   "category": "spices",
+   "package": {
+    "size": 10,
+    "unit": "g",
+    "label": "10 g"
+   },
+   "price_eur": {
+    "estimate": 1.2,
+    "low": 0.95,
+    "high": 1.25
+   },
+   "per_store_eur": {
+    "Kaufland": 1.25,
+    "Konzum": 1.0,
+    "Plodine": 0.95,
+    "Spar": 1.2,
+    "Studenac": 1.2,
+    "Tommy": 1.25
+   },
+   "per_kg_or_l_eur": 120.15,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 26
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "curry_powder",
+   "name_en": "Curry powder",
+   "name_hr": "Curry (začin)",
+   "category": "spices",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 2.35,
+    "low": 1.9,
+    "high": 3.3
+   },
+   "per_store_eur": {
+    "Kaufland": 3.3,
+    "Konzum": 2.75,
+    "Plodine": 2.15,
+    "Spar": 2.55,
+    "Studenac": 1.9,
+    "Tommy": 2.0
+   },
+   "per_kg_or_l_eur": 58.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 46
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "salt_iodised",
+   "name_en": "Table salt (iodised where available)",
+   "name_hr": "Kuhinjska sol (jodirana)",
+   "category": "spices",
+   "package": {
+    "size": 1000,
+    "unit": "g",
+    "label": "1 kg"
+   },
+   "price_eur": {
+    "estimate": 0.9,
+    "low": 0.6,
+    "high": 1.05
+   },
+   "per_store_eur": {
+    "Eurospin": 0.6,
+    "Kaufland": 0.7,
+    "Konzum": 1.05,
+    "Plodine": 0.9,
+    "Spar": 0.9,
+    "Studenac": 1.0,
+    "Tommy": 0.95
+   },
+   "per_kg_or_l_eur": 0.9,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 46
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "nutritional_yeast",
+   "name_en": "Nutritional yeast flakes",
+   "name_hr": "Nutritivne kvaščeve pahuljice",
+   "category": "spices",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 4.5,
+    "low": 3.5,
+    "high": 6.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. Mostly sold in dm and health-food shops; not found in the price lists."
+  },
+  {
+   "id": "green_tea_bags",
+   "name_en": "Green tea (tea bags)",
+   "name_hr": "Zeleni čaj (vrećice)",
+   "category": "beverages",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 2.4,
+    "low": 2.1,
+    "high": 3.3
+   },
+   "per_store_eur": {
+    "dm": 2.3,
+    "Kaufland": 2.1,
+    "Konzum": 2.4,
+    "Plodine": 2.3,
+    "Spar": 3.3,
+    "Studenac": 2.6,
+    "Tommy": 2.6
+   },
+   "per_kg_or_l_eur": 60.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 85
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "matcha",
+   "name_en": "Matcha powder",
+   "name_hr": "Matcha prah",
+   "category": "beverages",
+   "package": {
+    "size": 30,
+    "unit": "g",
+    "label": "30 g"
+   },
+   "price_eur": {
+    "estimate": 11.0,
+    "low": 8.55,
+    "high": 13.5
+   },
+   "per_store_eur": {
+    "Konzum": 13.5,
+    "Spar": 8.55
+   },
+   "per_kg_or_l_eur": 367.45,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "herbal_tea_chamomile",
+   "name_en": "Chamomile tea",
+   "name_hr": "Čaj od kamilice",
+   "category": "beverages",
+   "package": {
+    "size": 30,
+    "unit": "g",
+    "label": "30 g"
+   },
+   "price_eur": {
+    "estimate": 2.1,
+    "low": 1.85,
+    "high": 2.45
+   },
+   "per_store_eur": {
+    "dm": 1.85,
+    "Kaufland": 2.15,
+    "Konzum": 2.0,
+    "Plodine": 2.05,
+    "Spar": 2.1,
+    "Studenac": 2.45,
+    "Tommy": 2.25
+   },
+   "per_kg_or_l_eur": 69.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 67
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "herbal_tea_mint",
+   "name_en": "Peppermint tea",
+   "name_hr": "Čaj od metvice",
+   "category": "beverages",
+   "package": {
+    "size": 30,
+    "unit": "g",
+    "label": "30 g"
+   },
+   "price_eur": {
+    "estimate": 1.85,
+    "low": 1.15,
+    "high": 2.6
+   },
+   "per_store_eur": {
+    "dm": 1.15,
+    "Kaufland": 2.6,
+    "Konzum": 1.7,
+    "Plodine": 1.95,
+    "Spar": 1.85,
+    "Studenac": 1.75,
+    "Tommy": 2.05
+   },
+   "per_kg_or_l_eur": 61.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 53
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "ginger_tea",
+   "name_en": "Ginger tea",
+   "name_hr": "Čaj od đumbira",
+   "category": "beverages",
+   "package": {
+    "size": 30,
+    "unit": "g",
+    "label": "30 g"
+   },
+   "price_eur": {
+    "estimate": 1.8,
+    "low": 1.35,
+    "high": 2.4
+   },
+   "per_store_eur": {
+    "Plodine": 1.8
+   },
+   "per_kg_or_l_eur": 59.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 12
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Range widened because only one chain matched."
+  },
+  {
+   "id": "rooibos",
+   "name_en": "Rooibos tea",
+   "name_hr": "Rooibos čaj",
+   "category": "beverages",
+   "package": {
+    "size": 40,
+    "unit": "g",
+    "label": "40 g"
+   },
+   "price_eur": {
+    "estimate": 4.35,
+    "low": 2.4,
+    "high": 5.35
+   },
+   "per_store_eur": {
+    "dm": 2.4,
+    "Konzum": 5.35,
+    "Plodine": 3.8,
+    "Spar": 4.85
+   },
+   "per_kg_or_l_eur": 108.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 9
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "still_water",
+   "name_en": "Still water 1.5 L",
+   "name_hr": "Negazirana voda 1,5 L",
+   "category": "beverages",
+   "package": {
+    "size": 1500,
+    "unit": "ml",
+    "label": "1500 ml"
+   },
+   "price_eur": {
+    "estimate": 1.2,
+    "low": 1.1,
+    "high": 1.55
+   },
+   "per_store_eur": {
+    "Kaufland": 1.2,
+    "Konzum": 1.55,
+    "Plodine": 1.1,
+    "Spar": 1.15,
+    "Tommy": 1.5
+   },
+   "per_kg_or_l_eur": 0.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 69
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "sparkling_water",
+   "name_en": "Mineral water (sparkling)",
+   "name_hr": "Gazirana mineralna voda",
+   "category": "beverages",
+   "package": {
+    "size": 1500,
+    "unit": "ml",
+    "label": "1500 ml"
+   },
+   "price_eur": {
+    "estimate": 1.0,
+    "low": 0.85,
+    "high": 1.15
+   },
+   "per_store_eur": {
+    "Kaufland": 1.0,
+    "Spar": 1.0
+   },
+   "per_kg_or_l_eur": 0.65,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 14
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "coffee_ground",
+   "name_en": "Ground coffee (optional)",
+   "name_hr": "Mljevena kava",
+   "category": "beverages",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 5.8,
+    "low": 4.0,
+    "high": 7.2
+   },
+   "per_store_eur": {
+    "Eurospin": 4.0,
+    "Konzum": 7.2,
+    "Lidl": 5.0,
+    "Plodine": 5.8,
+    "Spar": 5.5,
+    "Studenac": 5.9,
+    "Tommy": 6.2
+   },
+   "per_kg_or_l_eur": 23.3,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 120
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "dark_choc_85",
+   "name_en": "Dark chocolate 70-85%",
+   "name_hr": "Tamna čokolada 70-85%",
+   "category": "other",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 3.2,
+    "low": 2.15,
+    "high": 3.45
+   },
+   "per_store_eur": {
+    "dm": 3.05,
+    "Eurospin": 2.15,
+    "Kaufland": 3.3,
+    "Konzum": 3.2,
+    "Plodine": 3.0,
+    "Spar": 3.45,
+    "Tommy": 3.3
+   },
+   "per_kg_or_l_eur": 31.9,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 32
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "olive_oil_ev",
+   "name_en": "Extra virgin olive oil",
+   "name_hr": "Maslinovo ulje ekstra djevičansko",
+   "category": "other",
+   "package": {
+    "size": 500,
+    "unit": "ml",
+    "label": "500 ml"
+   },
+   "price_eur": {
+    "estimate": 10.4,
+    "low": 9.3,
+    "high": 12.0
+   },
+   "per_store_eur": {
+    "Kaufland": 12.0,
+    "Plodine": 9.3,
+    "Spar": 10.4
+   },
+   "per_kg_or_l_eur": 20.75,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 79
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "rapeseed_oil",
+   "name_en": "Cold-pressed rapeseed oil",
+   "name_hr": "Ulje uljane repice",
+   "category": "other",
+   "package": {
+    "size": 1000,
+    "unit": "ml",
+    "label": "1 L"
+   },
+   "price_eur": {
+    "estimate": 3.0,
+    "low": 2.0,
+    "high": 4.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches; cold-pressed oils cost more."
+  },
+  {
+   "id": "flaxseed_oil",
+   "name_en": "Flaxseed oil",
+   "name_hr": "Laneno ulje",
+   "category": "other",
+   "package": {
+    "size": 250,
+    "unit": "ml",
+    "label": "250 ml"
+   },
+   "price_eur": {
+    "estimate": 3.1,
+    "low": 2.65,
+    "high": 3.9
+   },
+   "per_store_eur": {
+    "Plodine": 3.9,
+    "Spar": 2.65,
+    "Studenac": 2.65,
+    "Tommy": 3.55
+   },
+   "per_kg_or_l_eur": 12.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 9
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "canned_tomatoes",
+   "name_en": "Canned chopped tomatoes",
+   "name_hr": "Rajčica pelati/komadići",
+   "category": "other",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 1.45,
+    "low": 0.75,
+    "high": 1.9
+   },
+   "per_store_eur": {
+    "Eurospin": 0.75,
+    "Kaufland": 1.9,
+    "Konzum": 1.55,
+    "Plodine": 1.45,
+    "Spar": 1.5,
+    "Studenac": 1.2,
+    "Tommy": 1.25
+   },
+   "per_kg_or_l_eur": 3.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 57
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "passata",
+   "name_en": "Tomato passata",
+   "name_hr": "Pasirana rajčica",
+   "category": "other",
+   "package": {
+    "size": 700,
+    "unit": "g",
+    "label": "700 g"
+   },
+   "price_eur": {
+    "estimate": 2.0,
+    "low": 1.5,
+    "high": 2.35
+   },
+   "per_store_eur": {
+    "Eurospin": 1.5,
+    "Kaufland": 2.35,
+    "Konzum": 2.2,
+    "Plodine": 2.1,
+    "Spar": 2.0,
+    "Studenac": 1.75,
+    "Tommy": 1.7
+   },
+   "per_kg_or_l_eur": 2.85,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 144
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "tomato_paste",
+   "name_en": "Tomato paste",
+   "name_hr": "Koncentrat rajčice",
+   "category": "other",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 2.0,
+    "low": 1.8,
+    "high": 2.1
+   },
+   "per_store_eur": {
+    "Kaufland": 2.05,
+    "Konzum": 2.0,
+    "Plodine": 2.1,
+    "Studenac": 1.8
+   },
+   "per_kg_or_l_eur": 10.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 22
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "apple_cider_vinegar",
+   "name_en": "Apple cider vinegar",
+   "name_hr": "Jabučni ocat",
+   "category": "other",
+   "package": {
+    "size": 500,
+    "unit": "ml",
+    "label": "500 ml"
+   },
+   "price_eur": {
+    "estimate": 2.1,
+    "low": 1.3,
+    "high": 2.7
+   },
+   "per_store_eur": {
+    "dm": 2.15,
+    "Kaufland": 1.3,
+    "Konzum": 2.2,
+    "Plodine": 2.1,
+    "Spar": 2.7,
+    "Studenac": 1.5,
+    "Tommy": 1.65
+   },
+   "per_kg_or_l_eur": 4.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 7,
+    "products": 58
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "soy_sauce",
+   "name_en": "Soy sauce",
+   "name_hr": "Sojin umak",
+   "category": "other",
+   "package": {
+    "size": 150,
+    "unit": "ml",
+    "label": "150 ml"
+   },
+   "price_eur": {
+    "estimate": 3.9,
+    "low": 2.35,
+    "high": 4.6
+   },
+   "per_store_eur": {
+    "Kaufland": 4.0,
+    "Konzum": 4.6,
+    "Plodine": 3.85,
+    "Spar": 3.7,
+    "Studenac": 2.35,
+    "Tommy": 4.0
+   },
+   "per_kg_or_l_eur": 26.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 38
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "miso",
+   "name_en": "Miso paste",
+   "name_hr": "Miso pasta",
+   "category": "other",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 5.5,
+    "low": 4.0,
+    "high": 7.5
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "nori",
+   "name_en": "Nori seaweed",
+   "name_hr": "Alge nori",
+   "category": "other",
+   "package": {
+    "size": 20,
+    "unit": "g",
+    "label": "20 g"
+   },
+   "price_eur": {
+    "estimate": 4.0,
+    "low": 3.35,
+    "high": 4.7
+   },
+   "per_store_eur": {
+    "Kaufland": 3.35,
+    "Plodine": 4.7
+   },
+   "per_kg_or_l_eur": 201.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "sauerkraut",
+   "name_en": "Sauerkraut",
+   "name_hr": "Kiseli kupus",
+   "category": "other",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 1.1,
+    "low": 1.0,
+    "high": 2.0
+   },
+   "per_store_eur": {
+    "Eurospin": 1.0,
+    "Kaufland": 1.7,
+    "Konzum": 1.05,
+    "Lidl": 1.05,
+    "Plodine": 2.0,
+    "Spar": 1.2,
+    "Studenac": 1.1,
+    "Tommy": 1.0
+   },
+   "per_kg_or_l_eur": 2.15,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 8,
+    "products": 49
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "olives",
+   "name_en": "Olives (green/black)",
+   "name_hr": "Masline",
+   "category": "other",
+   "package": {
+    "size": 300,
+    "unit": "g",
+    "label": "300 g"
+   },
+   "price_eur": {
+    "estimate": 2.55,
+    "low": 1.2,
+    "high": 3.25
+   },
+   "per_store_eur": {
+    "Eurospin": 1.2,
+    "Konzum": 3.25,
+    "Plodine": 2.5,
+    "Spar": 2.4,
+    "Studenac": 2.75,
+    "Tommy": 2.6
+   },
+   "per_kg_or_l_eur": 8.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 6,
+    "products": 146
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "capers",
+   "name_en": "Capers",
+   "name_hr": "Kapari",
+   "category": "other",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 1.9,
+    "low": 1.55,
+    "high": 2.45
+   },
+   "per_store_eur": {
+    "Kaufland": 2.45,
+    "Konzum": 2.45,
+    "Plodine": 1.9,
+    "Spar": 1.85,
+    "Tommy": 1.55
+   },
+   "per_kg_or_l_eur": 18.85,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 24
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "honey",
+   "name_en": "Honey",
+   "name_hr": "Med",
+   "category": "other",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 7.4,
+    "low": 4.6,
+    "high": 7.6
+   },
+   "per_store_eur": {
+    "Konzum": 7.4,
+    "Plodine": 5.65,
+    "Spar": 7.6,
+    "Studenac": 4.6,
+    "Tommy": 7.4
+   },
+   "per_kg_or_l_eur": 14.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 75
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "tomato_sauce_veg",
+   "name_en": "Pasta sauce (tomato, no meat)",
+   "name_hr": "Umak od rajčice",
+   "category": "other",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 3.8,
+    "low": 2.35,
+    "high": 5.05
+   },
+   "per_store_eur": {
+    "dm": 5.05,
+    "Eurospin": 2.35,
+    "Kaufland": 3.7,
+    "Konzum": 3.65,
+    "Lidl": 4.4,
+    "Plodine": 4.7,
+    "Spar": 3.7,
+    "Studenac": 3.8,
+    "Tommy": 3.8
+   },
+   "per_kg_or_l_eur": 9.5,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "high",
+   "sample": {
+    "chains": 9,
+    "products": 485
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "vegetable_stock",
+   "name_en": "Vegetable stock/bouillon",
+   "name_hr": "Povrtna juha (kocke/prah)",
+   "category": "other",
+   "package": {
+    "size": 100,
+    "unit": "g",
+    "label": "100 g"
+   },
+   "price_eur": {
+    "estimate": 1.4,
+    "low": 1.25,
+    "high": 1.8
+   },
+   "per_store_eur": {
+    "Kaufland": 1.25,
+    "Konzum": 1.4,
+    "Plodine": 1.75,
+    "Spar": 1.8,
+    "Studenac": 1.35,
+    "Tommy": 1.35
+   },
+   "per_kg_or_l_eur": 13.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 25
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "chard",
+   "name_en": "Swiss chard",
+   "name_hr": "Blitva",
+   "category": "produce",
+   "package": {
+    "size": 500,
+    "unit": "g",
+    "label": "500 g"
+   },
+   "price_eur": {
+    "estimate": 2.2,
+    "low": 2.0,
+    "high": 2.4
+   },
+   "per_store_eur": {
+    "Konzum": 2.4,
+    "Plodine": 2.05,
+    "Spar": 2.0,
+    "Tommy": 2.3
+   },
+   "per_kg_or_l_eur": 4.4,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 12
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "soy_yogurt",
+   "name_en": "Plain soy yogurt (unsweetened)",
+   "name_hr": "Sojin jogurt (nezaslađeni)",
+   "category": "plant_milk",
+   "package": {
+    "size": 400,
+    "unit": "g",
+    "label": "400 g"
+   },
+   "price_eur": {
+    "estimate": 2.5,
+    "low": 1.8,
+    "high": 3.2
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (developer's general knowledge of Croatian supermarket/drugstore prices; price lists had no or too few matches)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. No matches under the names searched."
+  },
+  {
+   "id": "b12",
+   "name_en": "Vitamin B12 (cyano/methylcobalamin)",
+   "name_hr": "Vitamin B12",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 8.0,
+    "low": 5.0,
+    "high": 13.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 60 tablets/capsules; strengths differ."
+  },
+  {
+   "id": "vit_d3",
+   "name_en": "Vitamin D3 (1000-4000 IU)",
+   "name_hr": "Vitamin D3",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 9.45,
+    "low": 7.0,
+    "high": 11.7
+   },
+   "per_store_eur": {
+    "dm": 9.45,
+    "Kaufland": 7.0,
+    "Spar": 11.7
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 13
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "vit_d3_k2",
+   "name_en": "Vitamin D3 + K2",
+   "name_hr": "Vitamin D3 + K2",
+   "category": "supplements",
+   "package": {
+    "size": 30,
+    "unit": "caps",
+    "label": "30 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 11.0,
+    "low": 7.5,
+    "high": 15.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 4
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 30 capsules; strengths differ."
+  },
+  {
+   "id": "algae_omega3",
+   "name_en": "Algae omega-3 (DHA/EPA)",
+   "name_hr": "Algino omega-3 (DHA/EPA)",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 28.0,
+    "low": 18.0,
+    "high": 40.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 1
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 60 softgels; algae oil is pricier than fish oil."
+  },
+  {
+   "id": "omega3_generic",
+   "name_en": "Omega-3 capsules (generic, fish-oil class)",
+   "name_hr": "Omega-3 kapsule (generičke)",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 18.25,
+    "low": 11.0,
+    "high": 25.5
+   },
+   "per_store_eur": {
+    "dm": 25.5,
+    "Spar": 11.0
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 8
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "iron",
+   "name_en": "Iron (bisglycinate/gluconate)",
+   "name_hr": "Željezo",
+   "category": "supplements",
+   "package": {
+    "size": 30,
+    "unit": "caps",
+    "label": "30 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 8.5,
+    "low": 6.0,
+    "high": 12.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 4
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 30 capsules/tablets; strengths differ."
+  },
+  {
+   "id": "magnesium_caps",
+   "name_en": "Magnesium (caps/tablets)",
+   "name_hr": "Magnezij (kapsule/tablete)",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 11.05,
+    "low": 8.1,
+    "high": 13.05
+   },
+   "per_store_eur": {
+    "dm": 13.05,
+    "Kaufland": 11.05,
+    "Spar": 8.1
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 21
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "magnesium_effervescent",
+   "name_en": "Magnesium effervescent",
+   "name_hr": "Magnezij šumeće tablete",
+   "category": "supplements",
+   "package": {
+    "size": 20,
+    "unit": "tabs",
+    "label": "20 tablets"
+   },
+   "price_eur": {
+    "estimate": 4.8,
+    "low": 2.2,
+    "high": 8.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 5
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 20 effervescent tablets."
+  },
+  {
+   "id": "creatine",
+   "name_en": "Creatine monohydrate powder",
+   "name_hr": "Kreatin monohidrat (prah)",
+   "category": "supplements",
+   "package": {
+    "size": 250,
+    "unit": "g",
+    "label": "250 g"
+   },
+   "price_eur": {
+    "estimate": 18.8,
+    "low": 16.35,
+    "high": 29.0
+   },
+   "per_store_eur": {
+    "dm": 18.8,
+    "Kaufland": 25.0,
+    "Plodine": 17.0,
+    "Spar": 29.0,
+    "Tommy": 16.35
+   },
+   "per_kg_or_l_eur": 75.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 10
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "multivitamin",
+   "name_en": "Multivitamin/mineral (tablets/caps)",
+   "name_hr": "Multivitamin",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 17.9,
+    "low": 17.4,
+    "high": 22.7
+   },
+   "per_store_eur": {
+    "dm": 22.7,
+    "Kaufland": 17.4,
+    "Konzum": 17.4,
+    "Spar": 18.35
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 19
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "zinc",
+   "name_en": "Zinc (tablets/caps)",
+   "name_hr": "Cink",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 9.7,
+    "low": 9.5,
+    "high": 15.25
+   },
+   "per_store_eur": {
+    "dm": 9.7,
+    "Kaufland": 15.25,
+    "Spar": 9.5
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 15
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "vitamin_c",
+   "name_en": "Vitamin C (tablets/caps)",
+   "name_hr": "Vitamin C",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "caps",
+    "label": "60 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 12.6,
+    "low": 8.4,
+    "high": 16.45
+   },
+   "per_store_eur": {
+    "dm": 8.4,
+    "Kaufland": 15.25,
+    "Konzum": 16.45,
+    "Spar": 10.0
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 24
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "folic_acid",
+   "name_en": "Folic acid / folate",
+   "name_hr": "Folna kiselina",
+   "category": "supplements",
+   "package": {
+    "size": 100,
+    "unit": "tabs",
+    "label": "100 tablets"
+   },
+   "price_eur": {
+    "estimate": 7.0,
+    "low": 4.0,
+    "high": 12.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 3
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 100 tablets (400 mcg)."
+  },
+  {
+   "id": "probiotic",
+   "name_en": "Probiotic capsules",
+   "name_hr": "Probiotik (kapsule)",
+   "category": "supplements",
+   "package": {
+    "size": 30,
+    "unit": "caps",
+    "label": "30 capsules/tablets"
+   },
+   "price_eur": {
+    "estimate": 12.0,
+    "low": 8.0,
+    "high": 20.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 1
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 30 capsules."
+  },
+  {
+   "id": "selenium",
+   "name_en": "Selenium",
+   "name_hr": "Selen",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "tabs",
+    "label": "60 tablets"
+   },
+   "price_eur": {
+    "estimate": 11.0,
+    "low": 7.0,
+    "high": 13.35
+   },
+   "per_store_eur": {
+    "dm": 13.35,
+    "Kaufland": 11.0,
+    "Spar": 7.0
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 7
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "iodine",
+   "name_en": "Iodine / potassium iodide",
+   "name_hr": "Jod",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "tabs",
+    "label": "60 tablets"
+   },
+   "price_eur": {
+    "estimate": 5.5,
+    "low": 3.0,
+    "high": 9.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 0,
+    "products": 0
+   },
+   "note": "Rough manual estimate, not computed from price lists. Per 60 tablets (typically pharmacy/dm)."
+  },
+  {
+   "id": "calcium",
+   "name_en": "Calcium (+D3)",
+   "name_hr": "Kalcij",
+   "category": "supplements",
+   "package": {
+    "size": 60,
+    "unit": "tabs",
+    "label": "60 tablets"
+   },
+   "price_eur": {
+    "estimate": 7.25,
+    "low": 4.4,
+    "high": 10.1
+   },
+   "per_store_eur": {
+    "dm": 4.4,
+    "Kaufland": 10.1
+   },
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11-05",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 6
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "pea_protein",
+   "name_en": "Plant protein powder (pea/rice)",
+   "name_hr": "Biljni protein (grašak/riža)",
+   "category": "supplements",
+   "package": {
+    "size": 450,
+    "unit": "g",
+    "label": "450 g"
+   },
+   "price_eur": {
+    "estimate": 22.55,
+    "low": 12.25,
+    "high": 24.75
+   },
+   "per_store_eur": {
+    "Kaufland": 21.8,
+    "Konzum": 24.75,
+    "Plodine": 12.25,
+    "Spar": 23.3
+   },
+   "per_kg_or_l_eur": 50.1,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 9
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "psyllium",
+   "name_en": "Psyllium husk",
+   "name_hr": "Psilijum (ljuska)",
+   "category": "supplements",
+   "package": {
+    "size": 200,
+    "unit": "g",
+    "label": "200 g"
+   },
+   "price_eur": {
+    "estimate": 6.5,
+    "low": 5.0,
+    "high": 8.1
+   },
+   "per_store_eur": {
+    "dm": 5.05,
+    "Kaufland": 8.0,
+    "Konzum": 5.0,
+    "Plodine": 5.25,
+    "Spar": 8.1,
+    "Tommy": 7.8
+   },
+   "per_kg_or_l_eur": 32.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 6,
+    "products": 10
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Capsule/tablet strengths differ between products; compare per-dose before relying on this."
+  },
+  {
+   "id": "spf50_face",
+   "name_en": "Face sunscreen SPF50",
+   "name_hr": "Krema za lice SPF50",
+   "category": "skincare",
+   "package": {
+    "size": 50,
+    "unit": "ml",
+    "label": "50 ml"
+   },
+   "price_eur": {
+    "estimate": 17.35,
+    "low": 15.0,
+    "high": 20.95
+   },
+   "per_store_eur": {
+    "dm": 20.95,
+    "Kaufland": 17.35,
+    "Konzum": 16.45,
+    "Plodine": 18.45,
+    "Spar": 15.0,
+    "Studenac": 17.75,
+    "Tommy": 15.5
+   },
+   "per_kg_or_l_eur": 347.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 152
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "spf50_body",
+   "name_en": "Body sunscreen SPF50 (lotion/spray)",
+   "name_hr": "Zaštita od sunca za tijelo SPF50",
+   "category": "skincare",
+   "package": {
+    "size": 200,
+    "unit": "ml",
+    "label": "200 ml"
+   },
+   "price_eur": {
+    "estimate": 18.0,
+    "low": 15.2,
+    "high": 21.7
+   },
+   "per_store_eur": {
+    "dm": 17.25,
+    "Kaufland": 17.6,
+    "Konzum": 20.0,
+    "Plodine": 20.2,
+    "Spar": 15.2,
+    "Studenac": 21.7,
+    "Tommy": 18.0
+   },
+   "per_kg_or_l_eur": 89.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 163
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "spf30_face",
+   "name_en": "Face sunscreen SPF30",
+   "name_hr": "Krema za lice SPF30",
+   "category": "skincare",
+   "package": {
+    "size": 50,
+    "unit": "ml",
+    "label": "50 ml"
+   },
+   "price_eur": {
+    "estimate": 11.5,
+    "low": 7.3,
+    "high": 14.6
+   },
+   "per_store_eur": {
+    "dm": 14.5,
+    "Kaufland": 7.3,
+    "Konzum": 14.6,
+    "Plodine": 11.5,
+    "Spar": 11.0,
+    "Studenac": 13.55,
+    "Tommy": 10.5
+   },
+   "per_kg_or_l_eur": 230.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 58
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "retinol_serum",
+   "name_en": "Retinol serum",
+   "name_hr": "Retinol serum",
+   "category": "skincare",
+   "package": {
+    "size": 30,
+    "unit": "ml",
+    "label": "30 ml"
+   },
+   "price_eur": {
+    "estimate": 19.9,
+    "low": 18.9,
+    "high": 19.9
+   },
+   "per_store_eur": {
+    "dm": 18.9,
+    "Kaufland": 19.9,
+    "Konzum": 19.9,
+    "Tommy": 19.9
+   },
+   "per_kg_or_l_eur": 663.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 8
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "retinol_cream",
+   "name_en": "Retinol cream",
+   "name_hr": "Retinol krema",
+   "category": "skincare",
+   "package": {
+    "size": 50,
+    "unit": "ml",
+    "label": "50 ml"
+   },
+   "price_eur": {
+    "estimate": 8.0,
+    "low": 5.0,
+    "high": 15.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 3
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches (3 products); retinol creams vary widely."
+  },
+  {
+   "id": "vitamin_c_serum",
+   "name_en": "Vitamin C serum",
+   "name_hr": "Vitamin C serum",
+   "category": "skincare",
+   "package": {
+    "size": 30,
+    "unit": "ml",
+    "label": "30 ml"
+   },
+   "price_eur": {
+    "estimate": 12.5,
+    "low": 10.0,
+    "high": 14.25
+   },
+   "per_store_eur": {
+    "dm": 11.65,
+    "Kaufland": 12.5,
+    "Konzum": 13.25,
+    "Plodine": 14.25,
+    "Spar": 10.0
+   },
+   "per_kg_or_l_eur": 416.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 28
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "niacinamide_serum",
+   "name_en": "Niacinamide serum",
+   "name_hr": "Niacinamid serum",
+   "category": "skincare",
+   "package": {
+    "size": 30,
+    "unit": "ml",
+    "label": "30 ml"
+   },
+   "price_eur": {
+    "estimate": 6.6,
+    "low": 4.95,
+    "high": 8.9
+   },
+   "per_store_eur": {
+    "dm": 6.6
+   },
+   "per_kg_or_l_eur": 219.15,
+   "data_date": "2026-11-05",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions. Range widened because only one chain matched."
+  },
+  {
+   "id": "hyaluronic_serum",
+   "name_en": "Hyaluronic acid serum",
+   "name_hr": "Hijaluronski serum",
+   "category": "skincare",
+   "package": {
+    "size": 30,
+    "unit": "ml",
+    "label": "30 ml"
+   },
+   "price_eur": {
+    "estimate": 8.7,
+    "low": 3.0,
+    "high": 23.0
+   },
+   "per_store_eur": {
+    "dm": 8.7,
+    "Konzum": 3.0,
+    "Plodine": 23.0
+   },
+   "per_kg_or_l_eur": 290.0,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 3,
+    "products": 4
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "face_moisturiser",
+   "name_en": "Face moisturiser (day)",
+   "name_hr": "Hidratantna krema za lice (dnevna)",
+   "category": "skincare",
+   "package": {
+    "size": 50,
+    "unit": "ml",
+    "label": "50 ml"
+   },
+   "price_eur": {
+    "estimate": 9.7,
+    "low": 6.95,
+    "high": 10.4
+   },
+   "per_store_eur": {
+    "dm": 6.95,
+    "Kaufland": 9.7,
+    "Plodine": 9.7,
+    "Tommy": 10.4
+   },
+   "per_kg_or_l_eur": 193.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 52
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "night_cream",
+   "name_en": "Night cream",
+   "name_hr": "Noćna krema",
+   "category": "skincare",
+   "package": {
+    "size": 50,
+    "unit": "ml",
+    "label": "50 ml"
+   },
+   "price_eur": {
+    "estimate": 10.0,
+    "low": 6.9,
+    "high": 18.1
+   },
+   "per_store_eur": {
+    "dm": 6.9,
+    "Kaufland": 18.1,
+    "Konzum": 10.0,
+    "Plodine": 7.95,
+    "Spar": 8.5,
+    "Studenac": 14.15,
+    "Tommy": 10.6
+   },
+   "per_kg_or_l_eur": 199.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 64
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "eye_cream",
+   "name_en": "Eye cream",
+   "name_hr": "Krema za područje oko očiju",
+   "category": "skincare",
+   "package": {
+    "size": 15,
+    "unit": "ml",
+    "label": "15 ml"
+   },
+   "price_eur": {
+    "estimate": 9.95,
+    "low": 6.9,
+    "high": 13.0
+   },
+   "per_store_eur": {
+    "dm": 6.9,
+    "Plodine": 13.0
+   },
+   "per_kg_or_l_eur": 663.35,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "low",
+   "sample": {
+    "chains": 2,
+    "products": 16
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "gentle_cleanser",
+   "name_en": "Gentle face cleanser (gel/foam)",
+   "name_hr": "Nježni gel/pjena za čišćenje lica",
+   "category": "skincare",
+   "package": {
+    "size": 150,
+    "unit": "ml",
+    "label": "150 ml"
+   },
+   "price_eur": {
+    "estimate": 4.9,
+    "low": 3.1,
+    "high": 7.0
+   },
+   "per_store_eur": {
+    "dm": 4.05,
+    "Kaufland": 5.0,
+    "Konzum": 7.0,
+    "Plodine": 4.9,
+    "Spar": 3.1
+   },
+   "per_kg_or_l_eur": 32.6,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 5,
+    "products": 24
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "micellar_water",
+   "name_en": "Micellar water",
+   "name_hr": "Micelarna voda",
+   "category": "skincare",
+   "package": {
+    "size": 400,
+    "unit": "ml",
+    "label": "400 ml"
+   },
+   "price_eur": {
+    "estimate": 7.2,
+    "low": 5.5,
+    "high": 7.55
+   },
+   "per_store_eur": {
+    "dm": 5.5,
+    "Kaufland": 7.2,
+    "Konzum": 7.3,
+    "Plodine": 7.4,
+    "Spar": 5.8,
+    "Studenac": 7.55,
+    "Tommy": 7.0
+   },
+   "per_kg_or_l_eur": 18.05,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 96
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "body_lotion",
+   "name_en": "Body lotion",
+   "name_hr": "Losion za tijelo",
+   "category": "skincare",
+   "package": {
+    "size": 400,
+    "unit": "ml",
+    "label": "400 ml"
+   },
+   "price_eur": {
+    "estimate": 7.5,
+    "low": 4.1,
+    "high": 10.0
+   },
+   "per_store_eur": {
+    "dm": 7.85,
+    "Kaufland": 9.3,
+    "Konzum": 5.5,
+    "Plodine": 7.5,
+    "Spar": 7.0,
+    "Studenac": 4.1,
+    "Tommy": 10.0
+   },
+   "per_kg_or_l_eur": 18.7,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 111
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "hand_cream",
+   "name_en": "Hand cream",
+   "name_hr": "Krema za ruke",
+   "category": "skincare",
+   "package": {
+    "size": 75,
+    "unit": "ml",
+    "label": "75 ml"
+   },
+   "price_eur": {
+    "estimate": 3.35,
+    "low": 2.55,
+    "high": 4.5
+   },
+   "per_store_eur": {
+    "dm": 3.85,
+    "Kaufland": 4.5,
+    "Konzum": 3.35,
+    "Plodine": 3.4,
+    "Spar": 3.25,
+    "Studenac": 2.55,
+    "Tommy": 3.0
+   },
+   "per_kg_or_l_eur": 44.4,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 209
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "lip_balm",
+   "name_en": "Lip balm",
+   "name_hr": "Balzam za usne",
+   "category": "skincare",
+   "package": {
+    "size": 5,
+    "unit": "g",
+    "label": "5 g"
+   },
+   "price_eur": {
+    "estimate": 3.9,
+    "low": 2.75,
+    "high": 4.35
+   },
+   "per_store_eur": {
+    "dm": 2.75,
+    "Kaufland": 3.9,
+    "Konzum": 2.95,
+    "Plodine": 4.35,
+    "Spar": 4.3,
+    "Studenac": 3.9,
+    "Tommy": 4.3
+   },
+   "per_kg_or_l_eur": 781.25,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 92
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "aha_bha_exfoliant",
+   "name_en": "AHA/BHA exfoliant",
+   "name_hr": "AHA/BHA piling",
+   "category": "skincare",
+   "package": {
+    "size": 100,
+    "unit": "ml",
+    "label": "100 ml"
+   },
+   "price_eur": {
+    "estimate": 7.0,
+    "low": 4.0,
+    "high": 15.0
+   },
+   "per_store_eur": {},
+   "per_kg_or_l_eur": null,
+   "data_date": "2026-11",
+   "method": "manual_estimate",
+   "source": "Manual estimate, Nov 2026 (typical dm / Muller / pharmacy range for the product class; not verified against a price list)",
+   "confidence": "low",
+   "sample": {
+    "chains": 1,
+    "products": 2
+   },
+   "note": "Rough manual estimate, not computed from price lists. Few matches."
+  },
+  {
+   "id": "face_tonic",
+   "name_en": "Gentle face toner",
+   "name_hr": "Tonik za lice",
+   "category": "skincare",
+   "package": {
+    "size": 200,
+    "unit": "ml",
+    "label": "200 ml"
+   },
+   "price_eur": {
+    "estimate": 5.55,
+    "low": 2.65,
+    "high": 7.05
+   },
+   "per_store_eur": {
+    "dm": 2.65,
+    "Kaufland": 7.05,
+    "Plodine": 6.25,
+    "Tommy": 4.9
+   },
+   "per_kg_or_l_eur": 27.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 15
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "aloe_gel",
+   "name_en": "Aloe vera gel",
+   "name_hr": "Aloe vera gel",
+   "category": "skincare",
+   "package": {
+    "size": 200,
+    "unit": "ml",
+    "label": "200 ml"
+   },
+   "price_eur": {
+    "estimate": 2.4,
+    "low": 1.7,
+    "high": 3.75
+   },
+   "per_store_eur": {
+    "dm": 3.45,
+    "Kaufland": 1.9,
+    "Konzum": 3.7,
+    "Plodine": 2.0,
+    "Spar": 3.75,
+    "Studenac": 2.4,
+    "Tommy": 1.7
+   },
+   "per_kg_or_l_eur": 11.95,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 7,
+    "products": 19
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  },
+  {
+   "id": "ceramide_moisturiser",
+   "name_en": "Ceramide moisturiser (barrier cream)",
+   "name_hr": "Krema s ceramidima",
+   "category": "skincare",
+   "package": {
+    "size": 50,
+    "unit": "ml",
+    "label": "50 ml"
+   },
+   "price_eur": {
+    "estimate": 17.0,
+    "low": 15.5,
+    "high": 17.1
+   },
+   "per_store_eur": {
+    "dm": 17.1,
+    "Konzum": 17.0,
+    "Plodine": 17.0,
+    "Spar": 15.5
+   },
+   "per_kg_or_l_eur": 339.8,
+   "data_date": "2026-11-08",
+   "method": "price_list_median",
+   "source": "Croatian retailer price lists (cijenici) via cijene.dev daily archive; median of per-chain median shelf prices, scaled to package size",
+   "confidence": "medium",
+   "sample": {
+    "chains": 4,
+    "products": 16
+   },
+   "note": "Estimate only; actual price varies by store, brand and promotions."
+  }
+ ]
+}

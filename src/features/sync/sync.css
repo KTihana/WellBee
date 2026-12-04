@@ -1,0 +1,26 @@
+/* Settings > Devices and the Join page. Tokens only. */
+@layer components {
+  .sync { display: grid; gap: var(--space-5); align-content: start; }
+  .sync p { margin: 0; }
+  .sync-status { font-weight: 600; font-size: var(--text-chip); }
+  .sync-status--off { color: var(--color-ink-muted); }
+  .sync-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .sync-list { display: grid; gap: var(--space-3); }
+  .sync-list .ui-btn { min-width: 6.5rem; justify-content: center; white-space: nowrap; }
+  .sync-dev { display: grid; gap: 0; min-width: 0; }
+  .sync-dev__name { font-weight: 600; overflow-wrap: anywhere; }
+  .sync-offer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); justify-items: center; text-align: center; }
+  .sync-offer .ui-card__title { justify-self: start; }
+  .sync-qr { width: min(100%, 220px); height: auto; aspect-ratio: 1; display: block; border: var(--border); border-radius: var(--radius-chip); background: #fff; }
+  .sync-code { font-size: var(--text-stat); font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+  .sync-link { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-3); width: 100%; }
+  .sync-link .ui-btn { white-space: nowrap; }
+  .sync-link__url { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .sync-join { display: grid; gap: var(--space-4); }
+  .sync-join .ui-input { width: 100%; box-sizing: border-box; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; }
+  .sync .ui-input.sync-server { width: 100%; box-sizing: border-box; text-transform: none; letter-spacing: normal; text-align: start; }
+  .sync-error { color: var(--color-danger); font-size: var(--text-chip); font-weight: 600; }
+  .sync-error:empty { display: none; }
+  .sync-page { min-height: 100dvh; display: grid; align-content: center; padding: var(--page-x, var(--space-6)); box-sizing: border-box; }
+  .sync-page .ui-card { max-width: 420px; width: 100%; margin: 0 auto; }
+}

@@ -1,0 +1,23 @@
+/* Past cycles page (#/cycle/history). Tokens only (npm run check:spacing). */
+@layer components {
+  .hist-grid { display: grid; gap: var(--gap-stack); align-content: start; }
+  .hist-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .hist-stat { display: grid; gap: var(--space-1); align-content: start; }
+  .hist-stat__sub { font-size: var(--text-eyebrow); }
+  .hist-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-stack); align-content: start; }
+  .hist-card[data-open] { cursor: pointer; }
+  .hist-card__btn { display: grid; gap: var(--space-4); width: 100%; text-align: left; } /* not a button: the card's quiet surface is what you press to drag; the date is the real button */
+  .hist-card__open { padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .hist-card__open:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--space-1); border-radius: var(--radius-chip); }
+  .hist-card__head { display: flex; align-items: center; gap: var(--space-4); }
+  .hist-card__date { font-weight: 700; font-size: var(--text-body); }
+  .hist-card__len { flex: 1; font-size: var(--text-body); }
+  .hist-card__edit { flex: none; color: var(--color-ink-muted); }
+  .hist-card__facts { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  .hist-fact { display: grid; gap: var(--space-1); font-size: var(--text-eyebrow); }
+  .hist-fact__val { font-size: var(--text-body); font-weight: 600; min-height: var(--icon); display: flex; align-items: center; }
+  .hist-swatches { gap: var(--space-2); }
+  .hist-dot { width: var(--icon); height: var(--icon); } /* flow colour dots: data colours, same in every theme */
+  .hist-drop svg { width: var(--icon); height: var(--icon); color: var(--color-ink); }
+  .hist-card__syms { font-size: var(--text-body); }
+}

@@ -1,0 +1,15 @@
+/* Me > Customize. Tokens only. */
+@layer components {
+  /* My goals: one compact row per goal (name, then - value +). Fixed heights and a fixed value width, so tapping never moves anything. */
+  .goals { display: grid; gap: var(--gap-inner); }
+  .goal-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap); padding: var(--space-3) var(--space-5); background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); }
+  .goal-row__title { display: flex; align-items: center; gap: var(--space-2); min-width: 0; font-size: var(--text-chip); font-weight: 700; }
+  .goal-row__step { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+  .goal-row__val { display: grid; justify-items: center; align-content: center; width: calc(var(--tap) * 2.5); min-height: var(--tap); }
+  .goal-row__n { font-size: var(--text-body); font-weight: 800; white-space: nowrap; }
+  .goal-row__use { margin: 0; padding: 0; font: inherit; font-size: var(--text-eyebrow); font-weight: 600; line-height: 1.3; color: var(--color-ink-muted); background: none; border: 0; cursor: pointer; text-decoration: underline; white-space: nowrap; }
+  .goal-row__use:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .switch-row--fixed { cursor: default; }
+  /* Language card: the switch keeps its natural height and the title sits at the normal card gap (the masonry column would otherwise stretch the grid rows) */
+  .language-card { align-content: start; }
+}

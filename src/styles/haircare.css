@@ -1,0 +1,72 @@
+/* Hair care: month plan, shelf, product sheet; the guided routine reuses the live (.live*) screen. Tokens only. */
+@layer components {
+  .hair-dim { color: var(--color-ink-muted); }
+
+  /* hero */
+  .hair-note { margin: 0; display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-body); line-height: 1.4; }
+  .hair-note .nav-icon { flex: none; width: var(--icon-sm); height: var(--icon-sm); margin-top: calc((var(--text-body) * 1.4 - var(--icon-sm)) / 2); }
+
+  /* week checker: 7 equal columns, a day name over one circle; every cell keeps its size whether ticked or not */
+  .hair-week__cell .cal-occ__box { width: calc(var(--space-8) + var(--space-1)); height: calc(var(--space-8) + var(--space-1)); }
+  .hair-week__cell[aria-pressed='true'] .cal-occ__box { background: var(--color-black); color: var(--color-on-dark); }
+  .hair-week__cell[data-today] .cal-occ__box { border-color: var(--color-black); }
+
+  /* schedule */
+  .hair-month { display: grid; gap: var(--space-3); }
+  .hair-month__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  .hair-month__name { font-size: var(--text-body); font-weight: 700; text-transform: capitalize; }
+  .hair-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: var(--space-2); }
+  .hair-grid__dow { justify-self: center; font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .hair-cell { display: grid; justify-items: center; align-content: center; gap: var(--space-1); box-sizing: border-box; min-height: calc(var(--tap) + var(--space-3)); padding: var(--space-1) 0; font: inherit; color: var(--color-ink); background: none; border: var(--border-w) solid transparent; border-radius: var(--radius-chip); cursor: pointer; }
+  .hair-cell:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .hair-cell__n { display: grid; place-items: center; width: var(--space-8); height: var(--space-8); border-radius: 50%; font-size: var(--text-eyebrow); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hair-cell[data-today] { border-color: var(--color-black); }
+  .hair-cell[data-done] .hair-cell__n { background: var(--color-black); color: var(--color-on-dark); font-weight: 800; }
+  .hair-cell__marks { display: flex; align-items: center; justify-content: center; min-height: var(--space-5); }
+  .hair-cell__drop { width: var(--icon-sm); height: var(--icon-sm); }
+  .hair-cell--blank { visibility: hidden; pointer-events: none; }
+
+  /* day sheet */
+  .hair-dayview { display: grid; gap: var(--space-5); }
+  .hair-how { display: grid; gap: var(--space-3); }
+  .live-stepbody .hair-how { margin-top: var(--space-4); }
+  .hair-how__list { margin: 0; display: grid; gap: var(--space-3); }
+  .hair-how__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4); align-items: baseline; }
+  .hair-how__label { font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .hair-how__value { margin: 0; font-size: var(--text-body); display: grid; gap: var(--space-1); }
+  .hair-how__note { font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .hair-how__src { margin: 0; font-size: var(--text-eyebrow); }
+  .hair-dayblock { display: grid; gap: var(--space-2); }
+  .hair-dayblock__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+  .hair-routine__name { margin: 0; font-size: var(--text-body); font-weight: 700; }
+  .hair-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .hair-step { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--tap); box-sizing: border-box; padding: 0; font: inherit; font-size: var(--text-body); text-align: left; color: var(--color-ink); background: none; border: 0; }
+  button.hair-step { cursor: pointer; }
+  button.hair-step:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .hair-step[data-skipped] { color: var(--color-ink-muted); }
+  .hair-step[data-skipped] b { font-weight: 400; }
+  .hair-step__n { flex: none; width: var(--space-6); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-ink-muted); }
+  .hair-step__what { min-width: 0; overflow-wrap: anywhere; }
+
+  /* shelf */
+  .hair-row .fresh { color: var(--color-ink); }
+  .hair-name, .hair-opened { display: flex; gap: var(--space-3); }
+  .hair-name .ui-input, .hair-opened .ui-input { flex: 1; min-width: 0; }
+  .hair-name .ui-btn, .hair-opened .ui-btn { flex: none; }
+
+  /* guided routine (on top of .live*) */
+  .hair-kicker { font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); }
+  .hair-amount { margin: 0; font-size: var(--text-body); font-weight: 700; }
+
+  /* edit sheet */
+  .hair-wash { display: grid; gap: var(--space-4); }
+  .hair-every { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .hair-every__ctl { display: flex; align-items: center; gap: var(--space-2); }
+  .hair-every__n { min-width: calc(var(--space-8) * 2); text-align: center; font-size: var(--text-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hair-free__last { margin: 0; }
+  .hair-free__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .hair-wash__suggest { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .hair-cal__block { display: grid; gap: var(--space-3); }
+  .hair-cal__time { display: flex; align-items: center; gap: var(--space-4); }
+  .hair-cal__time .time-field { width: calc(var(--tap) * 2); }
+}

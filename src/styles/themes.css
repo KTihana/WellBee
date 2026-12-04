@@ -1,0 +1,140 @@
+/* Theme overrides. Light is the base (tokens.css). Set via <html data-theme="light|lavender|meadow|mono">.
+   Only colour tokens change here; layout/spacing tokens are shared. */
+
+/* ---------- lavender: the Light structure in purple and blue. Lilac -> periwinkle -> soft sky page, light cards, same black outlines and nav,
+   violet -> blue accent gradient. Mood colours (--mood-*), cycle colours and ink stay as in Light. ---------- */
+:root[data-theme='lavender'] {
+  --color-ink-muted: #46406b;      /* >= 6:1 on every card and on the gradient */
+  --color-ink-muted-hero: #2c2358;
+  --color-focus-text: #1d1a40;
+  --color-placeholder: #e6e3fa;
+  --color-placeholder-text: #55508a;
+  --color-chip-tint: #f1ecfd;
+  --color-chip-food: #ebf1ff;
+  --color-chip-fitness: #efe9fd;
+  --color-chip-sleep: #eaeefd;
+  --color-chip-cycle: #f5ebfd;
+  --color-chip-skin: #eeecfd;
+  --color-soft-pink: #e8dffb;
+  --color-accent: #5b3fd8;
+  --color-accent-orange: #7a5af0;
+  --color-accent-orange-dot: #7a5af0;
+  --color-fab-start: #e1d6f6;
+  --color-bg-end: #f2f5ff;
+  --color-hero-1: #e1d6f6;
+  --color-hero-2: #e1d6f6;
+  --color-hero-fitness-2: #e1d6f6;
+  --color-hero-sleep-1: #e1d6f6;
+  --color-hero-skin-1: #e1d6f6;
+  --color-hero-skin-2: #e1d6f6;
+  --macro-protein: #5b3fd8; --macro-carbs: #8fb0ff; --macro-fat: #cbb9ff;
+  --bg-0: #d6c6ff; --bg-1: #c2c8ff; --bg-2: #d9e8ff;
+  --shadow-card: 0 10px 24px -14px rgba(84, 62, 190, 0.35);
+  --shadow-hero: 0 14px 28px -14px rgba(84, 62, 210, 0.5);
+  --shadow-fab: 0 12px 22px -6px rgba(84, 62, 216, 0.55);
+  --paper: #fcfbff; --paper-rule: #dcd6f6; --paper-margin: #b9a2f2; --paper-hl: #cdbdff; --paper-faint: #7f78a8;
+  --paper-spine: rgba(60, 50, 140, 0.14);
+  --note-yellow: #ffe9a8; --note-lilac: #dfd6ff;
+  --fab-gradient: var(--color-accent); --hero-gradient: var(--color-hero-1); --hero-gradient-fitness: var(--color-hero-1); --hero-gradient-sleep: var(--color-hero-1); --hero-gradient-skin: var(--color-hero-1); /* flat, no gradients */
+}
+
+/* ---------- meadow: a morning garden, WellBee's brand roots. Honey-sun glow -> mint -> ivory page, ivory-green cards, eucalyptus accent,
+   flat soft sage-honey hero with dark text. Same outlines and black nav. Mood and cycle colours stay as in Light. ---------- */
+:root[data-theme='meadow'] {
+  --color-ink: #15201b;
+  --color-ink-muted: #41564b;      /* >= 6:1 on cards and the page */
+  --color-ink-muted-hero: #1c2a21;
+  --color-focus-text: #15201b;
+  --color-surface: rgba(252, 254, 247, 0.9);
+  --color-surface-solid: #fcfef7;
+  --color-nav-active-bg: #e3eee2;  /* pale sage selected item */
+  --color-placeholder: #e3ecdf;
+  --color-placeholder-text: #4d6256;
+  --color-chip-tint: #f0f6ea;
+  --color-chip-food: #ecf4e0;
+  --color-chip-fitness: #e6f2e8;
+  --color-chip-sleep: #e8f0f1;
+  --color-chip-cycle: #f8f0da;
+  --color-chip-skin: #f1f5e2;
+  --color-soft-pink: #fcefc8;      /* warning boxes: pale honey */
+  --color-accent: #28564f;         /* eucalyptus: links, rings, switches */
+  --color-accent-orange: #8a5f0c;
+  --color-accent-orange-dot: #f5b942;
+  --color-fab-start: #e6ecd0;
+  --color-bg-end: #f9fbf6;
+  --color-hero-1: #e6ecd0;
+  --color-hero-2: #e6ecd0;
+  --color-hero-fitness-2: #e6ecd0;
+  --color-hero-sleep-1: #e6ecd0;
+  --color-hero-skin-1: #e6ecd0;
+  --color-hero-skin-2: #e6ecd0;
+  --macro-protein: #28564f; --macro-carbs: #f5b942; --macro-fat: #a9c49a;
+  --bg-0: #fff0c4; --bg-1: #e2eedc; --bg-2: #e8f1e9;
+  --shadow-card: 0 10px 24px -14px rgba(40, 86, 79, 0.35);
+  --shadow-hero: 0 14px 28px -14px rgba(40, 86, 79, 0.45);
+  --shadow-fab: 0 12px 22px -6px rgba(40, 86, 79, 0.5);
+  --paper: #fffef5; --paper-rule: #dfe8d4; --paper-margin: #e6b36a; --paper-hl: #f5dc8a; --paper-faint: #7a8c80;
+  --paper-spine: rgba(40, 86, 79, 0.14);
+  --note-yellow: #ffe9a8; --note-lilac: #d6ead8;
+  --fab-gradient: var(--color-accent); --hero-gradient: var(--color-hero-1); --hero-gradient-fitness: var(--color-hero-1); --hero-gradient-sleep: var(--color-hero-1); --hero-gradient-skin: var(--color-hero-1); /* flat, no gradients */
+}
+
+/* ---------- mono "Black & white": white page, black ink/borders/fills, greys only. No gradients, no tints.
+   Data colours become distinct grey steps. ---------- */
+:root[data-theme='mono'] {
+  color-scheme: light;
+  --color-ink: #111111;
+  --color-ink-muted: #595959;      /* 7:1 on white */
+  --color-ink-muted-hero: #404040;
+  --color-hero-ink: #111111;
+  --color-hero-track: rgba(0, 0, 0, 0.2);
+  --color-border: #000000;
+  --color-black: #000000;
+  --color-on-dark: #ffffff;
+  --color-nav-text: #d4d4d4;
+  --color-nav-bg: #000000;
+  --color-nav-strong: #ffffff;
+  --color-nav-active-bg: #ffffff;
+  --color-nav-active-text: #000000;
+  --color-btn-light: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-danger: #111111;
+  --color-backdrop: #000000;
+  --color-surface: #ffffff;
+  --color-surface-solid: #ffffff;
+  --color-sheet: #ffffff;
+  --color-input-bg: #ffffff;
+  --color-placeholder: #eeeeee;
+  --color-placeholder-text: #595959;
+  --color-focus-text: #111111;
+  --color-chip-tint: #f2f2f2;
+  --color-chip-food: #f2f2f2;
+  --color-chip-fitness: #f2f2f2;
+  --color-chip-sleep: #f2f2f2;
+  --color-chip-cycle: #f2f2f2;
+  --color-chip-skin: #f2f2f2;
+  --color-soft-pink: #e6e6e6;
+  --color-accent: #000000;
+  --macro-protein: #000000; --macro-carbs: #8a8a8a; --macro-fat: #d0d0d0; --macro-sep: #000000;
+  --color-accent-orange: #595959;
+  --color-accent-orange-dot: #b0b0b0;
+  --color-fab-start: #000000;
+  --color-cycle-menstrual: #000000;
+  --color-cycle-follicular: #d4d4d4;
+  --color-cycle-ovulation: #8c8c8c;
+  --color-cycle-luteal: #555555;
+  --color-bg-end: #ffffff;
+  --color-hero-1: #f0f0f0; --color-hero-2: #f0f0f0; --color-hero-fitness-2: #f0f0f0;
+  --color-hero-sleep-1: #f0f0f0; --color-hero-skin-1: #f0f0f0; --color-hero-skin-2: #f0f0f0;
+  --bg-0: #ffffff; --bg-1: #ffffff; --bg-2: #ffffff;
+  --fab-gradient: #000000;
+  --hero-gradient: #f0f0f0; --hero-gradient-fitness: #f0f0f0; --hero-gradient-sleep: #f0f0f0; --hero-gradient-skin: #f0f0f0;
+  --color-chart-bar: #ffffff; --color-chart-pick: #bdbdbd;
+  --mood-great: #f4f4f4; --mood-good: #d9d9d9; --mood-okay: #bdbdbd; --mood-low: #a6a6a6; --mood-rough: #8c8c8c;
+  --mood-great-ink: #111111; --mood-good-ink: #111111; --mood-okay-ink: #111111; --mood-low-ink: #111111; --mood-rough-ink: #111111;
+  --mood-happy: #f5f5f5; --mood-content: #e3e3e3; --mood-calm: #d0d0d0; --mood-tired: #a8a8a8; --mood-anxious: #949494; --mood-sad: #808080; --mood-angry: #6e6e6e;
+  --mood-happy-ink: #111111; --mood-content-ink: #111111; --mood-calm-ink: #111111; --mood-tired-ink: #111111; --mood-anxious-ink: #111111; --mood-sad-ink: #111111; --mood-angry-ink: #111111;
+  --color-snack-edge: #8c8c8c; --color-snack-ring: #ffffff; --snack-ring: 2px; /* toast: grey hairline + white ring so it separates from black buttons */
+  --shadow-card: none; --shadow-hero: none; --shadow-nav: none; --shadow-fab: none; --shadow-lift: 0 0 0 var(--border-w) var(--color-ink);
+  --paper: #ffffff; --paper-rule: #d9d9d9; --paper-margin: #8c8c8c; --paper-hl: #dcdcdc; --paper-faint: #707070; --paper-spine: rgba(0, 0, 0, 0.12); --note-yellow: #ededed; --note-lilac: #f7f7f7;
+}

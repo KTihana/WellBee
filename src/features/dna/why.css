@@ -1,0 +1,20 @@
+/* "Why?" under a DNA-driven number. Tokens only. */
+@layer components {
+  .dna-why { display: grid; gap: var(--space-2); grid-column: 1 / -1; }
+  .dna-why .sheet__more { padding-left: 0; }
+  .dna-why__body { display: grid; gap: var(--space-2); font-size: var(--text-chip); }
+  .dna-why__body p { margin: 0; }
+  .dna-why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .dna-why__list a { color: var(--color-ink); font-weight: 600; }
+}
+
+/* The shared DNA reason block (DnaReason.tsx): one block per marker, tokens only. */
+@layer components {
+  .dna-reason { display: grid; gap: var(--space-4); font-size: var(--text-chip); }
+  .dna-reason p { margin: 0; }
+  .dna-reason__item { display: grid; gap: var(--space-1); line-height: 1.4; }
+  .dna-reason__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-1); color: var(--color-ink-muted); font-size: var(--text-eyebrow); }
+  .dna-reason__meta a { color: inherit; text-decoration: underline; }
+  .dna-reason__more { justify-self: start; padding-inline: 0; }
+  .dna-reason__early { color: var(--color-ink-muted); }
+}

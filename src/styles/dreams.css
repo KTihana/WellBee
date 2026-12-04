@@ -1,0 +1,176 @@
+/* Dream diary as a journal (#/sleep/dreams): ruled pages with a margin line, handwriting, a sleep sticker, day tabs and stacked page edges.
+   Tokens only for spacing (npm run check:spacing). Paper colours: --paper* in tokens.css / themes.css. One ruled line = --paper-line = one text row.
+   Phone = one page; >= 900px = an open book with two pages (older on the left, current on the right). */
+@layer components {
+  /* page layout: phone = title + "All pages" / book / buttons; desktop = title + search + All pages + buttons on one row, book + notes below */
+  .dd { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head tools' 'main main' 'cta cta'; gap: var(--gap-stack); align-items: end; }
+  .dd__head { grid-area: head; min-width: 0; }
+  .dd__head { padding-bottom: var(--space-3); }
+  .dd__tools { grid-area: tools; display: flex; align-items: center; gap: var(--gap-inner); }
+  .dd__tools .ui-btn { min-height: calc(var(--space-8) + var(--space-3)); }
+  .dd > .dd__cta { grid-area: cta; }
+  .dd__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--gap-inner); }
+  .dd__cta .dictation__status { flex-basis: 100%; text-align: center; }
+  .dd__main { grid-area: main; min-width: 0; }
+  .dd__search { display: none; }
+  .dnotes { display: none; }
+  .journal { --j-tab: calc(var(--space-8) + var(--space-1)); --j-tab-on: calc(var(--space-8) + var(--space-5)); --j-margin: calc(var(--space-8) + var(--space-6)); --j-peek: var(--space-2);
+    position: relative; width: 100%; max-width: calc(var(--space-8) * 14); margin-inline: auto; padding: 0 var(--j-tab-on) calc(2 * var(--j-peek)) 0; box-sizing: border-box; }
+  .journal__book { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .journal__book::before, .journal__book::after { content: ''; position: absolute; z-index: -1; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-cell); }
+  .journal__book::before { inset: var(--j-peek) calc(-1 * var(--j-peek)) calc(-1 * var(--j-peek)) var(--j-peek); }
+  .journal__book::after { z-index: -2; inset: calc(2 * var(--j-peek)) calc(-2 * var(--j-peek)) calc(-2 * var(--j-peek)) calc(2 * var(--j-peek)); }
+
+  .jpage { position: relative; display: flex; flex-direction: column; min-width: 0; height: clamp(calc(var(--paper-line) * 14), 58dvh, calc(var(--paper-line) * 20)); min-height: calc(var(--paper-line) * 14); box-sizing: border-box; color: var(--color-ink); font-family: var(--font-hand);
+    background-color: var(--paper); border: var(--border); border-radius: var(--radius-cell);
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--paper-line) - 1px), var(--paper-rule) calc(var(--paper-line) - 1px), var(--paper-rule) var(--paper-line)); }
+  .jpage--left { display: none; }
+  .jpage__margin { position: absolute; top: 0; bottom: 0; left: var(--j-margin); width: var(--border-w); background: var(--paper-margin); }
+  .jpage__sticker { position: absolute; z-index: 1; top: var(--space-1); right: calc(var(--space-5) + var(--tap) + var(--space-3)); display: flex; align-items: baseline; gap: var(--space-2); height: calc(var(--paper-line) - var(--space-2)); box-sizing: border-box; padding: 0 var(--space-3); line-height: calc(var(--paper-line) - var(--space-2) - var(--border-w) * 2); font-family: var(--font-sans); color: var(--color-ink);
+    background: var(--color-chip-food); border: var(--border); border-radius: var(--radius-cell); box-shadow: 2px 2px 0 var(--color-border); transform: rotate(3deg); }
+  .jpage--left .jpage__sticker { right: var(--space-5); transform: rotate(-3deg); }
+  .jpage__sticker b { font-size: var(--text-body); font-weight: 700; white-space: nowrap; }
+  .jpage__sticker span { font-size: calc(12px * var(--text-scale)); font-weight: 500; }
+  .jpage__body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: var(--paper-line) var(--space-5) 0 calc(var(--j-margin) + var(--space-5)); }
+  .jpage__open { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .jpage__open:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: calc(-1 * var(--space-1)); border-radius: var(--radius-cell); }
+  .jpage__date { display: block; break-inside: avoid; font-size: calc(30px * var(--text-scale)); font-weight: 700; line-height: calc(var(--paper-line) * 2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jpage__field { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 0; overflow: hidden; resize: none; font: inherit; color: inherit; line-height: var(--paper-line); background: transparent; border: 0; border-radius: 0; outline: none; caret-color: var(--color-accent); }
+  .jpage__field::placeholder, .jpage__tagin::placeholder { color: var(--paper-faint); opacity: 1; }
+  .jpage__edit { cursor: text; }
+  .jpage__title { font-size: calc(26px * var(--text-scale) * var(--title-scale, 1)); font-weight: 700; }
+  /* the title sits on a hand-drawn marker swipe: a mirror of the text carries the highlighter (so it hugs the words and wraps per line), the textarea is laid over it */
+  .jpage__titlewrap { display: block; break-inside: avoid; position: relative; margin-bottom: var(--paper-line); --title-scale: 1; }
+  .jpage__titlewrap .jpage__title { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+  .jpage__titlemirror { display: block; font-size: calc(26px * var(--text-scale) * var(--title-scale)); font-weight: 700; line-height: var(--paper-line); min-height: var(--paper-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: transparent; pointer-events: none; }
+  /* one solid stroke, exactly one ruled line tall and ending a few px above the rule, so the rule never runs through it */
+  .jpage__hl { display: inline-block; max-width: 100%; box-sizing: border-box; height: var(--paper-line); vertical-align: top; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 var(--space-3) 0 var(--space-1); margin-left: calc(-1 * var(--space-1));
+    background: var(--paper-hl);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M1.5 11 Q0 6 3.5 5 L50 3.2 L96 1.2 Q99.5 1.8 98.6 7 L99.6 13.5 Q98 17.5 94 17.4 L48 19 L5 19.5 Q0.5 18 1.5 11Z'/%3E%3C/svg%3E") 0 calc(100% - var(--space-1)) / 100% 52% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M1.5 11 Q0 6 3.5 5 L50 3.2 L96 1.2 Q99.5 1.8 98.6 7 L99.6 13.5 Q98 17.5 94 17.4 L48 19 L5 19.5 Q0.5 18 1.5 11Z'/%3E%3C/svg%3E") 0 calc(100% - var(--space-1)) / 100% 52% no-repeat; }
+  .jpage__text { font-size: calc(22px * var(--text-scale)); font-weight: 500; min-height: calc(var(--paper-line) * 3); margin-bottom: var(--paper-line); }
+  .jpage__tags { break-inside: avoid; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-3); font-size: calc(22px * var(--text-scale)); font-weight: 700; line-height: var(--paper-line); color: var(--color-accent); }
+  .jpage__tagwrap { display: inline-flex; align-items: center; }
+  .jpage__tagx { position: relative; display: inline-grid; place-items: center; width: var(--icon-sm); height: var(--icon-sm); margin-left: var(--space-1); padding: 0; color: var(--color-ink); background: none; border: var(--border-w) solid var(--color-border); border-radius: 50%; cursor: pointer; }
+  .jpage__tagx::after { content: ''; position: absolute; inset: calc(-1 * var(--space-3)); }
+  .jpage__tagx-i { width: var(--space-3); height: var(--space-3); stroke-width: var(--stroke-strong); }
+  .jpage__tagx:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .jpage__tag, .jpage__tagin { font: inherit; line-height: var(--paper-line); color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .jpage__tagin { min-width: 0; max-width: 100%; cursor: text; outline: none; color: var(--color-ink); caret-color: var(--color-accent); }
+  .jpage__tag:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .jpage__stamp:focus-visible, .jpage__pills button:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .jpage__stamp { display: inline-block; padding: 0 var(--space-3); font-family: inherit; background: none; cursor: pointer; color: var(--paper-faint); border-style: dashed; line-height: calc(var(--paper-line) - var(--space-3)); font-size: calc(18px * var(--text-scale)); border: var(--border-w) dashed var(--paper-faint); border-radius: var(--radius-cell); transform: rotate(-2deg); }
+  .jpage__stamp.on { color: var(--color-ink); border: var(--border-w) solid var(--color-border); background: var(--paper-hl); }
+  .jpage__feel { break-inside: avoid; display: flex; align-items: center; gap: var(--space-4); font-size: calc(22px * var(--text-scale)); font-weight: 500; line-height: var(--paper-line); white-space: nowrap; }
+  .jpage__pills { display: flex; gap: var(--space-1); }
+  .jpage__pills button { position: relative; display: grid; place-items: center; width: var(--icon); height: var(--icon); padding: 0; color: var(--color-ink); background: none; border: 0; cursor: pointer; }
+  .jpage__pills button::after { content: ''; position: absolute; inset: calc((var(--icon) - var(--tap)) / 2) calc(-1 * var(--space-1)); }
+  .jpage__heart { width: var(--icon); height: var(--icon); fill: none; stroke: currentColor; stroke-width: var(--stroke-icon); stroke-linejoin: round; }
+  .jpage__pills button.on .jpage__heart { fill: var(--color-accent); }
+  .jpage__feel-row { break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .jpage__feel-row .jpage__feel { font-family: var(--font-hand); gap: var(--space-2); font-size: calc(20px * var(--text-scale)); }
+  .jpage__feel-actions { display: inline-flex; align-items: center; gap: var(--space-2); flex: none; }
+  .jpage__reflect-btn { position: relative; flex: none; display: grid; place-items: center; width: var(--space-7); height: var(--space-7); padding: 0; color: var(--paper-faint); background: none; border: var(--border-w) dashed var(--paper-faint); border-radius: 50%; cursor: pointer; transition: color 120ms ease, border-color 120ms ease, background 120ms ease; }
+  .jpage__reflect-btn::after { content: ''; position: absolute; inset: calc((var(--space-7) - var(--tap)) / 2); }
+  .jpage__reflect-btn:hover { color: var(--color-ink); border-color: var(--color-ink); }
+  .jpage__reflect-btn:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .jpage__reflect-btn.on { color: var(--color-ink); background: var(--paper-hl); border-style: solid; border-color: var(--color-border); }
+  .jpage__reflect-icon { width: var(--space-4); height: var(--space-4); stroke-width: var(--stroke-icon); }
+  .dream-reflect-sheet { font-family: var(--font-sans); }
+  .dream-reflect-input { display: block; width: 100%; min-height: 12rem; resize: vertical; line-height: 1.5; }
+  /* the dream text is one editable flow (it can continue on the next page of the open book) */
+  .jpage__flow { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; orphans: 1; widows: 1; cursor: text; }
+  .jpage__flow[data-empty]::before { content: attr(data-placeholder); color: var(--paper-faint); pointer-events: none; }
+  .dblock { display: block; min-width: 0; }
+  .dnext { display: block; padding: 0; font: inherit; font-size: calc(22px * var(--text-scale)); line-height: var(--paper-line); color: var(--paper-faint); text-align: left; background: none; border: 0; cursor: pointer; break-inside: avoid; }
+  .dnext:hover { color: var(--color-ink); }
+  .dnext:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .jpage__count { font-size: var(--text-eyebrow); font-weight: 500; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+  .spread__clip { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--border-w) + var(--paper-line)); overflow: hidden; font-family: var(--font-hand); color: var(--color-ink); }
+  .spread__flow { box-sizing: border-box; width: 100%; height: 100%; padding: 0 calc(var(--border-w) + var(--j-margin) + var(--space-5)); column-count: 2; column-gap: calc(var(--space-8) * 4); column-fill: auto; }
+  .spread__flow--single { padding: 0 calc(var(--border-w) + var(--space-5)) 0 calc(var(--border-w) + var(--j-margin) + var(--space-5)); column-count: auto; column-gap: calc(var(--space-8) * 2); }
+  .spread__flow .dblock--next { break-before: column; }
+  .jpage__more { font-size: calc(20px * var(--text-scale)); line-height: var(--paper-line); color: var(--paper-faint); }
+  .jpage__empty { margin: 0; font-size: calc(22px * var(--text-scale)); font-weight: 500; line-height: var(--paper-line); padding-top: var(--paper-line); color: var(--color-ink-muted); }
+  .jpage__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-5) var(--space-2) calc(var(--j-margin) + var(--space-5)); font-family: var(--font-sans); background: var(--paper); border-top: var(--border); }
+  .jpage__tools .dictation__status { flex-basis: 100%; }
+  .jpage__foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); box-sizing: border-box; padding: 0 var(--space-5) 0 calc(var(--j-margin) + var(--space-5)); font-family: var(--font-sans);
+    background: var(--paper); border-top: var(--border); border-radius: 0 0 var(--radius-cell) var(--radius-cell); }
+  .jpage__foot-r { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+  /* the mic is a flat bookmark ribbon over the top edge of the page: an SVG shape (accent fill, the standard outline, straight sides, corners rounded like the week tabs (12px = --radius-cell), a softly rounded V-notch tail) with the glyph on top */
+  .jpage__ribbon-wrap { position: absolute; z-index: 3; top: calc(-1 * var(--space-3)); right: var(--space-5); }
+  .jpage__ribbon { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--space-1); width: var(--tap); height: calc(var(--space-8) * 2 + var(--space-3)); padding: calc(var(--space-3) + var(--space-1)) 0 0; box-sizing: border-box; font: inherit; color: var(--color-on-accent); cursor: pointer; background: none; border: 0; }
+  .jpage__ribbon-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--color-accent); stroke: var(--color-border); stroke-width: var(--border-w); stroke-linejoin: round; pointer-events: none; }
+  .jpage__ribbon > :not(.jpage__ribbon-bg) { position: relative; }
+  .jpage__ribbon:focus-visible { outline: var(--focus-w) solid var(--color-ink); outline-offset: 2px; }
+  .jpage__ribbon[data-busy] .nav-icon { opacity: .6; }
+  .jpage__ribbon[aria-pressed='true'] { animation: jpage-rec 1.2s ease-in-out infinite; }
+  .jpage__ribbon-note { font-size: calc(10px * var(--text-scale)); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  @keyframes jpage-rec { 50% { opacity: .65; } }
+  @media (prefers-reduced-motion: reduce) { .jpage__ribbon[aria-pressed='true'] { animation: none; } }
+  .jpage__nav { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); padding: 0 var(--space-2); font: inherit; font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink); text-decoration: underline; text-underline-offset: var(--space-1); background: none; border: 0; cursor: pointer; }
+  .jpage__nav:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: -2px; border-radius: var(--radius-cell); }
+  .jpage__chev { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+
+  .journal__tabs { position: absolute; z-index: 2; top: calc(var(--space-8) + var(--space-6)); left: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  .journal__tab { width: var(--j-tab); min-height: var(--tap); padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: inherit; font-size: calc(11px * var(--text-scale)); font-weight: 700; color: var(--color-ink);
+    background: var(--color-surface-solid); border: var(--border); border-left: 0; border-radius: 0 var(--radius-cell) var(--radius-cell) 0; cursor: pointer; }
+  .journal__tab.has { background: var(--color-chip-food); }
+  .journal__tab.on { width: var(--j-tab-on); background: var(--color-accent); color: var(--color-on-accent); }
+  .journal__tab:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+
+  .dd { --note-w: calc(var(--space-8) * 8 + var(--space-6)); }
+  .sleep-dream { grid-template-columns: minmax(0, 1fr); }
+  .dnote { margin: 0; box-sizing: border-box; display: block; padding: var(--space-5); font-family: var(--font-hand); font-size: calc(20px * var(--text-scale)); line-height: 1.15; color: var(--color-ink); border: var(--border); box-shadow: 3px 3px 0 var(--color-border); }
+  .dnote > b { display: block; margin-bottom: var(--space-1); font-family: var(--font-sans); font-size: calc(11px * var(--text-scale)); font-weight: 700; line-height: 1.3; }
+  .dnote--yellow { background: var(--note-yellow); transform: rotate(-2deg); }
+  .dnote--lilac { background: var(--note-lilac); transform: rotate(1.5deg); }
+  .dnote--card { display: grid; gap: var(--space-1); font-family: var(--font-sans); line-height: 1.2; background: var(--color-surface-solid); border-radius: var(--radius-chip); }
+  .dnote__big { font-size: calc(22px * var(--text-scale)); font-weight: 700; letter-spacing: -0.5px; }
+  .dnote__bar { display: block; height: var(--space-4); margin-top: var(--space-2); box-sizing: border-box; overflow: hidden; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-track); }
+  .dnote__bar > i { display: block; height: 100%; background: var(--color-accent); }
+
+  @media (min-width: 900px) {
+    .dd { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: 'head tools cta' 'main main main'; }
+    .dd__tools .ui-btn { min-height: var(--tap); }
+    .dd__search { display: block; width: calc(var(--space-8) * 10); }
+    .dd__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--page-pad-desktop); align-items: start; justify-items: center; }
+    .dd__main:has(.dnotes) { grid-template-columns: minmax(0, 1fr) var(--note-w); justify-items: stretch; }
+    .dd__main .dnotes { display: grid; gap: var(--space-8); align-content: start; padding-top: var(--space-8); }
+    .dd .jpage { height: clamp(calc(var(--paper-line) * 15), 62dvh, calc(var(--paper-line) * 21)); min-height: calc(var(--paper-line) * 15); }
+    .dd .jpage--right .jpage__nav--prev { display: none; }
+    .journal:not(.journal--single) { max-width: calc(var(--space-8) * 28); }
+    .journal--single { max-width: calc(var(--space-8) * 14); width: 100%; margin-inline: auto; }
+    .journal--single .journal__book { grid-template-columns: minmax(0, 1fr); }
+    .journal--single .jpage--right { border-radius: var(--radius-cell); }
+    .journal--single .jpage--right .jpage__foot { border-radius: 0 0 var(--radius-cell) var(--radius-cell); }
+    .journal--single .jpage--right .jpage__nav--prev { display: inline-flex; }
+    .journal__book { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .jpage--left .jpage__body { padding-right: calc(var(--space-8) * 2); }
+    .jpage--left { display: flex; border-radius: var(--radius-cell) 0 0 var(--radius-cell); border-right: 0; }
+    .jpage--left .jpage__foot { border-radius: 0 0 0 var(--radius-cell); }
+    .dd .jpage--right { border-radius: 0 var(--radius-cell) var(--radius-cell) 0; }
+    .dd .jpage--right .jpage__foot { border-radius: 0 0 var(--radius-cell) 0; }
+    .jpage--left .jpage__foot .jpage__nav:only-child { margin-left: 0; }
+    .jpage__date { font-size: calc(34px * var(--text-scale)); }
+    .jpage__title, .jpage__titlemirror { font-size: calc(28px * var(--text-scale) * var(--title-scale, 1)); }
+    .jpage__text, .jpage__tags, .jpage__feel { font-size: calc(23px * var(--text-scale)); }
+    /* the spine: a soft shadow on both inner edges */
+    .dd .jpage--left::after, .dd .jpage--right::after { content: ''; position: absolute; top: 0; bottom: 0; width: calc(var(--space-8) * 2); pointer-events: none; }
+    .dd .jpage--left::after { right: 0; background: linear-gradient(to left, var(--paper-spine), transparent); }
+    .dd .jpage--right::after { left: 0; background: linear-gradient(to right, var(--paper-spine), transparent); }
+    /* the spread is symmetrical around the spine: the right page's margin line, text padding, footer and sticker mirror the left page */
+    .dd .journal:not(.journal--single) .jpage--right .jpage__margin { left: auto; right: var(--j-margin); }
+    .dd .journal:not(.journal--single) .jpage--right .jpage__body { padding: var(--paper-line) calc(var(--j-margin) + var(--space-5)) 0 calc(var(--space-8) * 2); }
+    .dd .journal:not(.journal--single) .jpage--right .jpage__foot { padding: 0 calc(var(--j-margin) + var(--space-5)) 0 calc(var(--space-8) * 2); }
+    .dd .journal:not(.journal--single) .jpage--right .jpage__tools { padding: var(--space-2) calc(var(--j-margin) + var(--space-5)) var(--space-2) calc(var(--space-8) * 2); }
+    .jpage--left .jpage__tools { padding-right: calc(var(--space-8) * 2); }
+    .dd .journal:not(.journal--single) .jpage--right .jpage__sticker { right: calc(var(--j-margin) + var(--space-5) + var(--tap) + var(--space-3)); transform: rotate(-3deg); }
+    /* in the open book the bookmark hangs in the outer margin strip, clear of the text flow */
+    .dd .jpage--right .jpage__ribbon-wrap { right: var(--space-1); }
+    .dd .jpage--left .jpage__ribbon-wrap { right: auto; left: var(--space-1); }
+    /* the open book's page stack is mirrored: the same layers peek out under both pages (left layers to the left, right to the right) */
+    .journal:not(.journal--single) .journal__book::before { inset: var(--j-peek) calc(-1 * var(--j-peek)) calc(-1 * var(--j-peek)) calc(-1 * var(--j-peek)); }
+    .journal:not(.journal--single) .journal__book::after { inset: calc(2 * var(--j-peek)) calc(-2 * var(--j-peek)) calc(-2 * var(--j-peek)) calc(-2 * var(--j-peek)); }
+  }
+}

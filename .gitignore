@@ -1,0 +1,44 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-apk/
+.cache/
+
+# Personal data, backups, sync & DNA (NEVER commit)
+data/
+private/
+backups/
+*.wbk
+*.vcf
+*myheritage*
+*23andme*
+*ancestry*
+dna.pkg.enc
+
+# Secrets, keys & certificates (NEVER commit)
+.env
+.env.*
+certs/
+WellBee-keys/
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# Screenshots, logs & downloaded ML models
+screenshots/
+screenshots wellbee/
+server.log
+server.pid
+models/
+.DS_Store
+
+# Android generated build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/app/src/main/res/raw/wellbee_cert.pem
+android/local.properties

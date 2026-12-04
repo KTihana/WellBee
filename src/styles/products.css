@@ -1,0 +1,62 @@
+/* Shared Skin care / Hair care product flow: add sheet, product view, ingredient highlights and popover, shopping list. Tokens only. */
+@layer components {
+  .prod-search { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-5); min-height: var(--tap); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-input); }
+  .prod-search .nav-icon { flex: none; color: var(--color-ink-muted); }
+  .prod-search__input.ui-input { flex: 1; min-width: 0; border: 0; padding: 0; background: none; }
+  .prod-search__input.ui-input:focus-visible { outline: none; }
+  .prod-search:focus-within { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .prod-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .prod-quick .ui-btn { min-width: 0; padding-inline: var(--space-3); }
+  .prod-note { margin: 0; font-size: var(--text-eyebrow); }
+  .prod-eyebrow { padding: var(--space-3) 0; font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .prod-view__title { display: grid; gap: var(--space-1); min-width: 0; }
+  .prod-view__title .ui-card__title { overflow-wrap: anywhere; }
+  .prod-tobuy__name { text-align: start; background: none; border: 0; padding: var(--space-2) 0; color: inherit; font: inherit; font-weight: 600; }
+  .prod-tobuy__name:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+
+  /* ingredients: one running list; sourced ones are the same pill everywhere */
+  .prod-ings { position: relative; }
+  .prod-ings__text { margin: 0; font-size: var(--text-body); line-height: 2; overflow-wrap: anywhere; }
+  .prod-ing-plain { color: var(--color-ink-muted); }
+  .prod-ing { display: inline; text-align: start; padding: 0 var(--space-3); font: inherit; font-weight: 700; line-height: 1.5; color: var(--color-ink); cursor: pointer;
+    background: var(--color-soft-pink); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-chip); }
+  .prod-ing--caution { background: var(--color-chip-tint); border-style: dashed; }
+  .prod-ing--helper { padding: 0; font-weight: 600; color: var(--color-ink-muted); background: none; border: 0; border-radius: 0; text-decoration: underline dotted; text-decoration-thickness: var(--border-w); text-underline-offset: var(--space-2); }
+  .prod-ing--helper.prod-ing--on, .prod-ing--helper:focus-visible { padding: 0 var(--space-3); border-radius: var(--radius-chip); text-decoration: none; }
+  .prod-ing--on, .prod-ing:focus-visible { background: var(--color-black); color: var(--color-on-dark); }
+  .prod-ing:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+
+  .prod-pop { position: absolute; z-index: 5; width: min(320px, 100%); box-sizing: border-box; display: grid; gap: var(--space-3); padding: var(--space-5);
+    color: var(--color-ink); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); font-size: var(--text-eyebrow); line-height: 1.4; }
+  .prod-pop p { margin: 0; }
+  .prod-pop__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .prod-pop__title { font-size: var(--text-body); }
+  .prod-pop__x { display: grid; place-items: center; width: var(--tap); height: var(--tap); margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0; padding: 0; color: inherit; background: none; border: 0; cursor: pointer; border-radius: var(--radius-chip); }
+  .prod-pop__x:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .prod-pop__does { font-weight: 600; font-size: var(--text-body); }
+  .prod-pop__k { font-weight: 700; }
+  .prod-pop__warn { display: flex; align-items: flex-start; gap: var(--space-3); }
+  .prod-pop__warn .nav-icon { flex: none; width: var(--icon-sm); height: var(--icon-sm); margin-top: var(--space-1); }
+  .prod-pop__src { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; color: var(--color-ink); font-weight: 700; }
+  .prod-pop__src .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+}
+
+@layer components {
+  .prod-picker { display: grid; gap: var(--space-3); }
+  .prod-picker__pills, .prod-picker__hits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .prod-picker__pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 0 0 var(--space-4); min-height: var(--tap); font-size: var(--text-chip); font-weight: 600; background: var(--color-soft-pink); border: var(--border); border-radius: var(--radius-chip); }
+  .prod-picker__pill button { display: grid; place-items: center; width: var(--tap); height: calc(var(--tap) - 2 * var(--border-w)); padding: 0; color: inherit; background: none; border: 0; cursor: pointer; }
+  .prod-picker__pill .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+  .prod-picker__hits { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .prod-picker__hit { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--tap); padding: 0; font: inherit; font-weight: 600; text-align: start; color: inherit; background: none; border: 0; cursor: pointer; }
+  .prod-picker__hit .nav-icon { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--color-ink-muted); }
+  .prod-picker__hits li + li { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .prod-own { display: grid; gap: var(--space-5); }
+}
+
+@layer components {
+  /* shelf rows with swipe-to-remove: the swipe wrapper fills the row, the inner line is the old row */
+  .rt-shelf__row > .entry { flex: 1; min-width: 0; }
+  .rt-shelf__inner { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+  .rt-shelf__row > .rt-shelf__inner { flex: 1; min-width: 0; }
+}

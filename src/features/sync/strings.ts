@@ -1,0 +1,51 @@
+import i18n from '../../i18n';
+
+/** `sync` string group (EN/HR). Friendly, short. */
+const en = {
+  title: 'Devices',
+  intro: 'Keep your phone and laptop in step. Everything is encrypted before it leaves this device.',
+  add: 'Add a device', join: 'Join with a code', cancel: 'Cancel', done: 'Done',
+  statusSynced: 'Synced · {{when}}', statusSyncing: 'Syncing…', statusOffline: 'Waiting for home Wi-Fi', statusError: 'Some changes could not sync. Tap to try again.',
+  restoreNote: 'Your other devices follow: records that are not in this backup are removed there too.',
+  alreadyUse: 'Already use WellBee on another device?', statusReset: 'Sync was reset. Add a device again.',
+  keep: 'Keep it', removeTitle: 'Remove this device?', removeText: 'It stops syncing and its copy of your data on this device is no longer updated. You can add it again any time.', leaveTitle: 'Stop syncing this device?', leaveText: 'This device will leave your sync group and keep only its own data. You can join again with a code.', addedOn: 'Added {{date}}',
+  statusRemoved: 'This device was removed. Join again with a code.',
+  justNow: 'just now', minAgo: '{{count}} min ago', hourAgo: '{{count}} h ago',
+  thisDevice: 'This device', remove: 'Remove', leave: 'Leave',
+  kindPhone: 'Phone', kindLaptop: 'Laptop', unknown: 'Another device',
+  scanTitle: 'Scan with the new device', scanHint: 'Or open the link, or type this code in Join with a code. It works once, for 10 minutes.',
+  code: 'Code', link: 'Link', copy: 'Copy link', copied: 'Link copied',
+  iphoneApp: 'In the WellBee app: Join with a code', waiting: 'Waiting for the new device…', added: 'Device added',
+  joinTitle: 'Join with a code', joinHint: 'On a device that is already paired, open Settings and choose Add a device.',
+  codeLabel: 'Pairing code', joinGo: 'Join', joining: 'Joining…',
+  bad: 'That code does not look right.', nocode: 'No device is offering that code. It may have expired.',
+  slow: 'Too many tries. Wait a few minutes.', offline: 'Can\'t reach your home server. Check the Wi-Fi.',
+  joined: 'Joined. Your data is syncing.', openSettings: 'Open Devices',
+  syncNow: 'Sync now', statusAway: 'Not at home, will sync later', serverLabel: 'Home server', badServer: 'That address does not look right.',
+  working: 'Working…', failed: 'Could not reach your home server.',
+};
+const hr = {
+  title: 'Uređaji',
+  intro: 'Drži mobitel i laptop usklađenima. Sve je šifrirano prije nego što napusti ovaj uređaj.',
+  add: 'Dodaj uređaj', join: 'Pridruži se kodom', cancel: 'Odustani', done: 'Gotovo',
+  statusSynced: 'Usklađeno · {{when}}', statusSyncing: 'Usklađujem…', statusOffline: 'Čekam kućni Wi-Fi', statusError: 'Neke promjene nisu usklađene. Dodirni za novi pokušaj.',
+  restoreNote: 'Tvoji drugi uređaji slijede: zapisi kojih nema u ovoj kopiji uklanjaju se i tamo.',
+  alreadyUse: 'Već koristiš WellBee na drugom uređaju?', statusReset: 'Usklađivanje je poništeno. Dodaj uređaj ponovno.',
+  keep: 'Zadrži', removeTitle: 'Ukloniti ovaj uređaj?', removeText: 'Prestaje se sinkronizirati, a njegova kopija tvojih podataka više se ne ažurira. Možeš ga ponovno dodati bilo kada.', leaveTitle: 'Prestati sinkronizirati ovaj uređaj?', leaveText: 'Ovaj uređaj izlazi iz tvoje grupe za sinkronizaciju i zadržava samo svoje podatke. Možeš se ponovno pridružiti kodom.', addedOn: 'Dodano {{date}}',
+  statusRemoved: 'Ovaj uređaj je uklonjen. Pridruži se ponovno kodom.',
+  justNow: 'upravo', minAgo: 'prije {{count}} min', hourAgo: 'prije {{count}} h',
+  thisDevice: 'Ovaj uređaj', remove: 'Ukloni', leave: 'Izađi',
+  kindPhone: 'Mobitel', kindLaptop: 'Laptop', unknown: 'Drugi uređaj',
+  scanTitle: 'Skeniraj novim uređajem', scanHint: 'Ili otvori poveznicu, ili upiši kod u Pridruži se kodom. Vrijedi jednom, 10 minuta.',
+  code: 'Kod', link: 'Poveznica', copy: 'Kopiraj poveznicu', copied: 'Poveznica kopirana',
+  iphoneApp: 'U aplikaciji WellBee: Pridruži se kodom', waiting: 'Čekam novi uređaj…', added: 'Uređaj dodan',
+  joinTitle: 'Pridruži se kodom', joinHint: 'Na uređaju koji je već povezan otvori Postavke i odaberi Dodaj uređaj.',
+  codeLabel: 'Kod za povezivanje', joinGo: 'Pridruži se', joining: 'Pridružujem…',
+  bad: 'Taj kod ne izgleda ispravno.', nocode: 'Nijedan uređaj ne nudi taj kod. Možda je istekao.',
+  slow: 'Previše pokušaja. Pričekaj nekoliko minuta.', offline: 'Ne mogu doći do kućnog poslužitelja. Provjeri Wi-Fi.',
+  joined: 'Pridruženo. Podaci se usklađuju.', openSettings: 'Otvori Uređaje',
+  syncNow: 'Usklađi sada', statusAway: 'Nisi kod kuće, uskladit ću kasnije', serverLabel: 'Kućni poslužitelj', badServer: 'Ta adresa ne izgleda ispravno.',
+  working: 'Radim…', failed: 'Ne mogu doći do kućnog poslužitelja.',
+};
+i18n.addResourceBundle('en', 'translation', { sync: en }, true, true);
+i18n.addResourceBundle('hr', 'translation', { sync: hr }, true, true);

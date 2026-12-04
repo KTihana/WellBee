@@ -1,0 +1,34 @@
+// Me > Customize "Reset all card placement": reorder Today, reset (no confirm), Undo toast restores. HEADLESS ONLY. Usage: node scripts/shots/order-reset.mjs [light|mono] [chromium|webkit] [phone|desktop]
+import { chromium, webkit } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const [theme = 'light', eng = 'webkit', form = 'phone'] = process.argv.slice(2);
+const OUT = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), 'screenshots');
+await mkdir(OUT, { recursive: true });
+const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+let failed = 0; const check = (n, ok, x = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'} ${n} ${x}`); };
+const browser = await (eng === 'webkit' ? webkit : chromium).launch({ headless: true });
+const page = await (await browser.newContext({ viewport: form === 'phone' ? { width: 390, height: 844 } : { width: 1280, height: 800 }, deviceScaleFactor: 2 })).newPage();
+const pin = async () => { for (const d of '246810') await page.locator('.keypad__key', { hasText: new RegExp(`^${d}$`) }).click(); await page.locator('.keypad__key--ok').click(); };
+const ids = () => page.evaluate(() => [...document.querySelectorAll('.today-grid > [data-sort-id]')].filter((e) => e.getBoundingClientRect().height > 0).map((e) => e.dataset.sortId).join());
+const go = async (h) => { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(900); };
+await page.clock.setFixedTime(new Date(2026, 10, 10, 9, 0, 0));
+await page.goto(`http://localhost:3000/?theme=${theme}#/`, { waitUntil: 'networkidle' });
+if (await page.locator('[data-testid=create-pin]').waitFor({ timeout: 4000 }).then(() => true, () => false)) { await pin(); await page.waitForTimeout(200); await pin(); await page.locator('.lock').waitFor({ state: 'detached' }); }
+const later = page.locator('[data-testid=setup-later]'); if (await later.waitFor({ timeout: 3000 }).then(() => true, () => false)) await later.click();
+await page.waitForTimeout(1000);
+const shot = async (n) => { const f = path.join(OUT, `order-reset-${n}-${theme}-${eng}-${form}-${stamp}.png`); await page.screenshot({ path: f }); console.log(f); };
+const def = await ids();
+await page.locator('.today-grid [data-sort-id] button').first().focus(); await page.keyboard.press('Alt+ArrowDown'); await page.waitForTimeout(400);
+const moved = await ids(); check('Alt+Down changed the order', moved !== def);
+await go('#/settings/settings');
+check('exactly one reset control in Customize', (await page.locator('[data-testid^=order-reset]').count()) === 1);
+const btn = page.locator('[data-testid=order-reset-all]'); await btn.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); await shot('button');
+await btn.click(); await page.waitForTimeout(500); await shot('toast');
+await go('#/'); check('reset restores the default', (await ids()) === def);
+await page.locator('.today-grid [data-sort-id] button').first().focus(); await page.keyboard.press('Alt+ArrowDown'); await page.waitForTimeout(400);
+await go('#/settings/settings'); await page.locator('[data-testid=order-reset-all]').evaluate((e) => e.click()); await page.waitForTimeout(300);
+await page.getByRole('button', { name: /undo/i }).click(); await page.waitForTimeout(400);
+await go('#/'); check('Undo restores the previous order', (await ids()) === moved);
+await browser.close(); console.log(failed ? 'FAILED' : 'ALL PASS'); process.exit(failed ? 1 : 0);

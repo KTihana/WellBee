@@ -1,0 +1,433 @@
+{
+  "depths": [
+    {
+      "range": "0.2–0.3 mm",
+      "use": {
+        "en": "Gentle glow and better serum absorption; reaches only the outer skin layer.",
+        "hr": "Nježan sjaj i bolje upijanje seruma; dopire samo do vanjskog sloja kože."
+      },
+      "who": "home",
+      "interval": {
+        "en": "Up to 2–3 times a week, while skin stays calm.",
+        "hr": "Najviše 2–3 puta tjedno, dok koža ostaje mirna."
+      },
+      "where": {
+        "en": "Whole face, lightly; keep off eyelids and lips.",
+        "hr": "Cijelo lice, lagano; izbjegavaj kapke i usne."
+      },
+      "why": {
+        "en": "Pores, oil, fine lines and serum absorption.",
+        "hr": "Pore, masnoća, sitne bore i bolje upijanje seruma."
+      }
+    },
+    {
+      "range": "0.5 mm",
+      "use": {
+        "en": "Fine lines at home: more irritation, so go slowly and gently.",
+        "hr": "Sitne bore kod kuće: više iritacije, zato idi polako i nježno."
+      },
+      "who": "careful",
+      "interval": {
+        "en": "Once every 1–2 weeks at most; stop if skin stays red.",
+        "hr": "Najviše jednom u 1–2 tjedna; stani ako koža ostane crvena."
+      },
+      "where": {
+        "en": "Face, with care; keep off eyelids and lips.",
+        "hr": "Lice, uz oprez; izbjegavaj kapke i usne."
+      },
+      "why": {
+        "en": "Fine lines; more irritation at home.",
+        "hr": "Sitne bore; više iritacije kod kuće."
+      }
+    },
+    {
+      "range": "1.0 mm and deeper",
+      "use": {
+        "en": "Scars and deeper wrinkles: only with a professional in a sterile setting.",
+        "hr": "Ožiljci i dublje bore: samo kod stručnjaka u sterilnim uvjetima."
+      },
+      "who": "clinic",
+      "interval": {
+        "en": "Set by your clinician; DermNet advises at least 6 weeks apart.",
+        "hr": "Određuje stručnjak; DermNet savjetuje najmanje 6 tjedana razmaka."
+      },
+      "where": {
+        "en": "Face scars and deeper wrinkles; keep off eyelids.",
+        "hr": "Ožiljci i dublje bore na licu; izbjegavaj kapke."
+      },
+      "why": {
+        "en": "Acne scars, wrinkles; clinic only.",
+        "hr": "Ožiljci od akni, bore; samo u klinici."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "en": "Wash your hands and cleanse your face.",
+      "hr": "Operi ruke i očisti lice."
+    },
+    {
+      "en": "Use a fresh, single-use head; never reuse or share it.",
+      "hr": "Koristi novu jednokratnu glavu; nikad je ne koristi ponovno niti je dijeli."
+    },
+    {
+      "en": "If you are new, start with the shortest needles.",
+      "hr": "Ako si nova, kreni s najkraćim iglama."
+    },
+    {
+      "en": "Make sure skin is dry and free of active pimples or cuts.",
+      "hr": "Koža mora biti suha i bez aktivnih bubuljica ili ogrebotina."
+    },
+    {
+      "en": "Apply a sterile, fragrance-free hyaluronic acid serum.",
+      "hr": "Nanesi sterilni serum s hijaluronskom kiselinom bez mirisa."
+    },
+    {
+      "en": "Roll with light pressure; let the roller do the work.",
+      "hr": "Valjaj s lakim pritiskom; neka valjak radi posao."
+    },
+    {
+      "en": "Make passes in several directions: up and down, side to side.",
+      "hr": "Prođi u nekoliko smjerova: gore-dolje i lijevo-desno."
+    },
+    {
+      "en": "Keep off the eyelids and the skin right around the eyes.",
+      "hr": "Ne prelazi preko kapaka i kože oko očiju."
+    },
+    {
+      "en": "Stop early if skin feels raw or stings badly.",
+      "hr": "Prekini ranije ako koža djeluje ogoljeno ili jako peče."
+    },
+    {
+      "en": "Skip vitamin C, acids and retinoids right after; they irritate broken skin.",
+      "hr": "Odmah nakon preskoči vitamin C, kiseline i retinoide; iritiraju oštećenu kožu."
+    },
+    {
+      "en": "Finish with a calm moisturiser, then SPF the next morning.",
+      "hr": "Na kraju nanesi blagu hidratantnu kremu, a ujutro SPF."
+    }
+  ],
+  "aftercare": [
+    {
+      "en": "Expect pink, dry, slightly swollen skin for a few days; this is normal.",
+      "hr": "Očekuj rozu, suhu i blago oteklu kožu nekoliko dana; to je normalno."
+    },
+    {
+      "en": "Wait 24 hours before applying makeup.",
+      "hr": "Pričekaj 24 sata prije šminke."
+    },
+    {
+      "en": "Use only a gentle cleanser and a calm moisturiser for a few days.",
+      "hr": "Nekoliko dana koristi samo blago sredstvo za čišćenje i blagu kremu."
+    },
+    {
+      "en": "Wear SPF daily and limit sun exposure for several weeks.",
+      "hr": "Svaki dan nosi SPF i izbjegavaj sunce nekoliko tjedana."
+    },
+    {
+      "en": "Skip retinoids and acids until your skin feels fully normal again.",
+      "hr": "Preskoči retinoide i kiseline dok koža ponovno ne bude potpuno normalna."
+    }
+  ],
+  "doNot": [
+    {
+      "en": "Active acne, pimples with pus, or any broken or infected skin.",
+      "hr": "Aktivne bubuljice, bubuljice s gnojem ili ozlijeđenu ili zaraženu kožu."
+    },
+    {
+      "en": "Active cold sores or herpes on or near the treatment area.",
+      "hr": "Aktivne herpesne mjehuriće ili herpes na području tretmana ili blizu njega."
+    },
+    {
+      "en": "Sunburn or a fresh tan.",
+      "hr": "Opekline od sunca ili svježu prirodnu preplanulost."
+    },
+    {
+      "en": "A history of keloids or raised scars.",
+      "hr": "Ako si sklona keloidima ili izbočenim ožiljcima."
+    },
+    {
+      "en": "Isotretinoin: ask your dermatologist first; AAD says wait at least one month.",
+      "hr": "Izotretinoin: prvo pitaj dermatologa; AAD navodi da treba proći najmanje mjesec dana."
+    },
+    {
+      "en": "Pregnant or breastfeeding? Ask your doctor first.",
+      "hr": "Trudna ili u dojenju? Prvo se posavjetuj s liječnikom."
+    },
+    {
+      "en": "Certain medicines: check with your doctor first.",
+      "hr": "Određene lijekove: prvo se posavjetuj s liječnikom."
+    },
+    {
+      "en": "Sharing your roller or reusing a used head.",
+      "hr": "Dijeljenje valjka ili ponovnu upotrebu već korištene glave."
+    },
+    {
+      "en": "Pressing hard or rolling over the same spot again and again.",
+      "hr": "Jak pritisak ili ponavljanje po istom mjestu iznova i iznova."
+    }
+  ],
+  "seeDoctor": [
+    {
+      "en": "Redness, swelling or pain that lasts longer than a week.",
+      "hr": "Crvenilo, otok ili bol koji traje dulje od tjedan dana."
+    },
+    {
+      "en": "Pus, warmth, or redness that spreads after treatment.",
+      "hr": "Gnoj, toplina ili crvenilo koje se širi nakon tretmana."
+    },
+    {
+      "en": "Firm bumps or lumps that appear weeks later.",
+      "hr": "Čvrste kvržice ili bumbe koje se pojave tjednima kasnije."
+    },
+    {
+      "en": "Cold sore blisters after a treatment.",
+      "hr": "Herpesni mjehurići nakon tretmana."
+    },
+    {
+      "en": "Dark or light patches that do not fade over time.",
+      "hr": "Tamne ili svijetle mrlje koje s vremenom ne blijede."
+    }
+  ],
+  "redness": {
+    "expected": {
+      "en": "Pink, dry, slightly swollen skin for a few days, up to about a week.",
+      "hr": "Roza, suha i blago otečena koža nekoliko dana, najviše oko tjedan."
+    },
+    "concern": {
+      "en": "Redness or swelling that worsens or lasts over a week, pus, fever, or new bumps.",
+      "hr": "Crvenilo ili otok koji se pogoršavaju ili traju preko tjedan, gnoj, groznica ili nove kvržice."
+    }
+  },
+  "evidence": [
+    {
+      "claim": {
+        "en": "Home-use microneedling products are typically 0.2–0.5 mm; some are marketed deeper.",
+        "hr": "Kućni uređaji za mikroigličanje obično imaju 0,2–0,5 mm; neki se reklamiraju dublje."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Social Media Mythbusters: At-Home Dermarollers",
+        "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-at-home-dermarollers",
+        "year": 2026
+      }
+    },
+    {
+      "claim": {
+        "en": "Needles of 0.25 mm or less are considered a reasonably low-risk use for product penetration.",
+        "hr": "Igle od 0,25 mm ili manje smatraju se razumno niskorizičnima za bolje upijanje proizvoda."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Social Media Mythbusters: At-Home Dermarollers",
+        "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-at-home-dermarollers",
+        "year": 2026
+      }
+    },
+    {
+      "claim": {
+        "en": "Home roller needles longer than 0.25 mm raise infection and uneven-damage risk.",
+        "hr": "Igle duže od 0,25 mm kod kućnih valjaka povećavaju rizik od infekcije i neravnomjernog oštećenja."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Social Media Mythbusters: At-Home Dermarollers",
+        "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-at-home-dermarollers",
+        "year": 2026
+      }
+    },
+    {
+      "claim": {
+        "en": "A Mycobacterium abscessus infection after home device use needed months of IV antibiotics.",
+        "hr": "Infekcija bakterijom Mycobacterium abscessus nakon kućne upotrebe uređaja zahtijevala je mjesece IV antibiotika."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Social Media Mythbusters: At-Home Dermarollers",
+        "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-at-home-dermarollers",
+        "year": 2026
+      }
+    },
+    {
+      "claim": {
+        "en": "No dermatologist-endorsed home interval for 0.5 mm rollers was found; blog advice disagrees.",
+        "hr": "Nisam pronašla interval za 0,5 mm valjke koji bi preporučili dermatolozi; savjeti na blogovima se razlikuju."
+      },
+      "strength": "none",
+      "source": {
+        "title": "Social Media Mythbusters: At-Home Dermarollers",
+        "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-at-home-dermarollers",
+        "year": 2026
+      }
+    },
+    {
+      "claim": {
+        "en": "DermNet says home models with 0.2 mm needles may be used 2–3 times per week.",
+        "hr": "DermNet navodi da se kućni modeli s iglama od 0,2 mm mogu koristiti 2–3 puta tjedno."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Skin needling",
+        "url": "https://dermnetnz.org/topics/skin-needling",
+        "year": 2022
+      }
+    },
+    {
+      "claim": {
+        "en": "Professional skin needling typically uses 0.5 mm to limit bleeding and speed recovery.",
+        "hr": "Stručno mikroigličanje obično koristi 0,5 mm kako bi se smanjilo krvarenje i ubrzao oporavak."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Skin needling",
+        "url": "https://dermnetnz.org/topics/skin-needling",
+        "year": 2022
+      }
+    },
+    {
+      "claim": {
+        "en": "Clinic sessions are recommended at least 6 weeks apart.",
+        "hr": "Stručni tretmani preporučuju se najmanje 6 tjedana razmaka."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Skin needling",
+        "url": "https://dermnetnz.org/topics/skin-needling",
+        "year": 2022
+      }
+    },
+    {
+      "claim": {
+        "en": "A 1 mm needle length is the most desirable setting for scars; 3 mm needles reach 1.5–2.0 mm.",
+        "hr": "Igla od 1 mm najbolja je postavka za ožiljke; igle od 3 mm dopiru do 1,5–2,0 mm."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling for the Treatment of Scars: An Update for Clinicians",
+        "url": "https://www.dovepress.com/microneedling-for-the-treatment-of-scars-an-update-for-clinicians-peer-reviewed-fulltext-article-CCID",
+        "year": 2020
+      }
+    },
+    {
+      "claim": {
+        "en": "Clinic microneedling is described as a safe, minimally invasive option by a 2018 review.",
+        "hr": "Stručno mikroigličanje opisano je kao sigurna, minimalno invazivna opcija u pregledu iz 2018."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling: A Review and Practical Guide",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28796657/",
+        "year": 2018
+      }
+    },
+    {
+      "claim": {
+        "en": "AAD lists infection risk factors: nonsterile devices, reused cartridges, and poor aftercare.",
+        "hr": "AAD navodi čimbenike rizika za infekciju: nesterilne uređaje, ponovno korištene uloške i loš postupak nakon tretmana."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling (AAD, emerging diseases)",
+        "url": "https://www.aad.org/member/clinical-quality/clinical-care/emerging-diseases/viral-trends/microneedling",
+        "year": null
+      }
+    },
+    {
+      "claim": {
+        "en": "AAD says granulomas can follow non-single-use or non-sterile products placed into the dermis.",
+        "hr": "AAD navodi da granulomi mogu nastati nakon nesterilnih ili ponovno korištenih proizvoda uvedenih u dermis."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling (AAD, emerging diseases)",
+        "url": "https://www.aad.org/member/clinical-quality/clinical-care/emerging-diseases/viral-trends/microneedling",
+        "year": null
+      }
+    },
+    {
+      "claim": {
+        "en": "AAD advises sterile, fragrance-free hyaluronic acid glide serums and avoiding highly active products on disrupted skin.",
+        "hr": "AAD preporučuje sterilne serume s hijaluronskom kiselinom bez mirisa i izbjegavanje jakih aktivnih sastojaka na oštećenoj koži."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling (AAD, emerging diseases)",
+        "url": "https://www.aad.org/member/clinical-quality/clinical-care/emerging-diseases/viral-trends/microneedling",
+        "year": null
+      }
+    },
+    {
+      "claim": {
+        "en": "At-home microneedling products may pierce skin, causing infection or scarring, and can spread herpes.",
+        "hr": "Kućni proizvodi za mikroigličanje mogu probiti kožu, uzrokovati infekciju ili ožiljke te širiti herpes."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling: Is It Safe? (AAD cosmetic)",
+        "url": "https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars",
+        "year": null
+      }
+    },
+    {
+      "claim": {
+        "en": "Redness and similar reactions usually disappear in a few days to a week; wait 24 hours for makeup.",
+        "hr": "Crvenilo i slične reakcije obično nestaju za nekoliko dana do tjedan; pričekaj 24 sata za šminku."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling: Is It Safe? (AAD cosmetic)",
+        "url": "https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars",
+        "year": null
+      }
+    },
+    {
+      "claim": {
+        "en": "AAD says to wait at least one month after your last isotretinoin pill.",
+        "hr": "AAD navodi da treba proći najmanje mjesec dana od zadnje tablete izotretinoina."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling: Is It Safe? (AAD cosmetic)",
+        "url": "https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars",
+        "year": null
+      }
+    },
+    {
+      "claim": {
+        "en": "FDA says do not reuse a cartridge or use it on more than one patient.",
+        "hr": "FDA navodi da se uložak ne smije ponovno koristiti niti na više osoba."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling Devices (FDA)",
+        "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+        "year": 2025
+      }
+    },
+    {
+      "claim": {
+        "en": "FDA lists infection, pigment changes and herpes cold sore reactivation as risks.",
+        "hr": "FDA navodi infekciju, promjene pigmenta i ponovnu aktivaciju herpesa kao rizike."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling Devices (FDA)",
+        "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+        "year": 2025
+      }
+    },
+    {
+      "claim": {
+        "en": "FDA says several microneedling devices sold online are not legally marketed.",
+        "hr": "FDA navodi da su neki uređaji za mikroigličanje prodavani online pravno neodobreni."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Microneedling Devices (FDA)",
+        "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+        "year": 2025
+      }
+    }
+  ],
+  "checked": "2026-11-11"
+}

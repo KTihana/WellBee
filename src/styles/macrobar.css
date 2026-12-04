@@ -1,0 +1,38 @@
+/* StackedMacroBar + MacroLegend: protein / carbs / fat, goal marker, overshoot hatch + cap. Colours: --macro-* tokens. */
+@layer components {
+  .mbar { position: relative; display: block; min-width: 0; --cap: 4px; }
+  /* the same outline, height, radius and track fill as the Protein / Carbs / Fat progress bars (.ui-progress); segments sit flush inside it */
+  .mbar__track { position: relative; display: flex; box-sizing: border-box; overflow: hidden; background: var(--color-input-bg, var(--color-surface-solid)); border: var(--border); border-radius: var(--radius-track); }
+  .mbar--h { padding-block: var(--space-1); }
+  .mbar--h .mbar__track { flex-direction: row; height: 8px; }
+  .mbar--v { height: 100%; }
+  .mbar--v .mbar__track { flex-direction: column-reverse; height: 100%; }
+  .mbar--thin { padding-block: 0; }
+  .mbar--column .mbar__track { position: absolute; inset-inline: 0; bottom: 0; height: var(--tot); }
+  .mbar--column .mbar__track { border-bottom: 0; border-radius: var(--radius-track) var(--radius-track) 0 0; } /* sits on the chart's baseline */
+  .mbar--column[data-empty] .mbar__track { border: 0; background: transparent; }
+  .mbar__seg { box-sizing: border-box; flex: 0 0 var(--len); min-width: 0; min-height: 0; }
+  .mbar__seg--p { background: var(--macro-protein); }
+  .mbar__seg--c { background: var(--macro-carbs); }
+  .mbar__seg--f { background: var(--macro-fat); }
+  .mbar__seg--rest { background: var(--macro-rest); }
+  .mbar--h .mbar__seg + .mbar__seg { border-inline-start: var(--hairline-w) solid var(--macro-sep); }
+  .mbar--v .mbar__seg + .mbar__seg { border-block-end: var(--hairline-w) solid var(--macro-sep); }
+  /* overshoot: hatched from the goal to the end of the bar, ended by a solid cap (not colour alone) */
+  .mbar__over { position: absolute; background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--color-ink) 62%, transparent) 3px 5px); }
+  .mbar__cap { position: absolute; background: var(--color-ink); }
+  .mbar--h .mbar__over { inset-block: 0; right: calc(100% - var(--to)); width: var(--span); }
+  .mbar--h .mbar__cap { inset-block: 0; right: calc(100% - var(--to)); width: var(--cap); }
+  .mbar--v .mbar__over { inset-inline: 0; bottom: calc(var(--to) - var(--span)); height: var(--span); }
+  .mbar--v .mbar__cap { inset-inline: 0; bottom: calc(var(--to) - var(--cap)); height: var(--cap); }
+  .mbar__goal { position: absolute; pointer-events: none; }
+  .mbar--h .mbar__goal { left: var(--goal); top: 0; bottom: 0; width: var(--border-w); margin-inline-start: calc(-0.5 * var(--border-w)); background: var(--color-ink); }
+  .mbar--v .mbar__goal { bottom: var(--goal); left: calc(-1 * var(--mbar-ext, 0px)); right: calc(-1 * var(--mbar-ext, 0px)); height: 0; margin-block-end: calc(-0.5 * var(--border-w)); border-top: var(--border-w) dashed var(--color-ink); }
+
+  .mlegend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: 0; padding: 0; list-style: none; }
+  .mlegend__item { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+  .mlegend__pct { margin-inline-start: var(--space-1); font-weight: 600; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .mlegend--quiet .mlegend__pct { visibility: hidden; }
+  .mlegend--hidden { visibility: hidden; }
+  .mlegend__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: var(--hairline-w) solid var(--color-border); }
+}

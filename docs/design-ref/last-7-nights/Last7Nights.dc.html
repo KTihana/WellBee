@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last 7 nights</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.card{width:475px;box-sizing:border-box;border:3px solid #111;border-radius:28px;padding:22px 22px 20px;background:linear-gradient(160deg,#DDB9EE,#F0B3D2)}
+.lab{font-size:13px;font-weight:700;margin:0 0 10px 6px;color:#4A4A4A}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:700}
+.gl{font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.gl i{width:26px;border-top:2px dashed #111}
+.big{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.1;margin-top:10px}
+.sub{font-size:13px;font-weight:500;color:#4A4A4A}
+.chart{position:relative;margin-top:14px}
+.gline{position:absolute;left:0;right:0;bottom:176px;border-top:2px dashed rgba(17,17,17,.55)}
+.cols{position:relative;display:flex;gap:8px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center}
+.zone{height:170px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.bar{width:100%;box-sizing:border-box;border:2.5px solid #111;border-radius:14px;padding-top:6px;text-align:center;font-size:14px;font-weight:700}
+.gh{width:100%;height:52px;box-sizing:border-box;border:2px dashed rgba(17,17,17,.4);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;color:rgba(17,17,17,.55)}
+.dy{margin-top:8px;font-size:13px;font-weight:500}
+.q{margin-top:2px;font-size:11px;font-weight:500;color:#5A4A5A;height:14px}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:2px solid rgba(17,17,17,.18);font-size:13px;font-weight:500}
+.btn{flex:none;background:#FFF4EC;border:2.5px solid #111;border-radius:16px;padding:8px 14px;font-size:13px;font-weight:700}
+.chip{display:inline-block;margin-left:8px;background:#FFF4EC;border:2px solid #111;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:middle}
+</style>
+</helmet>
+<div style="width: 1060px; height: 600px; box-sizing: border-box; padding: 36px; display: flex; gap: 36px; font-family: 'DM Sans', Inter, sans-serif; color: #111; background: linear-gradient(180deg, #F7CFC6 0%, #F6C6D8 60%, #FBE4EC 100%)">
+<div>
+<div class="lab">Now: 2 of 7 nights logged</div>
+<div class="card">
+<div class="hd"><span>Last 7 nights</span><span class="gl"><i></i>Goal 8 h</span></div>
+<div class="big">8 h <span class="sub">average</span></div>
+<div class="sub">2 of 7 nights logged</div>
+<div class="chart"><div class="gline"></div><div class="cols"><div class="col"><div class="zone"><div class="gh">+</div></div><div class="dy">Tue</div><div class="q">&nbsp;</div></div><div class="col"><div class="zone"><div class="gh">+</div></div><div class="dy">Wed</div><div class="q">&nbsp;</div></div><div class="col"><div class="zone"><div class="gh">+</div></div><div class="dy">Thu</div><div class="q">&nbsp;</div></div><div class="col"><div class="zone"><div class="gh">+</div></div><div class="dy">Fri</div><div class="q">&nbsp;</div></div><div class="col"><div class="zone"><div class="gh">+</div></div><div class="dy">Sat</div><div class="q">&nbsp;</div></div><div class="col"><div class="zone"><div class="bar" style="height: 136px; background: #FFF4EC; color: #111">8</div></div><div class="dy" style="font-weight: 500">Sun</div><div class="q"></div></div><div class="col"><div class="zone"><div class="bar" style="height: 136px; background: #F2AB82; color: #111">8</div></div><div class="dy" style="font-weight: 700">Mon</div><div class="q">Good</div></div></div></div>
+<div class="ft"><span>Log the other 5 nights to see your trend.</span><span class="btn">Log a night</span></div>
+</div>
+</div>
+<div>
+<div class="lab">With a full week</div>
+<div class="card">
+<div class="hd"><span>Last 7 nights</span><span class="gl"><i></i>Goal 8 h</span></div>
+<div class="big">7 h 43 m <span class="sub">average</span><span class="chip">17 min under goal</span></div>
+<div class="sub">7 of 7 nights logged</div>
+<div class="chart"><div class="gline"></div><div class="cols"><div class="col"><div class="zone"><div class="bar" style="height: 127px; background: #FFF4EC; color: #111">7.5</div></div><div class="dy" style="font-weight: 500">Tue</div><div class="q">Okay</div></div><div class="col"><div class="zone"><div class="bar" style="height: 110px; background: #FFF4EC; color: #111">6.5</div></div><div class="dy" style="font-weight: 500">Wed</div><div class="q">Poor</div></div><div class="col"><div class="zone"><div class="bar" style="height: 136px; background: #FFF4EC; color: #111">8</div></div><div class="dy" style="font-weight: 500">Thu</div><div class="q">Good</div></div><div class="col"><div class="zone"><div class="bar" style="height: 119px; background: #FFF4EC; color: #111">7</div></div><div class="dy" style="font-weight: 500">Fri</div><div class="q">Okay</div></div><div class="col"><div class="zone"><div class="bar" style="height: 153px; background: #FFF4EC; color: #111">9</div></div><div class="dy" style="font-weight: 500">Sat</div><div class="q">Great</div></div><div class="col"><div class="zone"><div class="bar" style="height: 136px; background: #FFF4EC; color: #111">8</div></div><div class="dy" style="font-weight: 500">Sun</div><div class="q">Good</div></div><div class="col"><div class="zone"><div class="bar" style="height: 136px; background: #F2AB82; color: #111">8</div></div><div class="dy" style="font-weight: 700">Mon</div><div class="q">Good</div></div></div></div>
+<div class="ft"><span>Best night: Sat, 9 h. Shortest: Wed, 6.5 h.</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1060,"height":600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

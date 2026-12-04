@@ -1,0 +1,166 @@
+# id|en|hr|cat|pack|unit|mode|include|exclude|catfilter
+banana|Bananas|Banane|produce|1000|g|wide|^banana|chips|sok|jogurt|cokol|sirup|susen|kolac|
+apple|Apples|Jabuke|produce|1000|g|wide|^jabuka|sok|pire|kompot|cips|susen|kolac|juh|
+orange|Oranges|Naranče|produce|1000|g|wide|^naranca|sok|cips|susen|kolac|dzem|
+mandarin|Mandarins|Mandarine|produce|1000|g|wide|^mandarin|sok|susen|kolac|konzerv|
+lemon|Lemons|Limuni|produce|1000|g|wide|^limun\b|sok|caj|susen|secer|kiselin|aroma|zacin|prah|
+kiwi|Kiwi|Kivi|produce|1000|g|wide|^kivi|sok|susen|
+pear|Pears|Kruške|produce|1000|g|wide|^kruska|sok|susen|kompot|
+grapes|Grapes|Grožđe|produce|1000|g|wide|^grozdje|sok|susen|vino|
+blueberries_fresh|Blueberries (fresh)|Borovnice (svježe)|produce|125|g|near|^borovnic|sok|jogurt|dzem|susen|smrznut|zamrz|sladoled|caj|kolac|musli|
+strawberries_fresh|Strawberries (fresh)|Jagode (svježe)|produce|500|g|wide|^jagode?\b|sok|jogurt|dzem|susen|smrznut|zamrz|sladoled|caj|kolac|musli|
+avocado|Avocado (per piece)|Avokado (komad)|produce|1|pcs|each|^avokado.*\bkom\b|namaz|salsa|2 kom|3 kom|
+tomato|Tomatoes|Rajčica|produce|1000|g|wide|^(rajcica|paradajz)|pasat|pelat|sok|kecap|susen|konzerv|pire|juha|sos|koncentr|
+cucumber|Cucumber (salad, per piece)|Krastavac (salatar, komad)|produce|1|pcs|each|^krastavac.*(salat|kom)|kiseli|ukiselj|
+bell_pepper|Bell peppers|Paprika (svježa)|produce|1000|g|wide|^paprika (crvena|zuta|zelena|babura|sarena|slatka)?\b|mljev|ukiselj|punjena|ajvar|susen|
+carrot|Carrots|Mrkva|produce|1000|g|wide|^mrkva|sok|pire|kons|
+broccoli|Broccoli|Brokula|produce|1000|g|wide|^brokul|smrznut|zamrz|juha|
+cauliflower|Cauliflower|Cvjetača|produce|1000|g|wide|^(cvjetaca|karfiol)|smrznut|zamrz|juha|
+white_cabbage|White cabbage|Bijeli kupus|produce|1000|g|wide|^kupus|kiseli|salat|ukiselj|rolice|
+red_cabbage|Red cabbage|Crveni kupus|produce|1000|g|wide|^(kupus crveni|crveni kupus|kupus.*crven)|kiseli|ukiselj|
+kale|Kale|Kelj|produce|500|g|wide|^kelj\b|smrznut|
+spinach_fresh|Fresh spinach|Špinat (svježi)|produce|250|g|wide|^(spinat|baby spinat)|smrznut|zamrz|
+arugula|Rocket (arugula)|Rikola|produce|100|g|wide|^(rikola|rukola)|pesto|
+lettuce|Lettuce (head)|Zelena salata (glavica)|produce|1|pcs|each|^salata (kristal|ledena|iceberg|puterica|hrastov|ricasta|regasta|zelena|romana|krilata|maslac|s korijenom|sa korijenom)|kons|majonez|ruska|
+onion|Onions|Luk crveni/bijeli|produce|1000|g|wide|^luk (crveni|bijeli|crni)?\b|prah|prziven|
+garlic|Garlic|Češnjak|produce|250|g|wide|^cesnjak|granul|prah|mljev|susen|pasta|spice|zacin|u gran|vrecic|
+ginger_root|Fresh ginger|Đumbir (svježi)|produce|100|g|wide|^djumbir|mljeven|caj|susen|sok|bombon|
+potato|Potatoes|Krumpir|produce|1000|g|wide|^krumpir|pomfrit|cips|pire|pecen|salata|smrznut|
+sweet_potato|Sweet potato|Batat|produce|1000|g|wide|^batat|pomfrit|smrznut|
+zucchini|Zucchini|Tikvice|produce|1000|g|wide|^tikvic|smrznut|
+eggplant|Eggplant|Patlidžan|produce|1000|g|wide|^patlidzan|ajvar|
+mushrooms|Button mushrooms|Šampinjoni|produce|500|g|wide|^(sampinjon|gljive)|konzerv|susen|juha|rezan|
+beetroot|Beetroot|Cikla|produce|500|g|wide|^cikla|ukiselj|salat|sok|
+celery_root|Celery root|Celer|produce|1000|g|wide|^celer|susen|
+leek|Leek|Poriluk|produce|500|g|wide|^poriluk|
+brussels_sprouts|Brussels sprouts|Prokulice|produce|500|g|wide|^prokulic|smrznut|
+parsley_fresh|Fresh parsley|Peršin (svježi)|produce|100|g|wide|^persin|susen|
+dates|Dried dates|Datulje|produce|250|g|near|datulj|cokol|sirup|kolac|
+raisins|Raisins|Grožđice|produce|250|g|near|(grozdice|grozdje suho|sultanin)|cokol|kolac|
+prunes|Dried prunes|Suhe šljive|produce|250|g|near|(suhe sljive|sljive suhe|sljive sus)|
+dried_apricots|Dried apricots|Suhe marelice|produce|250|g|near|(suhe marelice|marelice suhe|marelica sus|kajsij)|
+dried_figs|Dried figs|Suhe smokve|produce|250|g|near|(smokv).*(suh|sus)|(suh|sus).*smokv|keks|
+frozen_mixed_berries|Frozen mixed berries|Smrznuto šumsko voće|frozen|450|g|wide|(smrz|zamrz|frizo|hortex).*(sumsko|bobic|voce|mix)|+(sumsko voce|bobicasto voce).*(smrz|zamrz|frizo|hortex)|jogurt|sladoled|sok|caj|musli|keks|kolac|bomb|kasa|
+frozen_blueberries|Frozen blueberries|Smrznute borovnice|frozen|300|g|wide|borovnic|jogurt|sladoled|sok|caj|musli|keks|kolac|dzem|svjez|kasa|pahulj|
+frozen_strawberries|Frozen strawberries|Smrznute jagode|frozen|450|g|wide|jagod|jogurt|sladoled|sok|kolac|kasa|dzem|puding|kruh|caj|
+frozen_raspberries|Frozen raspberries|Smrznute maline|frozen|300|g|wide|malin|jogurt|sladoled|sok|kolac|kasa|dzem|puding|caj|bar|puter|
+frozen_spinach|Frozen spinach|Smrznuti špinat|frozen|450|g|wide|spinat|burek|pecivo|rezanci|tortel|sjeme|riba|juha|knedl|krem|ravioli|torta|sir|pita|cannel|lazanj|
+frozen_broccoli|Frozen broccoli|Smrznuta brokula|frozen|450|g|wide|brokul|juha|kasica|krem|gratin|hipp|bebi|macka|riza|
+frozen_peas|Frozen peas|Smrznuti grašak|frozen|450|g|wide|grasak|juha|krem|konzer|kons|rizi|kasica|bebi|hipp|
+frozen_veg_mix|Frozen mixed vegetables|Smrznuto miješano povrće|frozen|450|g|wide|(povrce|mjesavina).*(smrz|zamrz|frizo|hortex|mix|juha)|+(smrz|zamrz|frizo|hortex).*povrc|juha|pizza|kasica|bebi|hipp|
+frozen_edamame|Edamame (pods/beans)|Edamame|frozen|250|g|wide|edamame|tramezz|
+frozen_cauliflower|Frozen cauliflower|Smrznuta cvjetača|frozen|450|g|wide|cvjetac|juha|krem|sjeme|brokula|kasica|
+lentils_red|Red lentils (dry)|Crvena leća (suha)|legumes|500|g|wide|(leca|lece).*(crven|crvena)|(crven).*leca|juha|konzerv|
+lentils_green|Green/brown lentils (dry)|Zelena/smeđa leća (suha)|legumes|500|g|wide|\bleca\b|crven|juha|konzerv|kuhan|tjest|salat|snack|sir|sjemen|snack|hren
+chickpeas_dry|Chickpeas (dry)|Slanutak (suhi)|legumes|500|g|wide|slanutak|kuhan|konzerv|humus|hummus|namaz|snack|kons|brasno|tjest|salat|juha|
+chickpeas_canned|Chickpeas (canned)|Slanutak (konzerva)|legumes|400|g|wide|slanutak.*(kons|kuhan|kon\.)|(kons|kuhan).*slanutak||
+white_beans_dry|White beans (dry)|Bijeli grah (suhi)|legumes|500|g|wide|grah.*(bijeli|tetovac|cannellini|pinto)|(bijeli|tetovac).*grah|kons|kuhan|salat|juha|jota|varivo|
+white_beans_canned|White beans (canned)|Bijeli grah (konzerva)|legumes|400|g|wide|(grah).*(kons|kuhan|bijel)|kuhani grah|crveni|salata|
+kidney_beans_canned|Red kidney beans (canned)|Crveni grah (konzerva)|legumes|400|g|wide|(grah.*(crven|kidney)|kidney)|salat|juha|
+black_beans|Black beans (canned)|Crni grah (konzerva)|legumes|400|g|wide|(crni grah|black beans)|
+dry_peas|Dried peas|Suhi grašak|legumes|500|g|wide|grasak.*(suh|zelen|split)|(suh).*grasak|smrznut|kons|
+green_peas_canned|Green peas (canned)|Grašak (konzerva)|legumes|400|g|wide|grasak.*(kons|mladi|fini)|(kons|mladi).*grasak|smrznut|
+tofu_natural|Tofu (plain)|Tofu (natur)|legumes|200|g|near|\btofu\b|salam|namaz|dim|paprik|bosilj|lješnj|ljesnj|badem|grill|pastet|kids|pasta|burger|kobasic|hrenov|marinir|maslin|curry|teriyaki|cesnjak|
+tempeh|Tempeh|Tempeh|legumes|200|g|near|tempeh||
+hummus|Hummus|Humus|legumes|200|g|near|(humus|hummus)|cips|
+soy_chunks|Textured soy protein|Sojini granuli/komadići|legumes|200|g|wide|(soja|soje|soji).*(granul|komad|kocke|teksturir)|(sojin|sojini).*(granul|komad)|
+oats_rolled|Rolled oats|Zobene pahuljice|grains|500|g|wide|(zobene|zobena) *(pahulj|kasa|krupic)|(pahulj).*zob|musli|cokol|keks|jogurt|instant|ukus|jagod|malin|med|banana|cimet|sirov|pecen|kolac|kuglic|kaša kuh|4x|
+buckwheat|Buckwheat groats|Heljda|grains|500|g|wide|heljd|brasno|tjest|kruh|kasa pret|pahulj|cips|
+barley|Pearl barley|Ječam (kaša)|grains|500|g|wide|(jecam|jecmena|jecmen)|brasno|pivo|slad|kruh|juha|
+brown_rice|Brown rice|Smeđa riža|grains|500|g|wide|(riza).*(smed|integral|natural|brown)|(smed|integral).*riza|pufani|kolac|krekeri|mlijeko|napitak|tjest|
+quinoa|Quinoa|Kvinoja|grains|250|g|near|(kvinoja|quinoa)|tjest|pahulj|
+millet|Millet|Proso|grains|500|g|wide|\bproso\b|brasno|
+bulgur|Bulgur|Bulgur|grains|500|g|wide|bulgur|
+wholewheat_pasta|Whole-wheat pasta|Integralna tjestenina|grains|500|g|wide|tjestenina.*(integral|cjelovit|whole)|(integral|cjelovit).*(tjestenina|makaron|spageti|penne|fusili)|
+wholegrain_bread|Whole-grain bread|Integralni kruh|grains|500|g|wide|kruh.*(integral|cjelovit|crni|raz|zrn|sjemenk|heljd|pirov)|(integral|cjelovit|raz).*kruh|tost|kiflic|dvopek|rezan|pecivo|hrskav|
+rye_bread|Rye bread|Raženi kruh|grains|500|g|wide|kruh.*raz|+razeni kruh|tost|
+spelt_bread|Spelt bread|Kruh od pira|grains|500|g|wide|kruh.*pir|pirov.*kruh|
+wholewheat_flour|Whole-wheat flour|Integralno brašno|grains|1000|g|wide|brasno.*(integral|cjelovit|t-?1100|t-?1700|puno)|(integral|cjelovit).*brasno|
+spelt_flour|Spelt flour|Pirovo brašno|grains|1000|g|wide|brasno.*pir|+pirovo brasno|
+oat_bran|Oat bran|Zobene mekinje|grains|250|g|wide|(zobene|zob).*mekinj|
+muesli_nosugar|Muesli (no added sugar)|Müsli (bez dodanog šećera)|grains|375|g|wide|musli.*(bez secer|bez dodan|integral|natur)|(bez secer).*musli|bar|
+popcorn_kernels|Popcorn kernels|Kokice (zrno)|grains|500|g|wide|kokic.*(zrn|kukuruz)|+kukuruz za kokic|+zrno kukuruza|
+rice_cakes_whole|Whole-grain rice cakes|Rižini krekeri (integralni)|grains|100|g|wide|(pufani|rizini|rizin).*(krekeri|kolaci|kolacici|cips)|
+couscous|Wholemeal couscous|Couscous|grains|500|g|wide|(kus.?kus|couscous)|
+walnuts|Walnuts (shelled)|Orasi (jezgre)|nuts_seeds|200|g|near|(orah|orasi|orasa).*(jezgr|ljusten)|+jezgre oraha|+orasi|kolac|cokol|namaz|ulje|bomb|krema|
+almonds|Almonds|Bademi|nuts_seeds|200|g|near|badem|cokol|mlijeko|napitak|brasno|namaz|kolac|ulje|bar|gaz|
+hazelnuts|Hazelnuts|Lješnjaci|nuts_seeds|200|g|near|(ljesnjak|ljesnjaci)|cokol|namaz|kolac|krema|ulje|keks|nutella|
+cashews|Cashews|Indijski oraščići|nuts_seeds|200|g|near|(indijski|indijsk|cashew)|namaz|mlijeko|napitak|kolac|
+pistachios|Pistachios|Pistacije|nuts_seeds|150|g|near|pistaci|cokol|krema|namaz|
+brazil_nuts|Brazil nuts|Brazilski orasi|nuts_seeds|150|g|near|brazil|cokol|
+peanuts|Peanuts (unsalted)|Kikiriki|nuts_seeds|250|g|wide|kikiriki|maslac|puter|namaz|cokol|flips|slan|pecen|snack|
+peanut_butter|Peanut butter|Maslac od kikirikija|nuts_seeds|350|g|near|(maslac|puter|krema|namaz).*kikiriki|kikiriki.*(maslac|puter)|
+nut_mix|Mixed nuts (unsalted)|Orašasti plodovi (miks)|nuts_seeds|200|g|near|(mjesavina|mix|koktel).*(orasast|plodov|orah)|+orasasti plodovi|
+pumpkin_seeds|Pumpkin seeds|Sjemenke bundeve|nuts_seeds|250|g|near|(sjemenk|sjeme).*bundev|bundev.*sjemen|ulje|
+sunflower_seeds|Sunflower seeds|Sjemenke suncokreta|nuts_seeds|250|g|near|(sjemenk|sjeme).*suncokret|suncokret.*sjemen|ulje|slan|
+flaxseed_whole|Flaxseed (whole)|Laneno sjeme (cijelo)|nuts_seeds|250|g|wide|sjemenk. lana|+lanene sjemenk|+laneno sjeme|+sjeme lana|mljev|ulje|brasno|
+flaxseed_ground|Ground flaxseed|Mljeveno laneno sjeme|nuts_seeds|300|g|wide|lan.*mljev|mljev.*lan|
+chia|Chia seeds|Chia sjemenke|nuts_seeds|200|g|near|chia|zobena|kruh|jogurt|puding|pahulj|cokol|kasa|caj|bar|pas|mlijeko|keks|musli|
+sesame|Sesame seeds|Sezam|nuts_seeds|200|g|near|(sezam|susam)|tahini|tahin|ulje|kolac|krekeri|bar|kruh|pecivo|
+hemp_seeds|Hemp seeds (hulled)|Konopljino sjeme (oljušteno)|nuts_seeds|200|g|near|(konopl).*(sjem|sjemenk|oljust)|caj|ulje|protein|
+tahini|Tahini|Tahini|nuts_seeds|300|g|near|(tahin|tahini)|halva|
+almond_butter|Almond butter|Maslac od badema|nuts_seeds|250|g|near|(badem).*(maslac|namaz|puter)|(maslac|puter).*badem|
+greek_yogurt|Greek yogurt (plain)|Grčki jogurt (nezaslađeni)|dairy|500|g|wide|(grcki|grcka|greek|grckog)|voc|jagod|med|malin|borovn|vanili|breskv|cokol|kolac|sladoled|dressing|
+plain_yogurt|Plain yogurt|Jogurt (nezaslađeni)|dairy|500|g|wide|^(jogurt|jog\.?|jogurt) *(2|3|1|0)[.,]?\d?%?|voc|jagod|vanili|breskv|cokol|kolac|grcki|malin|banan|med|borovn|pitki|probiot|zob|soj|
+kefir_plain|Kefir (plain)|Kefir|dairy|1000|g|wide|^kefir|jagod|voc|limun|breskv|borovn|banan|malin|vanili|super|probiot|koz|ovc|
+skyr|Skyr / high-protein yogurt|Skyr|dairy|450|g|wide|skyr|jagod|voc|malin|vanili|borovn|
+cottage_cheese|Cottage cheese|Svježi sir|dairy|250|g|near|(svjezi sir|cottage)|voc|jagod|vanili|krem|koz|zacin|bosilj|cesnjak|
+quark|Fresh cheese (curd)|Sir (svježi, posni)|dairy|250|g|near|(sir.*posn|posni.*sir|kvark|quark)|
+feta|Feta cheese|Feta sir|dairy|200|g|near|feta|salat|krem|maslin|
+mozzarella|Mozzarella|Mozzarella|dairy|125|g|near|mozzarel|pizza|zamrz|sir (u|za)|
+hard_cheese|Hard cheese (Edam/Gouda)|Tvrdi sir (Edamer/Gauda)|dairy|300|g|wide|(edam|gaud|trapist|ementaler|emmental|cedar|cheddar)|rendan|pizza|krem|tost|krekeri|namaz|
+parmesan|Parmesan-style hard cheese|Parmezan|dairy|100|g|near|(parmezan|grana padano|pecorino)|rendan|
+cream_cheese|Cream cheese|Svježi krem sir|dairy|200|g|near|(krem sir|philadelphia|cream cheese)|voc|zacin|cokol|
+ricotta|Ricotta|Rikota|dairy|250|g|near|(rikota|ricotta)|
+milk_2_8|Cow milk 2.8%|Mlijeko 2,8% m.m.|dairy|1000|ml|wide|^(mlijeko|svjeze mlijeko|trajno mlijeko|mlijeko)\b.*(2[.,]8|3[.,]5)|cokol|kokos|bez laktoz|laktoz|zob|soj|bad|kakao|sladoled|
+butter|Butter|Maslac|dairy|250|g|near|^maslac|kikiriki|badem|susam|sezam|arahid|kakao|suncokret|bademov|ljesnj|
+sour_cream|Sour cream|Kiselo vrhnje|dairy|180|g|wide|(kiselo vrhnje|vrhnje za kuh|vrhnje 20|vrhnje)|slatko|tucen|sladoled|
+eggs_10|Eggs (10 pack, size M/L)|Jaja (10 kom, M/L)|eggs|10|pcs|near|^jaja (m|l|s|xl)?\b.*(10|\d+/1)|jaja.*(svjez|hrv|slobod|razred|raz\.|vrtov|m |l |10)|boj|dekor|cokol|uskrs|kinder|mini|tjest|nadjev|plast|led|zec|
+eggs_freerange|Free-range eggs (10 pack)|Jaja iz slobodnog uzgoja (10 kom)|eggs|10|pcs|near|jaja.*(slobod|free|na podu|ekolos|bio|eko)|boj|dekor|cokol|uskrs|kinder|mini|tjest|
+eggs_organic|Organic eggs (6-10 pack)|Ekološka jaja|eggs|10|pcs|wide|jaja.*(bio|eko|organ)|boj|dekor|cokol|uskrs|tjest|
+soy_milk_fortified|Soy milk, unsweetened (B12 + calcium fortified)|Sojino mlijeko nezaslađeno (obogaćeno)|plant_milk|1000|ml|wide|(sojino|soja|soy|soje).*(mlijek|napitak|drink)|(mlijek|napitak).*(soj|soy)|cokol|vanili|jogurt|puding|desert|krem|kuhanje|bio|kokos|
+oat_milk|Oat drink (fortified)|Zobeno mlijeko|plant_milk|1000|ml|wide|(zob).*(mlijek|napitak|drink)|(mlijek|napitak).*zob|cokol|vanili|jogurt|puding|desert|krem|kuhanje|barista|
+almond_milk|Almond drink, unsweetened|Bademovo mlijeko nezaslađeno|plant_milk|1000|ml|wide|(badem).*(mlijek|napitak|drink)|(mlijek|napitak).*badem|cokol|vanili|jogurt|puding|
+rice_milk|Rice drink|Rižino mlijeko|plant_milk|1000|ml|wide|(riz).*(mlijek|napitak|drink)|(mlijek|napitak).*riz|cokol|
+turmeric|Ground turmeric|Kurkuma (mljevena)|spices|40|g|near|kurkum.*mljev|+mljev.*kurkum|+^kurkuma|caj|kapsul|komad|sok|
+black_pepper|Black pepper (ground)|Crni papar (mljeveni)|spices|40|g|near|papar.*crni|+crni papar|cili|sol|mjesavin|
+cinnamon|Cinnamon (ground)|Cimet (mljeveni)|spices|40|g|near|cimet|caj|keks|kolac|cokol|jogurt|zrna|stapic|
+cumin|Cumin (ground, small jar)|Kumin (mljeveni, mala vrećica)|spices|15|g|near1|(kumin|cimin)|sjemenk|cijel|safram|
+paprika_ground|Ground paprika|Paprika (mljevena)|spices|50|g|near|(paprika|paprike).*(mljev|slatk|ljut|dimljen)|+mljevena paprika|
+oregano|Oregano|Origano|spices|10|g|near|origano|
+ginger_ground|Ground ginger|Đumbir (mljeveni)|spices|40|g|near|djumbir.*mljev|mljev.*djumbir|caj|bombon|
+garlic_powder|Garlic powder|Češnjak (u prahu)|spices|40|g|near|cesnjak.*(prah|mljev|gran)|
+chili_flakes|Chili flakes / cayenne|Čili (pahuljice/mljeveni)|spices|40|g|near|(cili|chilli|chili|cayenn).*(mljev|pahulj|rezan|ljusp)|
+basil_dried|Dried basil|Bosiljak (sušeni)|spices|10|g|near|bosiljak|pesto|svjez|
+curry_powder|Curry powder|Curry (začin)|spices|40|g|near|curry|umak|sos|juha|
+salt_iodised|Table salt (iodised where available)|Kuhinjska sol (jodirana)|spices|1000|g|near|^sol.*(sitna|kuhinj|morsk|jodir|tuzl)|kupk|tablet|za pranje|za perilic|zacin|kotanyi|dimlj|cesnjak|spice|bilj|presenj|mjesavin|
+nutritional_yeast|Nutritional yeast flakes|Nutritivne kvaščeve pahuljice|spices|100|g|near|(nutritiv|kvasac.*pahulj|pahulj.*kvasac|yeast flak)|
+green_tea_bags|Green tea (tea bags)|Zeleni čaj (vrećice)|beverages|40|g|near|(zeleni caj|green tea|caj zeleni|zeleni caj)|pasta|krema|jogurt|sladoled|sampon|deo|gel|zub|svijec|
+matcha|Matcha powder|Matcha prah|beverages|30|g|near|matcha|latte|keks|cokol|
+herbal_tea_chamomile|Chamomile tea|Čaj od kamilice|beverages|30|g|near|(kamilic)|krema|sampon|
+herbal_tea_mint|Peppermint tea|Čaj od metvice|beverages|30|g|near|(metvic|menta).*caj|caj.*(metvic|menta)|
+ginger_tea|Ginger tea|Čaj od đumbira|beverages|30|g|near|caj.*djumbir|djumbir.*caj|
+rooibos|Rooibos tea|Rooibos čaj|beverages|40|g|near|rooibos|
+still_water|Still water 1.5 L|Negazirana voda 1,5 L|beverages|1500|ml|wide|voda.*negaz|+negazirana voda|aroma|vitamin|
+sparkling_water|Mineral water (sparkling)|Gazirana mineralna voda|beverages|1500|ml|wide|(mineralna|mineral).*gaz|+gazirana voda|negaz|
+coffee_ground|Ground coffee (optional)|Mljevena kava|beverages|250|g|near|^kava.*(mljev|brazil|arabic)|+mljevena kava|kapsul|instant|3u1|3 u 1|ledena|cokol|
+dark_choc_85|Dark chocolate 70-85%|Tamna čokolada 70-85%|other|100|g|near|(tamna|crna|dark|gorka|horka).*cokol.*(70|80|85|90)|cokolada.*(70|80|85|90)%|
+olive_oil_ev|Extra virgin olive oil|Maslinovo ulje ekstra djevičansko|other|500|ml|wide|ulje.*maslin.*(extra|ekstra|djevic)|+maslinovo ulje.*(extra|ekstra|djevic)|sprej|aroma|
+rapeseed_oil|Cold-pressed rapeseed oil|Ulje uljane repice|other|1000|ml|wide|(repic)|bio|majon|
+flaxseed_oil|Flaxseed oil|Laneno ulje|other|250|ml|near|(laneno ulje|ulje lan|ulje.*lan)|kapsul|
+canned_tomatoes|Canned chopped tomatoes|Rajčica pelati/komadići|other|400|g|wide|(pelat|rajcic.*(komad|rezan|cijel|kons)|komadi.*rajcic)|pasirana|
+passata|Tomato passata|Pasirana rajčica|other|700|g|wide|(pasirana|passata|pasat)|
+tomato_paste|Tomato paste|Koncentrat rajčice|other|200|g|wide|(koncentrat rajcic|rajcica koncentr|pasta od rajcic|paradajz pire|koncentrirani paradajz)|
+apple_cider_vinegar|Apple cider vinegar|Jabučni ocat|other|500|ml|wide|ocat.*jabuc|+jabucni ocat|
+soy_sauce|Soy sauce|Sojin umak|other|150|ml|near|(soja|sojin|soy).*(umak|sos|sauce)|(umak|sos).*soj|wok|
+miso|Miso paste|Miso pasta|other|200|g|near|miso|juha|
+nori|Nori seaweed|Alge nori|other|20|g|near|(nori|alge|wakame|kelp)|krekeri|snack|
+sauerkraut|Sauerkraut|Kiseli kupus|other|500|g|wide|kiseli kupus|+kupus kiseli|
+olives|Olives (green/black)|Masline|other|300|g|near|^masline|ulje|paste|namaz|
+capers|Capers|Kapari|other|100|g|near|kapar|
+honey|Honey|Med|other|500|g|near|^med\b.*(cvjet|livad|bagrem|kesten|vcel|domac)|^med (cvjet|livad|bagrem|kesten)|medenjak|
+tomato_sauce_veg|Pasta sauce (tomato, no meat)|Umak od rajčice|other|400|g|wide|(umak|sos).*(rajcic|napoli|bazilik|arrabiat|marinara)|+napoli|bolonj|meso|slanin|sunk|
+vegetable_stock|Vegetable stock/bouillon|Povrtna juha (kocke/prah)|other|100|g|wide|(juha|bouillon|kocke|kocka|vegeta).*(povrt|vege)|vegeta|
+chard|Swiss chard|Blitva|produce|500|g|wide|^blitva|smrznut|zamrz|kuhan|
+soy_yogurt|Plain soy yogurt (unsweetened)|Sojin jogurt (nezaslađeni)|plant_milk|400|g|near|(soj).*(jogurt|jog\.)|+jogurt.*soj|voc|vanili|jagod|kokos|malin|borovn|breskv|
+

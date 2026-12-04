@@ -1,0 +1,141 @@
+/* Sleep page. Tokens only (npm run check:spacing). Phone = one stack; desktop = two equal columns with the same --gap-stack. */
+@layer components {
+  .sleep { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-stack); }
+  .sleep__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-stack); }
+  @media (min-width: 900px) { /* two columns that flow her card order top to bottom (CSS columns), same gap as the phone stack */
+    .sleep__cols { display: block; column-count: 2; column-gap: var(--gap-stack); margin-bottom: calc(-1 * var(--gap-stack)); }
+    .sleep__cols > .sortable-item { break-inside: avoid; margin-bottom: var(--gap-stack); }
+  }
+
+  /* night card */
+  .sleep-night, .sleep-win, .sleep-wd, .sleep-dream, .sleep-stats, .sleep-week, .sleep-ins { display: grid; gap: var(--space-4); align-content: start; }
+  .sleep-night__main { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); width: 100%; min-height: var(--tap); padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .sleep-night__main:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .sleep-night__text { display: grid; gap: var(--space-1); min-width: 0; }
+  .sleep-night__big { font-size: var(--text-stat); font-weight: 700; line-height: 1.1; }
+  .sleep-night__chev { color: var(--color-ink-muted); }
+  .sleep-night__actions, .sleep-wd__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+
+  /* week chart (docs/design-ref/last-7-nights): big average + chip, bars in the mood colour of the night's rating (cream if unrated), heavier outline = the picked night, dashed goal line */
+  .sleep-week__head, .sleep-wd__head, .sleep-dream__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  /* Plot height is explicit (no container units, no %-of-stretched-item heights: older Safari ignored both and collapsed the bars):
+     desktop 176 px (the reference's 170 on its 425 px card); phone 55% of the card width (~195 px at 390) so the bars dominate.
+     Each bar column is a positioned box of that height and the bar is absolutely placed from its bottom with a % height. */
+  .sleep-week { --wk-h: calc(var(--tap) * 4); --wk-gap: var(--space-3); --wk-r: var(--radius-chip); }
+  .sleep-week__title { font-weight: 700; font-size: var(--text-body); } /* same as .ui-card__title of Last night */
+  .sleep-week__goal { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-chip); font-weight: 500; white-space: nowrap; }
+  .sleep-week__goalwrap { display: inline-flex; align-items: center; justify-content: flex-end; min-height: var(--tap); }
+  .sleep-week .icon-btn { color: var(--color-ink); }
+  .sleep-week .icon-btn::before { border-color: var(--color-ink); }
+  .sleep-week__goal-swatch { width: calc(var(--space-8) + var(--space-1) / 2); border-top: var(--border-w) dashed var(--color-ink); }
+  .sleep-week__sum { display: grid; gap: calc(var(--space-1) / 2); }
+  .sleep-week__avg { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); row-gap: var(--space-1); }
+  .sleep-week__big { font-size: var(--text-stat); font-weight: 700; line-height: 1.1; } /* same as .sleep-night__big */
+  .sleep-week__avg-word { font-size: var(--text-chip); font-weight: 500; color: var(--color-ink-muted); }
+  .sleep-week__chip { align-self: center; margin-left: var(--space-1); padding: calc(var(--space-1) / 2) var(--space-4); font-size: var(--text-eyebrow); font-weight: 700; line-height: 1.25; white-space: nowrap;
+    color: var(--color-hero-ink); background: var(--color-chart-bar); border: var(--border-w) solid var(--color-ink); border-radius: var(--radius-cell); }
+  .sleep-week__sub { font-size: var(--text-chip); font-weight: 500; color: var(--color-ink-muted); }
+  .sleep-week__chart { position: relative; padding-top: var(--space-1); }
+  .sleep-week__zone { position: absolute; top: var(--space-1); right: 0; left: 0; height: var(--wk-h); pointer-events: none; }
+  .sleep-week__line { position: absolute; right: 0; left: 0; border-top: var(--border-w) dashed color-mix(in srgb, var(--color-ink) 55%, transparent); }
+  .sleep-week__plot { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--wk-gap); }
+  .sleep-bar { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0; font: inherit; color: inherit; background: none; border: 0; border-radius: var(--radius-chip); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sleep-bar:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .sleep-bar__zone { position: relative; display: block; flex: none; width: 100%; max-width: calc(var(--tap) * 1.5); margin-inline: auto; height: var(--wk-h); }
+  .sleep-bar__fill { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; box-sizing: border-box; min-height: calc(var(--space-8) + var(--space-3)); padding-top: var(--space-2);
+    font-size: var(--text-body); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--bar-ink, var(--color-hero-ink));
+    background: var(--bar, var(--color-chart-bar)); border: var(--border); border-radius: var(--wk-r); }
+  .sleep-bar__day { position: relative; }
+  .sleep-bar[aria-pressed='true'] .sleep-bar__day::after { content: ''; position: absolute; right: 25%; bottom: calc(var(--space-1) / -2); left: 25%; height: var(--border-w); border-radius: var(--border-w); background: var(--color-ink); }
+  .sleep-bar__dot { position: absolute; bottom: var(--space-1); left: 50%; transform: translateX(-50%); width: var(--space-6); height: var(--space-6); box-sizing: border-box; border-radius: 50%; background: var(--bar, var(--color-chart-bar)); border: var(--border); }
+  .sleep-bar__ghost { position: absolute; right: 0; bottom: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; height: min(calc(var(--wk-h) * .27), calc(var(--tap) + var(--space-3))); border: var(--border-w) dashed var(--color-border); border-radius: var(--wk-r); color: color-mix(in srgb, var(--color-ink) 55%, transparent); }
+    .sleep-bar__plus { width: var(--space-6); height: var(--space-6); stroke-width: var(--stroke-icon); }
+  .sleep-bar__day { padding-top: var(--space-3); font-size: var(--text-chip); font-weight: 600; line-height: 1.2; }
+  @media (max-width: 899px) {
+    .sleep-week { --wk-h: min(calc((100vw - 2 * var(--page-x)) * .55), calc(var(--tap) * 5.5)); --wk-gap: var(--space-2); --wk-r: var(--radius-cell); }
+    .sleep-week__chip { padding-inline: var(--space-3); font-size: calc(var(--text-eyebrow) * .92); }
+  }
+  .sleep-week__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-1); padding-top: var(--space-5); font-size: var(--text-chip); font-weight: 500;
+    border-top: var(--border-w) solid color-mix(in srgb, var(--color-ink) 18%, transparent); }
+  .sleep-wd__head { align-items: flex-start; }
+
+  /* stats */
+  .sleep-stats__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .sleep-stats__item { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
+  .sleep-stats__big { font-size: calc(var(--text-stat) * .75); font-weight: 700; line-height: 1.15; }
+  .sleep-why { display: grid; gap: var(--space-3); }
+  .sleep-why p { margin: 0; }
+
+  /* window */
+  .sleep-dream > :empty { display: none; }
+  .sleep-win__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .sleep-win__item { display: grid; border-bottom: var(--hairline-w) solid var(--color-placeholder); }
+  .sleep-win__item:last-child { border-bottom: 0; }
+  .sleep-win__item:last-child > .sleep-win__head:last-child { margin-block-end: calc(-1 * (var(--tap) - var(--icon)) / 2); } /* card-final tap row: visible bottom = card padding */
+  .sleep-win__head { display: flex; align-items: center; gap: var(--space-4); }
+  .sleep-win__slot { flex: none; width: var(--icon-sm); }
+  .sleep-win__row { display: flex; align-items: center; gap: var(--space-4); flex: 1; min-width: 0; min-height: var(--tap); padding: 0; font: inherit; font-size: var(--text-body); color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .sleep-win__row:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .sleep-win__label { flex: 1; min-width: 0; }
+  .sleep-win__time { flex: none; font-size: var(--text-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sleep-win__why { flex: none; display: inline-flex; align-items: center; gap: var(--space-1); }
+  .sleep-win__row[aria-expanded='true'] .sheet__chev { transform: rotate(180deg); }
+  .sleep-src__list { list-style: none; margin: 0; padding: 0 0 var(--space-4); display: grid; gap: var(--space-4); }
+  .sleep-src { display: grid; gap: var(--space-2); }
+  .sleep-src__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+  /* wind-down, dream */
+  .sleep-wd__steps { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-8); list-style: decimal; font-size: var(--text-body); }
+  .sleep-dream__empty { margin: 0; }
+  .sleep-naps { margin: 0; grid-template-columns: minmax(0, 1fr); }
+  .sleep-naps .entry, .sleep-dream__row { min-width: 0; }
+  .sleep-dream__link { flex: none; white-space: nowrap; margin-block: calc(-1 * var(--space-3)); }
+  .sleep-dream__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; text-align: left; }
+  .sleep-dream__row { cursor: default; }
+
+  /* sheet fields */
+  .sleep-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .sleep-step { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .sleep-step__ctl { display: flex; align-items: center; gap: var(--space-1); }
+  .sleep-step__val { min-width: var(--space-8); text-align: center; font-size: var(--text-body); font-weight: 700; }
+
+  /* dream input: label row with voice controls, status line */
+  .dream-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .dictation { display: flex; align-items: center; gap: var(--space-3); }
+  .dictation__lang { width: calc(var(--tap) * 2); }
+  .dictation__lang .seg__btn { height: calc(var(--tap) - var(--space-4) - 2 * var(--border-w)); }
+  .dictation__mic[aria-pressed='true']::before { background: var(--color-black); }
+  .dictation__mic[aria-pressed='true'] { color: var(--color-on-dark); }
+  .dictation__mic[data-busy] .nav-icon { opacity: .4; }
+  .dictation__status { margin: 0; }
+  .dream-chip { display: inline-flex; align-items: center; min-height: var(--space-8); padding: 0 var(--space-4); font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink); background: var(--color-chip-tint); border-radius: var(--radius-chip); }
+  .dream-chip--warn { color: var(--color-danger); }
+
+  /* insights */
+  .sleep-ins__group { display: grid; gap: var(--space-2); }
+  .sleep-ins__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .sleep-ins__item { display: grid; gap: var(--space-1); }
+  .sleep-ins__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .sleep-ins__name { font-weight: 600; font-size: var(--text-body); }
+  .sleep-ins__strength { flex: none; font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .sleep-ins__strength[data-strength='clear'] { color: var(--color-ink); }
+
+  /* dream diary */
+  .sleep-diary { display: grid; gap: var(--gap-stack); }
+  .sleep-diary__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap-inner); align-items: center; }
+  .sleep-diary__search { position: relative; display: block; min-width: 0; }
+  .sleep-diary__search > .nav-icon { position: absolute; top: 50%; left: var(--space-5); transform: translateY(-50%); color: var(--color-ink-muted); pointer-events: none; }
+  .sleep-diary__search .ui-input { width: 100%; box-sizing: border-box; padding-left: calc(var(--space-5) + var(--icon) + var(--space-3)); padding-right: var(--tap); }
+  .sleep-diary__clear { position: absolute; top: 0; right: 0; }
+  .sleep-diary__list { margin: 0; grid-template-columns: minmax(0, 1fr); }
+  .sleep-diary__list .entry { min-width: 0; }
+  .sleep-diary__card > .water__list:first-child { margin-top: 0; }
+  .sleep-dream-row { width: 100%; box-sizing: border-box; display: grid; gap: var(--space-1); padding: var(--space-3) 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .sleep-dream-row:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .sleep-dream-row__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .sleep-dream-row__date { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .sleep-dream-row__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+  .sleep-dream-row__text { font-weight: 600; font-size: var(--text-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sleep-dream-row__tags { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (hover: hover) { .sleep-dream-row { padding-right: var(--tap); } }
+}

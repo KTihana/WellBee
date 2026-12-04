@@ -1,0 +1,86 @@
+REVIEWED="2026-11-08"; DUE="2027-11-08"
+def efsa(doi,label,year): return {"label":label,"url":"https://doi.org/"+doi,"doi":doi,"year":year,"publisher":"EFSA"}
+SRC={
+ "efsa-drv":{"label":"EFSA, Overview on Dietary Reference Values for the EU population (NDA Panel), v4 Sept 2017","url":"https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf","year":2017,"publisher":"EFSA"},
+ "efsa-ul":{"label":"EFSA, Overview on Tolerable Upper Intake Levels (SCF + NDA), v11 Aug 2025","url":"https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf","year":2025,"publisher":"EFSA"},
+ "efsa-energy":efsa("10.2903/j.efsa.2013.3005","EFSA NDA Panel (2013) DRV for energy","2013"),
+ "efsa-protein":efsa("10.2903/j.efsa.2012.2557","EFSA NDA Panel (2012) DRV for protein","2012"),
+ "efsa-fats":efsa("10.2903/j.efsa.2010.1461","EFSA NDA Panel (2010) DRV for fats","2010"),
+ "efsa-carb":efsa("10.2903/j.efsa.2010.1462","EFSA NDA Panel (2010) DRV for carbohydrates and dietary fibre","2010"),
+ "efsa-water":efsa("10.2903/j.efsa.2010.1459","EFSA NDA Panel (2010) DRV for water","2010"),
+ "efsa-vita":efsa("10.2903/j.efsa.2015.4028","EFSA NDA Panel (2015) DRV for vitamin A","2015"),
+ "efsa-vitd":efsa("10.2903/j.efsa.2016.4547","EFSA NDA Panel (2016) DRV for vitamin D","2016"),
+ "efsa-vite":efsa("10.2903/j.efsa.2015.4149","EFSA NDA Panel (2015) DRV for vitamin E as alpha-tocopherol","2015"),
+ "efsa-vitk":efsa("10.2903/j.efsa.2017.4780","EFSA NDA Panel (2017) DRV for vitamin K","2017"),
+ "efsa-thiamin":efsa("10.2903/j.efsa.2016.4653","EFSA NDA Panel (2016) DRV for thiamin","2016"),
+ "efsa-riboflavin":efsa("10.2903/j.efsa.2017.4919","EFSA NDA Panel (2017) DRV for riboflavin","2017"),
+ "efsa-niacin":efsa("10.2903/j.efsa.2014.3759","EFSA NDA Panel (2014) DRV for niacin","2014"),
+ "efsa-pantothenic":efsa("10.2903/j.efsa.2014.3581","EFSA NDA Panel (2014) DRV for pantothenic acid","2014"),
+ "efsa-b6":efsa("10.2903/j.efsa.2016.4485","EFSA NDA Panel (2016) DRV for vitamin B6","2016"),
+ "efsa-biotin":efsa("10.2903/j.efsa.2014.3580","EFSA NDA Panel (2014) DRV for biotin","2014"),
+ "efsa-folate":efsa("10.2903/j.efsa.2014.3893","EFSA NDA Panel (2014) DRV for folate","2014"),
+ "efsa-b12":efsa("10.2903/j.efsa.2015.4150","EFSA NDA Panel (2015) DRV for cobalamin (vitamin B12)","2015"),
+ "efsa-vitc":efsa("10.2903/j.efsa.2013.3418","EFSA NDA Panel (2013) DRV for vitamin C","2013"),
+ "efsa-choline":efsa("10.2903/j.efsa.2016.4484","EFSA NDA Panel (2016) DRV for choline","2016"),
+ "efsa-calcium":efsa("10.2903/j.efsa.2015.4101","EFSA NDA Panel (2015) DRV for calcium","2015"),
+ "efsa-phosphorus":efsa("10.2903/j.efsa.2015.4185","EFSA NDA Panel (2015) DRV for phosphorus","2015"),
+ "efsa-magnesium":efsa("10.2903/j.efsa.2015.4186","EFSA NDA Panel (2015) DRV for magnesium","2015"),
+ "efsa-potassium":efsa("10.2903/j.efsa.2016.4592","EFSA NDA Panel (2016) DRV for potassium","2016"),
+ "efsa-sodium":efsa("10.2903/j.efsa.2019.5778","EFSA NDA Panel (2019) DRV for sodium","2019"),
+ "efsa-chloride":efsa("10.2903/j.efsa.2019.5779","EFSA NDA Panel (2019) DRV for chloride","2019"),
+ "efsa-iron":efsa("10.2903/j.efsa.2015.4254","EFSA NDA Panel (2015) DRV for iron","2015"),
+ "efsa-zinc":efsa("10.2903/j.efsa.2014.3844","EFSA NDA Panel (2014) DRV for zinc","2014"),
+ "efsa-copper":efsa("10.2903/j.efsa.2015.4253","EFSA NDA Panel (2015) DRV for copper","2015"),
+ "efsa-selenium":efsa("10.2903/j.efsa.2014.3846","EFSA NDA Panel (2014) DRV for selenium","2014"),
+ "efsa-iodine":efsa("10.2903/j.efsa.2014.3660","EFSA NDA Panel (2014) DRV for iodine","2014"),
+ "efsa-manganese":efsa("10.2903/j.efsa.2013.3419","EFSA NDA Panel (2013) DRV for manganese","2013"),
+ "efsa-molybdenum":efsa("10.2903/j.efsa.2013.3333","EFSA NDA Panel (2013) DRV for molybdenum","2013"),
+ "efsa-fluoride":efsa("10.2903/j.efsa.2013.3332","EFSA NDA Panel (2013) DRV for fluoride","2013"),
+ "efsa-caffeine":efsa("10.2903/j.efsa.2015.4102","EFSA NDA Panel (2015) Scientific opinion on the safety of caffeine","2015"),
+ "efsa-sugars":efsa("10.2903/j.efsa.2022.7074","EFSA NDA Panel (2022) Tolerable upper intake level for dietary sugars","2022"),
+ "who-pa":{"label":"WHO guidelines on physical activity and sedentary behaviour (2020)","url":"https://www.who.int/publications/i/item/9789240015128","doi":"10.1136/bjsports-2020-102955","pmid":"33239350","year":2020,"publisher":"WHO"},
+ "who-sodium":{"label":"WHO Guideline: sodium intake for adults and children (2012)","url":"https://www.who.int/publications/i/item/9789241504836","year":2012,"publisher":"WHO"},
+ "who-sugars":{"label":"WHO Guideline: sugars intake for adults and children (2015)","url":"https://www.who.int/publications/i/item/9789241549028","year":2015,"publisher":"WHO"},
+ "who-diet":{"label":"WHO fact sheet: Healthy diet","url":"https://www.who.int/news-room/fact-sheets/detail/healthy-diet","year":2020,"publisher":"WHO"},
+ "who-alcohol-eu":{"label":"WHO Europe: No level of alcohol consumption is safe for our health (2023)","url":"https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health","year":2023,"publisher":"WHO Europe"},
+ "who-uv":{"label":"WHO fact sheet: Ultraviolet radiation","url":"https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation","year":2022,"publisher":"WHO"},
+ "who-uvi":{"label":"WHO Q&A: The ultraviolet (UV) index","url":"https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index","year":2022,"publisher":"WHO"},
+ "who-ferritin":{"label":"WHO guideline on use of ferritin concentrations to assess iron status (2020)","url":"https://www.who.int/publications/i/item/9789240000124","year":2020,"publisher":"WHO"},
+ "who-precon":{"label":"WHO, Preconception care to reduce maternal and childhood mortality and morbidity (2013)","url":"https://www.who.int/publications/i/item/9789241505000","year":2013,"publisher":"WHO"},
+ "aasm-sleep":{"label":"Watson 2015, Recommended amount of sleep for a healthy adult: AASM and SRS consensus statement","url":"https://pubmed.ncbi.nlm.nih.gov/25979105/","pmid":"25979105","doi":"10.5664/jcsm.4758","year":2015,"publisher":"AASM/SRS"},
+ "nsf-sleep":{"label":"Hirshkowitz 2015, National Sleep Foundation sleep time duration recommendations","url":"https://doi.org/10.1016/j.sleh.2014.12.010","doi":"10.1016/j.sleh.2014.12.010","year":2015,"publisher":"NSF"},
+ "aad-sunscreen":{"label":"AAD: How to select a sunscreen (broad-spectrum, SPF 30+, water resistant)","url":"https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen","year":2024,"publisher":"AAD"},
+ "eu-sun":{"label":"European Commission Recommendation 2006/647/EC on the efficacy of sunscreen products","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006H0647","year":2006,"publisher":"European Commission"},
+ "melina16":{"label":"Melina 2016, Position of the Academy of Nutrition and Dietetics: Vegetarian diets","url":"https://pubmed.ncbi.nlm.nih.gov/27886704/","pmid":"27886704","doi":"10.1016/j.jand.2016.09.025","year":2016,"publisher":"Academy of Nutrition and Dietetics"},
+ "iom-iron":{"label":"IOM (2001) DRIs for vitamin A, ..., iron, ... zinc: iron in vegetarians (1.8x factor), Ch. 9","url":"https://www.ncbi.nlm.nih.gov/books/NBK222310/","year":2001,"publisher":"NIH/NASEM (IOM)"},
+ "hurrell10":{"label":"Hurrell & Egli 2010, Iron bioavailability and dietary reference values","url":"https://pubmed.ncbi.nlm.nih.gov/20200263/","pmid":"20200263","doi":"10.3945/ajcn.2010.28674F","year":2010,"publisher":"Am J Clin Nutr"},
+ "eta14":{"label":"Lazarus 2014, European Thyroid Association guidelines (iodine supplementation in pregnancy)","url":"https://doi.org/10.1159/000362597","doi":"10.1159/000362597","pmid":"25114871","year":2014,"publisher":"ETA"},
+ "ecdc-listeria":{"label":"ECDC: Listeriosis","url":"https://www.ecdc.europa.eu/en/listeriosis","year":2024,"publisher":"ECDC"},
+ "esh23":{"label":"2023 ESH Guidelines for the management of arterial hypertension","url":"https://doi.org/10.1097/HJH.0000000000003480","doi":"10.1097/HJH.0000000000003480","year":2023,"publisher":"ESH"},
+ "esc21":{"label":"2021 ESC Guidelines on cardiovascular disease prevention in clinical practice","url":"https://doi.org/10.1093/eurheartj/ehab484","doi":"10.1093/eurheartj/ehab484","year":2021,"publisher":"ESC"},
+ "escEas19":{"label":"2019 ESC/EAS Guidelines for the management of dyslipidaemias","url":"https://doi.org/10.1093/eurheartj/ehz455","doi":"10.1093/eurheartj/ehz455","year":2019,"publisher":"ESC/EAS"},
+ "acc-aha19":{"label":"2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease","url":"https://doi.org/10.1161/CIR.0000000000000678","doi":"10.1161/CIR.0000000000000678","year":2019,"publisher":"ACC/AHA"},
+ "ada25":{"label":"ADA Standards of Care in Diabetes 2025, Section 2 (screening)","url":"https://doi.org/10.2337/dc25-S002","doi":"10.2337/dc25-S002","year":2025,"publisher":"ADA"},
+ "uspstf-skin":{"label":"USPSTF 2023, Screening for skin cancer (I statement, adults)","url":"https://pubmed.ncbi.nlm.nih.gov/37071089/","pmid":"37071089","doi":"10.1001/jama.2023.4342","year":2023,"publisher":"USPSTF"},
+ "hzjz-cervix":{"label":"HZJZ (Croatian Institute of Public Health), Protocol of the reorganised national cervical cancer screening programme (30.06.2023)","url":"https://necurak.hzjz.hr/wp-content/uploads/2020/11/Protokol_reorganiziranog_programa_30.06.23.pdf","year":2023,"publisher":"HZJZ"},
+ "hzjz-necurak":{"label":"HZJZ, Neću rak! national cervical cancer screening programme: who is covered (women 25-64) and Pap test intervals (3 years at 25-49, 5 years at 50-64)","url":"https://necurak.hzjz.hr/za-zene/papa-test/","year":2026,"publisher":"HZJZ"},
+ "hzjz-hpv":{"label":"HZJZ, Neću rak!: HPV test (recommended after age 30)","url":"https://necurak.hzjz.hr/za-zene/hpv-test/","year":2026,"publisher":"HZJZ"},
+ "hzjz-dojka":{"label":"HZJZ, National programme for early detection of breast cancer: women aged 49-70 invited to mammography every two years","url":"https://www.hzjz.hr/nacionalni-programi/rano-otkrivanje-raka-dojke/","year":2026,"publisher":"HZJZ"},
+ "hzjz-dc":{"label":"HZJZ, National programme for early detection of colorectal cancer: people aged 50-74, stool test by post, repeated every 2 years","url":"https://rak-debelog-crijeva.hr/o-programu/","year":2026,"publisher":"HZJZ"},
+ "eu-screening":{"label":"Council Recommendation of 9 December 2022 on strengthening prevention through early detection (EU cancer screening)","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022H1209(01)","year":2022,"publisher":"Council of the EU"},
+ "wood18":{"label":"Wood 2018, Risk thresholds for alcohol consumption (599,912 drinkers), Lancet","url":"https://pubmed.ncbi.nlm.nih.gov/29676281/","pmid":"29676281","doi":"10.1016/S0140-6736(18)30134-X","year":2018,"publisher":"Lancet"},
+ "gardiner23":{"label":"Gardiner 2023, The effect of caffeine on subsequent sleep: systematic review and meta-analysis","url":"https://pubmed.ncbi.nlm.nih.gov/36870101/","pmid":"36870101","doi":"10.1016/j.smrv.2023.101764","year":2023,"publisher":"Sleep Med Rev"},
+ "hughes13":{"label":"Hughes 2013, Sunscreen and prevention of skin aging: a randomized trial","url":"https://pubmed.ncbi.nlm.nih.gov/23732711/","pmid":"23732711","doi":"10.7326/0003-4819-158-11-201306040-00002","year":2013,"publisher":"Ann Intern Med"},
+}
+def S(*ids,section=None):
+    out=[]
+    for i in ids:
+        s=dict(SRC[i]); s["id"]=i
+        out.append(s)
+    if section and out: out[0]["section"]=section
+    return out
+def P(pmid,label,doi=None,year=None):
+    d={"label":label,"url":"https://pubmed.ncbi.nlm.nih.gov/%s/"%pmid,"pmid":str(pmid)}
+    if doi: d["doi"]=doi
+    if year: d["year"]=year
+    return d

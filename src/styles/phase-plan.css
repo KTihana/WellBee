@@ -1,0 +1,19 @@
+/* Phase adjustments in Today's plan: the note under an adjusted row and the standalone meal idea. Tokens only (npm run check:spacing). */
+@layer components {
+  .plan__item--adjusted { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .plan__sub { display: block; font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .plan__text { flex: 1; min-width: 0; display: grid; }
+  .plan__note { grid-column: 1 / -1; display: grid; gap: var(--space-2); padding-inline-start: calc(var(--tap) + var(--space-1)); padding-block-end: var(--space-3); min-width: 0; }
+  .plan__note-row { display: flex; align-items: center; column-gap: var(--space-2); flex-wrap: wrap; }
+  .plan__dot { color: var(--color-ink-muted); font-size: var(--text-eyebrow); }
+  .plan__note-row .sheet__more { padding-inline: 0; font-size: var(--text-eyebrow); }
+  .plan__keep { min-height: var(--tap); padding: 0; font: inherit; font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); text-decoration: underline; text-decoration-thickness: var(--hairline-w); text-underline-offset: var(--space-1); background: none; border: 0; cursor: pointer; }
+  .plan__keep:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .plan__tag { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .plan__why { display: grid; justify-items: start; gap: var(--space-3); }
+  .plan__why p { margin: 0; }
+  .plan__idea { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-1); }
+  .plan__idea-icon { width: var(--tap); height: var(--tap); display: grid; place-items: center; }
+  .plan__idea-icon svg { width: 26px; height: 26px; }
+  .plan__idea-text { flex: 1; min-width: 0; font-size: var(--text-body); }
+}

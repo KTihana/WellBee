@@ -1,0 +1,9 @@
+import i18n from '../../i18n';
+
+/** Strings for the nutrition summary card (macro bars + "Why?"), EN + HR. */
+const en = { food: { leftG: '{{n}} g left', overG: 'over by {{n}} g', splitLabel: 'Today by source: {{kcal}} of {{goal}} kcal', carbs: 'Carbs', fat: 'Fat', why: 'Why these targets?', hideWhy: 'Hide', onTarget: 'on target', whyProteinWeight: 'Protein: 0.83 to 1.6 g per kg of your latest weight (EFSA minimum up to the usual training aim).', whyProteinEnergy: 'Protein: 15 to 25% of your energy, since your weight is not known yet.', rangeNote: 'The bar is full once you reach the low end of the healthy range; anywhere in the range is fine.',
+  whyText: 'Targets follow EFSA, the EU food safety authority: carbs are 45-60% and fat 20-35% of your energy. Carbs and fat are ranges, so anywhere in the band is fine. Energy comes from your height, weight and age (Mifflin-St Jeor), or the EFSA average for your age until they are known.' } };
+const hr = { food: { leftG: '{{n}} g preostalo', overG: 'iznad za {{n}} g', splitLabel: 'Danas po izvoru: {{kcal}} od {{goal}} kcal', carbs: 'Ugljikohidrati', fat: 'Masti', why: 'Zašto ovi ciljevi?', hideWhy: 'Sakrij', onTarget: 'u cilju', whyProteinWeight: 'Bjelančevine: 0,83 do 1,6 g po kg tvoje zadnje težine (EFSA minimum do uobičajenog cilja uz trening).', whyProteinEnergy: 'Bjelančevine: 15 do 25 % tvoje energije, jer tvoja težina još nije poznata.', rangeNote: 'Traka je puna kad dosegneš donji kraj zdravog raspona; sve unutar raspona je u redu.',
+  whyText: 'Ciljevi prate EFSA, europsko tijelo za sigurnost hrane: ugljikohidrati 45-60 %, a masti 20-35 % tvoje energije. Ugljikohidrati i masti su rasponi, pa je sve unutar područja u redu. Energija dolazi iz tvoje visine, težine i godina (Mifflin-St Jeor), ili iz EFSA prosjeka za tvoje godine dok ih ne znamo.' } };
+i18n.addResourceBundle('en', 'translation', en, true, true);
+i18n.addResourceBundle('hr', 'translation', hr, true, true);

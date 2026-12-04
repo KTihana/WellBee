@@ -1,0 +1,30 @@
+/* Backup UI (Settings card, forms, reminder). Tokens only. */
+@layer components {
+  .backup { display: grid; gap: var(--space-4); align-content: start; }
+  .backup p, .bk-reminder p { margin: 0; }
+  .bk-block { display: grid; }
+  .bk-status { font-weight: 700; }
+  .bk-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .bk-form { display: grid; gap: var(--space-4); }
+  .bk-more { display: grid; gap: var(--space-4); }
+  .bk-result { display: grid; gap: var(--space-3); }
+  .bk-field { display: grid; gap: var(--space-1); font-size: var(--text-chip); font-weight: 600; }
+  .bk-field .ui-input { width: 100%; box-sizing: border-box; }
+  .bk-warn { padding: var(--space-4) var(--space-5); border: var(--border); border-radius: var(--radius-chip); background: var(--color-soft-pink);
+    font-size: var(--text-chip); font-weight: 600; }
+  .bk-ok { font-size: var(--text-chip); font-weight: 600; }
+  .bk-error { min-height: 1.2em; color: var(--color-danger); font-size: var(--text-chip); font-weight: 600; }
+  .bk-error:empty { display: none; }
+  .bk-note { display: grid; gap: var(--space-2); }
+  .bk-history { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .bk-history li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); min-height: var(--tap);
+    align-items: center; font-size: var(--text-chip); font-weight: 600; overflow-wrap: anywhere; }
+  .bk-reminder { display: grid; gap: var(--space-3); justify-items: start; }
+  .backup-toast { position: fixed; left: 50%; transform: translateX(-50%); z-index: 41; pointer-events: none;
+    bottom: var(--page-bottom);
+    background: var(--color-nav-bg); color: var(--color-nav-strong); border: var(--border); border-radius: var(--radius-chip);
+    padding: var(--space-4) var(--space-6); font-size: var(--text-chip); font-weight: 600; }
+  .backup-toast:empty { display: none; }
+  @media (min-width: 900px) { .backup-toast { bottom: var(--space-7); } }
+}
+@layer components { .settings-note { margin: 0 0 var(--space-4); } }

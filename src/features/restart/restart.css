@@ -1,0 +1,13 @@
+/* Me > Settings > Restart: confirm sheet with a 2-second hold button. Tokens only. */
+@layer components {
+  .restart__open { justify-self: start; }
+  .restart__block { display: grid; gap: var(--gap-inner); }
+  .restart__label { font-size: var(--text-chip); font-weight: 600; }
+  .restart__list { list-style: disc; margin: 0; padding-inline-start: var(--space-6); display: grid; gap: var(--space-1); }
+  .restart__hold { position: relative; overflow: hidden; isolation: isolate; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .restart__hold:active:not(:disabled) { background: var(--color-danger); color: var(--color-on-accent); transform: none; } /* the fill shows the press, not the black pressed state */
+  .restart__fill { position: absolute; inset: 0; z-index: -1; background: var(--color-black); transform: scaleX(0); transform-origin: left center; transition: transform .2s ease-out; }
+  .restart__hold.is-holding .restart__fill { transform: scaleX(1); transition: transform 2s linear; }
+  .restart__text { position: relative; }
+  .restart__hint { text-align: end; }
+}

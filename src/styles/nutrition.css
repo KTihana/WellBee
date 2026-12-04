@@ -1,0 +1,269 @@
+/* Nutrition diary, Add food sheet, eating out, About. Tokens only. */
+@layer components {
+  .quick__same:focus-visible, .meal__row:focus-visible, .entry__x:focus-visible, .entry__remove:focus-visible, .food-row:focus-visible, .out__size:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+
+  /* ---------- quick log ---------- */
+  .quick { display: grid; gap: var(--space-4); align-content: start; }
+  .quick__block { display: grid; gap: var(--space-3); }
+  .quick__same { display: flex; align-items: center; gap: var(--space-5); width: 100%; min-height: var(--tap); padding: var(--space-4) var(--space-5); font: inherit; text-align: left; cursor: pointer;
+    color: var(--color-btn-ink, var(--color-ink)); background: var(--color-btn-add, var(--color-soft-pink)); border: var(--border); border-radius: var(--radius-chip); }
+  .quick__icon { display: grid; place-items: center; width: var(--tap); height: var(--tap); flex: none; }
+  .quick__text { display: grid; }
+  .quick__name { font-weight: 700; font-size: var(--text-body); }
+  .quick__chip { max-width: 100%; }
+  .quick__lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .quick__plus { width: var(--icon-sm); height: var(--icon-sm); flex: none; margin-right: var(--space-2); }
+  .quick .ui-chip { text-align: left; }
+  /* muted text on a tinted button must follow the button ink (the dark theme's muted colour is light) */
+  .quick__same .ui-muted, .out__size .ui-muted { color: var(--color-btn-ink, var(--color-ink)); opacity: .75; }
+
+  /* ---------- daily calories: goal row + sheet ---------- */
+  .cal-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--tap); padding: 0; font: inherit; font-size: var(--text-body); color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  div.cal-row { cursor: default; }
+  .cal-row__label { flex: none; font-weight: 600; }
+  .cal-row__extra { flex: 1; min-width: 0; text-align: right; font-size: var(--text-chip); }
+  .cal-row__chev { flex: none; width: var(--icon); height: var(--icon); margin-inline-start: calc(-1 * var(--space-2)); }
+  .cal-row:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .cal-note { min-height: calc(2 * 1.4em); font-size: var(--text-chip); }
+  .cal-note a { color: inherit; text-decoration: underline; }
+  .cal-suggest { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .cal-body { display: grid; gap: var(--space-2); }
+  .cal-body__row { display: flex; align-items: center; gap: var(--space-3); }
+  .cal-body__row .ui-input { flex: 1; min-width: 0; }
+  .cal-why { display: grid; gap: var(--space-2); }
+  .cal-why p { margin: 0; }
+
+  /* ---------- summary ---------- */
+  .summary { display: grid; gap: var(--space-3); align-content: start; }
+  .summary__top { display: flex; align-items: center; gap: var(--space-6); }
+  .summary__energy { display: grid; justify-items: center; gap: var(--space-2); flex: none; width: 104px; } /* fixed = the ring: eaten / left / over never resize the card */
+  .summary__caption { text-align: center; white-space: nowrap; }
+  .summary__ring { display: block; padding: 0; margin: 0; font: inherit; color: inherit; background: none; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .summary__ring:disabled { cursor: default; }
+  .summary__ring:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  /* footer rows (Daily calories, Why / Nutrients): standard 44px rows stacked with no extra gap; the blank above the first one is trimmed so legend -> text is one stack gap */
+  .summary > .cal-row { margin-block: calc(-0.5 * var(--tap-trim-text)) calc(-1 * (var(--gap-inner) + 0.5 * var(--tap-trim-text))); }
+  .summary__split { display: grid; gap: var(--space-2); }
+  .summary__bars { flex: 1; min-width: 0; display: grid; gap: var(--space-4); }
+  .bar { display: grid; gap: var(--space-2); }
+  .bar__head { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-body); }
+  .summary__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .summary__links .sheet__more { padding-left: 0; }
+  .summary__links:nth-last-child(1 of :not(dialog)) { margin-bottom: calc(-1 * var(--tap-trim)); }
+  /* no target: no empty track (it would read as zero); keep its height so the three rows stay evenly spaced */
+  .bar--plain .ui-progress { visibility: hidden; }
+  .summary__why { display: grid; gap: var(--space-2); }
+  .summary__why p, .summary__veg p { margin: 0; }
+  .summary__veg { display: grid; gap: var(--space-2); }
+  .summary__vegtitle { font-weight: 600; }
+  .rate { display: grid; gap: var(--space-2); }
+  .rate p { margin: 0; }
+  .rate__offer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .rate__offer .ui-btn { flex: none; }
+  .summary__dna, .dnarec { display: grid; gap: var(--space-2); }
+  .summary__dna p, .dnarec p { margin: 0; }
+  .dnarec__meaning { display: block; }
+  .bar__val { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .bar__tick { width: 16px; height: 16px; flex: none; color: var(--color-accent); }
+  .bar__val--above { color: color-mix(in srgb, var(--color-danger) 60%, var(--color-ink)); }
+  /* in range: the same black fill as every bar (the tick says it), so Protein, Carbs and Fat always look alike */
+  .nutrients { display: grid; gap: var(--space-4); }
+  .nutrients p { margin: 0; }
+  .nutrients__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .nutrients__row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); font-size: var(--text-body); align-items: baseline; }
+  .nutrients__val { text-align: right; }
+  .nutrients__flag { color: var(--color-ink-muted); font-size: var(--text-eyebrow); font-style: italic; }
+  .nutrients__bar { grid-column: 1 / -1; }
+
+  /* ---------- meals ---------- */
+  .meals { display: grid; gap: var(--gap-inner); align-content: start; }
+  .meal { display: grid; }
+  .meal__head { display: flex; align-items: center; gap: var(--space-4); min-height: var(--tap); }
+  .meal__title { flex: 0 0 5.5em; min-width: 0; margin: 0; font-size: var(--text-body); font-weight: 700; }
+  .meal__split { flex: 1; min-width: 0; display: block; }
+  .meal__total { flex: none; font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .meal__none { flex: none; font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .meal__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--tap); width: 100%; box-sizing: border-box; padding: var(--space-2) calc(var(--tap) + var(--space-4)) var(--space-2) 0; font: inherit; text-align: left; cursor: pointer;
+    color: var(--color-ink); background: none; border: 0; }
+  .meals > .meal:first-child > .meal__head { margin-block-start: calc(-1 * var(--space-1)); } /* the 36px ring in the 44px + button sits --space-1 in */
+  .meals > .meal:last-of-type > .meal__head:last-child { margin-block-end: calc(-1 * var(--space-1)); }
+  .meal + .meal { border-top: var(--hairline-w) solid var(--color-ink-muted); padding-top: var(--space-1); }
+  .meal__text { display: grid; min-width: 0; }
+  .meal__name { font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
+  .meal__kcal { flex: none; font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+
+  /* ---------- Add food sheet ---------- */
+  .sheet--tall { height: 92dvh; }
+  .sheet--tall[open] { display: flex; flex-direction: column; }
+  .addfood { flex: 1; min-height: 0; grid-template-rows: auto auto auto 1fr auto; }
+  .addfood__top { display: grid; gap: var(--space-5); align-content: start; min-height: 0; }
+  .addfood__title { display: flex; align-items: center; gap: var(--space-4); }
+  .addfood__search { position: relative; display: flex; align-items: center; }
+  .addfood__searchicon { position: absolute; left: var(--space-5); pointer-events: none; color: var(--color-ink-muted); }
+  .addfood__input { width: 100%; box-sizing: border-box; padding-left: calc(var(--space-5) + var(--icon) + var(--space-4)); }
+  .addfood__input::-webkit-search-cancel-button { display: none; }
+  .addfood__list { min-height: 0; overflow-y: auto; display: grid; align-content: start; grid-auto-rows: max-content; }
+  .heard > .ui-btn { margin-top: var(--space-3); }
+  .addfood__head { padding-left: 0; }
+  .addfood__empty, .addfood__hint { margin: var(--space-3) 0; }
+  .addfood__nomatch { display: grid; gap: var(--space-3); }
+  .addfood__nomatch .addfood__empty { margin: 0; }
+  .addfood__more { display: grid; }
+  .food-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--tap); width: 100%; padding: var(--space-3) 0; font: inherit; text-align: left; cursor: pointer;
+    color: var(--color-ink); background: none; border: 0; -webkit-touch-callout: none; user-select: none; }
+  .food-row__text { display: grid; min-width: 0; }
+  .food-row__name { font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
+  .food-row__full { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .food-row__star { width: var(--icon); height: var(--icon); flex: none; fill: var(--color-accent); color: var(--color-accent); }
+
+  .portion { display: grid; gap: var(--space-5); align-content: start; }
+  .portion__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .portion__name { font-size: var(--text-body); font-weight: 700; overflow-wrap: anywhere; }
+  .ui-fav { flex: none; width: var(--tap); height: var(--tap); display: inline-grid; place-items: center; padding: 0; color: var(--color-ink-muted); background: none; border: 0; border-radius: var(--radius-chip); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ui-fav:hover { color: var(--color-ink); }
+  .ui-fav:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .ui-fav--on { color: var(--color-black); }
+  .ui-fav--on svg { fill: var(--color-black); }
+  .portion__sum { text-align: left; }
+  .stepper__btn:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .stepper { display: flex; align-items: center; width: 100%; }
+  .stepper--fit { width: fit-content; }
+  .stepper--fit .stepper__val { flex: none; min-width: calc(var(--tap) * 2); }
+  .stepper__btn { position: relative; flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; color: var(--color-ink); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .stepper__btn::before { content: ''; position: absolute; inset: var(--space-1); box-sizing: border-box; border: var(--border); border-radius: 50%; } /* the one round in-card icon button, same as .icon-btn */
+  .stepper__btn > svg { position: relative; }
+  .stepper__btn:disabled { opacity: .35; cursor: default; }
+  .stepper__val { flex: 1; min-width: 0; height: var(--tap); padding: 0; text-align: center; font: inherit; font-size: var(--text-body); font-weight: 700; color: var(--color-btn-ink, var(--color-ink)); background: none; border: 0; appearance: textfield; -moz-appearance: textfield; }
+  .stepper__val::-webkit-outer-spin-button, .stepper__val::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .stepper__val:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+
+  .out { display: grid; gap: var(--space-5); align-content: start; }
+  .out p { margin: 0; }
+  .out__sizes { display: grid; gap: var(--space-4); }
+  .out__size { display: flex; align-items: center; gap: var(--space-5); width: 100%; min-height: var(--tap); padding: var(--space-4) var(--space-5); font: inherit; text-align: left; cursor: pointer;
+    color: var(--color-btn-ink, var(--color-ink)); background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); }
+  .out__letter { display: grid; place-items: center; flex: none; width: calc(var(--tap) - var(--space-3)); height: calc(var(--tap) - var(--space-3)); font-weight: 800; font-size: var(--text-body);
+    color: var(--color-on-dark); background: var(--color-black); border-radius: 50%; }
+  .out__text { display: grid; flex: 1; min-width: 0; }
+  .out__name { font-weight: 700; font-size: var(--text-body); }
+  .out__range { flex: none; font-size: var(--text-eyebrow); font-weight: 600; }
+
+  /* ---------- About ---------- */
+  .about { display: grid; gap: var(--space-3); }
+  .about__line { margin: 0; overflow-wrap: anywhere; }
+
+  @media (min-width: 900px) {
+    .sheet--tall { height: auto; max-height: 82dvh; min-height: 560px; }
+  }
+}
+
+@layer components {
+  .field__static { overflow-wrap: anywhere; }
+  .weight { display: grid; gap: var(--space-3); }
+  .weight__label { font-size: var(--text-chip); font-weight: 600; }
+  .weight__row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .out .sheet__more { padding-left: 0; }
+  .weight__input { width: 88px; box-sizing: border-box; }
+  .weight__ask { justify-self: start; padding-left: 0; }
+  /* Diary layout: phone = one stack in her order; wide = two equal columns that flow the same order top to bottom (CSS columns), same gap as the phone stack. */
+  .diary { display: grid; gap: var(--gap-stack); }
+  .diary__cols { display: grid; gap: var(--gap-stack); }
+  @media (min-width: 960px) {
+    .diary__cols { display: block; column-count: 2; column-gap: var(--gap-stack); margin-bottom: calc(-1 * var(--gap-stack)); }
+    .diary__cols > .sortable-item { break-inside: avoid; margin-bottom: var(--gap-stack); }
+  }
+}
+
+@layer components {
+  /* ---------- Diary: eating window row ---------- */
+  .ewin { display: grid; gap: var(--space-3); }
+  .ewin__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap-stack) var(--space-5); }
+  .ewin__row--text { margin-block: calc(-1 * (var(--tap) - var(--icon)) / 2); } /* text-only row: the 44px tap boxes are taller than the visible text, so pull them into the card padding; with the Use this pill the visible box is the pill itself */
+  .ewin__text { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--text-body); }
+  .ewin__row--text .ewin__text { min-height: var(--tap); }
+  .ewin__time { font-variant-numeric: tabular-nums; }
+  .ewin .sheet__more { padding-inline: 0; }
+  .ewin__actions { display: inline-flex; align-items: center; gap: var(--space-4); }
+  .ewin__edit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .ewin__time-field { display: inline-flex; align-items: center; gap: var(--space-3); }
+  .estatus { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-body); color: var(--color-ink-muted); }
+  .ewin__why { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); font-size: var(--text-body); }
+  .ewin__why-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); }
+  .ewin__why-item > span:first-child { flex: 1 1 100%; }
+
+  /* ---------- Today: eaten card ---------- */
+  .eaten { display: grid; gap: var(--space-4); align-content: start; }
+  .eaten__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .eaten__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .eaten__row { display: grid; grid-template-columns: minmax(0, 5.5em) minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; font-size: var(--text-body); }
+  .eaten__meal { font-weight: 700; }
+  .eaten__names { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .eaten__kcal { font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+}
+
+@layer components {
+  /* ---------- logged items: swipe to remove, drag to another meal, edit sheet ---------- */
+  .entry { position: relative; overflow: hidden; border-radius: var(--radius-chip); }
+  .entry__front { position: relative; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  .entry__front--settle { transition: transform .18s ease-out; }
+  .entry--lifted { opacity: .35; }
+  .entry .meal__row { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .entry__remove { position: absolute; inset-block: 0; right: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); overflow: hidden; padding: 0;
+    font: inherit; font-size: var(--text-eyebrow); font-weight: 700; white-space: nowrap; cursor: pointer; color: var(--color-on-accent); background: var(--color-danger); border: 0; border-radius: var(--radius-chip); }
+  .entry__remove:not([data-open]) { visibility: hidden; }
+  .entry__x { position: absolute; top: 50%; right: 0; transform: translateY(-50%); display: none; place-items: center; width: var(--tap); height: var(--tap); padding: 0; cursor: pointer;
+    color: var(--color-ink-muted); background: none; border: 0; border-radius: 50%; }
+  .entry__x:hover { color: var(--color-danger); }
+  /* a row with a › at its right end removes by swipe (touch) and from its sheet or the Delete key: a hover trash would sit right next to the › */
+  .entry:has(.rt-shelf__go, .rt-step__go, .rt-step__open, .supp-row__edit, .sleep-night__chev) .entry__x { display: none; }
+  .entry__x .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+  @media (hover: hover) {
+    .entry__x { display: grid; opacity: 0; }
+    .entry:hover .entry__x, .entry:focus-within .entry__x, .entry__x:focus-visible { opacity: 1; }
+    .entry__front { cursor: grab; }
+  }
+  .meal--over { border-radius: var(--radius-chip); background: color-mix(in srgb, var(--color-accent) 16%, transparent); box-shadow: inset 0 0 0 2px var(--color-accent); }
+  .entry__ghost { background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-chip); box-shadow: var(--shadow-card); padding-left: var(--space-4); cursor: grabbing; touch-action: none; }
+
+  .entry-form { align-content: start; }
+  .entry-form .sheet__more { padding-left: 0; }
+  .entry-form__title { min-width: 0; overflow-wrap: anywhere; }
+  .entry-form__amount { display: grid; gap: var(--space-4); }
+  /* ---------- history: calories by day ---------- */
+  .hist { display: grid; gap: var(--space-3); align-content: start; }
+  .hist__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .hist__head .ui-card__title { margin: 0; }
+  .hist__range { flex: none; }
+  .hist__tip { display: grid; gap: 0; min-height: calc(var(--tap) + 1.4 * var(--text-eyebrow)); align-content: start; } /* fixed: tapping another bar changes the words, never the height */
+  .hist__tipmain { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap); }
+  .hist__tiptext { font-size: var(--text-body); min-width: 0; }
+  .hist__open { flex: none; }
+  .hist__open:disabled { visibility: hidden; }
+  .hist__tipmacros { min-height: calc(1.4 * var(--text-eyebrow)); }
+  /* the chart: y axis (kcal) | plot (gridlines, solid baseline, goal, bars) ; x labels under the plot */
+  .hist__chart { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2); padding-block-start: var(--space-2); --hist-gap: var(--space-2); }
+  .hist__chart[data-days='30'] { --hist-gap: var(--hairline-w); }
+  .hist__y { position: relative; font-size: var(--text-eyebrow); line-height: 1; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .hist__ysize { visibility: hidden; display: block; height: 0; }
+  .hist__yin { position: absolute; inset: 0 0 var(--border-w) 0; }
+  .hist__ytick { position: absolute; right: 0; transform: translateY(50%); }
+  .hist__plot { position: relative; height: calc(var(--tap) * 3.5); border-bottom: var(--border-w) solid var(--color-ink); }
+  .hist__grid { position: absolute; inset-inline: 0; height: 0; border-top: var(--hairline-w) solid color-mix(in srgb, var(--color-ink) 16%, transparent); }
+  .hist__goal-label { position: absolute; right: 0; z-index: 2; padding-inline: var(--space-2); margin-block-end: var(--space-1); font-size: var(--text-eyebrow); font-weight: 700; line-height: 1.3; color: var(--color-ink); background: var(--color-surface-solid); border-radius: var(--radius-track); pointer-events: none; white-space: nowrap; }
+  .hist__bars { position: absolute; inset: 0; display: flex; align-items: stretch; }
+  .hist__slot { flex: 1 1 0; min-width: 0; max-width: calc(var(--tap) * 1.5); display: block; padding: 0 var(--hist-gap); font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hist__slot:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: calc(-1 * var(--border-w)); border-radius: var(--radius-track); }
+  .hist__col { position: relative; display: block; height: 100%; --mbar-ext: var(--hist-gap); }
+  .hist__col .mbar { height: 100%; }
+  .hist__xrow { grid-column: 2; display: flex; }
+  .hist__x { position: relative; flex: 1 1 0; min-width: 0; max-width: calc(var(--tap) * 1.5); height: calc(1.4 * var(--text-eyebrow)); font-size: var(--text-eyebrow); line-height: 1.4; color: var(--color-ink-muted); text-align: center; white-space: nowrap; }
+  .hist__x > span { position: absolute; left: 50%; transform: translateX(-50%); }
+  .hist__chart[data-days='30'] .hist__x:last-child > span { left: auto; right: 0; transform: none; } /* the last 30d label ends at the plot edge, never cut off */
+  .hist__x--on { color: var(--color-ink); font-weight: 800; }
+  .hist__avg { display: grid; align-content: start; min-height: calc(2 * 1.4 * var(--text-body)); }
+  .hist__line { font-size: var(--text-body); line-height: 1.4; }
+  .hist__line.ui-muted { font-size: var(--text-body); }
+  .hist__details { padding: 0; font-family: inherit; background: none; border: 0; cursor: pointer; }
+  .hist__details:disabled { opacity: .35; cursor: default; }
+  .hist__note { margin: 0; }
+}

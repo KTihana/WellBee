@@ -1,0 +1,57 @@
+/* Exercise picks and form cues (used by the live workout). Tokens only (npm run check:spacing). */
+@layer components {
+  .fitp-pick { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+  .fitp-pick__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--tap); box-sizing: border-box; padding: 0 var(--space-5); font: inherit; font-weight: 600; color: var(--color-ink); text-align: left; cursor: pointer; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-input); }
+  .fitp-pick__name { min-width: 0; overflow-wrap: anywhere; }
+  .fitp-pick__meta { flex: none; font-size: var(--text-eyebrow); font-weight: 500; }
+  .fitp-cues { display: grid; gap: var(--space-2); justify-items: start; }
+  .fitp-cues .sheet__more { padding-inline: 0; color: var(--color-hero-ink); }
+  .fitp-cues__list { margin: 0; padding-inline-start: var(--space-6); display: grid; gap: var(--space-1); font-size: var(--text-chip); color: var(--color-hero-ink); }
+  .live-add__list { grid-column: 1 / -1; }
+  /* on the pink live card: light fields with the dark hero ink, like the set inputs */
+  .live-now .fitp-pick__row { background: var(--color-btn-light); border-color: var(--color-hero-ink); color: var(--color-hero-ink); }
+  .live-now .fitp-pick__meta { color: var(--color-hero-ink); opacity: .7; }
+
+  /* Plan: week strip + day card (left), weekly goal + next workout (right on a wide screen). Same gap as every other tab. */
+  .fit-plan { display: grid; gap: var(--gap-stack); align-content: start; }
+  .fit-plan__col { display: contents; }
+  @media (min-width: 900px) {
+    .fit-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .fit-plan__col { display: grid; gap: var(--gap-stack); align-content: start; }
+  }
+  .fit-strip .cal-step__label { flex: 1; }
+  .fit-cell { min-height: calc(var(--tap) + var(--space-6)); gap: var(--space-2); font-variant-numeric: tabular-nums; }
+  .fit-cell .cal-cell__wd { font-weight: 600; }
+  .fit-cell--sel .cal-cell__wd, .cal-cell--sel.fit-cell .cal-cell__wd { color: var(--color-nav-text); }
+  /* the mark under a day: filled dot = workout planned, round tick = done, hollow dot = skipped, empty = rest. Fixed box, so a day never changes the cell. */
+  .fit-mark { --mark-ink: var(--color-on-dark); display: grid; place-items: center; width: var(--space-5); height: var(--space-5); box-sizing: border-box; border-radius: 50%; }
+  .cal-cell--sel .fit-mark { --mark-ink: var(--color-black); }
+  .fit-mark[data-mark='planned'] { background: radial-gradient(circle, currentColor 0 var(--space-1), transparent calc(var(--space-1) + 0.5px)); }
+  .fit-mark[data-mark='skipped'] { border: var(--hairline-w) solid currentColor; opacity: .5; }
+  .fit-mark[data-mark='done'] { background: currentColor; color: inherit; }
+  .fit-mark[data-mark='done'] .fit-mark__check { width: var(--space-4); height: var(--space-4); color: var(--mark-ink); stroke-width: var(--stroke-strong); }
+  .fit-daycard { gap: var(--gap-inner); align-content: start; }
+  .fit-daycard > .ui-card__title { margin: 0; }
+  .fit-entry { display: grid; gap: var(--gap-inner); }
+  .fit-entry + .fit-entry { padding-top: var(--gap-inner); border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .fit-entry__head { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
+  .fit-entry__name { font-size: var(--text-body); min-width: 0; overflow-wrap: anywhere; }
+  .fit-entry__meta { flex: none; }
+  .fit-entry__preview { margin: 0; }
+  .fit-entry__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .fit-entry__start { flex: 1; }
+  .fit-entry__done { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 700; }
+  .fit-goal { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .fit-goal__what { display: grid; gap: var(--space-1); }
+  .fit-goal__what .ui-card__title { margin: 0; }
+  .fit-goal__big { font-size: calc(var(--text-body) * 1.6); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .fit-goal__stepper { display: inline-flex; align-items: center; gap: var(--space-3); }
+  .fit-goal__val { min-width: calc(var(--tap) * 2); text-align: center; font-size: var(--text-chip); }
+  .fit-next__btn { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .fit-skel { height: calc(var(--tap) * 1.5); border-radius: var(--radius-chip); background: var(--color-ink-muted); opacity: 0.15; animation: fit-skel 1.2s ease-in-out infinite alternate; }
+  @keyframes fit-skel { to { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { .fit-skel { animation: none; } }
+  a.fit-next__btn { text-decoration: none; }
+  .fit-next__what { display: grid; gap: var(--space-1); min-width: 0; }
+  .fit-next__btn:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+}

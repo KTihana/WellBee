@@ -1,0 +1,71 @@
+/* Peptides. Tokens only (npm run check:spacing). */
+@layer components {
+  .pept-block { display: grid; gap: var(--gap-inner); }
+  .pept-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--tap); padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .pept-row:focus-visible, .pept-dose:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .pept-row__main { display: grid; min-width: 0; text-align: left; }
+  .pept-row__main b { font-weight: 600; overflow-wrap: anywhere; }
+  .pept-out { font-weight: 600; }
+  .pept-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  .pept-head .ui-card__title { margin: 0; }
+  .pept-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .pept-conc { margin: var(--space-1) 0 0; min-height: 1.4em; }
+  .pept-effects, .pept-notes { list-style: none; margin: 0; padding: 0; display: grid; }
+  .pept-effect { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); padding-block: var(--space-2); }
+  .pept-effect + .pept-effect { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .pept-effect__label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .pept-effect__seg { flex: none; width: calc(var(--tap) * 2.8); }
+  .pept-effect__seg .seg__btn { padding-inline: var(--space-1); font-size: var(--text-eyebrow); }
+  .pept-notes { gap: var(--space-3); }
+  .pept-dose { gap: var(--space-4); }
+  .pept-dose .pept-row__main > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .pept-dose > b { flex: none; font-variant-numeric: tabular-nums; }
+  [data-finished='yes'] .pept-row__main { color: var(--color-ink-muted); }
+
+  /* body outline + six injection spots */
+  .site { display: grid; justify-items: center; gap: var(--space-2); }
+  .site__svg { width: calc(var(--tap) * 3.6); max-width: 100%; height: auto; overflow: visible; }
+  .site__body circle, .site__body path { fill: none; stroke: var(--color-ink-muted); stroke-width: var(--border-w); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .site__side { fill: var(--color-ink-muted); font-size: 9px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+  .site__spot { cursor: pointer; outline: none; }
+  .site__hit { fill: transparent; }
+  .site__dot { fill: var(--color-surface, #fff); stroke: var(--color-ink); stroke-width: var(--border-w); vector-effect: non-scaling-stroke; }
+  .site__ring { fill: none; stroke: var(--color-ink-muted); stroke-width: var(--hairline-w); stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+  .site__spot[data-on] .site__dot { fill: var(--color-black); }
+  .site__spot:focus-visible .site__hit { stroke: var(--color-black); stroke-width: var(--border-w); vector-effect: non-scaling-stroke; }
+  .site__name { margin: 0; min-height: 1.4em; font-weight: 600; text-align: center; }
+
+  /* guide folds */
+  .pept-hd { min-height: var(--icon); }
+  .ui-card > .labs__head.pept-hd:first-child { margin-block-start: 0; } /* the + button is already trimmed below; do not trim twice */
+  .pept-hd .labs__add, .pept-fold__head { margin-block: calc((var(--icon) - var(--tap)) / 2); }
+  .pept-fold__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--tap); padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .pept-fold__head:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .pept-fold__head .ui-card__title { margin: 0; }
+  .pept-fold__head[aria-expanded='true'] .sheet__chev { transform: rotate(180deg); }
+  .pept-fold__body { display: grid; gap: var(--space-4); }
+  .pept-fold__p { margin: 0; overflow-wrap: anywhere; }
+  .pept-fold__src { color: var(--color-ink-muted); white-space: nowrap; }
+  .pept-sources { margin: 0; padding-left: var(--space-8); display: grid; gap: var(--space-3); font-size: var(--text-eyebrow); }
+  .pept-sources a { color: var(--color-ink-muted); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .pept-due .pept-row { justify-content: flex-start; gap: var(--space-4); }
+  .plan { display: grid; gap: var(--space-3); }
+  .plan__steps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .plan__step { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); }
+  .plan__step + .plan__step { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .plan__mg { display: flex; align-items: center; gap: var(--space-3); flex: none; }
+  .plan__mg .ui-input { width: calc(var(--tap) * 1.6); text-align: center; }
+  .plan__note { margin: 0; padding: 0; text-align: left; width: 100%; max-width: none; justify-self: stretch; }
+  .pept-volbox { display: grid; gap: var(--space-1); }
+  .pept-vol { margin: 0; min-height: calc(1.4em * 2); }
+  .pept-vol__warn { margin: 0; min-height: calc(1.4em * 2); font-weight: 600; }
+  .pept-vol__check { margin: 0; font-size: var(--text-eyebrow); }
+  .pept-vol__check a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .pept-tbl { display: grid; gap: var(--space-2); overflow-x: auto; }
+  .pept-tbl[data-left] th, .pept-tbl[data-left] td { text-align: left; white-space: pre-line; }
+  .pept-tbl__cap { margin: 0; font-weight: 600; }
+  .pept-tbl table { width: 100%; border-collapse: collapse; font-size: var(--text-eyebrow); font-variant-numeric: tabular-nums; }
+  .pept-tbl th, .pept-tbl td { padding: var(--space-2) var(--space-2); text-align: right; vertical-align: top; border-bottom: var(--hairline-w) solid var(--color-placeholder); }
+  .pept-tbl th[scope='row'], .pept-tbl thead th:first-child { text-align: left; font-weight: 600; }
+  .pept-tbl thead th { color: var(--color-ink-muted); font-weight: 600; }
+}

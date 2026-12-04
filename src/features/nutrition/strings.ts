@@ -1,0 +1,103 @@
+import i18n from '../../i18n';
+
+/** Nutrition diary strings (EN + HR), registered here to keep the feature self-contained. */
+const en = {
+  food: {
+    today: 'Today', yesterday: 'Yesterday', prevDay: 'Previous day', nextDay: 'Next day',
+    meal: { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snacks' },
+    mealOne: { breakfast: 'breakfast', lunch: 'lunch', dinner: 'dinner', snack: 'a snack' },
+    addFood: 'Add food', sameAsYesterday: 'Same as yesterday', sameAsPrev: 'Same as the day before', sameCount_one: '{{count}} item', sameCount_other: '{{count}} items',
+    usuals: 'Your usuals', ideas: 'Ideas to start with', quickFor: 'Quick log for {{meal}}',
+    added: '{{name}} added', repeated_one: 'Added {{count}} item from yesterday', repeated_other: 'Added {{count}} items from yesterday', repeatedPrev_one: 'Added {{count}} item from the day before', repeatedPrev_other: 'Added {{count}} items from the day before', removed: 'Food removed',
+    empty: 'Nothing logged yet. Tap an idea above or Add food.',
+    energy: 'Energy', protein: 'Protein', fibre: 'Fibre', kcalLeft: 'kcal left', kcalOver: 'kcal over', kcal: 'kcal', g: 'g',
+    ofTarget: 'of {{target}} {{unit}}', noTarget: 'no target yet', goalNote: 'A typical target for a adult woman (EFSA). Rough guide, not a rule.',
+    nutrients: 'Nutrients', hideNutrients: 'Hide nutrients', unknown: 'unknown', incomplete: 'incomplete', notTracked: 'not tracked from food',
+    estimatedMeals_one: 'Includes {{count}} estimated meal', estimatedMeals_other: 'Includes {{count}} estimated meals',
+    weightPrompt: 'Add your weight for a sharper protein range', weightLabel: 'Weight (kg)', weightSave: 'Save', weightNot: 'Not now', weightNote: 'Range: 0.83 to 1.6 g per kg (EFSA).',
+    incompleteHint: 'Some foods have no data for this, so the real amount is likely higher.',
+    nutrientsNote: 'Totals use only what is known. "Unknown" means no food had data, never zero.',
+    max: 'max',
+    nutrient: {
+      carbs: 'Carbohydrate', fat: 'Fat', satFat: 'Saturated fat', sugars: 'Sugars', fibre: 'Fibre', protein: 'Protein', na: 'Sodium', k: 'Potassium', ca: 'Calcium', fe: 'Iron', zn: 'Zinc', mg: 'Magnesium',
+      i: 'Iodine', se: 'Selenium', b12: 'Vitamin B12', folate: 'Folate', vitD: 'Vitamin D', vitC: 'Vitamin C', vitA: 'Vitamin A', vitE: 'Vitamin E', vitK: 'Vitamin K', choline: 'Choline', caffeine: 'Caffeine',
+    },
+    pieces_one: '{{count}} piece', pieces_other: '{{count}} pieces', unitG: 'g', unitPieces: 'pieces', howMany: 'How many?', pieceHint: '{{amount}} · {{grams}} g', pieceMinus: 'One less', piecePlus: 'One more',
+    unit: { cup: 'cup', tbsp: 'tbsp', tsp: 'tsp', slice: 'slice', piece: 'piece', serving: 'serving', oz: 'oz' },
+    voice: { heard: 'Heard', addAll: 'Add all', mic: 'Say what you ate', stop: 'Stop', preparing: 'Getting voice ready… {{pct}}%', listening: 'Listening. Tap the mic to stop.', writing: 'Writing it down…', denied: 'The microphone is off for WellBee. You can type instead.', unsupported: 'Voice is not available here. You can type instead.', missing: 'Voice is not set up on this server yet. You can type instead.', failed: 'Voice did not start. You can type instead.' },
+    sheet: {
+      title: 'Add food', back: 'Back', search: 'Search foods', placeholder: 'Search food', recent: 'Recent and favourites',
+      results: 'Results', none: 'No match. Try another word.', loading: 'Loading foods...', per100: '{{kcal}} kcal per 100 g',
+      portion: 'How much?', grams: 'Grams', addTo: 'Add to {{meal}}', fav: 'Favourite', favHint: 'Tip: press and hold a food to star it.',
+      favSaved: 'Starred', favRemoved: 'Star removed', hundred: '100 g', more: 'More ways to add', ateOut: 'Ate out', soon: 'Soon',
+      forMeal: 'For', meals: 'Meal',
+    },
+    out: {
+      title: 'Ate out', name: 'Ate out', popularTitle: 'Popular comfort foods (1 tap)', orSize: 'Or estimate by plate size', size: 'How big was it?', S: 'Small', M: 'Medium', L: 'Large',
+      sizeHint: { S: 'a smaller plate', M: 'a normal plate', L: 'a big plate or two courses' },
+      estimate: 'Estimate', range: '{{min}}-{{max}} {{unit}}', note: 'A rough guess from typical restaurant meals, not exact. You can change it later.',
+      log: 'Add to {{meal}}', estimated: 'estimate',
+      why: 'Why?',
+      whyText: 'Sizes come from a study that measured the energy of 364 real restaurant meals: they averaged 1,205 kcal (give or take 465). Small, medium and large sit around that average (Urban et al. 2016, Journal of the Academy of Nutrition and Dietetics). Those were US restaurants, so if your plate was lighter, pick a smaller size. Protein, carbs and fat are typical shares of a mixed meal.',
+      whyTextRough: 'No study covers restaurant breakfasts or snacks well, so these ranges are WellBee rules of thumb, not measured values. Protein, carbs and fat are typical shares of a mixed meal. Pick the size that feels closest.',
+    },
+    edit: { fullName: 'Full name', title: 'Edit food', grams: 'Amount (g)', pieces: 'Pieces', meal: 'Meal', time: 'Time', date: 'Day', size: 'Size', eatOutTitle: 'Edit ate out' },
+  },
+  settings: {
+    about: 'About', aboutFood: 'Food data',
+    aboutOff: 'Contains information from Open Food Facts (openfoodfacts.org), made available under the Open Database License.',
+    aboutUsda: 'Nutrition data: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, fdc.nal.usda.gov.',
+    aboutGi: 'Glycemic index: University of Sydney GI database (glycemicindex.com).',
+  },
+};
+const hr = {
+  food: {
+    today: 'Danas', yesterday: 'Jučer', prevDay: 'Prethodni dan', nextDay: 'Sljedeći dan',
+    meal: { breakfast: 'Doručak', lunch: 'Ručak', dinner: 'Večera', snack: 'Međuobroci' },
+    mealOne: { breakfast: 'doručak', lunch: 'ručak', dinner: 'večera', snack: 'međuobrok' },
+    addFood: 'Dodaj hranu', sameAsYesterday: 'Kao jučer', sameAsPrev: 'Kao dan prije', sameCount_one: '{{count}} namirnica', sameCount_few: '{{count}} namirnice', sameCount_other: '{{count}} namirnica',
+    usuals: 'Tvoje uobičajeno', ideas: 'Ideje za početak', quickFor: 'Brzi unos: {{meal}}',
+    added: '{{name}} dodano', repeated_one: 'Dodana {{count}} namirnica od jučer', repeated_few: 'Dodane {{count}} namirnice od jučer', repeated_other: 'Dodano {{count}} namirnica od jučer', repeatedPrev_one: 'Dodana {{count}} namirnica od dan prije', repeatedPrev_few: 'Dodane {{count}} namirnice od dan prije', repeatedPrev_other: 'Dodano {{count}} namirnica od dan prije', removed: 'Hrana uklonjena',
+    empty: 'Još ništa nije uneseno. Dodirni ideju iznad ili Dodaj hranu.',
+    energy: 'Energija', protein: 'Bjelančevine', fibre: 'Vlakna', kcalLeft: 'kcal preostalo', kcalOver: 'kcal više', kcal: 'kcal', g: 'g',
+    ofTarget: 'od {{target}} {{unit}}', noTarget: 'još nema cilja', goalNote: 'Uobičajeni cilj za odraslu ženu (EFSA). Okvirna smjernica, ne pravilo.',
+    nutrients: 'Hranjive tvari', hideNutrients: 'Sakrij hranjive tvari', unknown: 'nepoznato', incomplete: 'nepotpuno', notTracked: 'ne prati se iz hrane',
+    estimatedMeals_one: 'Uključen {{count}} procijenjeni obrok', estimatedMeals_few: 'Uključena {{count}} procijenjena obroka', estimatedMeals_other: 'Uključeno {{count}} procijenjenih obroka',
+    weightPrompt: 'Dodaj težinu za precizniji raspon bjelančevina', weightLabel: 'Težina (kg)', weightSave: 'Spremi', weightNot: 'Ne sada', weightNote: 'Raspon: 0,83 do 1,6 g po kg (EFSA).',
+    incompleteHint: 'Za neke namirnice nema podataka, pa je stvarna količina vjerojatno veća.',
+    nutrientsNote: 'Zbrojevi koriste samo poznate vrijednosti. "Nepoznato" znači da nijedna namirnica nema podatak, nikad nula.',
+    max: 'maks.',
+    nutrient: {
+      carbs: 'Ugljikohidrati', fat: 'Masti', satFat: 'Zasićene masti', sugars: 'Šećeri', fibre: 'Vlakna', protein: 'Bjelančevine', na: 'Natrij', k: 'Kalij', ca: 'Kalcij', fe: 'Željezo', zn: 'Cink', mg: 'Magnezij',
+      i: 'Jod', se: 'Selen', b12: 'Vitamin B12', folate: 'Folat', vitD: 'Vitamin D', vitC: 'Vitamin C', vitA: 'Vitamin A', vitE: 'Vitamin E', vitK: 'Vitamin K', choline: 'Kolin', caffeine: 'Kofein',
+    },
+    pieces_one: '{{count}} kom', pieces_few: '{{count}} kom', pieces_other: '{{count}} kom', unitG: 'g', unitPieces: 'kom', howMany: 'Koliko komada?', pieceHint: '{{amount}} · {{grams}} g', pieceMinus: 'Jedan manje', piecePlus: 'Jedan više',
+    unit: { cup: 'šalica', tbsp: 'žlica', tsp: 'žličica', slice: 'kriška', piece: 'komad', serving: 'porcija', oz: 'oz' },
+    voice: { heard: 'Čuo sam', addAll: 'Dodaj sve', mic: 'Reci što si jela', stop: 'Zaustavi', preparing: 'Pripremam glas… {{pct}}%', listening: 'Slušam. Dodirni mikrofon da stanem.', writing: 'Zapisujem…', denied: 'Mikrofon je za WellBee isključen. Možeš tipkati.', unsupported: 'Glas ovdje nije dostupan. Možeš tipkati.', missing: 'Glas još nije postavljen na ovom poslužitelju. Možeš tipkati.', failed: 'Glas se nije pokrenuo. Možeš tipkati.' },
+    sheet: {
+      title: 'Dodaj hranu', back: 'Natrag', search: 'Traži hranu', placeholder: 'Traži hranu', recent: 'Nedavno i omiljeno',
+      results: 'Rezultati', none: 'Nema rezultata. Probaj drugu riječ.', loading: 'Učitavam hranu...', per100: '{{kcal}} kcal na 100 g',
+      portion: 'Koliko?', grams: 'Grami', addTo: 'Dodaj u: {{meal}}', fav: 'Omiljeno', favHint: 'Savjet: dugo pritisni namirnicu da joj daš zvjezdicu.',
+      favSaved: 'Označeno zvjezdicom', favRemoved: 'Zvjezdica uklonjena', hundred: '100 g', more: 'Još načina dodavanja', ateOut: 'Jela sam vani', soon: 'Uskoro',
+      forMeal: 'Za', meals: 'Obrok',
+    },
+    out: {
+      title: 'Jela sam vani', name: 'Jela sam vani', popularTitle: 'Omiljena brza jela (1 dodir)', orSize: 'Ili procijeni prema veličini tanjura', size: 'Koliko je bilo veliko?', S: 'Malo', M: 'Srednje', L: 'Veliko',
+      sizeHint: { S: 'manji tanjur', M: 'normalan tanjur', L: 'velik tanjur ili dva slijeda' },
+      estimate: 'Procjena', range: '{{min}}-{{max}} {{unit}}', note: 'Gruba procjena prema tipičnim restoranskim obrocima, nije točna. Kasnije je možeš promijeniti.',
+      log: 'Dodaj u: {{meal}}', estimated: 'procjena',
+      why: 'Zašto?',
+      whyText: 'Veličine dolaze iz istraživanja koje je izmjerilo energiju 364 stvarna restoranska obroka: u prosjeku 1205 kcal (uz odstupanje od 465). Malo, srednje i veliko su oko tog prosjeka (Urban i sur., 2016., Journal of the Academy of Nutrition and Dietetics). Radilo se o restoranima u SAD-u, pa ako je tvoj tanjur bio lakši, odaberi manju veličinu. Bjelančevine, ugljikohidrati i masti su tipični udjeli miješanog obroka.',
+      whyTextRough: 'Nijedno istraživanje dobro ne pokriva restoranske doručke i međuobroke, pa su ovi rasponi WellBeejeva pravila palca, a ne izmjerene vrijednosti. Bjelančevine, ugljikohidrati i masti su tipični udjeli miješanog obroka. Odaberi veličinu koja je najbliža.',
+    },
+    edit: { fullName: 'Puni naziv', title: 'Uredi hranu', grams: 'Količina (g)', pieces: 'Komadi', meal: 'Obrok', time: 'Vrijeme', date: 'Dan', size: 'Veličina', eatOutTitle: 'Uredi: jela sam vani' },
+  },
+  settings: {
+    about: 'O aplikaciji', aboutFood: 'Podaci o hrani',
+    aboutOff: 'Sadrži informacije iz Open Food Facts (openfoodfacts.org), dostupne pod licencom Open Database License.',
+    aboutUsda: 'Podaci o hranjivim tvarima: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, fdc.nal.usda.gov.',
+    aboutGi: 'Glikemijski indeks: baza podataka Sveučilišta u Sydneyu (glycemicindex.com).',
+  },
+};
+i18n.addResourceBundle('en', 'translation', en, true, true);
+i18n.addResourceBundle('hr', 'translation', hr, true, true);

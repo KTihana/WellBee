@@ -1,0 +1,5731 @@
+{
+ "meta": {
+  "version": "0.1.0-seed",
+  "build": "GRCh37",
+  "coordinatesNote": "pos37 from dbSNP (public). Alleles are PLUS-strand (forward) as in dbSNP/GRCh37; chips report forward-strand genotypes.",
+  "evidenceLevels": {
+   "strong": "Replicated GWAS or functional/clinical consensus; effect robust",
+   "moderate": "Replicated but modest or population-specific; or mechanistic plus several studies",
+   "preliminary": "Few/small studies, inconsistent; used only as a soft nudge, never alone"
+  },
+  "tiers": {
+   "trait": "Nutrition/fitness/sleep/skin traits",
+   "health": "Risk modifier from GWAS (population-level)",
+   "clinical": "ClinVar-grade variant: false positives on consumer arrays are common; confirm clinically",
+   "component": "Used only to build a haplotype call"
+  },
+  "disclaimer": "Educational, not diagnostic. Numeric rule values are engine heuristics (ruleBasis=heuristic) for dietitian/clinician review before release. dirVerified=false means the effect direction/allele is from memory or a single source and needs a curation pass.",
+  "licences": {
+   "dbSNP/ClinVar": "public domain (NCBI)",
+   "GWAS Catalog": "EMBL-EBI terms; data are CC0",
+   "PharmGKB": "CC BY-SA 4.0 (not used in seed)",
+   "SNPedia": "CC BY-NC-SA 3.0; NOT copied or bundled; may only be a human-readable pointer",
+   "papers": "cited; no text copied"
+  },
+  "ruleOps": [
+   "add",
+   "set",
+   "min",
+   "max",
+   "prefer",
+   "avoid",
+   "flag",
+   "suggest"
+  ],
+  "ruleBasis": "heuristic",
+  "schemaAdditions": [
+   "popFreq {eur, global, source, kind}",
+   "onChip (presence on the primary user's chip only; no genotypes)",
+   "chipId (matching file ID; null when absent; composites carry only onChip)"
+  ]
+ },
+ "markers": [
+  {
+   "id": "rs1801133",
+   "rsid": "rs1801133",
+   "gene": "MTHFR",
+   "variant": "C677T (A222V); coding-strand T allele = plus-strand A",
+   "chr": "1",
+   "pos37": 11856378,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.folate",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "CC (677 normal)",
+     "interpretation": "Typical MTHFR enzyme activity."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "CT (one copy)",
+     "interpretation": "About 65% of typical enzyme activity; usually no clinical effect when folate intake is adequate."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "TT (two copies)",
+     "interpretation": "About 30% of typical enzyme activity; higher homocysteine when folate/riboflavin intake is low."
+    }
+   },
+   "populationNotes": "T allele frequency about 30-35% in Europeans, higher in Mexico/N. China, lower in Africa.",
+   "caveat": "Common variant; not a disease. Effect is mostly seen with low folate. Supplement only if labs (homocysteine, folate) support it.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "homocysteine"
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "folate_serum_or_rbc"
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.folateDfeMcg",
+       "value": 100
+      },
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "folate_rich_legumes"
+      },
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "riboflavin_sources"
+      },
+      {
+       "op": "suggest",
+       "target": "supplements.suggest",
+       "value": "methylfolate_if_labs_support"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1801133",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1801133",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1801133",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1801133",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Frosst 1995 Nat Genet (enzyme thermolability)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Bailey & Gregory 1999 J Nutr",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Ward 2011 / Crider 2012 Am J Clin Nutr (folate status by genotype)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.33,
+    "global": 0.245,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1801133"
+  },
+  {
+   "id": "rs1801131",
+   "rsid": "rs1801131",
+   "gene": "MTHFR",
+   "variant": "A1298C (E429A); plus strand T>G",
+   "chr": "1",
+   "pos37": 11854476,
+   "alleles": [
+    "G",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.folate",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "AA (1298 normal)",
+     "interpretation": "Typical."
+    },
+    "GT": {
+     "copies": 1,
+     "label": "AC (one copy)",
+     "interpretation": "Slightly reduced activity; little independent effect."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "CC (two copies)",
+     "interpretation": "Mild reduction; mainly relevant combined with C677T."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Plus-strand letters are T/G; 'A/C' is the coding-strand name. Evidence for independent health effect is weak.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "homocysteine"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1801131",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1801131",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1801131",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1801131",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "van der Put 1998 Am J Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.325,
+    "global": 0.249,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1801131"
+  },
+  {
+   "id": "rs1805087",
+   "rsid": "rs1805087",
+   "gene": "MTR",
+   "variant": "A2756G (D919G)",
+   "chr": "1",
+   "pos37": 237048500,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.b12",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA",
+     "interpretation": "Typical."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Possible small shift in homocysteine; weak evidence."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Possible small shift in homocysteine; weak evidence."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Low-confidence marker; use only as a nudge to check B12 labs.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "b12_serum_or_holotc"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1805087",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1805087",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1805087",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1805087",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Harmon 1999 Am J Med Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.203,
+    "global": 0.218,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1805087"
+  },
+  {
+   "id": "rs1801394",
+   "rsid": "rs1801394",
+   "gene": "MTRR",
+   "variant": "A66G (I22M)",
+   "chr": "5",
+   "pos37": 7870973,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.b12",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA",
+     "interpretation": "Typical."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Weak association with homocysteine when B12 status is low."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Weak association with homocysteine when B12 status is low; relevant mainly for a vegetarian with low B12."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "b12_serum_or_holotc"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1801394",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1801394",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1801394",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1801394",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Wilson 1999 Hum Mol Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Gaughan 2001 Atherosclerosis",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.553,
+    "global": 0.364,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1801394"
+  },
+  {
+   "id": "rs601338",
+   "rsid": "rs601338",
+   "gene": "FUT2",
+   "variant": "W143X (non-secretor allele)",
+   "chr": "19",
+   "pos37": 49206674,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "modifier",
+   "palindromic": false,
+   "category": "nutrition.b12",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG (secretor)",
+     "interpretation": "Typical secretor status."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG (secretor)",
+     "interpretation": "Secretor; carrier of the non-secretor allele."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA (non-secretor)",
+     "interpretation": "Non-secretor: tends to show higher serum B12 and different gut-microbiome/norovirus susceptibility. Serum B12 may read high; interpret with holotranscobalamin/MMA if unsure."
+    }
+   },
+   "populationNotes": "Non-secretor frequency about 20% in Europeans.",
+   "caveat": "Direction of B12 effect varies across studies; used only as an interpretation hint.",
+   "directionVerified": true,
+   "ldGroup": "FUT2",
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.interpret",
+       "value": "b12_may_read_high"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs601338",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs601338",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs601338",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs601338",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Hazra 2008 Nat Genet (FUT2 and B12)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Hazra 2009 Am J Clin Nutr",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.494,
+    "global": 0.322,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs1801198",
+   "rsid": "rs1801198",
+   "gene": "TCN2",
+   "variant": "C776G (P259R)",
+   "chr": "22",
+   "pos37": 31011610,
+   "alleles": [
+    "C",
+    "G"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "nutrition.b12",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical."
+    },
+    "CG": {
+     "copies": 1,
+     "label": "CG",
+     "interpretation": "Slightly lower holotranscobalamin (active B12) on average."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Lower holotranscobalamin on average; B12 delivery to cells may need a higher margin in a vegetarian diet."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Strand: plus-strand letters are G/C; effect allele G.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.b12Mcg",
+       "value": 1.0
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "b12_serum_or_holotc"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1801198",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1801198",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1801198",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1801198",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Miller 2002 Blood",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Namour 2001 Blood",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.445,
+    "global": 0.42,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1801198"
+  },
+  {
+   "id": "rs7946",
+   "rsid": "rs7946",
+   "gene": "PEMT",
+   "variant": "V175M",
+   "chr": "17",
+   "pos37": 17409560,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.choline",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical endogenous phosphatidylcholine synthesis."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT (one copy)",
+     "interpretation": "Possibly reduced PEMT activity; choline intake matters more (small studies)."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "As above, stronger; evidence still limited."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Choline for vegetarians: eggs, soy/edamame, quinoa, broccoli, cruciferous veg, peanuts; see engine doc.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "nutrition.note",
+       "value": "choline_plant_sources_matter_pemt_variant_note_only"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs7946",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs7946",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs7946",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs7946",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Song 2005 FASEB J (PEMT V175M and NAFLD)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.752,
+    "global": 0.425,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs7946",
+   "curationNote": "Majority-effect review: b: T is ~75% in Europeans (about 94% carry it), so +50 mg choline applied to nearly everyone; the vegetarian choline baseline (EFSA 400 mg, plant sources) already covers it. Now a note only, no target change.",
+   "majorityReview": "b: T is ~75% in Europeans (about 94% carry it), so +50 mg choline applied to nearly everyone; the vegetarian choline baseline (EFSA 400 mg, plant sources) already covers it. Now a note only, no target change."
+  },
+  {
+   "id": "rs12325817",
+   "rsid": "rs12325817",
+   "gene": "PEMT",
+   "variant": "-744G>C promoter",
+   "chr": "17",
+   "pos37": 17486519,
+   "alleles": [
+    "C",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "nutrition.choline",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 2,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Estrogen-induced PEMT expression intact."
+    },
+    "CG": {
+     "copies": 1,
+     "label": "CG",
+     "interpretation": "One copy: higher chance of organ-dysfunction signs on a low-choline diet in the original controlled feeding study."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC",
+     "interpretation": "Two copies: strongest effect in the feeding study (premenopausal women); needs reliable dietary choline."
+    }
+   },
+   "populationNotes": "Study was small (n=94) with feeding diets; effect measured in women. Highly relevant to vegetarians (lower choline intake).",
+   "caveat": "Seed direction taken from the primary study (C allele = risk, -744G>C). Small sample, but the only controlled-feeding evidence for this variant.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.cholineMg",
+       "value": 75
+      },
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "choline_vegetarian_sources"
+      },
+      {
+       "op": "flag",
+       "target": "cycle.note",
+       "value": "choline_need_estrogen_dependent"
+      }
+     ]
+    },
+    {
+     "when": "copies==1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "nutrition.note",
+       "value": "choline_plant_sources_matter_pemt_variant_note_only"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs12325817",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs12325817",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs12325817",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs12325817",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Fischer 2007 Am J Clin Nutr 85:1275 (sex, menopause and choline need)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "da Costa 2006 FASEB J (choline polymorphisms)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.537,
+    "global": 0.766,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null,
+   "curationNote": "Majority-effect review: a: C is ~54% (about 79% carry it). Re-keyed so the choline +75 mg and cycle note apply only to CC (about 29%, the group with the strongest effect in the feeding study); CG gets a note only. Previous extra +50 for CC removed (total CC add was 125 mg).",
+   "majorityReview": "a: C is ~54% (about 79% carry it). Re-keyed so the choline +75 mg and cycle note apply only to CC (about 29%, the group with the strongest effect in the feeding study); CG gets a note only. Previous extra +50 for CC removed (total CC add was 125 mg)."
+  },
+  {
+   "id": "rs2236225",
+   "rsid": "rs2236225",
+   "gene": "MTHFD1",
+   "variant": "G1958A (R653Q)",
+   "chr": "14",
+   "pos37": 64908845,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.choline",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Typical."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Possible increase in choline requirement (Kohlmeier 2005 candidate)."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "As above; limited evidence."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.cholineMg",
+       "value": 25
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs2236225",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs2236225",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs2236225",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs2236225",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Kohlmeier 2005 PNAS",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "da Costa 2006 FASEB J",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.453,
+    "global": 0.342,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs2236225"
+  },
+  {
+   "id": "rs174537",
+   "rsid": "rs174537",
+   "gene": "FADS1",
+   "variant": "FADS1/FEN1 cluster index SNP",
+   "chr": "11",
+   "pos37": 61552680,
+   "alleles": [
+    "G",
+    "T"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.omega3",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 2,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Higher FADS1 desaturase activity: more efficient ALA to EPA and LA to arachidonic acid conversion."
+    },
+    "GT": {
+     "copies": 1,
+     "label": "GT",
+     "interpretation": "Intermediate conversion capacity."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Lower desaturase activity: lower arachidonic acid and probably lower ALA to EPA/DHA conversion. Strong GWAS effect on blood fatty acids; limited direct evidence for vegetarian outcomes."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Vegetarians (esp. vegans) have low EPA/DHA regardless of genotype; this marker raises the priority of an algal-oil supplement.",
+   "directionVerified": true,
+   "ldGroup": "FADS1",
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.dhaEpaMg",
+       "value": 250
+      },
+      {
+       "op": "suggest",
+       "target": "supplements.suggest",
+       "value": "algal_oil_dha_epa"
+      }
+     ]
+    },
+    {
+     "when": "copies==1",
+     "effects": [
+      {
+       "op": "suggest",
+       "target": "supplements.suggest",
+       "value": "algal_oil_dha_epa_consider"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs174537",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs174537",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs174537",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs174537",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Schaeffer 2006 Hum Mol Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Lattka 2010",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Mathias 2011 (ancestry differences)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.343,
+    "global": 0.303,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs174537"
+  },
+  {
+   "id": "rs174546",
+   "rsid": "rs174546",
+   "gene": "FADS1",
+   "variant": "FADS1 intron",
+   "chr": "11",
+   "pos37": 61569830,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.omega3",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Higher desaturase activity."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Intermediate."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Lower desaturase activity (in strong LD with rs174537)."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "LD proxy of rs174537; the engine counts one FADS1 call per ldGroup (no double counting).",
+   "directionVerified": true,
+   "ldGroup": "FADS1",
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs174546",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs174546",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs174546",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs174546",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Schaeffer 2006 Hum Mol Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Lattka 2010",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.342,
+    "global": 0.298,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs174546"
+  },
+  {
+   "id": "rs7501331",
+   "rsid": "rs7501331",
+   "gene": "BCO1",
+   "variant": "A379V (BCMO1)",
+   "chr": "16",
+   "pos37": 81314496,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.vitaminA",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical conversion of beta-carotene to retinol."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT (one copy)",
+     "interpretation": "Reduced beta-carotene to retinol conversion (about 30-50% in a small feeding study)."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Strongly reduced conversion; preformed vitamin A (eggs, dairy) matters more."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Particularly relevant for vegetarians who rely on carrots/greens for vitamin A. Avoid high-dose preformed vitamin A in pregnancy.",
+   "directionVerified": true,
+   "ldGroup": "BCO1",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "preformed_vitamin_a_eggs_dairy"
+      },
+      {
+       "op": "add",
+       "target": "nutrition.targets.vitAMcgRae",
+       "value": 100
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "retinol_serum_optional"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs7501331",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs7501331",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs7501331",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs7501331",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Leung 2009 FASEB J",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Lietz 2012 Nutr Rev",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.235,
+    "global": 0.152,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs12934922",
+   "rsid": "rs12934922",
+   "gene": "BCO1",
+   "variant": "A379V (BCMO1)",
+   "chr": "16",
+   "pos37": 81301694,
+   "alleles": [
+    "A",
+    "T"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "nutrition.vitaminA",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 2,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA",
+     "interpretation": "Typical conversion."
+    },
+    "AT": {
+     "copies": 1,
+     "label": "AT",
+     "interpretation": "Reduced conversion (about 32% in Leung 2009)."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Strongly reduced conversion."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "",
+   "directionVerified": true,
+   "ldGroup": "BCO1",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "preformed_vitamin_a_eggs_dairy"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs12934922",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs12934922",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs12934922",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs12934922",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Leung 2009 FASEB J",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Ferrucci 2009 Am J Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.447,
+    "global": 0.227,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs12934922"
+  },
+  {
+   "id": "rs4988235",
+   "rsid": "rs4988235",
+   "gene": "MCM6/LCT",
+   "variant": "LCT -13910C>T; plus-strand G>A",
+   "chr": "2",
+   "pos37": 136608646,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.lactose",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 3,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Lactase non-persistence likely (European-type): declining lactase after childhood; lactose may cause symptoms."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Lactase persistence (dominant); usually tolerates dairy."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "Lactase persistence."
+    }
+   },
+   "populationNotes": "This variant explains persistence in Europeans; other variants (e.g. -14010, -13915) matter in African/Middle Eastern populations.",
+   "caveat": "Lactase persistence in a vegetarian (lacto-ovo) diet is a major factor in dairy planning.",
+   "directionVerified": true,
+   "ldGroup": "LCT",
+   "affects": [
+    {
+     "when": "copies==0",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "diet.watch",
+       "value": "lactose_dairy"
+      },
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "lactose_free_or_fermented_dairy"
+      },
+      {
+       "op": "flag",
+       "target": "nutrition.calciumNote",
+       "value": "ensure_calcium_from_non_dairy"
+      }
+     ]
+    },
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "diet.ok",
+       "value": "dairy"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs4988235",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs4988235",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs4988235",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs4988235",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Enattah 2002 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Ingram 2009 Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.719,
+    "global": 0.161,
+    "source": "dbSNP frequency API: eur=GoNL, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs4988235",
+   "curationNote": "Majority-effect review: c: kept as is. Lactase persistence is genuinely bimodal in Europeans (A ~72%, non-persistence GG ~28%); both groups get meaningful, differently labelled advice (GG: lactose watch plus non-dairy calcium; carriers: dairy ok flag only, no target change). Note A is the persistence allele, GG is the actionable minority.",
+   "majorityReview": "c: kept as is. Lactase persistence is genuinely bimodal in Europeans (A ~72%, non-persistence GG ~28%); both groups get meaningful, differently labelled advice (GG: lactose watch plus non-dairy calcium; carriers: dairy ok flag only, no target change). Note A is the persistence allele, GG is the actionable minority."
+  },
+  {
+   "id": "rs182549",
+   "rsid": "rs182549",
+   "gene": "MCM6/LCT",
+   "variant": "LCT -22018G>A; plus-strand C>T",
+   "chr": "2",
+   "pos37": 136616754,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.lactose",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Lactase non-persistence likely (European)."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Persistence."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Persistence."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Co-segregates with rs4988235 in Europeans; counted once per LD group.",
+   "directionVerified": true,
+   "ldGroup": "LCT",
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs182549",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs182549",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs182549",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs182549",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Enattah 2002 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.72,
+    "global": 0.163,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs762551",
+   "rsid": "rs762551",
+   "gene": "CYP1A2",
+   "variant": "*1F (-163C>A); plus-strand A/C",
+   "chr": "15",
+   "pos37": 75041917,
+   "alleles": [
+    "A",
+    "C"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.caffeine",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 2,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA (*1A/*1A)",
+     "interpretation": "Fast caffeine metabolizer (inducible)."
+    },
+    "AC": {
+     "copies": 1,
+     "label": "AC",
+     "interpretation": "Intermediate to slower caffeine clearance."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC (*1F/*1F)",
+     "interpretation": "Slower caffeine clearance in non-smokers; higher blood pressure/MI risk signals seen with high coffee intake in the original study."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Numbers are engine heuristics layered on guidelines (about 400 mg/day for adults, 200 mg in pregnancy), not values from the paper.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "max",
+       "target": "nutrition.targets.caffeineMgMax",
+       "value": 200
+      },
+      {
+       "op": "set",
+       "target": "sleep.caffeineCutoffHoursBeforeBed",
+       "value": 10
+      }
+     ]
+    },
+    {
+     "when": "copies==1",
+     "effects": [
+      {
+       "op": "max",
+       "target": "nutrition.targets.caffeineMgMax",
+       "value": 300
+      },
+      {
+       "op": "set",
+       "target": "sleep.caffeineCutoffHoursBeforeBed",
+       "value": 8
+      }
+     ]
+    },
+    {
+     "when": "copies==0",
+     "effects": [
+      {
+       "op": "max",
+       "target": "nutrition.targets.caffeineMgMax",
+       "value": 400
+      },
+      {
+       "op": "set",
+       "target": "sleep.caffeineCutoffHoursBeforeBed",
+       "value": 6
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs762551",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs762551",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs762551",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs762551",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Cornelis 2006 JAMA",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Sachse 1999 Br J Clin Pharmacol",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Cornelis 2011 Mol Psychiatry (CYP1A1-CYP1A2 coffee GWAS)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.257,
+    "global": 0.37,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs762551"
+  },
+  {
+   "id": "rs2472297",
+   "rsid": "rs2472297",
+   "gene": "CYP1A1/CYP1A2",
+   "variant": "coffee-intake GWAS SNP",
+   "chr": "15",
+   "pos37": 75027880,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.caffeine",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typically lower habitual coffee intake."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Intermediate."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Typically higher habitual coffee intake (faster caffeine metabolism)."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Used to support, not override, rs762551.",
+   "directionVerified": true,
+   "ldGroup": "CYP1A2",
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs2472297",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs2472297",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs2472297",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs2472297",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Cornelis 2011 Mol Psychiatry",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Coffee and Caffeine Genetics Consortium 2015",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.262,
+    "global": 0.066,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs2472297"
+  },
+  {
+   "id": "rs5751876",
+   "rsid": "rs5751876",
+   "gene": "ADORA2A",
+   "variant": "1976C>T",
+   "chr": "22",
+   "pos37": 24837301,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "sleep.caffeine",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical caffeine anxiety response."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Intermediate."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Higher reported anxiety/sleep disturbance after caffeine in small studies."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Small, inconsistent studies; engine uses it only to nudge, never alone.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "min",
+       "target": "sleep.caffeineCutoffHoursBeforeBed",
+       "value": 9
+      },
+      {
+       "op": "max",
+       "target": "nutrition.targets.caffeineMgMax",
+       "value": 200
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs5751876",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs5751876",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs5751876",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs5751876",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Alsene 2003 Neuropsychopharmacology",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Retey 2007 Clin Pharmacol Ther",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.399,
+    "global": 0.558,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs5751876"
+  },
+  {
+   "id": "rs4680",
+   "rsid": "rs4680",
+   "gene": "COMT",
+   "variant": "Val158Met",
+   "chr": "22",
+   "pos37": 19951271,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "hormones.catecholamine",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 2,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG (Val/Val)",
+     "interpretation": "Faster COMT: faster dopamine/catechol-estrogen breakdown; stress-resilient 'warrior' pattern in some studies."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG (Val/Met)",
+     "interpretation": "Intermediate."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA (Met/Met)",
+     "interpretation": "About 3-4x lower enzyme activity: slower catecholamine and catechol-estrogen clearance; may feel more caffeine/stress sensitivity."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Enzyme activity effect is solid; behavioural/psychological claims are weak and are not surfaced.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "min",
+       "target": "sleep.caffeineCutoffHoursBeforeBed",
+       "value": 9
+      },
+      {
+       "op": "flag",
+       "target": "cycle.note",
+       "value": "catechol_estrogen_clearance_slower"
+      },
+      {
+       "op": "flag",
+       "target": "training.note",
+       "value": "allow_extra_recovery_after_high_stress"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs4680",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs4680",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs4680",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs4680",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Lachman 1996 Pharmacogenetics",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Chen 2004 Am J Hum Genet (enzyme activity)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.502,
+    "global": 0.369,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs4680",
+   "curationNote": "Majority-effect review: a: balanced polymorphism (A ~50%). The actionable rule was already keyed to AA (copies==2, ~25%); the copies==1 'intermediate' cycle note applied to ~50% and carried no advice, so it was removed.",
+   "majorityReview": "a: balanced polymorphism (A ~50%). The actionable rule was already keyed to AA (copies==2, ~25%); the copies==1 'intermediate' cycle note applied to ~50% and carried no advice, so it was removed."
+  },
+  {
+   "id": "rs2282679",
+   "rsid": "rs2282679",
+   "gene": "GC",
+   "variant": "vitamin D binding protein locus",
+   "chr": "4",
+   "pos37": 72608383,
+   "alleles": [
+    "G",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.vitaminD",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "Typical DBP-bound 25(OH)D."
+    },
+    "GT": {
+     "copies": 1,
+     "label": "GT",
+     "interpretation": "Slightly lower circulating 25(OH)D."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Lower circulating 25(OH)D on average (GWAS); higher odds of insufficiency."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Winter and location matter more than genotype. A 25(OH)D lab overrides the DNA estimate.",
+   "directionVerified": true,
+   "ldGroup": "GC",
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.vitDIu",
+       "value": 400
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "vitamin_d_25oh"
+      }
+     ]
+    },
+    {
+     "when": "copies==1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "vitamin_d_25oh"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs2282679",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs2282679",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs2282679",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs2282679",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Wang 2010 Lancet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Ahn 2010 Hum Mol Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.29,
+    "global": 0.202,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs2282679"
+  },
+  {
+   "id": "rs10741657",
+   "rsid": "rs10741657",
+   "gene": "CYP2R1",
+   "variant": "25-hydroxylase locus",
+   "chr": "11",
+   "pos37": 14914878,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.vitaminD",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 1,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA",
+     "interpretation": "Typical."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Lower 25(OH)D on average."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Lower 25(OH)D on average (GWAS)."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Direction (G lowers 25(OH)D) from Wang 2010 / follow-ups; verified against search results.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.vitDIu",
+       "value": 200
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs10741657",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs10741657",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs10741657",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs10741657",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Wang 2010 Lancet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Manousaki 2020",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.601,
+    "global": 0.692,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs10741657"
+  },
+  {
+   "id": "rs1800562",
+   "rsid": "rs1800562",
+   "gene": "HFE",
+   "variant": "C282Y",
+   "chr": "6",
+   "pos37": 26093141,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.iron",
+   "tier": "clinical",
+   "evidence": "strong",
+   "magnitude": 3,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "No C282Y."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "C282Y carrier: usually no iron overload; small risk of mildly raised ferritin."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "C282Y homozygote: genotype of HFE hereditary haemochromatosis (penetrance low in women, higher in men). Needs clinical confirmation (ferritin, transferrin saturation)."
+    }
+   },
+   "populationNotes": "Carrier rate about 10% in N. Europeans, rare elsewhere.",
+   "caveat": "Not a diagnosis; confirm clinically. Vitamin C with iron meals boosts absorption: relevant to vegetarian iron advice only when iron labs are low.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "hfe_c282y_homozygous"
+      },
+      {
+       "op": "avoid",
+       "target": "supplements.avoid",
+       "value": "iron_unless_lab_deficient"
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "ferritin_transferrin_saturation"
+      }
+     ]
+    },
+    {
+     "when": "copies==1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "ferritin"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1800562",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1800562",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "ClinVar",
+     "label": "ClinVar record for rs1800562",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800562",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Feder 1996 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Pilling 2019 BMJ (penetrance)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "ClinVar HFE C282Y",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.069,
+    "global": 0.013,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs1799945",
+   "rsid": "rs1799945",
+   "gene": "HFE",
+   "variant": "H63D",
+   "chr": "6",
+   "pos37": 26091179,
+   "alleles": [
+    "C",
+    "G"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "health.iron",
+   "tier": "clinical",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "No H63D."
+    },
+    "CG": {
+     "copies": 1,
+     "label": "CG",
+     "interpretation": "H63D carrier: very low risk alone."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "H63D homozygote: mild ferritin rise possible; seldom causes overload alone."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "C282Y/H63D compound heterozygotes carry a small risk; engine combines both HFE markers.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "ferritin"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1799945",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1799945",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "ClinVar",
+     "label": "ClinVar record for rs1799945",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1799945",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Gochee 2002 Blood",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "ClinVar HFE H63D",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.143,
+    "global": 0.073,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1799945"
+  },
+  {
+   "id": "rs6025",
+   "rsid": "rs6025",
+   "gene": "F5",
+   "variant": "Factor V Leiden (R506Q)",
+   "chr": "1",
+   "pos37": 169519049,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.clotting",
+   "tier": "clinical",
+   "evidence": "strong",
+   "magnitude": 3,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "No Factor V Leiden."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Heterozygous: about 3-5x higher venous thrombosis risk (still low absolute risk); estrogen-containing contraception adds risk."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Homozygous: markedly higher thrombosis risk. Needs clinical confirmation."
+    }
+   },
+   "populationNotes": "Carrier rate about 5% in Europeans.",
+   "caveat": "Not a diagnosis; confirm clinically. Genotypes in GRCh37 reference orientation differ from GRCh38; matching must use alleles, not reference-allele assumptions.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "factor_v_leiden"
+      },
+      {
+       "op": "flag",
+       "target": "cycle.note",
+       "value": "discuss_estrogen_contraception_with_doctor"
+      },
+      {
+       "op": "flag",
+       "target": "fitness.note",
+       "value": "long_travel_hydration_movement"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs6025",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs6025",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "ClinVar",
+     "label": "ClinVar record for rs6025",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs6025",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Bertina 1994 Nature",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "ClinVar F5 R506Q",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.0246,
+    "global": 0.017,
+    "source": "Ensembl REST variation/human/rs6025?pops=1: gnomAD exomes non-Finnish European T=0.02462, 1000 Genomes EUR T=0.0119; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs6025"
+  },
+  {
+   "id": "rs1799963",
+   "rsid": "rs1799963",
+   "gene": "F2",
+   "variant": "Prothrombin G20210A",
+   "chr": "11",
+   "pos37": 46761055,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.clotting",
+   "tier": "clinical",
+   "evidence": "strong",
+   "magnitude": 3,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "No prothrombin variant."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Heterozygous: about 2-3x higher venous thrombosis risk."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "Homozygous: rare; higher risk. Confirm clinically."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Not a diagnosis; confirm clinically.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "prothrombin_g20210a"
+      },
+      {
+       "op": "flag",
+       "target": "cycle.note",
+       "value": "discuss_estrogen_contraception_with_doctor"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1799963",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1799963",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "ClinVar",
+     "label": "ClinVar record for rs1799963",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1799963",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Poort 1996 Blood",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "ClinVar F2 20210G>A",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.012,
+    "global": 0.004,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1799963"
+  },
+  {
+   "id": "rs429358",
+   "rsid": "rs429358",
+   "gene": "APOE",
+   "variant": "APOE codon 112 (e4-defining)",
+   "chr": "19",
+   "pos37": 45411941,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.neuro_cardio",
+   "tier": "component",
+   "evidence": "strong",
+   "magnitude": 0,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "No e4 component."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "One e4-type base."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC",
+     "interpretation": "Two e4-type bases."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Component of the APOE haplotype; interpret only with rs7412.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs429358",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs429358",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs429358",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs429358",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Hixson & Vernier 1990 (APOE alleles)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.14,
+    "global": 0.151,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs7412",
+   "rsid": "rs7412",
+   "gene": "APOE",
+   "variant": "APOE codon 158 (e2-defining)",
+   "chr": "19",
+   "pos37": 45412079,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.neuro_cardio",
+   "tier": "component",
+   "evidence": "strong",
+   "magnitude": 0,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "No e2 component."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "One e2-type base."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Two e2-type bases."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Component of the APOE haplotype; interpret only with rs429358.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs7412",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs7412",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs7412",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs7412",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Hixson & Vernier 1990 (APOE alleles)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.092,
+    "global": 0.075,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs7412"
+  },
+  {
+   "id": "APOE_haplotype",
+   "type": "haplotype",
+   "gene": "APOE",
+   "rsids": [
+    "rs429358",
+    "rs7412"
+   ],
+   "category": "health.neuro_cardio",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 3,
+   "diplotypeRule": "count e4 = copies of C at rs429358 where rs7412==C haplotype-wise; unphased ambiguous e2/e4 call is reported as 'e2/e4 or e1/e3' ambiguity",
+   "genotypes": {
+    "e3/e3": "Most common; baseline risk.",
+    "e2/e3": "Lower Alzheimer risk; slightly higher risk of type III hyperlipoproteinaemia (rare).",
+    "e3/e4": "About 3x higher lifetime Alzheimer disease risk vs e3/e3 (age- and ancestry-dependent); also higher LDL on average.",
+    "e4/e4": "About 8-12x higher Alzheimer disease risk vs e3/e3; the absolute risk is still well below 100%.",
+    "e2/e4": "Mixed; e2 partly offsets.",
+    "e2/e2": "Low Alzheimer risk; rare type III hyperlipoproteinaemia risk."
+   },
+   "display": "shown openly on the DNA screen with caveat card (decision 2026-11): not a diagnosis, no treatment follows from it alone, confirm and counsel clinically",
+   "populationNotes": "Risk ratios from Europeans; lower penetrance in people of African ancestry and in e4 carriers with lifestyle protection.",
+   "affects": [
+    {
+     "when": "e4copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "apoe_e4"
+      },
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "mediterranean_style_vegetarian"
+      },
+      {
+       "op": "add",
+       "target": "nutrition.targets.satFatGMaxPct",
+       "value": -1
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "ldl_apob_lipids"
+      },
+      {
+       "op": "prefer",
+       "target": "sleep.note",
+       "value": "protect_sleep_duration"
+      },
+      {
+       "op": "prefer",
+       "target": "fitness.note",
+       "value": "regular_aerobic_activity"
+      }
+     ]
+    },
+    {
+     "when": "e2copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "triglycerides_lipids"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "ClinVar",
+     "label": "ClinVar APOE",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=APOE",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Farrer 1997 JAMA (APOE and Alzheimer meta-analysis)",
+     "url": null,
+     "licence": "citation only"
+    },
+    {
+     "type": "paper",
+     "label": "Belloy 2023 JAMA Neurol (APOE risk by ancestry)",
+     "url": null,
+     "licence": "citation only"
+    }
+   ],
+   "caveat": "Not a diagnosis; confirm clinically. Show openly with caveat card; do not display a lifetime-risk percent without age/ancestry context.",
+   "onChip": {
+    "rs429358": false,
+    "rs7412": true
+   },
+   "callable": false,
+   "chipNote": "callable only when all rsids are on the chip; rs429358 (e4 SNP) is absent, so APOE is not determinable"
+  },
+  {
+   "id": "rs10455872",
+   "rsid": "rs10455872",
+   "gene": "LPA",
+   "variant": "LPA locus (raises Lp(a))",
+   "chr": "6",
+   "pos37": 161010118,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.cardio",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA",
+     "interpretation": "Typical Lp(a) genetic contribution."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Higher Lp(a) on average."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Strongly higher Lp(a) likelihood; Lp(a) is mostly genetic and is measured by a lab test."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "A one-off Lp(a) blood test settles it; diet barely changes Lp(a).",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "lipoprotein_a"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs10455872",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs10455872",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs10455872",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs10455872",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Clarke 2009 NEJM",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Kamstrup 2009 JAMA",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.07,
+    "global": 0.022,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs10455872"
+  },
+  {
+   "id": "rs1333049",
+   "rsid": "rs1333049",
+   "gene": "9p21 (CDKN2B-AS1)",
+   "variant": "9p21 coronary-artery-disease locus",
+   "chr": "9",
+   "pos37": 22125503,
+   "alleles": [
+    "C",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "health.cardio",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 1,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Lower-risk genotype for this locus."
+    },
+    "CG": {
+     "copies": 1,
+     "label": "CG",
+     "interpretation": "About 1.3x CAD risk (modest)."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC",
+     "interpretation": "About 1.6x CAD risk (modest); common in Europeans."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Small effect; population-level risk modifier only.",
+   "directionVerified": true,
+   "ldGroup": "9p21",
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "ldl_apob_lipids"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1333049",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1333049",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1333049",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1333049",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "McPherson 2007 Science",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Helgadottir 2007 Science",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.487,
+    "global": 0.418,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1333049"
+  },
+  {
+   "id": "rs10757278",
+   "rsid": "rs10757278",
+   "gene": "9p21 (CDKN2B-AS1)",
+   "variant": "9p21 coronary-artery-disease locus",
+   "chr": "9",
+   "pos37": 22124477,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.cardio",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 1,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA",
+     "interpretation": "Lower-risk genotype."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Modest increase."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Modest increase."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "LD partner of rs1333049; counted once.",
+   "directionVerified": true,
+   "ldGroup": "9p21",
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs10757278",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs10757278",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs10757278",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs10757278",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "McPherson 2007 Science",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.473,
+    "global": 0.408,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs10757278"
+  },
+  {
+   "id": "rs7903146",
+   "rsid": "rs7903146",
+   "gene": "TCF7L2",
+   "variant": "type 2 diabetes locus",
+   "chr": "10",
+   "pos37": 114758349,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.metabolic",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "About 1.4x type 2 diabetes risk."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "About 1.8-2x type 2 diabetes risk; insulin-secretion effect. Diet quality and activity attenuate."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Strongest common T2D common variant, still a modest risk modifier.",
+   "directionVerified": true,
+   "ldGroup": "TCF7L2",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "low_gi_whole_grains_legumes"
+      },
+      {
+       "op": "add",
+       "target": "nutrition.targets.fiberG",
+       "value": 3
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "hba1c_fasting_glucose"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs7903146",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs7903146",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs7903146",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs7903146",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Grant 2006 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Florez 2006 NEJM (lifestyle intervention)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.286,
+    "global": 0.228,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs7903146"
+  },
+  {
+   "id": "rs10830963",
+   "rsid": "rs10830963",
+   "gene": "MTNR1B",
+   "variant": "melatonin receptor 1B locus",
+   "chr": "11",
+   "pos37": 92708710,
+   "alleles": [
+    "C",
+    "G"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "sleep.metabolic",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical glucose response to late eating."
+    },
+    "CG": {
+     "copies": 1,
+     "label": "CG",
+     "interpretation": "Slightly higher fasting glucose."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Higher fasting glucose and T2D risk; in a feeding trial, late dinner worsened glucose tolerance more in carriers."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Chronobiology meets nutrition: reinforces the 'last big meal ~3 h before bed' rule.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "set",
+       "target": "nutrition.lateMealCutoffHoursBeforeBed",
+       "value": 3
+      },
+      {
+       "op": "flag",
+       "target": "sleep.note",
+       "value": "avoid_late_heavy_meals"
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "fasting_glucose"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs10830963",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs10830963",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs10830963",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs10830963",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Prokopenko 2009 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Garaulet 2020 Am J Clin Nutr (late eating)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.29,
+    "global": 0.26,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs10830963"
+  },
+  {
+   "id": "rs9939609",
+   "rsid": "rs9939609",
+   "gene": "FTO",
+   "variant": "FTO intron 1",
+   "chr": "16",
+   "pos37": 53820527,
+   "alleles": [
+    "A",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "nutrition.appetite",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "Typical."
+    },
+    "AT": {
+     "copies": 1,
+     "label": "AT",
+     "interpretation": "About +0.4 kg/m2 BMI on average; slightly weaker satiety signals in some studies."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "About +0.8 kg/m2 BMI on average (adults); effect attenuated by physical activity."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Probabilistic: a small average effect on BMI. App should never say 'you will gain weight'.",
+   "directionVerified": true,
+   "ldGroup": "FTO",
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "min",
+       "target": "nutrition.targets.fiberG",
+       "value": 30
+      },
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "high_protein_fibre_meals"
+      },
+      {
+       "op": "flag",
+       "target": "fitness.note",
+       "value": "regular_activity_attenuates_fto"
+      }
+     ]
+    },
+    {
+     "when": "copies==1",
+     "effects": [
+      {
+       "op": "min",
+       "target": "nutrition.targets.fiberG",
+       "value": 28
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs9939609",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs9939609",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs9939609",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs9939609",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Frayling 2007 Science",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Kilpelainen 2011 PLoS Med (activity attenuates)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.401,
+    "global": 0.34,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs9939609"
+  },
+  {
+   "id": "rs17782313",
+   "rsid": "rs17782313",
+   "gene": "MC4R",
+   "variant": "near MC4R",
+   "chr": "18",
+   "pos37": 57851097,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.appetite",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "Typical."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Slightly higher BMI/appetite signals."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC",
+     "interpretation": "Slightly higher BMI; more snacking/food-reward signal in some studies."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "",
+   "directionVerified": true,
+   "ldGroup": "MC4R",
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "prefer",
+       "target": "diet.prefer",
+       "value": "structured_meals_protein_fibre"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs17782313",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs17782313",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs17782313",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs17782313",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Loos 2008 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Qi 2008 Hum Mol Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.235,
+    "global": 0.24,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs17782313"
+  },
+  {
+   "id": "rs2231142",
+   "rsid": "rs2231142",
+   "gene": "ABCG2",
+   "variant": "Q141K",
+   "chr": "4",
+   "pos37": 89052323,
+   "alleles": [
+    "G",
+    "T"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.uric_acid",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Typical urate excretion."
+    },
+    "GT": {
+     "copies": 1,
+     "label": "GT",
+     "interpretation": "Moderately higher serum urate; higher gout risk."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Higher serum urate; markedly higher gout risk."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Vegetarian diets are generally low in purines; hydration and alcohol/fructose moderation help.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "uric_acid"
+      },
+      {
+       "op": "flag",
+       "target": "diet.watch",
+       "value": "alcohol_fructose_sweetened_drinks"
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "diet.watch",
+       "value": "high_purine_foods_moderate"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs2231142",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs2231142",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs2231142",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs2231142",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Woodward 2009 PNAS",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Dehghan 2008 Lancet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.112,
+    "global": 0.119,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs2231142"
+  },
+  {
+   "id": "rs1801725",
+   "rsid": "rs1801725",
+   "gene": "CASR",
+   "variant": "A986S",
+   "chr": "3",
+   "pos37": 122003757,
+   "alleles": [
+    "G",
+    "T"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.kidney",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Typical."
+    },
+    "GT": {
+     "copies": 1,
+     "label": "GT",
+     "interpretation": "Higher serum calcium on average; small candidate studies link it to hypercalciuria and stones."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Higher serum calcium on average; small candidate studies link it to hypercalciuria and stones."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Combined with rs219780 (CLDN14) to build the 'kidney-stone/oxalate' composite.",
+   "directionVerified": true,
+   "ldGroup": "stone_oxalate",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.waterMl",
+       "value": 300
+      },
+      {
+       "op": "flag",
+       "target": "diet.watch",
+       "value": "high_oxalate_foods"
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "serum_calcium_egfr"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1801725",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1801725",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1801725",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1801725",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Vezzoli 2002 (CASR A986S and hypercalciuria)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Cole 1999 (CASR and calcium)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "O'Seaghdha 2013 PLoS Genet (serum calcium GWAS)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24068962/",
+     "pmid": "24068962",
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.131,
+    "global": 0.094,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1801725",
+   "directionSource": {
+    "label": "GWAS Catalog, O'Seaghdha 2013 PLoS Genet (serum calcium): rs1801725 T raises serum calcium (RAF 0.15, beta 0.071 mmol/L, p 9e-86); concordant in Sinnott-Armstrong 2021. Ensembl VEP: plus-strand T = Ser986. Stone/hypercalciuria association comes from small candidate studies only (e.g. PMID 40630330). Plus-strand T EUR 0.13 matches.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24068962/",
+    "pmid": "24068962"
+   }
+  },
+  {
+   "id": "rs219780",
+   "rsid": "rs219780",
+   "gene": "CLDN14",
+   "variant": "kidney stone locus",
+   "chr": "21",
+   "pos37": 37833307,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.kidney",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "Lower stone risk genotype."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Moderately higher kidney-stone risk (Icelandic/Dutch GWAS)."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC",
+     "interpretation": "About 1.6x kidney-stone risk (GWAS, mostly Europeans)."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Direction (C = risk) confirmed in the GWAS Catalog (Thorleifsson 2009, RAF 0.79). Oxalate rule: swap spinach/chard/beet greens for arugula, kale or bok choy; pair calcium foods with meals.",
+   "directionVerified": true,
+   "ldGroup": "stone_oxalate",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "nutrition.note",
+       "value": "kidney_stone_locus_hydration_and_oxalate_variety_note_only"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs219780",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs219780",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs219780",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs219780",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Thorleifsson 2009 Nat Genet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19561606/",
+     "licence": "citation only; no text copied",
+     "pmid": "19561606"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.796,
+    "global": 0.865,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs219780",
+   "directionSource": {
+    "label": "GWAS Catalog, Thorleifsson 2009 Nat Genet (kidney stones, Iceland/Netherlands): rs219780 C is the risk allele (RAF 0.79, OR 1.25). Plus-strand C EUR 0.80 (1000G EUR 0.795) matches.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19561606/",
+    "pmid": "19561606"
+   },
+   "curationNote": "Majority-effect review: b: risk allele C is ~80% (about 96% carry it), so +300 mL water and an oxalate watch applied to nearly everyone; the hydration baseline already covers it. Water add removed, now a note only.",
+   "majorityReview": "b: risk allele C is ~80% (about 96% carry it), so +300 mL water and an oxalate watch applied to nearly everyone; the hydration baseline already covers it. Water add removed, now a note only."
+  },
+  {
+   "id": "rs2187668",
+   "rsid": "rs2187668",
+   "gene": "HLA-DQA1/DQB1",
+   "variant": "HLA-DQ2.5 tag",
+   "chr": "6",
+   "pos37": 32605884,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.celiac",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "DQ2.5 tag absent (celiac very unlikely, if DQ8 also absent)."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "One DQ2.5 tag: celiac possible; about 25-35% of people carry it."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Two DQ2.5 tags: higher risk of celiac disease."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Genetically permissive only; most carriers never get celiac. Do not go gluten-free before testing. High negative predictive value only.",
+   "directionVerified": true,
+   "ldGroup": "HLA",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "celiac_hla_permissive"
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "tTG_IgA_if_symptoms"
+      }
+     ]
+    },
+    {
+     "when": "copies==0",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "celiac_unlikely_if_dq8_absent"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs2187668",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs2187668",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs2187668",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs2187668",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Monsuur 2008 PLoS ONE (tag SNPs for HLA-DQ2.5)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Sollid 1989 J Exp Med",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.125,
+    "global": 0.078,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs2187668"
+  },
+  {
+   "id": "rs7454108",
+   "rsid": "rs7454108",
+   "gene": "HLA-DQB1",
+   "variant": "HLA-DQ8 tag",
+   "chr": "6",
+   "pos37": 32681483,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.celiac",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 1,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "DQ8 tag absent."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "One DQ8 tag: permissive for celiac."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC",
+     "interpretation": "Two DQ8 tags: permissive; higher risk."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Combine with rs2187668.",
+   "directionVerified": true,
+   "ldGroup": "HLA",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "celiac_hla_permissive"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs7454108",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs7454108",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs7454108",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs7454108",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Monsuur 2008 PLoS ONE",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.111,
+    "global": 0.099,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=TOPMED; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs7454108"
+  },
+  {
+   "id": "rs10156191",
+   "rsid": "rs10156191",
+   "gene": "AOC1",
+   "variant": "T16M (DAO)",
+   "chr": "7",
+   "pos37": 150553605,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.histamine",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Likely lower diamine-oxidase activity."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Lower DAO activity and expression in a 2011 association study; histamine-intolerance symptoms are poorly defined."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Histamine intolerance is poorly defined; DNA alone is not predictive. Only suggests a symptom-led elimination trial.",
+   "directionVerified": true,
+   "ldGroup": "AOC1",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "diet.watch",
+       "value": "high_histamine_foods_if_symptoms"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs10156191",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs10156191",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs10156191",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs10156191",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Maintz 2011 Allergy",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21488903/",
+     "licence": "citation only; no text copied",
+     "pmid": "21488903"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.257,
+    "global": 0.313,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs10156191",
+   "directionSource": {
+    "label": "Maintz 2011 Allergy (DAO gene SNPs and serum DAO activity, n=484): minor allele T at rs10156191 increases the risk of reduced DAO activity (genotypic p 8e-10) and lowers DAO mRNA in homozygotes. Ensembl VEP: plus-strand T = Met16 (T16M). Plus-strand T EUR 0.26 (1000G EUR 0.27) matches the minor allele.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21488903/",
+    "pmid": "21488903"
+   }
+  },
+  {
+   "id": "rs11558538",
+   "rsid": "rs11558538",
+   "gene": "HNMT",
+   "variant": "T105I",
+   "chr": "2",
+   "pos37": 138759649,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.histamine",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical HNMT activity."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Mildly reduced intracellular histamine breakdown."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Reduced HNMT activity; asthma/atopy associations in some cohorts."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "diet.watch",
+       "value": "high_histamine_foods_if_symptoms"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs11558538",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs11558538",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs11558538",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs11558538",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Preuss 1998 Pharmacogenetics",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Garcia-Martin 2007",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.109,
+    "global": 0.06,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs11558538"
+  },
+  {
+   "id": "rs1815739",
+   "rsid": "rs1815739",
+   "gene": "ACTN3",
+   "variant": "R577X",
+   "chr": "11",
+   "pos37": 66328095,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "fitness.muscle",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC (RR)",
+     "interpretation": "Alpha-actinin-3 present: fast-twitch-friendly; power/sprint advantage on average."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT (RX)",
+     "interpretation": "Intermediate."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT (XX)",
+     "interpretation": "No alpha-actinin-3 (about 18% of Europeans): slightly better endurance profile on average, slightly less peak power; no health problem."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Small effect on elite performance; for training it is a gentle preference, not destiny. Does not predict individual response.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==0",
+     "effects": [
+      {
+       "op": "set",
+       "target": "fitness.repRange",
+       "value": "5-10 for strength blocks; include sprints/plyometrics"
+      },
+      {
+       "op": "flag",
+       "target": "fitness.emphasis",
+       "value": "power"
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "set",
+       "target": "fitness.repRange",
+       "value": "8-15 for strength blocks; endurance-friendly volume"
+      },
+      {
+       "op": "flag",
+       "target": "fitness.emphasis",
+       "value": "endurance_volume"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1815739",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1815739",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1815739",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1815739",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Yang 2003 Am J Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Ma 2013 PLoS ONE (meta-analysis)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.4344,
+    "global": 0.382,
+    "source": "Ensembl REST variation/human/rs1815739?pops=1: 1000 Genomes phase 3 EUR T=0.4344; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs8192678",
+   "rsid": "rs8192678",
+   "gene": "PPARGC1A",
+   "variant": "Gly482Ser",
+   "chr": "4",
+   "pos37": 23815662,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "fitness.aerobic",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC (Gly/Gly)",
+     "interpretation": "Typical."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Possible slightly lower mitochondrial-biogenesis response."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT (Ser/Ser)",
+     "interpretation": "Possible lower aerobic training response and higher insulin resistance in some studies."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Weak, inconsistent evidence; engine gives only a soft nudge toward consistent zone-2 work.",
+   "directionVerified": false,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "fitness.emphasis",
+       "value": "zone2_consistency"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs8192678",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs8192678",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs8192678",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs8192678",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Lucia 2005 J Appl Physiol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15705733/",
+     "licence": "citation only; no text copied",
+     "pmid": "15705733"
+    },
+    {
+     "type": "paper",
+     "label": "Barroso 2006",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Lucia 2005 J Appl Physiol (PPARGC1A Gly482Ser and endurance)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15705733/",
+     "pmid": "15705733",
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.353,
+    "global": 0.266,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs8192678",
+   "status": "unverified",
+   "curationNote": "Candidate-gene athletic/trait finding with no genome-wide-significant GWAS support and inconsistent replication (Lucia 2005 found the Ser482 allele less common in elite endurance athletes, but a Chinese cohort found no VO2max association, PMID 17490458), so the effect direction is not established. Allele orientation is verified (Ensembl VEP: plus-strand T = Ser482, C = Gly482; Ser482 EUR 0.36) but the trait direction and the insulin-resistance claim are not. GWAS Catalog REST v2 re-checked 2026-11-12: 0 association(s) on record, none supports the claimed effect and direction; stays hidden."
+  },
+  {
+   "id": "rs1799983",
+   "rsid": "rs1799983",
+   "gene": "NOS3",
+   "variant": "E298D (894G>T)",
+   "chr": "7",
+   "pos37": 150696111,
+   "alleles": [
+    "G",
+    "T"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "fitness.circulation",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG (Glu/Glu)",
+     "interpretation": "Typical (298Glu, the common allele)."
+    },
+    "GT": {
+     "copies": 1,
+     "label": "GT (Glu/Asp)",
+     "interpretation": "One Asp298 (T) allele: slightly lower eNOS activity in some studies."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT (Asp/Asp)",
+     "interpretation": "Two Asp298 alleles: small average increase in ischaemic heart disease and stroke risk in meta-analyses (heterogeneous)."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Hold-out: effect allele is T (Asp298); shown only in the full marker list, not used by rules.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1799983",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1799983",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1799983",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1799983",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Casas 2006 Am J Epidemiol (NOS3 meta-analysis)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Casas 2004 Circulation (eNOS genotype and ischemic heart disease, meta-analysis)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15007011/",
+     "pmid": "15007011",
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Malik 2018 Ann Neurol (stroke GWAS)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30383316/",
+     "pmid": "30383316",
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.343,
+    "global": 0.176,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null,
+   "directionSource": {
+    "label": "Casas 2004 Circulation (eNOS meta-analysis, 26 studies): homozygosity for Asp298 raises ischaemic heart disease risk (OR 1.31); GWAS Catalog Malik 2018 Ann Neurol (stroke): rs1799983 T OR 1.05, RAF 0.32. Ensembl VEP: plus-strand G = Glu298, T = Asp298 (894T). The file previously used G as the effect allele, opposite to the literature; corrected to T and popFreq flipped to the T frequency (EUR 0.34).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15007011/",
+    "pmid": "15007011"
+   }
+  },
+  {
+   "id": "rs2070744",
+   "rsid": "rs2070744",
+   "gene": "NOS3",
+   "variant": "-786T>C",
+   "chr": "7",
+   "pos37": 150690079,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "fitness.circulation",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "Typical eNOS promoter activity."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Intermediate."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "CC",
+     "interpretation": "Reduced eNOS promoter activity in lab assays (-786C allele); no significant heart-disease association in a meta-analysis."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Hold-out: effect allele is C (reduced promoter activity); displayed in marker list; not used by rules in v1.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs2070744",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs2070744",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs2070744",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs2070744",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Nakayama 1999 Circulation",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10359729/",
+     "licence": "citation only; no text copied",
+     "pmid": "10359729"
+    },
+    {
+     "type": "paper",
+     "label": "Casas 2006 Am J Epidemiol",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Casas 2004 Circulation (eNOS genotype and ischemic heart disease, meta-analysis)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15007011/",
+     "pmid": "15007011",
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.389,
+    "global": 0.234,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs2070744",
+   "directionSource": {
+    "label": "Nakayama 1999 Circulation (PMID 10359729): the T-786>C mutation significantly reduces eNOS promoter activity in luciferase assays, so C is the reduced-expression allele; Casas 2004 meta-analysis found no significant IHD association for -786C (OR 1.06). The file previously used T as the effect allele while describing CC as the reduced-expression genotype; corrected to C and popFreq flipped to the C frequency (EUR 0.39; 1000G EUR 0.44).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10359729/",
+    "pmid": "10359729"
+   }
+  },
+  {
+   "id": "rs4343",
+   "rsid": "rs4343",
+   "gene": "ACE",
+   "variant": "I/D proxy",
+   "chr": "17",
+   "pos37": 61566031,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "fitness.power",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA",
+     "interpretation": "Proxy for I/I (endurance-leaning, low ACE)."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Intermediate."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "Proxy for D/D (power-leaning, higher ACE)."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Proxy for a non-SNP indel; weak. Hold-out.",
+   "directionVerified": false,
+   "ldGroup": null,
+   "affects": [],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs4343",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs4343",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs4343",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs4343",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Montgomery 1998 Nature",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Puthucheary 2011 Sports Med",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "rs4343, an ACE I/D proxy: assay and BWHHS analysis (Dis Markers 2008)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18057531/",
+     "pmid": "18057531",
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.516,
+    "global": 0.357,
+    "source": "dbSNP frequency API: eur=GoNL, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs4343",
+   "status": "unverified",
+   "curationNote": "Allele mapping is verified (rs4343 G marks the ACE deletion and A the insertion in Europeans, r2 0.88, PMID 18057531) but the claimed endurance/power direction is a candidate-gene athlete-status finding with inconsistent replication and no GWAS support, so the effect direction is not established. GWAS Catalog REST v2 re-checked 2026-11-12: 10 association(s) on record, none supports the claimed effect and direction; stays hidden."
+  },
+  {
+   "id": "rs73598374",
+   "rsid": "rs73598374",
+   "gene": "ADA",
+   "variant": "G22A (D8N)",
+   "chr": "20",
+   "pos37": 43280227,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "sleep.depth",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC (Asp/Asp)",
+     "interpretation": "Typical slow-wave activity."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Higher deep-sleep intensity and sleepiness after wake in one lab study."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Rare; as above."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Small lab study; allele orientation verified (plus-strand T = 22A, Asn8) but the sleep effect rests on one lab study.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "sleep.note",
+       "value": "deeper_sleep_but_more_sensitive_to_sleep_loss"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs73598374",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs73598374",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs73598374",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs73598374",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Retey 2005 PNAS",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16221767/",
+     "licence": "citation only; no text copied",
+     "pmid": "16221767"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.051,
+    "global": 0.051,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs73598374",
+   "directionSource": {
+    "label": "Retey 2005 PNAS (small lab study): the ADA G22A (D8N) variant, associated with reduced adenosine metabolism, enhances deep sleep and slow-wave activity. Ensembl VEP: plus-strand T = Asn8 (D/N) since ADA lies on the minus strand; plus-strand T EUR 0.05 (1000G EUR 0.06) matches the known ~5% allele.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16221767/",
+    "pmid": "16221767"
+   }
+  },
+  {
+   "id": "rs1801260",
+   "rsid": "rs1801260",
+   "gene": "CLOCK",
+   "variant": "3111T>C; plus-strand A>G",
+   "chr": "4",
+   "pos37": 56301369,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "A",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "sleep.chronotype",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "AA": {
+     "copies": 0,
+     "label": "AA (3111TT)",
+     "interpretation": "Typical/morning-leaning chronotype."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Intermediate."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG (3111CC)",
+     "interpretation": "Evening preference reported in some cohorts; results inconsistent."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Chronotype is better asked than inferred; the app should prefer the user's own sleep logs.",
+   "directionVerified": false,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "add",
+       "target": "sleep.chronotypeShiftMin",
+       "value": 30
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1801260",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1801260",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1801260",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1801260",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Katzenberg 1998 Sleep",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/9779516/",
+     "licence": "citation only; no text copied",
+     "pmid": "9779516"
+    },
+    {
+     "type": "paper",
+     "label": "Chang 2016 Nat Commun (chronotype GWAS)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.269,
+    "global": 0.23,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1801260",
+   "status": "unverified",
+   "curationNote": "Allele orientation is consistent (CLOCK lies on the minus strand: 3111T>C = plus-strand A>G, so plus-strand G = 3111C, the allele linked to evening preference by Katzenberg 1998, PMID 9779516), but this is a single 1998 candidate-gene finding, results are inconsistent, and no chronotype GWAS hit supports it, so the effect direction is not established. GWAS Catalog REST v2 re-checked 2026-11-12: 0 association(s) on record, none supports the claimed effect and direction; stays hidden."
+  },
+  {
+   "id": "rs2300478",
+   "rsid": "rs2300478",
+   "gene": "MEIS1",
+   "variant": "restless-legs locus",
+   "chr": "2",
+   "pos37": 66781453,
+   "alleles": [
+    "G",
+    "T"
+   ],
+   "otherAllele": "T",
+   "effectAllele": "G",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "sleep.rls",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "TT": {
+     "copies": 0,
+     "label": "TT",
+     "interpretation": "Typical."
+    },
+    "GT": {
+     "copies": 1,
+     "label": "GT",
+     "interpretation": "About 1.5x restless legs syndrome risk."
+    },
+    "GG": {
+     "copies": 2,
+     "label": "GG",
+     "interpretation": "About 2-3x restless legs risk."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Not a diagnosis; RLS is clinical. Low ferritin worsens RLS, so iron labs matter for a vegetarian.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "ferritin"
+      },
+      {
+       "op": "flag",
+       "target": "sleep.note",
+       "value": "restless_legs_check_iron_status"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs2300478",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs2300478",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs2300478",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs2300478",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Winkelmann 2007 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Stefansson 2007 NEJM",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.262,
+    "global": 0.221,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs2300478"
+  },
+  {
+   "id": "rs1799941",
+   "rsid": "rs1799941",
+   "gene": "SHBG",
+   "variant": "SHBG locus",
+   "chr": "17",
+   "pos37": 7533423,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "hormones.shbg",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Typical SHBG."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Slightly higher SHBG."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "Higher SHBG; lower free sex-hormone fraction on average."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Used to interpret hormone/SHBG lab results, not for behaviour advice.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "cycle.note",
+       "value": "shbg_higher_interpret_hormone_labs_with_this"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1799941",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1799941",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1799941",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1799941",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Coviello 2012 PLoS Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Ahn 2009",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.271,
+    "global": 0.099,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs12700667",
+   "rsid": "rs12700667",
+   "gene": "intergenic 7p15.2",
+   "variant": "endometriosis GWAS locus",
+   "chr": "7",
+   "pos37": 25901639,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "hormones.endometriosis",
+   "tier": "health",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "Typical."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "Modestly higher endometriosis risk."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "Higher endometriosis risk (OR about 1.1-1.2 per allele); a common genotype."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Not a diagnosis; effect small. App uses it only to encourage symptom logging. Effect allele A is the COMMON allele (about 75% of Europeans), confirmed against the GWAS Catalog; per-allele OR is only about 1.1-1.2.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "cycle.note",
+       "value": "track_pain_flow_for_doctor_visit"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs12700667",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs12700667",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs12700667",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs12700667",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Nyholt 2012 Nat Genet",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23104006/",
+     "licence": "citation only; no text copied",
+     "pmid": "23104006"
+    },
+    {
+     "type": "paper",
+     "label": "Sapkota 2017 Nat Commun",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28537267/",
+     "licence": "citation only; no text copied",
+     "pmid": "28537267"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.745,
+    "global": 0.462,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs12700667",
+   "directionSource": {
+    "label": "GWAS Catalog, Nyholt 2012 Nat Genet (endometriosis): rs12700667 A is the risk allele (RAF 0.744, OR 1.18); concordant in Painter 2011 (A, RAF 0.74, OR 1.2) and Sapkota 2017 (A, RAF 0.74, OR 1.09-1.10). A/G is not palindromic; plus-strand A EUR 0.74 (1000G EUR 0.72) matches, so A really is the common allele.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23104006/",
+    "pmid": "23104006"
+   },
+   "curationNote": "Majority-effect review: b: effect allele A is the common allele (~75%, 94% carry it); OR ~1.1-1.2. Kept at copies>=1 as a note only: it only encourages symptom logging and changes no targets.",
+   "majorityReview": "b: effect allele A is the common allele (~75%, 94% carry it); OR ~1.1-1.2. Kept at copies>=1 as a note only: it only encourages symptom logging and changes no targets."
+  },
+  {
+   "id": "rs1805007",
+   "rsid": "rs1805007",
+   "gene": "MC1R",
+   "variant": "R151C",
+   "chr": "16",
+   "pos37": 89986117,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "skin.pigment",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "no copy",
+     "interpretation": "Typical eumelanin signalling."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "one copy",
+     "interpretation": "MC1R 'R' variant: lighter skin/more sun sensitivity; higher melanoma risk (modest)."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "two copies",
+     "interpretation": "Stronger sun-sensitivity phenotype; red-hair-associated genotype."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "MC1R variants are summed (R-allele count) by the rules engine; single results are shown only in the marker list.",
+   "directionVerified": true,
+   "ldGroup": "MC1R",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "min",
+       "target": "skin.spfMin",
+       "value": 30
+      },
+      {
+       "op": "flag",
+       "target": "skin.note",
+       "value": "sun_protection_and_skin_checks"
+      },
+      {
+       "op": "flag",
+       "target": "nutrition.note",
+       "value": "vitamin_d_from_food_not_sun"
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "min",
+       "target": "skin.spfMin",
+       "value": 50
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1805007",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1805007",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1805007",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1805007",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Duffy 2004 Am J Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Raimondi 2008 Int J Cancer (MC1R and melanoma)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.1,
+    "global": 0.019,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs1805008",
+   "rsid": "rs1805008",
+   "gene": "MC1R",
+   "variant": "R160W",
+   "chr": "16",
+   "pos37": 89986144,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "skin.pigment",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "no copy",
+     "interpretation": "Typical eumelanin signalling."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "one copy",
+     "interpretation": "MC1R 'R' variant: lighter skin/more sun sensitivity; higher melanoma risk (modest)."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "two copies",
+     "interpretation": "Stronger sun-sensitivity phenotype; red-hair-associated genotype."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "MC1R variants are summed (R-allele count) by the rules engine; single results are shown only in the marker list.",
+   "directionVerified": true,
+   "ldGroup": "MC1R",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "min",
+       "target": "skin.spfMin",
+       "value": 30
+      },
+      {
+       "op": "flag",
+       "target": "skin.note",
+       "value": "sun_protection_and_skin_checks"
+      },
+      {
+       "op": "flag",
+       "target": "nutrition.note",
+       "value": "vitamin_d_from_food_not_sun"
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "min",
+       "target": "skin.spfMin",
+       "value": 50
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1805008",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1805008",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1805008",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1805008",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Duffy 2004 Am J Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Raimondi 2008 Int J Cancer (MC1R and melanoma)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.089,
+    "global": 0.015,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1805008"
+  },
+  {
+   "id": "rs1805009",
+   "rsid": "rs1805009",
+   "gene": "MC1R",
+   "variant": "D294H",
+   "chr": "16",
+   "pos37": 89986546,
+   "alleles": [
+    "C",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "C",
+   "effectKind": "risk",
+   "palindromic": true,
+   "category": "skin.pigment",
+   "tier": "trait",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "no copy",
+     "interpretation": "Typical eumelanin signalling."
+    },
+    "CG": {
+     "copies": 1,
+     "label": "one copy",
+     "interpretation": "MC1R 'R' variant: lighter skin/more sun sensitivity; higher melanoma risk (modest)."
+    },
+    "CC": {
+     "copies": 2,
+     "label": "two copies",
+     "interpretation": "Stronger sun-sensitivity phenotype; red-hair-associated genotype."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "MC1R variants are summed (R-allele count) by the rules engine; single results are shown only in the marker list.",
+   "directionVerified": true,
+   "ldGroup": "MC1R",
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "min",
+       "target": "skin.spfMin",
+       "value": 30
+      },
+      {
+       "op": "flag",
+       "target": "skin.note",
+       "value": "sun_protection_and_skin_checks"
+      },
+      {
+       "op": "flag",
+       "target": "nutrition.note",
+       "value": "vitamin_d_from_food_not_sun"
+      }
+     ]
+    },
+    {
+     "when": "copies==2",
+     "effects": [
+      {
+       "op": "min",
+       "target": "skin.spfMin",
+       "value": 50
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1805009",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1805009",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs1805009",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs1805009",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Duffy 2004 Am J Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Raimondi 2008 Int J Cancer (MC1R and melanoma)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.022,
+    "global": 0.003,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs1805009"
+  },
+  {
+   "id": "rs12203592",
+   "rsid": "rs12203592",
+   "gene": "IRF4",
+   "variant": "pigmentation locus",
+   "chr": "6",
+   "pos37": 396321,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "skin.pigment",
+   "tier": "trait",
+   "evidence": "moderate",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Freckling/sun-sensitivity tendency."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Higher freckling and poor tanning tendency; higher keratinocyte-cancer risk in studies."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "min",
+       "target": "skin.spfMin",
+       "value": 30
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs12203592",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs12203592",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs12203592",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs12203592",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Han 2008 PLoS Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Praetorius 2013 Nat Commun",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.209,
+    "global": 0.037,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs12203592"
+  },
+  {
+   "id": "rs61816761",
+   "rsid": "rs61816761",
+   "gene": "FLG",
+   "variant": "R501X (loss of function)",
+   "chr": "1",
+   "pos37": 152285861,
+   "alleles": [
+    "A",
+    "G"
+   ],
+   "otherAllele": "G",
+   "effectAllele": "A",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "skin.barrier",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 3,
+   "genotypes": {
+    "GG": {
+     "copies": 0,
+     "label": "GG",
+     "interpretation": "No R501X."
+    },
+    "AG": {
+     "copies": 1,
+     "label": "AG",
+     "interpretation": "One loss-of-function copy: higher eczema/dry skin risk (OR 3-4); not a diagnosis."
+    },
+    "AA": {
+     "copies": 2,
+     "label": "AA",
+     "interpretation": "Both copies: very high atopic dermatitis penetrance; discuss with a dermatologist."
+    }
+   },
+   "populationNotes": "Carried by about 8-10% of Europeans; different loss-of-function variants in Asian populations.",
+   "caveat": "Skin-barrier tendency, not a diagnosis. Confirm clinically if eczema is present.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "skin.note",
+       "value": "barrier_repair_ceramide_moisturiser"
+      },
+      {
+       "op": "flag",
+       "target": "skin.note",
+       "value": "introduce_actives_slowly"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs61816761",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs61816761",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "ClinVar",
+     "label": "ClinVar record for rs61816761",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs61816761",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Palmer 2006 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Rodriguez 2009 J Allergy Clin Immunol (meta-analysis)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "ClinVar FLG R501X",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.02,
+    "global": 0.003,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs61816761"
+  },
+  {
+   "id": "rs10484554",
+   "rsid": "rs10484554",
+   "gene": "HLA-C region",
+   "variant": "psoriasis risk (PSORS1)",
+   "chr": "6",
+   "pos37": 31274555,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "skin.inflammation",
+   "tier": "health",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "About 3-5x psoriasis risk (tags HLA-C*06:02 haplotype)."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Much higher psoriasis risk."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Tag SNP, imperfect; not a diagnosis.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "skin.note",
+       "value": "psoriasis_flare_triggers_stress_alcohol"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs10484554",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs10484554",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs10484554",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs10484554",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Strange 2010 Nat Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Nair 2006 Am J Hum Genet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.114,
+    "global": 0.111,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs10484554"
+  },
+  {
+   "id": "rs28929474",
+   "rsid": "rs28929474",
+   "gene": "SERPINA1",
+   "variant": "PI*Z (E342K)",
+   "chr": "14",
+   "pos37": 94844947,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.lung_liver",
+   "tier": "clinical",
+   "evidence": "strong",
+   "magnitude": 3,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "No Z allele."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "PI*MZ carrier: lung risk modestly higher with smoking; liver risk slightly higher."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "PI*ZZ alpha-1 antitrypsin deficiency genotype: lung/liver disease risk. Consumer chips have a high false-positive rate: confirm with serum AAT and a clinician."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Not a diagnosis; confirm clinically. Rare variant genotyped on arrays: false positives are common in raw data.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "alpha1_antitrypsin_z"
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "alpha1_antitrypsin_serum"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs28929474",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs28929474",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "ClinVar",
+     "label": "ClinVar record for rs28929474",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs28929474",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Stoller & Aboussouan 2005 Lancet",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "ClinVar SERPINA1 PI*Z",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.023,
+    "global": 0.004,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs1050828",
+   "rsid": "rs1050828",
+   "gene": "G6PD",
+   "variant": "A- (V68M; plus-strand C>T)",
+   "chr": "X",
+   "pos37": 153764217,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "health.g6pd",
+   "tier": "clinical",
+   "evidence": "strong",
+   "magnitude": 2,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "No A- variant (X-linked; two X copies in females)."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Female carrier: variable (mosaic) G6PD activity; mild haemolysis risk possible."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Deficiency genotype (A-): haemolysis risk from fava beans, some drugs."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Relevant to vegetarians (fava/broad beans). Not a diagnosis; confirm with enzyme assay. X-chromosome calls need sex-aware handling.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "avoid",
+       "target": "diet.avoid",
+       "value": "fava_broad_beans"
+      },
+      {
+       "op": "flag",
+       "target": "alerts.health",
+       "value": "g6pd_variant"
+      },
+      {
+       "op": "flag",
+       "target": "labs.watch",
+       "value": "g6pd_enzyme_activity"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs1050828",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs1050828",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "ClinVar",
+     "label": "ClinVar record for rs1050828",
+     "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1050828",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "paper",
+     "label": "Luzzatto 2020 Lancet (G6PD deficiency)",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "ClinVar G6PD V68M",
+     "url": null,
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.0,
+    "global": 0.038,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": false,
+   "chipId": null
+  },
+  {
+   "id": "rs33972313",
+   "rsid": "rs33972313",
+   "gene": "SLC23A1",
+   "variant": "V264M",
+   "chr": "5",
+   "pos37": 138715502,
+   "alleles": [
+    "C",
+    "T"
+   ],
+   "otherAllele": "C",
+   "effectAllele": "T",
+   "effectKind": "risk",
+   "palindromic": false,
+   "category": "nutrition.vitaminC",
+   "tier": "trait",
+   "evidence": "preliminary",
+   "magnitude": 1,
+   "genotypes": {
+    "CC": {
+     "copies": 0,
+     "label": "CC",
+     "interpretation": "Typical vitamin C transport."
+    },
+    "CT": {
+     "copies": 1,
+     "label": "CT",
+     "interpretation": "Slightly lower plasma vitamin C."
+    },
+    "TT": {
+     "copies": 2,
+     "label": "TT",
+     "interpretation": "Lower plasma vitamin C on average."
+    }
+   },
+   "populationNotes": "",
+   "caveat": "Small; vegetarian diets usually give ample vitamin C.",
+   "directionVerified": true,
+   "ldGroup": null,
+   "affects": [
+    {
+     "when": "copies>=1",
+     "effects": [
+      {
+       "op": "add",
+       "target": "nutrition.targets.vitCMg",
+       "value": 15
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "type": "dbSNP",
+     "label": "dbSNP rs33972313",
+     "url": "https://www.ncbi.nlm.nih.gov/snp/rs33972313",
+     "licence": "public domain (NCBI)"
+    },
+    {
+     "type": "GWAS Catalog",
+     "label": "GWAS Catalog rs33972313",
+     "url": "https://www.ebi.ac.uk/gwas/variants/rs33972313",
+     "licence": "EMBL-EBI open terms (CC0 for catalog data)"
+    },
+    {
+     "type": "paper",
+     "label": "Timpson 2010 Am J Clin Nutr",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Skibola 2008",
+     "url": null,
+     "licence": "citation only; no text copied"
+    },
+    {
+     "type": "paper",
+     "label": "Zheng 2021 Diabetes Care (plasma vitamin C GWAS)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33203707/",
+     "pmid": "33203707",
+     "licence": "citation only; no text copied"
+    }
+   ],
+   "popFreq": {
+    "eur": 0.035,
+    "global": 0.035,
+    "source": "dbSNP frequency API: eur=TWINSUK, global=1000Genomes; value = effect-allele frequency; genotype frequencies derived by Hardy-Weinberg",
+    "kind": "effectAlleleFrequency"
+   },
+   "onChip": true,
+   "chipId": "rs33972313",
+   "directionSource": {
+    "label": "GWAS Catalog, Zheng 2021 Diabetes Care (plasma vitamin C): rs33972313 C raises plasma vitamin C (RAF 0.968, beta 0.36, p 9e-90), so T lowers it; T also lowers oxalate, glycerate and threonate levels (Surendran 2022). Ensembl VEP: plus-strand T = Met264 (V/M). Plus-strand T EUR 0.035 matches.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33203707/",
+    "pmid": "33203707"
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+/* Daily food staples card (Today + Nutrition > Diary) and its Settings rows. Same row as the Pills card. Tokens only. */
+@layer components {
+  .staples__list { display: grid; }
+  .staples__list { margin-block-end: calc(-1 * var(--tap-trim-tick)); } /* the 26px circle sits inside the 44px row: the visible gap to Why? is the stack gap */
+  .staples__row { display: flex; align-items: center; gap: var(--space-4); height: var(--tap); }
+  .staples__row .ui-check { flex: none; margin-left: calc(-1 * var(--space-3)); } /* the circle lines up with the card's text edge */
+  .staples__main { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); cursor: pointer; }
+  .staples__name { min-width: 0; font-size: var(--text-body); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .staples__n { flex: none; font-size: var(--text-chip); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+  .staples__lot, .staples__why p { margin: 0; font-size: var(--text-chip); }
+  .staples__why a { color: inherit; text-decoration: underline; }
+  .staples .sheet__more { padding-inline-start: 0; }
+  .staples-set > .staples-set__row:has(+ dialog.sheet) { margin-block-end: calc(-1 * var(--tap-trim)); } /* the 20px chevron sits in its 44px row: the visible bottom edge = the card padding */
+  .staples-set__btn { padding-inline-end: 0; gap: var(--space-4); }
+  .staples-set__btn .meal__name { flex: 1; min-width: 0; text-align: start; }
+  .staples-set__btn .nav-icon { flex: none; color: var(--color-ink-muted); }
+  .staples-set__step { display: flex; align-items: center; gap: var(--space-5); }
+  .staples-set__n { min-width: 2ch; text-align: center; font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums; }
+}

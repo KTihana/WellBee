@@ -1,0 +1,23 @@
+/* The DNA badge (components/ui/DnaBadge.tsx) and its popover. Tokens only. */
+@layer components {
+  /* 16px glyph, 44px tap area, 16px of layout: the negative margin keeps neighbours exactly where they were */
+  .dna-pin { flex: none; display: inline-grid; place-items: center; vertical-align: middle; width: var(--tap); height: var(--tap); padding: 0; margin: calc((var(--icon-sm) - var(--tap)) / 2); margin-inline-start: calc((var(--icon-sm) - var(--tap)) / 2 + var(--space-3));
+    color: var(--color-ink-muted); background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .dna-pin__icon { width: var(--icon-sm); height: var(--icon-sm); }
+  .dna-pin[aria-expanded='true'] { color: var(--color-ink); }
+  .dna-pin:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: 50%; }
+
+  .dna-pop { --pop-w: min(20rem, calc(100vw - 2 * var(--page-x))); position: fixed; z-index: 60; box-sizing: border-box; width: var(--pop-w);
+    top: calc(var(--pop-top, 0px) + var(--space-1)); left: clamp(var(--page-x), calc(var(--pop-x, 0px) - var(--pop-w) / 2), calc(100vw - var(--pop-w) - var(--page-x)));
+    display: grid; gap: var(--space-3); padding: var(--space-5); color: var(--color-ink); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-nav); outline: 0; }
+  .dna-pop p { margin: 0; }
+  .dna-pop__line { font-size: var(--text-chip); font-weight: 600; }
+  .dna-pop__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .dna-pop__marker { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); color: inherit; text-decoration: none; }
+  .dna-pop__marker:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .dna-pop__gene { display: inline-flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) var(--space-3); font-size: var(--text-eyebrow); background: var(--color-chip-tint); border: var(--border); border-radius: var(--radius-chip); }
+  .dna-pop__gene b { font-weight: 700; }
+  .dna-pop__gene span { font-weight: 600; color: var(--color-ink-muted); }
+  .dna-pop__see { margin-inline-start: auto; display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); }
+  .dna-pop__chev { width: var(--icon-sm); height: var(--icon-sm); }
+}

@@ -1,0 +1,41 @@
+/* Lock screen. Tokens only (src/styles/tokens.css). Black borders, big touch targets. */
+.lock { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: var(--space-6);
+  padding-top: calc(var(--space-6) + var(--sat)); padding-bottom: calc(var(--space-6) + var(--sab)); position: relative; }
+.lock__lang { position: absolute; top: calc(var(--space-6) + var(--sat)); right: var(--space-6); }
+.lock__card { width: 100%; max-width: 380px; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card); padding: var(--space-7); text-align: center; }
+.lock__card h1 { margin: 0 0 var(--space-3); font-size: var(--text-title); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+@media (min-width: 900px) { .lock__card h1 { font-size: var(--text-title-desktop); } }
+.lock__card p { margin: 0 0 var(--space-5); color: var(--color-ink-muted); }
+.lock__error { min-height: 1.4em; color: var(--color-danger) !important; font-weight: 600; }
+.lock__card p:last-child { margin-bottom: 0; }
+.lock__card .keypad + .lock__small { margin-top: var(--space-6); }
+.lock__small { font-size: var(--text-eyebrow); font-weight: 400; color: var(--color-ink-muted); }
+.keypad { outline: none; }
+.keypad__dots { display: flex; justify-content: center; gap: var(--space-4); margin: var(--space-3) 0 var(--space-6); min-height: 18px; flex-wrap: wrap; }
+.keypad__dots span { width: 16px; height: 16px; border-radius: 50%; border: var(--border); background: transparent; }
+.keypad__dots span.is-on { background: var(--color-black); }
+.keypad__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.keypad__key { min-height: 68px; font-size: calc(26px * var(--text-scale)); font-weight: 700; border: var(--border); border-radius: var(--radius-card);
+  background: var(--color-surface-solid); color: var(--color-ink); cursor: pointer; touch-action: manipulation; }
+.keypad__key:active:not(:disabled) { background: var(--color-black); color: var(--color-on-dark); transform: scale(.97); }
+.keypad__key:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+.keypad__key { display: inline-flex; align-items: center; justify-content: center; }
+.keypad__key:disabled { background: var(--color-placeholder); color: var(--color-placeholder-text); cursor: default; }
+.keypad__key--aux { background: var(--color-placeholder); }
+.keypad__key--ok { background: var(--color-black); color: var(--color-on-dark); font-size: var(--text-body); }
+.pinform, .locksettings { display: grid; gap: var(--space-4); }
+.pinform__field { display: grid; gap: var(--space-1); font-size: var(--text-chip); font-weight: 600; }
+.pinform__field input, .pinform__field select { min-height: var(--tap); border: var(--border); border-radius: var(--radius-input); padding: 0 var(--space-5); font-size: calc(16px * var(--text-scale)); background: var(--color-input-bg, var(--color-surface-solid)); color: var(--color-ink); }
+.pinform__ok { color: var(--color-ink); font-weight: 600; margin: 0; }
+
+.lock__devbanner { display: flex; gap: var(--space-4); justify-content: space-between; align-items: center;
+  margin: calc(var(--space-3) + var(--sat)) var(--space-6) 0; padding: var(--space-3) var(--space-5);
+  background: var(--color-chip-food); border: var(--border); border-radius: var(--radius-chip); font-size: var(--text-chip); }
+.lock__devbanner button { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap);
+  border: 0; background: transparent; cursor: pointer; color: var(--color-ink); }
+
+/* One-time DNA provisioning prompt (after unlock, only when a bundled package is not installed yet). */
+.dnaprov { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: var(--space-6);
+  background: var(--color-surface-solid); overflow-y: auto; }
+.dnaprov__skip { margin-top: var(--space-4); min-height: var(--tap); border: 0; background: transparent; color: var(--color-ink); font-weight: 600; text-decoration: underline; cursor: pointer; }

@@ -1,0 +1,16 @@
+/* Drag-and-drop card order. Tokens only (npm run check:spacing). */
+@layer components {
+  .sortable[data-masonry] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--masonry-row); grid-auto-flow: row dense; align-items: start; row-gap: 0; } /* wide screens: two-column masonry, every card spans its own height in 1px rows (set by SortableStack) */
+  .sortable-item { display: grid; min-width: 0; }
+  .sortable-item:empty, .sortable-item:has(> :only-child:empty) { display: none; }
+  .sortable-item > * { min-width: 0; grid-column: auto !important; }
+  .sortable-item.is-lifted { position: relative; z-index: 20; cursor: grabbing; will-change: transform; }
+  .sortable-item.is-lifted > * { box-shadow: var(--shadow-lift); }
+  .sortable-lifting .sortable-item:not(.is-lifted) { pointer-events: none; } /* no hover flicker under the pointer while a card is held */
+  .sortable-slot { position: fixed; display: none; z-index: 10; pointer-events: none; box-sizing: border-box; border: var(--border-w) dashed var(--color-ink-muted); border-radius: var(--radius-card); }
+  .sortable-pressing, .sortable-pressing *, .sortable-lifting, .sortable-lifting * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } /* only while a card is held */
+  .sortable-lifting, .sortable-lifting * { cursor: grabbing; touch-action: none; }
+  @media (hover: hover) and (pointer: fine) { .sortable-item { cursor: grab; } .sortable-item :is(button, a, input, textarea, select, label, summary, [role=button], [role=slider], [role=switch], [role=checkbox], [role=tab]) { cursor: pointer; } }
+  .sortable-item { -webkit-user-drag: none; }
+  @media (prefers-reduced-motion: reduce) { .sortable-item.is-lifted { will-change: auto; } }
+}

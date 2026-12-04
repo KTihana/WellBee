@@ -1,0 +1,338 @@
+@layer components {
+  .bucket-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    width: 100%;
+    max-width: var(--card-single);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  .bucket-head {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .bucket-head__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .bucket-head .ui-card__title {
+    margin: 0;
+  }
+
+  .bucket-count {
+    font-size: var(--text-chip);
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+
+  .bucket-meter {
+    height: var(--space-1);
+    border-radius: var(--radius-chip);
+    background: var(--color-chip-tint);
+    overflow: hidden;
+  }
+
+  .bucket-meter__fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-chip);
+    background: var(--color-black);
+    transition: width 220ms ease;
+  }
+
+  .bucket-composer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+    border: var(--hairline-w) solid var(--color-placeholder);
+    border-radius: var(--radius-cell);
+    background: var(--color-chip-tint);
+    min-width: 0;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .bucket-composer:focus-within {
+    background: var(--color-surface-solid);
+    border-color: var(--color-border);
+  }
+
+  .bucket-add {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .bucket-add__input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-body);
+    padding: var(--space-1) 0;
+  }
+
+  .bucket-add__input::placeholder,
+  .bucket-add__desc::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 0.72;
+  }
+
+  .bucket-add__desc {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 0;
+    border-top: var(--hairline-w) solid var(--color-placeholder);
+    outline: 0;
+    background: transparent;
+    color: var(--color-ink-muted);
+    font: inherit;
+    font-size: var(--text-chip);
+    margin-top: var(--space-2);
+    padding: var(--space-2) 0 var(--space-1);
+  }
+
+  .bucket-add__photo {
+    flex: 0 0 auto;
+    width: calc(var(--tap) * 0.85);
+    height: calc(var(--tap) * 0.85);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-chip);
+    background: transparent;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .bucket-add__photo:hover,
+  .bucket-add__photo:focus-visible {
+    background: var(--color-surface-solid);
+    color: var(--color-ink);
+  }
+
+  .bucket-add__photo.is-ready {
+    background: var(--color-black);
+    color: var(--color-surface-solid);
+  }
+
+  .bucket-filter {
+    width: 100%;
+  }
+
+  .bucket-empty {
+    margin: 0;
+    padding: var(--space-6) 0;
+    text-align: center;
+  }
+
+  .bucket-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  .bucket-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-1);
+    border-bottom: var(--hairline-w) solid var(--color-placeholder);
+    background: transparent;
+    transition: background-color 120ms ease;
+  }
+
+  .bucket-row:last-child {
+    border-bottom: 0;
+  }
+
+  .bucket-row:hover {
+    background: var(--color-chip-tint);
+    border-radius: var(--radius-cell);
+  }
+
+  .bucket-row.is-done {
+    opacity: 0.7;
+  }
+
+  .bucket-row__main {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--space-1) 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .bucket-row__title {
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .bucket-row.is-done .bucket-row__title {
+    text-decoration: line-through;
+    color: var(--color-ink-muted);
+  }
+
+  .bucket-row__date {
+    font-size: var(--text-eyebrow);
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+
+  .bucket-row__note {
+    font-size: var(--text-chip);
+    color: var(--color-ink-muted);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .bucket-row__thumb {
+    width: calc(var(--tap) * 1.1);
+    height: calc(var(--tap) * 1.1);
+    padding: 0;
+    border: var(--hairline-w) solid var(--color-placeholder);
+    border-radius: var(--radius-cell);
+    overflow: hidden;
+    background: var(--color-chip-tint);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .bucket-row__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bucket-row__img-ph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-chip-tint);
+  }
+
+  .bucket-row__add-photo {
+    width: calc(var(--tap) * 0.85);
+    height: calc(var(--tap) * 0.85);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-chip);
+    background: transparent;
+    color: var(--color-ink-muted);
+    opacity: 0.45;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+
+  .bucket-row:hover .bucket-row__add-photo,
+  .bucket-row__add-photo:focus-visible {
+    opacity: 1;
+    color: var(--color-ink);
+    background: var(--color-surface-solid);
+  }
+
+  .bucket-sheet {
+    max-width: calc(var(--tap) * 12);
+  }
+
+  .bucket-sheet__stage {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .bucket-sheet__img {
+    width: 100%;
+    max-height: 45dvh;
+    object-fit: contain;
+    border-radius: var(--radius-cell);
+    border: var(--border);
+    background: var(--color-chip-tint);
+    display: block;
+  }
+
+  .bucket-sheet__ph {
+    width: 100%;
+    height: calc(var(--tap) * 4);
+    border-radius: var(--radius-cell);
+    border: var(--border);
+    background: var(--color-chip-tint);
+  }
+
+  .bucket-sheet__photo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .bucket-sheet__drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-6) var(--space-4);
+    border: var(--border-w) dashed var(--color-placeholder);
+    border-radius: var(--radius-cell);
+    background: var(--color-chip-tint);
+    color: var(--color-ink-muted);
+    font: inherit;
+    font-size: var(--text-body);
+    cursor: pointer;
+  }
+
+  .bucket-sheet__fields {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .bucket-sheet__textarea {
+    resize: vertical;
+    min-height: calc(var(--tap) * 1.6);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .bucket-sheet__done-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+
+  .bucket-sheet__date {
+    flex: 1 1 auto;
+    min-width: calc(var(--tap) * 3.5);
+  }
+}

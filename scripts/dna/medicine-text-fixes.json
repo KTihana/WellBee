@@ -1,0 +1,14 @@
+{
+ "rs6025|genotypes.CT.interpretation": "Heterozygous: about 3-5x higher venous thrombosis risk (still low absolute risk).",
+ "rs1050828|genotypes.TT.interpretation": "Deficiency genotype (A-): haemolysis risk from fava beans.",
+ "rs5030868|genotypes.AG.interpretation": "AG (women): heterozygous; partial or variable enzyme activity; can show haemolysis with triggers (fava beans).",
+ "rs5030868|genotypes.A.interpretation": "AG (women): heterozygous; partial or variable enzyme activity; can show haemolysis with triggers (fava beans).",
+ "rs2108622|genotypes.TT.interpretation": "Lower CYP4F2 activity: vitamin K1 is catabolised more slowly.",
+ "rs2108622|caveat": "Relevant to nutrition only as a small vitamin K/E turnover nudge. Keep a steady intake of leafy greens.",
+ "rs887829|genotypes.TT.interpretation": "Reduced UGT1A1 expression (Gilbert pattern); bilirubin is often mildly high.",
+ "rs887829|caveat": "A common, harmless pattern. *28 itself is the rs8175347 TA repeat (A(TA)7TAA); MyHeritage GSA lacks it. rs887829 is the best SNP proxy in Europeans (r2 near 1). Not valid in all ancestries. Proxy for the TA repeat, not a direct call. Mildly raised unconjugated bilirubin is harmless in Gilbert pattern.",
+ "rs4341|caveat": "Meta-analyses show the ACE I/D link to athlete status is modest and inconsistent across ancestries. Palindromic SNP (A/T or C/G): the strand cannot be confirmed from the letters; use only with a forward-strand file or an allele-frequency check.",
+ "rs6314|genotypes.AA.interpretation": "A/A: Tyr452 (rare): reduced 5-HT2A signalling in vitro; links to memory are weak.",
+ "rs6259|caveat": "Functional variant with consistent effect on SHBG half-life, but not on the chip. Interpret total testosterone/estradiol alongside SHBG. SHBG is also strongly influenced by thyroid status, insulin resistance and BMI.",
+ "rs1801280|caveat": "NAT2 is called from three SNPs (see NAT2_haplotype). Relevant to aromatic amines (smoking, hair dyes, charred meat)."
+}

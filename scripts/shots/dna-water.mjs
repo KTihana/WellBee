@@ -1,0 +1,37 @@
+// Water goal from DNA, SYNTHETIC demo profile only (?dnaDemo=1). HEADLESS ONLY. Usage: node scripts/shots/dna-water.mjs [phone|desktop] [light|night] [en|hr]
+import { chromium } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const [form = 'phone', theme = 'light', lang = 'en'] = process.argv.slice(2);
+const phone = form === 'phone';
+const OUT = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), 'screenshots');
+const ts = () => new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14).replace(/^(\d{8})(\d{6})$/, '$1-$2');
+await mkdir(OUT, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const ctx = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 }, hasTouch: phone, isMobile: phone, deviceScaleFactor: 2 });
+const page = await ctx.newPage();
+const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+await page.addInitScript((l) => localStorage.setItem('wellbee-settings', JSON.stringify({ state: { lang: l }, version: 0 })), lang);
+const PIN = '246810';
+const pin = async () => { for (const d of PIN) await page.locator('.keypad__key', { hasText: new RegExp(`^${d}$`) }).click(); await page.locator('.keypad__key--ok').click(); };
+await page.goto(`http://localhost:3000/${theme === 'mono' ? '?theme=mono' : ''}#/nutrition/diary?dnaDemo=1`, { waitUntil: 'networkidle' });
+if (await page.locator('[data-testid=create-pin]').waitFor({ timeout: 3000 }).then(() => true, () => false)) { await pin(); await page.waitForTimeout(150); await pin(); await page.locator('.lock').waitFor({ state: 'detached' }); await page.waitForLoadState('networkidle'); }
+const later = page.locator('[data-testid=setup-later]');
+if (await later.waitFor({ timeout: 2500 }).then(() => true, () => false)) await later.click();
+await page.waitForTimeout(1500);
+const checks = []; const check = (n, ok) => { checks.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'} ${n}`); };
+await page.locator('[data-testid=water-why-toggle]').first().click();
+check('water Why shows the DNA line', await page.locator('[data-testid=water-dna-why]').first().isVisible());
+check('goal is more than the 7-glass default', Number((await page.locator('[data-testid=water-total]').first().innerText()).match(/of (\d+)/)?.[1]) > 7);
+await page.locator('[data-testid=water-why-toggle]').first().scrollIntoViewIfNeeded();
+const f = path.join(OUT, `dna-water-${form}-${theme}-${lang}-${ts()}.png`);
+await page.screenshot({ path: f, fullPage: !phone }); console.log(f);
+await page.locator('[data-testid=nutrients-toggle]').click();
+await page.locator('[data-testid=dna-why-fibre-toggle]').click();
+check('nutrient Why opens', await page.locator('[data-testid=dna-why-fibre-body]').isVisible());
+await page.locator('[data-testid=dna-why-fibre-body]').scrollIntoViewIfNeeded();
+const g = path.join(OUT, `dna-nutrients-${form}-${theme}-${lang}-${ts()}.png`);
+await page.screenshot({ path: g, fullPage: !phone }); console.log(g);
+check('no page errors', errors.length === 0); if (errors.length) console.log(errors.join('\n'));
+await browser.close(); process.exit(checks.every(Boolean) ? 0 : 1);

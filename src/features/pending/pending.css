@@ -1,0 +1,10 @@
+/* Today > "ready to add" card (PendingCard). Tokens only. The rows are the Supplements rows (supp-row). */
+@layer components {
+  .pending .supp-row .ui-check { margin-left: calc(-1 * var(--space-3)); } /* the 44px tap area is wider than the 26px circle: the circle lines up with the card's text edge (as on the Today Pills card) */
+  .pending__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .pending__title { min-width: 0; font-weight: 700; }
+  .pending__actions { display: flex; flex: none; gap: var(--space-2); }
+  .pending__group { display: grid; gap: var(--space-1); }
+  .pending__head { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .pending__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+}

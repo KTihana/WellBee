@@ -1,0 +1,83 @@
+import i18n from '../../i18n';
+
+/** Calendar strings (EN + HR). Registered here to keep the feature self-contained. */
+const en = {
+  calendar: {
+    mood: 'Mood', moodOn: 'Show mood colours', moodOf: 'Mood: {{mood}}',
+    markedDone: 'Done', markedSkipped: 'Skipped', undone: 'Back to to-do',
+    add: 'Add', views: 'View', month: 'Month', week: 'Week', day: 'Day',
+    prev: 'Previous', next: 'Next', jumpToday: 'Go to today',
+    tomorrow: 'Tomorrow', items_one: '{{count}} item', items_other: '{{count}} items',
+    empty: 'Nothing planned. Enjoy the space, or add something small.',
+    weekEmpty: 'Free day', openDay: 'Open {{day}}', dayOf: 'Day {{day}}',
+    tick: 'Mark {{title}} as done', untick: 'Mark {{title}} as not done',
+    allDay: 'All day', skipped: 'Skipped', done: 'Done',
+    kind: { workout: 'Workout', skincare: 'Skincare', supplement: 'Supplement', checkup: 'Check-up', custom: 'Routine' },
+    sheet: {
+      newTitle: 'Add to your calendar', editTitle: 'Edit', title: 'What?', titlePh: 'e.g. Evening walk', on: 'On {{date}}',
+      more: 'More', less: 'Less', date: 'Day', time: 'Time', kind: 'Kind', repeat: 'Repeat', duration: 'How long', note: 'Note',
+      end: 'Stop repeating on', every: 'Every', daysUnit: 'days', save: 'Save', saved: '{{name}} added', updated: 'Item updated', removed: '{{name}} removed',
+      rep: { none: 'Once', daily: 'Every day', weekly: 'Some days', every: 'Every X days' }, nDays: '{{n}} days', morning: 'Morning', midday: 'Midday', evening: 'Evening', custom: 'Custom', pick: 'Pick', other: 'Other', allOptional: 'Only the name is needed. Everything else is optional.',
+      repeatNone: 'Does not repeat', repeatWeekly: 'Certain days of the week', repeatEvery: 'Every few days',
+      scope: 'Change', scopeOne: 'Only this day', scopeAll: 'All days', weekdays: 'Days', perWeek: 'Times a week', repeatsOn: 'Repeats {{days}}', repeatsEvery: 'Every {{n}} days', repeatsDaily: 'Repeats every day', pickDay: 'Pick at least one day',
+    },
+    key: { planned: 'Planned', done: 'Done', skipped: 'Skipped' },
+    export: 'Export', dragHandle: 'Drag {{title}} to another day',
+    atc: { add: 'Add to calendar', in: 'In calendar', proposal: 'Suggested: {{when}}', change: 'Change days and time' },
+    moved: 'Moved to {{date}}',
+    detail: { skipDay: 'Skip this day', moveDay: 'Move this day', moveTo: 'Move to', moveGo: 'Move', taken: 'Already planned that day', cancel: 'Cancel', done: 'Done', doneAgain: 'Done (tap to undo)', skip: 'Skip', skippedAgain: 'Skipped (tap to undo)', edit: 'Edit', delete: 'Remove', deleteSeries: 'Remove repeat', movedFrom: 'Moved from {{date}}' },
+    wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  },
+  routines: {
+    title: 'Routines', link: 'Routines', kindOther: 'Other', back: 'Calendar', new: 'New routine', newTitle: 'New routine', editTitle: 'Edit routine',
+    empty: 'No routines yet. Make one, then put it on your calendar when you like.',
+    notOn: 'Not on calendar', addShort: 'Add', onShort: 'On', putOn: 'Put on calendar', on: 'On calendar', once: 'Once', daily: 'Every day', every: 'Every {{n}} days',
+    saved: 'Routine saved', updated: 'Routine updated', removed: '{{name}} removed', onCalendarToast: '{{name}} is on your calendar', offCalendarToast: 'Taken off your calendar',
+    name: 'Name', namePh: 'e.g. Evening wind-down', steps: 'Steps', stepPh: 'Step {{n}}', addStep: 'Add step', removeStep: 'Remove step', fromInventory: 'From inventory',
+    goesOn: 'Goes on your calendar from today', onToggle: 'On my calendar', delete: 'Remove', stepsCount_one: '{{count}} step', stepsCount_other: '{{count}} steps', openRoutine: 'Edit {{name}}',
+    toggleOn: 'Put {{name}} on calendar', toggleOff: 'Take {{name}} off calendar',
+    suggested: 'Suggested', addedToast: 'Added {{name}}: {{when}}', perWeek_one: 'Once a week', perWeek_other: '{{count}} times a week',
+    sug: { stretch: { name: 'Morning stretch', step: { neck: 'Neck rolls', hips: 'Hip openers', fold: 'Slow forward fold' } }, walk: { name: 'Walk', step: {} } },
+  },
+};
+const hr = {
+  calendar: {
+    mood: 'Raspoloženje', moodOn: 'Prikaži boje raspoloženja', moodOf: 'Raspoloženje: {{mood}}',
+    markedDone: 'Gotovo', markedSkipped: 'Preskočeno', undone: 'Natrag na popis',
+    add: 'Dodaj', views: 'Prikaz', month: 'Mjesec', week: 'Tjedan', day: 'Dan',
+    prev: 'Prethodno', next: 'Sljedeće', jumpToday: 'Idi na danas',
+    tomorrow: 'Sutra', items_one: '{{count}} stavka', items_few: '{{count}} stavke', items_other: '{{count}} stavki',
+    empty: 'Ništa nije planirano. Uživaj u slobodnom vremenu ili dodaj nešto malo.',
+    weekEmpty: 'Slobodan dan', openDay: 'Otvori {{day}}', dayOf: 'Dan {{day}}',
+    tick: 'Označi {{title}} kao gotovo', untick: 'Označi {{title}} kao nije gotovo',
+    allDay: 'Cijeli dan', skipped: 'Preskočeno', done: 'Gotovo',
+    kind: { workout: 'Trening', skincare: 'Njega kože', supplement: 'Dodatak', checkup: 'Pregled', custom: 'Rutina' },
+    sheet: {
+      newTitle: 'Dodaj u kalendar', editTitle: 'Uredi', title: 'Što?', titlePh: 'npr. Večernja šetnja', on: 'Na dan {{date}}',
+      more: 'Više', less: 'Manje', date: 'Dan', time: 'Vrijeme', kind: 'Vrsta', repeat: 'Ponavljanje', duration: 'Koliko dugo', note: 'Bilješka',
+      end: 'Ponavljaj do', every: 'Svakih', daysUnit: 'dana', save: 'Spremi', saved: '{{name}} dodano', updated: 'Stavka ažurirana', removed: '{{name}} uklonjeno',
+      rep: { none: 'Jednom', daily: 'Svaki dan', weekly: 'Neki dani', every: 'Svakih X dana' }, nDays: '{{n}} dana', morning: 'Jutro', midday: 'Podne', evening: 'Večer', custom: 'Vlastito', pick: 'Odaberi', other: 'Drugo', allOptional: 'Samo je naziv potreban. Sve ostalo je neobavezno.',
+      repeatNone: 'Ne ponavlja se', repeatWeekly: 'Određeni dani u tjednu', repeatEvery: 'Svakih nekoliko dana',
+      scope: 'Promijeni', scopeOne: 'Samo ovaj dan', scopeAll: 'Svi dani', weekdays: 'Dani', perWeek: 'Puta tjedno', repeatsOn: 'Ponavlja se {{days}}', repeatsEvery: 'Svakih {{n}} dana', repeatsDaily: 'Ponavlja se svaki dan', pickDay: 'Odaberi barem jedan dan',
+    },
+    key: { planned: 'Planirano', done: 'Gotovo', skipped: 'Preskočeno' },
+    export: 'Izvezi', dragHandle: 'Povuci {{title}} na drugi dan',
+    atc: { add: 'Dodaj u kalendar', in: 'U kalendaru', proposal: 'Prijedlog: {{when}}', change: 'Promijeni dane i vrijeme' },
+    moved: 'Premješteno na {{date}}',
+    detail: { skipDay: 'Preskoči ovaj dan', moveDay: 'Premjesti ovaj dan', moveTo: 'Premjesti na', moveGo: 'Premjesti', taken: 'Već je planirano taj dan', cancel: 'Odustani', done: 'Gotovo', doneAgain: 'Gotovo (dodirni za poništavanje)', skip: 'Preskoči', skippedAgain: 'Preskočeno (dodirni za poništavanje)', edit: 'Uredi', delete: 'Ukloni', deleteSeries: 'Ukloni ponavljanje', movedFrom: 'Premješteno s {{date}}' },
+    wd: ['pon', 'uto', 'sri', 'čet', 'pet', 'sub', 'ned'],
+  },
+  routines: {
+    title: 'Rutine', link: 'Rutine', kindOther: 'Drugo', back: 'Kalendar', new: 'Nova rutina', newTitle: 'Nova rutina', editTitle: 'Uredi rutinu',
+    empty: 'Još nema rutina. Napravi jednu pa je stavi u kalendar kad želiš.',
+    notOn: 'Nije u kalendaru', addShort: 'Dodaj', onShort: 'Dodano', putOn: 'Stavi u kalendar', on: 'U kalendaru', once: 'Jednom', daily: 'Svaki dan', every: 'Svakih {{n}} dana',
+    saved: 'Rutina spremljena', updated: 'Rutina ažurirana', removed: '{{name}} uklonjeno', onCalendarToast: '{{name}} je u tvom kalendaru', offCalendarToast: 'Uklonjeno iz kalendara',
+    name: 'Naziv', namePh: 'npr. Večernje smirivanje', steps: 'Koraci', stepPh: 'Korak {{n}}', addStep: 'Dodaj korak', removeStep: 'Ukloni korak', fromInventory: 'Iz inventara',
+    goesOn: 'Ide u tvoj kalendar od danas', onToggle: 'U mom kalendaru', delete: 'Ukloni', stepsCount_one: '{{count}} korak', stepsCount_few: '{{count}} koraka', stepsCount_other: '{{count}} koraka', openRoutine: 'Uredi {{name}}',
+    toggleOn: 'Stavi {{name}} u kalendar', toggleOff: 'Makni {{name}} iz kalendara',
+    suggested: 'Prijedlog', addedToast: 'Dodano {{name}}: {{when}}', perWeek_one: 'Jednom tjedno', perWeek_few: '{{count}} puta tjedno', perWeek_other: '{{count}} puta tjedno',
+    sug: { stretch: { name: 'Jutarnje istezanje', step: { neck: 'Kruženje vratom', hips: 'Otvaranje kukova', fold: 'Spor pretklon' } }, walk: { name: 'Šetnja', step: {} } },
+  },
+};
+i18n.addResourceBundle('en', 'translation', en, true, true);
+i18n.addResourceBundle('hr', 'translation', hr, true, true);

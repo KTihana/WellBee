@@ -1,0 +1,107 @@
+.pai {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pai__head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.pai__head .nav-icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  flex: none;
+}
+
+.pai__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-chip-tint);
+  border: var(--border);
+  border-radius: var(--radius-chip);
+  transition: border-color 0.15s;
+}
+
+.pai__bar:focus-within {
+  border-color: var(--color-ink);
+}
+
+.pai__input {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--tap) - var(--space-2));
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-input);
+}
+
+.pai__input:focus,
+.pai__input:focus-visible {
+  outline: none;
+}
+
+.pai__input::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.pai__send {
+  flex: none;
+  width: calc(var(--tap) - var(--space-2));
+  height: calc(var(--tap) - var(--space-2));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: inherit;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--color-black);
+  color: var(--color-on-dark);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.pai__send .nav-icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.pai__send:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--color-ink-muted);
+}
+
+.pai__reply {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  border: var(--border);
+  background: var(--color-chip-tint);
+}
+
+.pai__text {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  line-height: 1.45;
+}
+
+.pai__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}

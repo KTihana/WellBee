@@ -1,0 +1,88 @@
+import i18n from '../../i18n/index.ts';
+
+const en = {
+  coach: {
+    title: 'AI Coach',
+    subtitle: 'Sees your WellBee data live and helps spot vitamin gaps, meal ideas & patterns.',
+    whatSees: 'What AI sees',
+    newChat: 'New chat',
+    askPh: 'Ask anything about your food, vitamins, sleep, cycle, labs…',
+    send: 'Send',
+    thinking: 'Reviewing your data…',
+    emptyTitle: 'Ready whenever you are',
+    emptyBody: 'I automatically read the sections you turn on below so you never have to copy-paste your logs.',
+    seeingCount: '{{n}} sections active · {{records}} items',
+    sheetTitle: 'AI settings & data access',
+    apiKeyLabel: 'Gemini API key',
+    apiKeyHint: 'Stored only on this device (or set GEMINI_API_KEY in .env). Get a free key from Google AI Studio.',
+    apiKeyPh: 'AIza…',
+    serverKeyOk: 'Server API key is active (.env)',
+    dataSection: 'Sections AI can review',
+    noKeyErr: 'Add your Gemini API key in "What AI sees" to start chatting.',
+    askFab: 'Ask AI',
+    prompts: {
+      review: 'Review my week across all tabs',
+      vitamins: 'What vitamins or nutrients am I missing?',
+      pantry: 'What can I eat from my pantry today?',
+      patterns: 'Spot patterns in my sleep, cycle & mood',
+      routines: 'Check my supplements & skincare for gaps',
+    },
+    domains: {
+      nutrition: 'Nutrition, vitamins & pantry',
+      supplements: 'Supplements',
+      sleep: 'Sleep',
+      cycle: 'Cycle',
+      fitness: 'Fitness & body',
+      care: 'Skincare, hair & teeth',
+      health: 'Health, gut, labs & check-ups',
+      mind: 'Mood & habits',
+      journal: 'Journal & dreams (private)',
+      dna: 'DNA profile (private)',
+    },
+  },
+};
+
+const hr = {
+  coach: {
+    title: 'AI Savjetnik',
+    subtitle: 'Vidi tvoje WellBee podatke uživo i pomaže uočiti manjak vitamina, ideje za obroke i obrasce.',
+    whatSees: 'Što AI vidi',
+    newChat: 'Novi razgovor',
+    askPh: 'Pitaj bilo što o prehrani, vitaminima, snu, ciklusu, nalazima…',
+    send: 'Pošalji',
+    thinking: 'Pregledavam tvoje podatke…',
+    emptyTitle: 'Spreman kad god želiš',
+    emptyBody: 'Automatski čitam odjeljke koje uključiš kako nikad ne moraš prepisivati podatke.',
+    seeingCount: '{{n}} odjeljaka aktivno · {{records}} zapisa',
+    sheetTitle: 'AI postavke i pristup podacima',
+    apiKeyLabel: 'Gemini API ključ',
+    apiKeyHint: 'Spremljeno samo na ovom uređaju (ili postavi GEMINI_API_KEY u .env). Besplatni ključ na Google AI Studio.',
+    apiKeyPh: 'AIza…',
+    serverKeyOk: 'Poslužiteljski API ključ je aktivan (.env)',
+    dataSection: 'Odjeljci koje AI može pregledati',
+    noKeyErr: 'Dodaj Gemini API ključ pod "Što AI vidi" za početak razgovora.',
+    askFab: 'Pitaj AI',
+    prompts: {
+      review: 'Pregledaj moj tjedan kroz sve kartice',
+      vitamins: 'Koji mi vitamini ili minerali nedostaju?',
+      pantry: 'Što mogu jesti danas iz svoje smočnice?',
+      patterns: 'Uočavaš li obrasce u snu, ciklusu i raspoloženju?',
+      routines: 'Provjeri moje dodatke i njegu kože',
+    },
+    domains: {
+      nutrition: 'Prehrana, vitamini i zalihe',
+      supplements: 'Dodaci prehrani',
+      sleep: 'San',
+      cycle: 'Ciklus',
+      fitness: 'Fitness i tijelo',
+      care: 'Koža, kosa i zubi',
+      health: 'Zdravlje, probava, nalazi i pregledi',
+      mind: 'Raspoloženje i navike',
+      journal: 'Dnevnik i snovi (privatno)',
+      dna: 'DNK profil (privatno)',
+    },
+  },
+};
+
+i18n.addResourceBundle('en', 'translation', en, true, true);
+i18n.addResourceBundle('hr', 'translation', hr, true, true);

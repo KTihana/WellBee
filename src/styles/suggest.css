@@ -1,0 +1,12 @@
+/* Suggestions card (Skin, Hair, Teeth Products): each suggestion is a block; blocks are told apart by a divider. Tokens only. */
+@layer components {
+  .sug { display: grid; gap: var(--gap-inner); align-content: start; }
+  .sug + .sug { padding-block-start: var(--gap-inner); border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .sug__line { margin: 0; font-weight: 700; }
+  .sug__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .sug .rt-shelf__text { flex: 1; min-width: 0; padding-block: var(--space-3); }
+  .sug__foot .sheet__more { padding-inline-start: 0; } /* "Why?" lines up with the text above it */
+  .sug__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  /* the last footer's tap row sits at the card edge: trim its blank so the visible edge equals the card padding */
+  .ui-card > .sug:nth-last-child(1 of :not(dialog)) > .sug__foot:last-child { margin-block-end: calc(-1 * var(--tap-trim)); }
+}

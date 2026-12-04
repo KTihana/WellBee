@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- WellBee stable (docs/stable.md): production build from releases/current on https 3443 + http 3000, real data/ (sync store).
+     Installed by ops/launchd/install.sh into ~/Library/LaunchAgents; starts at login and is kept alive. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.wellbee.stable</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/dorianturk/.local/node/bin/node</string>
+    <string>/Users/dorianturk/Library/Application Support/WellBee/launch.cjs</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>WB_MODE</key><string>stable</string>
+    <key>WB_REPO</key><string>/Volumes/KINGSTON/Projects/Tihana/WellBee</string>
+    <key>NODE_ENV</key><string>production</string>
+    <key>PORT</key><string>3000</string>
+    <key>HTTPS_PORT</key><string>3443</string>
+    <key>DATA_DIR</key><string>/Volumes/KINGSTON/Projects/Tihana/WellBee/data</string>
+    <key>PATH</key><string>/Users/dorianturk/.local/node/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <!-- Always on the internal disk, so the job starts even before KINGSTON is mounted; launch.cjs waits for the volume. -->
+  <key>WorkingDirectory</key><string>/Users/dorianturk/Library/Application Support/WellBee</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>ExitTimeOut</key><integer>15</integer>
+  <key>ProcessType</key><string>Interactive</string>
+  <!-- Launcher messages only (waiting for the volume, access problems). The server itself logs to <repo>/logs/stable.log. -->
+  <key>StandardOutPath</key><string>/Users/dorianturk/Library/Logs/wellbee-stable.log</string>
+  <key>StandardErrorPath</key><string>/Users/dorianturk/Library/Logs/wellbee-stable.log</string>
+</dict>
+</plist>

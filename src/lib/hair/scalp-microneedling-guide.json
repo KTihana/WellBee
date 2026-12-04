@@ -1,0 +1,163 @@
+{
+  "_note": "Scalp microneedling for hair growth (androgenetic alopecia). Every value below comes from the cited paper; the Sohng 2021 and Lee 2013 figures are as reported in English 2022 (systematic review). Not medical advice.",
+  "depths": [
+    {
+      "range": "0.25–0.5 mm",
+      "who": "home",
+      "why": {
+        "en": "Little proof at home: a 0.25 mm stamp used twice a week for a year had no effect, even with minoxidil 5%.",
+        "hr": "Malo dokaza kod kuće: žig od 0,25 mm dvaput tjedno kroz godinu dana nije imao učinka, čak ni uz minoksidil 5%."
+      },
+      "interval": {
+        "en": "Twice a week (0.25 mm stamp); once a week (0.5 mm).",
+        "hr": "Dvaput tjedno (žig 0,25 mm); jednom tjedno (0,5 mm)."
+      },
+      "cite": "English 2022",
+      "source": {
+        "title": "English RS Jr, et al. Microneedling and its use in hair loss disorders: a systematic review. Dermatol Ther (Heidelb) 2022;12(1):41-60",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8776974",
+        "year": 2022
+      }
+    },
+    {
+      "range": "0.6–1.2 mm",
+      "who": "clinic",
+      "why": {
+        "en": "With minoxidil 5%, 0.6 mm beat minoxidil alone for hair count and thickness, and tended to do better than 1.2 mm, with less pain.",
+        "hr": "Uz minoksidil 5%, 0,6 mm bilo je bolje od samog minoksidila za broj i debljinu dlaka, a sklono boljem ishodu od 1,2 mm, uz manje boli."
+      },
+      "interval": {
+        "en": "Every 2 weeks for 12 weeks.",
+        "hr": "Svaka 2 tjedna kroz 12 tjedana."
+      },
+      "cite": "Faghihi 2021",
+      "source": {
+        "title": "Faghihi G, et al. Microneedling in androgenetic alopecia; comparing two different depths of microneedles. J Cosmet Dermatol 2021;20(4):1241-1247",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32897622/",
+        "year": 2021
+      }
+    },
+    {
+      "range": "1.5–2.0 mm",
+      "who": "clinic",
+      "why": {
+        "en": "Most studied. 1.5 mm weekly plus minoxidil 5%: hair count +91.4 vs +22.2 with minoxidil alone at 12 weeks.",
+        "hr": "Najviše istraživano. 1,5 mm tjedno uz minoksidil 5%: broj dlaka +91,4 naspram +22,2 uz sam minoksidil nakon 12 tjedana."
+      },
+      "interval": {
+        "en": "Weekly to monthly; on average every 2.6 weeks.",
+        "hr": "Od tjedno do mjesečno; prosječno svakih 2,6 tjedana."
+      },
+      "cite": "Dhurat 2013, English 2022",
+      "source": {
+        "title": "Dhurat R, et al. A randomized evaluator blinded study of effect of microneedling in androgenetic alopecia: a pilot study. Int J Trichology 2013;5(1):6-11",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3746236",
+        "year": 2013
+      }
+    }
+  ],
+  "steps": [
+    {
+      "en": "Cleanse the scalp first (the trials used betadine and saline on a shaved scalp).",
+      "hr": "Prvo očisti vlasište (u studijama su koristili betadin i fiziološku otopinu na obrijanom vlasištu)."
+    },
+    {
+      "en": "Roll over the thinning areas in long, upright and diagonal passes.",
+      "hr": "Prelazi preko područja s rjeđom kosom dugim, okomitim i dijagonalnim potezima."
+    },
+    {
+      "en": "Stop at mild redness: that was the end point in the trials.",
+      "hr": "Stani kod blagog crvenila: to je bila završna točka u studijama."
+    },
+    {
+      "en": "A session took about 20–25 minutes.",
+      "hr": "Jedna seansa trajala je oko 20–25 minuta."
+    }
+  ],
+  "minoxidil": [
+    {
+      "en": "No minoxidil on the day of microneedling; restart 24 hours later.",
+      "hr": "Bez minoksidila na dan mikroigličanja; nastavi 24 sata kasnije."
+    },
+    {
+      "en": "No further timing advice is published: no best practice for sequencing has been set.",
+      "hr": "Nema objavljenih daljnjih uputa o vremenu: najbolja praksa za redoslijed nije utvrđena."
+    }
+  ],
+  "good": [
+    {
+      "en": "Effects reported were mild: short-lived pain, scalp irritation and mild redness. No serious events were reported.",
+      "hr": "Prijavljeni učinci bili su blagi: kratkotrajna bol, nadražaj vlasišta i blago crvenilo. Nisu prijavljeni ozbiljni događaji."
+    },
+    {
+      "en": "Long-term safety has not been established.",
+      "hr": "Dugoročna sigurnost nije utvrđena."
+    },
+    {
+      "en": "The evidence is low quality and short (mostly under a year), and there is no standard protocol yet.",
+      "hr": "Dokazi su niske kvalitete i kratki (uglavnom ispod godinu dana), a standardni protokol još ne postoji."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": {
+        "en": "1.5 mm weekly with minoxidil 5% twice a day beat minoxidil alone at 12 weeks (hair count +91.4 vs +22.2); minoxidil skipped on the procedure day and restarted 24 h later.",
+        "hr": "1,5 mm tjedno uz minoksidil 5% dvaput dnevno bio je bolji od samog minoksidila nakon 12 tjedana (broj dlaka +91,4 naspram +22,2); minoksidil se preskače na dan zahvata i nastavlja 24 h kasnije."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Dhurat R, et al. A randomized evaluator blinded study of effect of microneedling in androgenetic alopecia: a pilot study. Int J Trichology 2013;5(1):6-11",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3746236",
+        "year": 2013
+      }
+    },
+    {
+      "claim": {
+        "en": "Four men who had not responded to finasteride and minoxidil for 2–5 years: 1.5 mm weekly for 4 sessions, then every 2 weeks for 11; growth began after 8–10 sessions and held at 18 months.",
+        "hr": "Četiri muškarca koja nisu odgovorila na finasterid i minoksidil 2–5 godina: 1,5 mm tjedno 4 seanse, zatim svaka 2 tjedna 11 seansi; rast je počeo nakon 8–10 seansi i zadržao se nakon 18 mjeseci."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Dhurat R, Mathapati S. Response to microneedling treatment in men with androgenetic alopecia who failed to respond to conventional therapy. Indian J Dermatol 2015;60(3):260-263",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4458936",
+        "year": 2015
+      }
+    },
+    {
+      "claim": {
+        "en": "0.6 mm vs 1.2 mm with minoxidil, every 2 weeks for 12 weeks: 0.6 mm raised hair count and thickness more than minoxidil alone and tended to do better than 1.2 mm.",
+        "hr": "0,6 mm naspram 1,2 mm uz minoksidil, svaka 2 tjedna kroz 12 tjedana: 0,6 mm povećalo je broj i debljinu dlaka više nego sam minoksidil i bilo je sklono boljem ishodu od 1,2 mm."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Faghihi G, et al. Microneedling in androgenetic alopecia; comparing two different depths of microneedles. J Cosmet Dermatol 2021;20(4):1241-1247",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32897622/",
+        "year": 2021
+      }
+    },
+    {
+      "claim": {
+        "en": "Review: microneedling looks promising with standard treatments, but is not shown to beat them; a standard protocol is still needed.",
+        "hr": "Pregled: mikroigličanje izgleda obećavajuće uz standardne terapije, ali nije dokazano bolji od njih; standardni protokol još je potreban."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Fertig RM, et al. Microneedling for the treatment of hair loss? J Eur Acad Dermatol Venereol 2018;32(4):564-569",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29194786/",
+        "year": 2018
+      }
+    },
+    {
+      "claim": {
+        "en": "Systematic review: 22 studies, low quality; depths 0.25–2.5 mm, from twice a week to monthly; no serious adverse events; the one home stamp study (0.25 mm) showed no effect.",
+        "hr": "Sustavni pregled: 22 studije, niske kvalitete; dubine 0,25–2,5 mm, od dvaput tjedno do mjesečno; bez ozbiljnih nuspojava; jedina studija s kućnim žigom (0,25 mm) nije pokazala učinak."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "English RS Jr, et al. Microneedling and its use in hair loss disorders: a systematic review. Dermatol Ther (Heidelb) 2022;12(1):41-60",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8776974",
+        "year": 2022
+      }
+    }
+  ]
+}

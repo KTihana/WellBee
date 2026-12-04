@@ -1,0 +1,88 @@
+/* Health > Symptoms / My history, visit prep, body measures. Tokens only (npm run check:spacing). */
+@layer components {
+  .seg--sev { grid-auto-columns: minmax(0, 1fr); font-variant-numeric: tabular-nums; }
+  .seg--sev .seg__btn { padding: 0; }
+  .health-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .health-day { margin: 0; font-size: var(--text-chip); font-weight: 700; color: var(--color-ink-muted); }
+  .health-days { display: grid; gap: var(--space-3); }
+  .health-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); }
+  .health-row__main { display: grid; min-width: 0; text-align: left; }
+  .health-row__main b { font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
+  .health-row__end { flex: none; display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .health-trend { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); }
+  .health-trend__dir { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-chip); font-weight: 700; }
+  .health-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .health-sourcelink { margin: 0; font-size: var(--text-chip); }
+  .health-sourcelink a { color: inherit; text-decoration: underline; }
+
+  .bristol { width: 100%; max-width: var(--icon); height: var(--icon); stroke: currentColor; stroke-width: var(--border-w); stroke-linecap: round; stroke-linejoin: round; }
+  .bristol circle, .bristol ellipse { fill: none; }
+  .bristol * { vector-effect: non-scaling-stroke; }
+
+  .q-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+  .q-row > :first-child { margin-inline-start: calc(-1 * var(--tap-trim-tick)); } /* the round tick sits on the card's content inset, its tap box reaches past it */
+  .q-row__text { flex: 1; min-width: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; overflow-wrap: anywhere; cursor: pointer; }
+  .q-row--done .q-row__text { color: var(--color-ink-muted); text-decoration: line-through; }
+  .q-add { display: flex; gap: var(--space-3); }
+  .q-add .ui-input { flex: 1; min-width: 0; }
+  .health-note { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .health-changes { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; font-size: var(--text-chip); color: var(--color-ink-muted); }
+}
+@layer components {
+}
+@layer components {
+  .ui-card > .labs__head:first-child { margin-block-start: calc(-1 * var(--tap-trim)); } /* card-first title row with a 44px + button: visible top = card padding */
+}
+@layer components {
+  .gut-table { display: grid; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+  .gut-table__row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--space-3); align-items: center; min-height: var(--tap); }
+  .gut-table__row > span:not(:first-child) { text-align: right; }
+  .gut-table__head { font-size: var(--text-chip); font-weight: 700; color: var(--color-ink-muted); min-height: 0; padding-bottom: var(--space-2); }
+  .ui-card > .gut-table > .gut-table__row:last-child { margin-block-end: calc(-1 * var(--tap-trim-text)); } /* card-final row: visible bottom = card padding */
+  .gut-table__row + .gut-table__row:not(.gut-table__head) { border-top: var(--hairline-w) solid var(--color-placeholder); }
+}
+@layer components {
+  .stool-caption { display: flex; align-items: center; min-height: var(--tap); font-size: var(--text-body); } /* one fixed-height slot: the caption and the "Log another one?" answer swap in place */
+  .stool-confirm { display: flex; align-items: center; gap: var(--space-3); width: 100%; font-weight: 600; min-height: var(--tap); }
+  .stool-confirm > span { flex: 1; min-width: 0; }
+  .health-count { flex: none; font-variant-numeric: tabular-nums; font-size: var(--text-chip); }
+}
+@layer components {
+  .health-actions--log { align-items: center; }
+  .health-actions--log .health-count { margin-inline-start: auto; }
+  .shape-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .shape-tile { display: grid; justify-items: center; align-content: center; gap: var(--space-2); padding: var(--space-5) var(--space-2); min-height: calc(var(--tap) * 2.2); font: inherit; font-size: var(--text-body); font-weight: 700; color: var(--color-btn-ink, var(--color-ink)); background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); cursor: pointer; }
+  .shape-tile:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .shape-tile[aria-pressed='true'] { background: var(--color-black); color: var(--color-on-dark); }
+  .shape-tile:disabled { opacity: 0.45; cursor: default; }
+  .shape-tile .bristol { max-width: calc(var(--icon) * 2); height: calc(var(--icon) * 1.6); width: 100%; }
+  .shape-tile__word { max-width: 100%; white-space: nowrap; }
+  .blood-row { display: grid; gap: var(--space-3); }
+  .blood-row__note { margin: 0; line-height: 1.3; font-size: var(--text-chip); }
+  .blood-row__note a { color: inherit; text-decoration: underline; }
+  .bristol-list { display: grid; gap: var(--space-3); }
+  .bristol-opt { display: flex; align-items: center; gap: var(--space-5); width: 100%; min-height: calc(var(--tap) * 1.4); padding: var(--space-3) var(--space-5); font: inherit; text-align: left; color: var(--color-btn-ink, var(--color-ink)); background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); cursor: pointer; }
+  .bristol-opt[aria-pressed='true'] { background: var(--color-black); color: var(--color-on-dark); }
+  .bristol-opt .bristol { flex: none; width: calc(var(--icon) * 2); max-width: none; height: calc(var(--icon) * 1.6); }
+  .bristol-opt__text { display: grid; min-width: 0; }
+  .bristol-opt__text > span { font-size: var(--text-chip); overflow-wrap: anywhere; }
+}
+@layer components {
+  .health-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  .health-head .ui-card__title { flex: 1; min-width: 0; }
+}
+@layer components {
+  .gut-rows .labs__row:disabled { opacity: 0.45; cursor: default; }
+  .gut-rows__value { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .gut-rows__open { transform: rotate(180deg); }
+  .gut-tags { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); min-width: 0; }
+  /* wide screens: the hint sits next to its label (not a card-width away); only the chevron stays at the far end */
+  @media (min-width: 768px) {
+    .gut-rows .labs__row { justify-content: flex-start; }
+    .gut-rows__value { display: contents; }
+    .gut-rows__value > :first-child:not(:last-child) { margin-inline-start: var(--space-5); }
+    .gut-rows__value > :last-child { margin-inline-start: auto; }
+  }
+  .sheet__more.health-more { padding-inline-start: 0; } /* "Show all" lines up with the rows above it */
+  .ui-card > .sheet__more.health-more:nth-last-child(1 of :not(dialog)) { margin-block: calc(-1 * var(--gap-inner)) calc(-1 * var(--tap-trim-text)); } /* a text link at the card's foot: the visible gap under it is the card padding */
+}

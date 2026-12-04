@@ -1,0 +1,178 @@
+{
+  "techniques": [
+    {
+      "id": "face-massage",
+      "title": { "en": "Hands-on face massage", "hr": "Masaža lica rukama" },
+      "minutes": 5,
+      "steps": [
+        { "en": "Wash your face and pat it dry.", "hr": "Operite lice i nježno ga osušite." },
+        { "en": "Add a few drops of oil or serum for slip.", "hr": "Dodajte nekoliko kapi ulja ili seruma za lakše klizanje." },
+        { "en": "Start in the centre of the face and move outwards.", "hr": "Počnite od sredine lica i krećite se prema van." },
+        { "en": "Use light pressure with flat fingertips or palms.", "hr": "Koristite lagan pritisak ravnim vrhovima prstiju ili dlanovima." },
+        { "en": "Stroke upward and out, towards the ears.", "hr": "Pomičite prema gore i van, prema ušima.", "seconds": 45 },
+        { "en": "Work the jaw, cheeks and forehead with slow strokes.", "hr": "Sporim potezima masirajte čeljust, obraze i čelo.", "seconds": 60 },
+        { "en": "Under the eyes, touch very lightly or skip it.", "hr": "Ispod očiju dodirujte vrlo lagano ili to preskočite.", "seconds": 30 },
+        { "en": "Finish with gentle strokes down the neck.", "hr": "Završite nježnim potezima niz vrat.", "seconds": 30 }
+      ]
+    },
+    {
+      "id": "gua-sha",
+      "title": { "en": "Gua sha tool", "hr": "Gua sha alat" },
+      "minutes": 5,
+      "steps": [
+        { "en": "Clean your face and apply a generous layer of oil.", "hr": "Očistite lice i nanesite obilan sloj ulja." },
+        { "en": "Hold the tool at about 15 degrees to the skin.", "hr": "Držite alat pod kutom od oko 15 stupnjeva prema koži." },
+        { "en": "Glide from the centre outwards, with light pressure only.", "hr": "Klizite od sredine prema van, samo uz lagan pritisak.", "seconds": 45 },
+        { "en": "Pull upward along the jaw and cheekbones, towards the ears.", "hr": "Povlačite prema gore duž čeljusti i jagodica, prema ušima.", "seconds": 60 },
+        { "en": "Use short, slow strokes on the neck, going downward.", "hr": "Kratkim, sporim potezima idite niz vrat.", "seconds": 45 },
+        { "en": "Under the eyes, go very lightly or skip that area.", "hr": "Ispod očiju radite vrlo lagano ili preskočite to područje.", "seconds": 30 },
+        { "en": "Stop if the skin feels sore or the redness lasts long.", "hr": "Stanite ako koža boli ili crvenilo dugo traje." },
+        { "en": "Rinse the tool, dry it, and store it clean.", "hr": "Isperite alat, osušite ga i spremite ga čistog." }
+      ]
+    },
+    {
+      "id": "roller",
+      "title": { "en": "Facial roller", "hr": "Valjak za lice" },
+      "minutes": 5,
+      "steps": [
+        { "en": "Clean your face and apply oil or serum.", "hr": "Očistite lice i nanesite ulje ili serum." },
+        { "en": "Roll from the centre of the face outwards.", "hr": "Valjajte od sredine lica prema van.", "seconds": 45 },
+        { "en": "Roll upward along the jaw and cheeks, towards the ears.", "hr": "Valjajte prema gore duž čeljusti i obraza, prema ušima.", "seconds": 60 },
+        { "en": "Use slow rolls with light pressure, never hard.", "hr": "Radite sporo i lagano, nikada jako.", "seconds": 45 },
+        { "en": "Roll the neck gently downward.", "hr": "Nježno valjajte vrat prema dolje.", "seconds": 30 },
+        { "en": "Under the eyes, roll very lightly or skip it.", "hr": "Ispod očiju valjajte vrlo lagano ili to preskočite.", "seconds": 30 },
+        { "en": "Clean the roller after each use.", "hr": "Očistite valjak nakon svake upotrebe." }
+      ]
+    }
+  ],
+  "safety": {
+    "doNot": [
+      { "en": "Don't use it on active acne, pimples or open spots.", "hr": "Ne koristite to na aktivnom aknama, prištićima ili otvorenim ranicama." },
+      { "en": "Avoid it during a rosacea flare or over visible broken capillaries.", "hr": "Izbjegavajte to tijekom pojačanog rozacea crvenila ili preko vidljivih puknutih kapilara." },
+      { "en": "Skip sunburnt, raw or freshly irritated skin.", "hr": "Preskočite opečenu od sunca, ogrebanu ili svježe iritiranu kožu." },
+      { "en": "After microneedling or peels, ask your clinic when it's safe.", "hr": "Nakon mikroigličanja ili peelinga pitajte kliniku kada je sigurno." },
+      { "en": "Don't press over recent Botox or filler.", "hr": "Ne pritiskajte područje nedavno primljenog botoksa ili filera." },
+      { "en": "Skip it if you take blood thinners or bruise easily.", "hr": "Preskočite ako uzimate lijekove za razrjeđivanje krvi ili se lako modrite." },
+      { "en": "Never massage a swollen, warm, painful calf. See a doctor.", "hr": "Nikada ne masirajte oteklu, toplu i bolnu lisku. Javite se liječniku." },
+      { "en": "Don't press hard. Stop if redness or soreness lasts.", "hr": "Ne pritiskajte jako. Stanite ako crvenilo ili bol traju." }
+    ],
+    "tips": [
+      { "en": "Use it for 3 to 10 minutes, a few times a week.", "hr": "Koristite 3 do 10 minuta, nekoliko puta tjedno." },
+      { "en": "Oil or serum helps the tool glide without dragging.", "hr": "Ulje ili serum pomažu da alat klizi bez vučenja kože." },
+      { "en": "Clean your tool after every use.", "hr": "Očistite alat nakon svake upotrebe." },
+      { "en": "Lighter is better. Pressure should never hurt.", "hr": "Lakše je bolje. Pritisak nikada ne smije boljeti." },
+      { "en": "Some pinkness for about 10 minutes is normal.", "hr": "Lagano crvenilo oko 10 minuta je normalno." }
+    ]
+  },
+  "evidence": [
+    {
+      "claim": {
+        "en": "A facial roller raised cheek blood flow for at least 10 minutes in 12 people.",
+        "hr": "Valjak za lice povećao je protok krvi u obrazu barem 10 minuta kod 12 osoba."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Short- and long-term effects of using a facial massage roller on facial skin blood flow and vascular reactivity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30477852/",
+        "year": 2018
+      }
+    },
+    {
+      "claim": {
+        "en": "Gua sha raised local skin blood flow for several minutes, tested on 11 backs.",
+        "hr": "Gua sha je nekoliko minuta povećala lokalni protok krvi kože, testirano na 11 leđa."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "The effect of Gua Sha treatment on the microcirculation of surface tissue: a pilot study in healthy subjects",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17905355/",
+        "year": 2007
+      }
+    },
+    {
+      "claim": {
+        "en": "Five weeks of daily roller use gave mixed results. The findings are preliminary.",
+        "hr": "Pet tjedana svakodnevne upotrebe valjka dalo je različite rezultate. Nalazi su preliminarni."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Short- and long-term effects of using a facial massage roller on facial skin blood flow and vascular reactivity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30477852/",
+        "year": 2018
+      }
+    },
+    {
+      "claim": {
+        "en": "In an 8-week trial of 34 women, roller and gua sha both improved facial contour.",
+        "hr": "U 8-tjednom ispitivanju s 34 žene, valjak i gua sha su oboje poboljšali konture lica."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Comparative Effects of Facial Roller and Gua Sha Massage on Facial Contour, Muscle Tone, and Skin Elasticity: Randomized Controlled Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40439289/",
+        "year": 2025
+      }
+    },
+    {
+      "claim": {
+        "en": "Facial lifting and long-term anti-aging results are not proven by current studies.",
+        "hr": "Podizanje lica i dugoročni učinci protiv starenja nisu dokazani dosadašnjim studijama."
+      },
+      "strength": "none",
+      "source": {
+        "title": "Efficacy of Conservative Techniques for Mechanical Facial Rejuvenation: A Systematic Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41322034/",
+        "year": 2025
+      }
+    },
+    {
+      "claim": {
+        "en": "Gua sha deliberately causes red marks, and safety research on it is thin.",
+        "hr": "Gua sha namjerno izaziva crvene točkice, a istraživanja o sigurnosti su oskudna."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Safety protocols for gua sha (press-stroking) and baguan (cupping)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22863649/",
+        "year": 2012
+      }
+    },
+    {
+      "claim": {
+        "en": "Any de-puffing is a temporary fluid shift, not a lasting change to the face.",
+        "hr": "Svako smanjenje oteklina je privremeni pomak tekućine, a ne trajna promjena lica."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Social Media Mythbusters: At-Home Facial Gua Sha",
+        "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-at-home-facial-gua-sha",
+        "year": 2026
+      }
+    },
+    {
+      "claim": {
+        "en": "A 3-minute facial massage made women feel more relaxed, though heart rate did not change.",
+        "hr": "Masaža lica od 3 minute učinila je žene opuštenijima, iako se puls nije promijenio."
+      },
+      "strength": "some",
+      "source": {
+        "title": "Physiological and psychological effectiveness of facial massage in women: A randomized crossover trial",
+        "url": "https://www.jstage.jst.go.jp/article/jinr/2/1/2_2021-0005/_article",
+        "year": 2023
+      }
+    },
+    {
+      "claim": {
+        "en": "Blood thinners raise the risk of bruising from deep pressure, so use lighter pressure.",
+        "hr": "Lijekovi za razrjeđivanje krvi povećavaju rizik modrica od jakog pritiska, zato koristite lakši pritisak."
+      },
+      "strength": "weak",
+      "source": {
+        "title": "Who May Need to Avoid Manual Therapy? Osteoporosis, Blood Thinners and Recent Surgery",
+        "url": "https://acibademinternational.com/blog/who-may-need-to-avoid-manual-therapy-osteoporosis-blood-thinners-and-recent-surgery/",
+        "year": 2026
+      }
+    }
+  ],
+  "checked": "2026-11-11"
+}

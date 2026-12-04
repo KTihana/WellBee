@@ -1,0 +1,147 @@
+/* Skin care: month plan, shelf, treatments, photos, guided routine pieces; the main screen is the shared routine layout (routine.css). Tokens only. */
+@layer components {
+  .skin-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .skin-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none; }
+
+  /* hero */
+  .skin-hero { display: grid; gap: var(--space-2); }
+  .skin-hero__done .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+  .skin-hero__foot .ui-btn { flex: 1 1 0; min-width: 0; justify-content: center; }
+
+  /* clash lines */
+  .skin-clash { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .skin-clash__item { display: grid; justify-items: start; }
+  .skin-clash__row { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-body); line-height: 1.4; }
+  .skin-clash__row .nav-icon { flex: none; width: var(--icon-sm); height: var(--icon-sm); margin-top: calc((var(--text-body) * 1.4 - var(--icon-sm)) / 2); }
+  .skin-clash .sheet__more, .skin-clash__item .sheet__more { padding-inline: 0; min-height: var(--tap); }
+  .skin-clash__why { margin: 0; font-size: var(--text-eyebrow); }
+
+  /* schedule: Week | Month | Day */
+  .skin-tag { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink); background: var(--color-chip-skin); border: var(--border); border-radius: var(--radius-chip); white-space: nowrap; }
+    .skin-glyph { flex: none; fill: none; stroke: var(--color-ink); stroke-width: var(--border-w); }
+  .skin-glyph[data-night='R'] { fill: var(--color-ink); }
+  .skin-glyph[data-night='G'] { fill: var(--color-accent); }
+  .skin-glyph[data-night='C'] { stroke: var(--color-ink-muted); }
+  .skin-tag--inline { display: inline; margin-inline-start: var(--space-2); padding: 0; background: none; border: 0; border-radius: 0; font-size: inherit; font-weight: 600; line-height: inherit; color: var(--color-ink); white-space: nowrap; }
+  .skin-tag--inline .skin-glyph { display: inline-block; vertical-align: -1px; margin-inline-end: var(--space-1); }
+  .skin-hero__why { padding-inline: 0; }
+  .skin-dim { color: var(--color-ink-muted); }
+  .skin-dayview { display: grid; gap: var(--space-5); }
+  .skin-dayview__head, .skin-dayblock__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+  /* habit week strip: label column + 7 day columns; every cell keeps its size whether ticked or not */
+  .skin-habit__icon .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+  .skin-habit__cell .cal-occ__box { width: calc(var(--space-8) + var(--space-1)); height: calc(var(--space-8) + var(--space-1)); }
+  .skin-habit__cell[aria-pressed='true'] .cal-occ__box { background: var(--color-black); color: var(--color-on-dark); }
+  .skin-habit__cell[data-today] .cal-occ__box { border-color: var(--color-black); }
+  .skin-daytick[aria-pressed='true'] .cal-occ__box { background: var(--color-black); color: var(--color-on-dark); }
+  .skin-dayview__note { margin: 0; font-size: var(--text-body); }
+  .skin-dayblock { display: grid; gap: var(--space-2); }
+  .skin-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .skin-step { display: flex; align-items: baseline; gap: var(--space-3); width: 100%; box-sizing: border-box; padding: 0; font: inherit; font-size: var(--text-body); text-align: left; color: var(--color-ink); background: none; border: 0; }
+  button.skin-step { min-height: var(--tap); align-items: center; cursor: pointer; }
+  button.skin-step:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .skin-step[data-skipped] { color: var(--color-ink-muted); }
+  .skin-step[data-skipped] b { font-weight: 400; }
+  .skin-step__n { flex: none; width: var(--space-6); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-ink-muted); }
+  .skin-step__what { min-width: 0; overflow-wrap: anywhere; }
+  .skin-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .skin-legend__done { width: var(--space-3); height: var(--space-3); border-radius: 50%; background: var(--color-black); flex: none; }
+  .skin-legend li { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+
+  /* shelf */
+  .skin-empty { margin: 0; }
+  .skin-list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .skin-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+  .skin-row + .skin-row { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .skin-row__main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); padding: var(--space-2) 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .skin-row__main:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .skin-row__text { flex: 1; min-width: 0; display: grid; gap: var(--space-1); }
+  .skin-row__name { font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
+  .skin-row__sub { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .skin-row .fresh { color: var(--color-ink); }
+  .skin-name, .skin-opened { display: flex; gap: var(--space-3); }
+  .skin-name .ui-input, .skin-opened .ui-input { flex: 1; min-width: 0; }
+  .skin-name .ui-btn, .skin-opened .ui-btn { flex: none; }
+
+  /* routine tracker */
+  .skin-routine { display: grid; gap: var(--space-1); }
+  .skin-routine__name { margin: 0; font-size: var(--text-body); font-weight: 700; }
+  .skin-day { display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: var(--tap); padding: var(--space-1) 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .skin-day:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .skin-day:disabled { cursor: default; opacity: .45; }
+  .skin-day[data-today] .skin-day__dow { color: var(--color-ink); font-weight: 800; }
+  .skin-day[aria-pressed='true'] .cal-occ__box { background: var(--color-black); color: var(--color-on-dark); }
+  .skin-month { display: grid; gap: var(--space-3); }
+  .skin-month__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  .skin-month__name { font-size: var(--text-body); font-weight: 700; text-transform: capitalize; }
+  .skin-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: var(--space-2); }
+  .skin-grid__dow { justify-self: center; font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .skin-cell { display: grid; justify-items: center; align-content: center; gap: var(--space-1); box-sizing: border-box; min-height: calc(var(--tap) + var(--space-3)); padding: var(--space-1) 0; font: inherit; color: var(--color-ink); background: none; border: var(--border-w) solid transparent; border-radius: var(--radius-chip); cursor: pointer; }
+  .skin-cell:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .skin-cell__n { display: grid; place-items: center; width: var(--space-8); height: var(--space-8); border-radius: 50%; font-size: var(--text-eyebrow); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .skin-cell[data-today] { border-color: var(--color-black); }
+  .skin-cell[data-done] .skin-cell__n { background: var(--color-black); color: var(--color-on-dark); font-weight: 800; }
+  .skin-cell__marks { display: flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--space-5); }
+  .skin-cell__am { width: var(--space-2); height: var(--space-2); border-radius: 50%; background: var(--color-ink); }
+  .skin-cell--blank { visibility: hidden; pointer-events: none; }
+  .skin-cal { display: grid; gap: var(--space-5); }
+  .skin-cal__block { display: grid; gap: var(--space-3); }
+  .skin-cal__time { display: flex; align-items: center; gap: var(--space-4); }
+  .skin-cal__time .time-field { width: calc(var(--tap) * 2); }
+
+  /* DNA notes */
+  .skin-note .dna-gene { justify-self: start; }
+
+  /* guided routine (on top of .live*) */
+  .skin-kicker { font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); }
+  .skin-amount { margin: 0; font-size: var(--text-body); font-weight: 700; }
+
+  /* edit routine sheet */
+
+  .skin-row__star { display: inline-block; width: var(--icon-sm); height: var(--icon-sm); margin-inline-start: var(--space-2); vertical-align: -2px; fill: currentColor; }
+  .skin-ing__text { resize: vertical; min-height: calc(var(--tap) * 2); }
+  .skin-guide { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+  .skin-guide__card { display: grid; gap: var(--space-2); }
+  .skin-guide__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .skin-guide__text, .skin-guide__src { margin: 0; font-size: var(--text-body); }
+  .skin-guide__src { font-size: var(--text-eyebrow); }
+
+  /* Extras: treatments, add-ons, massage, progress photos */
+  .skin-treat__next { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--text-eyebrow); }
+  .skin-treat__next .ui-btn { flex: none; }
+  .skin-photos__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .skin-photo { position: relative; display: block; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; cursor: pointer; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-chip); }
+  .skin-photo:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .skin-photo__img, .skin-frame__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .skin-photo__date { position: absolute; inset-inline: 0; bottom: 0; padding: var(--space-1) var(--space-2); font-size: var(--text-eyebrow); font-weight: 600; text-align: start; color: var(--color-on-dark); background: var(--color-black); }
+  .skin-frame { aspect-ratio: 3 / 4; overflow: hidden; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-chip); }
+  .skin-cmp { position: relative; }
+  .skin-cmp__before { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-chip); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .skin-cmp__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: var(--border-w); background: var(--color-black); transform: translateX(-50%); }
+  .skin-cmp__tag { position: absolute; top: var(--space-3); padding: var(--space-1) var(--space-3); font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-on-dark); background: var(--color-black); border-radius: var(--radius-chip); }
+  .skin-cmp__tag--l { left: var(--space-3); }
+  .skin-cmp__tag--r { right: var(--space-3); }
+  .skin-cmp__range { width: 100%; min-height: var(--tap); margin: 0; accent-color: var(--color-black); }
+  .skin-cmp__pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+
+  /* Insights: stacked panels share one cell (the card never changes size), goal rows, month stats */
+
+  /* dermatologist summary: a plain page, printed without the app around it */
+  .report { display: grid; gap: var(--space-5); max-width: calc(var(--tap) * 14); margin-inline: auto; padding: var(--page-x); color: var(--color-ink); }
+  .report__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .report__title { margin: 0; font-size: var(--text-title); }
+  .report h2 { margin: 0 0 var(--space-2); font-size: var(--text-body); font-weight: 800; }
+  .report p, .report li { margin: 0; font-size: var(--text-body); line-height: 1.5; }
+  .report ul { margin: 0; padding-inline-start: var(--space-7); }
+  .report section { display: grid; gap: var(--space-2); }
+  .report__meta, .report__foot, .report__days { font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  @media print {
+    .no-print, .tabbar, .shell__sidebar, .toast-host { display: none !important; }
+    html, body, .report { background: #fff !important; color: #000 !important; }
+    .report { max-width: none; padding: 0; }
+  }
+  .skin-cell__ov { width: var(--space-2); height: var(--space-2); border-radius: calc(var(--space-1) / 2); background: var(--color-ink-muted); flex: none; }
+  .skin-dayview .rt-step__open { display: none; }
+  .skin-daynights { margin-block-end: var(--space-2); }
+  .skin-daynights .ui-chip { display: inline-flex; align-items: center; gap: var(--space-2); }
+}

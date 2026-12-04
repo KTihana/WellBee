@@ -1,0 +1,364 @@
+{
+  "brand": "WellBee",
+  "nav": {
+    "today": "Danas",
+    "coach": "AI Savjetnik",
+    "calendar": "Kalendar",
+    "nutrition": "Prehrana",
+    "body": "Tijelo",
+    "fitness": "Fitness",
+    "sleep": "San",
+    "cycle": "Ciklus",
+    "skincare": "Njega kože",
+    "mind": "Um",
+    "peptides": "Peptidi",
+    "log": "Evidencija",
+    "supplies": "Zalihe",
+    "journal": "Dnevnik",
+    "mood": "Raspoloženje",
+    "screen": "Osvrt",
+    "meditate": "Meditacija",
+    "cold": "Hladni tuš",
+    "calm": "Smirenje",
+    "vision": "Ploča vizija",
+    "memories": "Uspomene",
+    "moodboard": "Ploča raspoloženja",
+    "bucket": "Lista želja",
+    "teeth": "Zubi",
+    "gums": "Desni",
+    "guide": "Vodič",
+    "haircare": "Njega kose",
+    "inventory": "Zalihe",
+    "dna": "DNK",
+    "more": "Više",
+    "moreTitle": "Više odjeljaka",
+    "checkin": "Brzi unos",
+    "language": "Jezik",
+    "main": "Glavna navigacija",
+    "plan": "Plan",
+    "me": "Ja",
+    "health": "Zdravlje",
+    "checkups": "Pregledi",
+    "symptoms": "Simptomi",
+    "gut": "Probava",
+    "history": "Moja povijest",
+    "review": "Pregled",
+    "experiments": "Pokusi",
+    "diary": "Dnevnik",
+    "recipes": "Recepti",
+    "supplements": "Dodaci prehrani",
+    "stress": "Stres",
+    "labs": "Nalazi",
+    "connections": "Veze",
+    "settings": "Postavke",
+    "products": "Proizvodi",
+    "progress": "Napredak",
+    "massage": "Masaža",
+    "treatments": "Mikroigličanje",
+    "masks": "Maske",
+    "routines": "Rutine"
+  },
+  "day": { "today": "Danas", "yesterday": "Jučer", "prev": "Prethodni dan", "next": "Sljedeći dan" },
+  "common": {
+    "comingSoon": "Uskoro",
+    "comingSoonText": "Ovaj zaslon je u izradi.",
+    "add": "Dodaj",
+    "addNew": "Dodaj",
+    "close": "Zatvori",
+    "expand": "Proširi"
+  },
+  "kit": {
+    "title": "Komponente",
+    "eyebrow": "Samo za razvoj",
+    "sample": "Primjer teksta",
+    "hero": "Glavna kartica",
+    "primary": "Primarno",
+    "secondary": "Sekundarno",
+    "logFood": "Unesi hranu",
+    "kcal": "kcal preostalo",
+    "planDone": "1 od 4 gotovo",
+    "water": "Voda s limunom, 2,8 L",
+    "walk": "Hodanje uzbrdo, 35 min",
+    "addToCalendar": "+ Dodaj u kalendar"
+  },
+  "fab": "Dodaj",
+  "quickAdd": {
+    "title": "Brzi unos",
+    "food": "Unesi hranu",
+    "water": "Voda",
+    "workout": "Trening",
+    "mood": "Raspoloženje / Stres",
+    "period": "Menstruacija počela",
+    "skincare": "Njega kože gotova",
+    "supplement": "Dodatak uzet"
+  },
+  "settings": {
+    "language": "Jezik",
+    "prefs": "Prilagodba",
+    "lock": "Zaključavanje i sigurnost",
+    "pregnancy": "Način trudnoće",
+    "pregOff": "Isključeno",
+    "pregTrying": "Pokušavam",
+    "pregPregnant": "Trudna",
+    "online": "Internetske značajke",
+    "barcode": "Traži barkodove na internetu",
+    "backup": "Sigurnosna kopija i izvoz",
+    "appearance": "Izgled",
+    "theme": "Tema",
+    "themeLight": "Zalazak",
+    "themeLavender": "Lavanda",
+    "themeMeadow": "Livada",
+    "themeMono": "Crno-bijelo"
+  },
+  "error": {
+    "title": "Nešto je pošlo po zlu",
+    "text": "Aplikacija je naišla na neočekivan problem. Tvoji podaci su sigurni. Pokušaj ponovno učitati.",
+    "reload": "Ponovno učitaj",
+    "today": "Idi na Danas",
+    "details": "Detalji"
+  },
+  "plan": {
+    "checkupsText": "Tvoji pregledi bit će prikazani ovdje, uz kalendar.",
+    "routinesText": "Tvoje rutine bit će prikazane ovdje, uz kalendar.",
+    "addCheckup": "Pregled",
+    "addRoutine": "Rutina"
+  },
+  "dna": {
+    "disclaimer": "Nije dijagnoza. Rezultati s potrošačkog DNK čipa; sve važno potvrdi kliničkim testiranjem. Priređeno uz pomoć umjetne inteligencije, nije pregledano od strane liječnika.",
+    "disclaimerShort": "Nije dijagnoza",
+    "disclaimerTitle": "Važno",
+    "views": {
+      "short": "Ukratko",
+      "label": "DNK prikazi",
+      "results": "Rezultati",
+      "changes": "Promjene"
+    },
+    "geneSource": "NCBI Gene",
+    "short": {
+      "basedOn": "Na temelju {{count}} markera",
+      "usual": "Ništa neobično ({{count}})",
+      "mindful": "Na što obratiti pažnju",
+      "strengths": "Tvoje prednosti",
+      "fun": "Zanimljivosti",
+      "doctor": "Vrijedi razgovarati s liječnikom.",
+      "hbb": "Ova varijanta može uzrokovati blagu anemiju nalik manjku željeza. Reci liječniku prije nego uzmeš željezo.",
+      "why": "Zašto?",
+      "empty": "Za sada nema ničega za prikazati."
+    },
+    "overview": {
+      "title": "Pregled",
+      "strengths": "Prednosti",
+      "sensitivities": "Osjetljivosti",
+      "none": "Ništa se posebno ne ističe."
+    },
+    "search": {
+      "placeholder": "Traži gene ili riječi",
+      "label": "Pretraži markere",
+      "evidence": "Dokazi",
+      "all": "Svi",
+      "section": "Odjeljak",
+      "allSections": "Svi odjeljci",
+      "none": "Nijedan marker ne odgovara pretrazi.",
+      "more": "Prikaži još {{n}}",
+      "count_one": "{{count}} rezultat",
+      "count_few": "{{count}} rezultata",
+      "count_other": "{{count}} rezultata",
+      "clear": "Očisti",
+      "filter": "Filtri",
+      "filterTitle": "Filtriraj rezultate",
+      "reset": "Poništi filtre"
+    },
+    "sections": {
+      "nutrition": "Prehrana",
+      "health": "Zdravstveni rizici",
+      "fitness": "Fitness",
+      "sleepMind": "San i um",
+      "hormones": "Hormoni i ciklus",
+      "skinHair": "Koža i kosa",
+      "looks": "Izgled i tijelo",
+      "carrier": "Status prijenosnika",
+      "traits": "Osobine"
+    },
+    "evidence": {
+      "strong": "Jaki",
+      "moderate": "Umjereni",
+      "preliminary": "Preliminarni",
+      "emerging": "U nastajanju"
+    },
+    "detail": {
+      "genotype": "Tvoj genotip",
+      "common": "Koliko je čest",
+      "europe": "U Europi",
+      "world": "U svijetu",
+      "oneIn": "otprilike 1 od {{n}}",
+      "commonNote": "Procjena iz učestalosti alela (Hardy-Weinberg). Stvarne populacije se razlikuju.",
+      "meaning": "Što to znači",
+      "science": "Znanstveno gledano",
+      "copies_one": "1 kopija",
+      "copies_few": "{{count}} kopije",
+      "copies_other": "{{count}} kopija",
+      "changes": "Što mijenja u aplikaciji",
+      "changesNone": "Ništa u aplikaciji još ne ovisi o ovom rezultatu.",
+      "evidence": "Dokazi",
+      "caveat": "Napomena",
+      "sources": "Izvori",
+      "majority": "Većina ljudi ovo nosi.",
+      "variant": "Varijanta",
+      "open": "Otvori {{module}}"
+    },
+    "changes": {
+      "title": "Što je moja DNK promijenila",
+      "empty": "Tvoja DNK još nije ništa promijenila u aplikaciji.",
+      "total_one": "{{count}} promjena",
+      "total_few": "{{count}} promjene",
+      "total_other": "{{count}} promjena",
+      "why": "Zbog"
+    },
+    "modules": {
+      "nutrition": "Ciljevi prehrane",
+      "foods": "Namirnice za jesti ili izbjegavati",
+      "supplements": "Dodaci prehrani",
+      "fitness": "Fitness",
+      "sleep": "San i um",
+      "cycle": "Ciklus",
+      "skin": "Koža i kosa",
+      "labs": "Nalazi za praćenje",
+      "health": "Zdravstvene napomene i pregledi"
+    },
+    "num": {
+      "add": "{{v}} {{u}}",
+      "min": "najmanje {{v}} {{u}}",
+      "max": "najviše {{v}} {{u}}",
+      "set": "{{v}} {{u}}"
+    },
+    "tg": {
+      "folateDfeMcg": "Dnevni cilj za folat",
+      "b12Mcg": "Dnevni cilj za vitamin B12",
+      "cholineMg": "Dnevni cilj za kolin",
+      "dhaEpaMg": "Dnevni cilj za DHA + EPA",
+      "vitAMcgRae": "Dnevni cilj za vitamin A",
+      "caffeineMgMax": "Granica za kofein",
+      "vitDIu": "Dnevni cilj za vitamin D",
+      "satFatGMaxPct": "Granica za zasićene masti",
+      "fiberG": "Dnevni cilj za vlakna",
+      "waterMl": "Dnevni cilj za vodu",
+      "vitCMg": "Dnevni cilj za vitamin C",
+      "zincMg": "Dnevni cilj za cink",
+      "magnesiumMg": "Dnevni cilj za magnezij",
+      "seleniumMcg": "Dnevni cilj za selen",
+      "vitB6Mg": "Dnevni cilj za vitamin B6",
+      "addedSugarGMax": "Granica za dodani šećer",
+      "sodiumMgMax": "Granica za natrij",
+      "alcoholDrinksPerWeekMax": "Granica za alkohol",
+      "calciumMg": "Dnevni cilj za kalcij",
+      "caffeineCutoffHoursBeforeBed": "Zadnji kofein",
+      "lateMealCutoffHoursBeforeBed": "Zadnji obrok",
+      "chronotypeShiftMin": "Pomak prozora spavanja",
+      "spfMin": "Zaštita od sunca",
+      "recoveryDays": "Dodatni dani oporavka",
+      "repRange": "Raspon ponavljanja"
+    },
+    "lbl": {
+      "prefer": "Radije",
+      "avoid": "Izbjegavaj",
+      "suggest": "Razmisli o",
+      "diet_watch": "Pazi",
+      "diet_ok": "U redu",
+      "labs_watch": "Prati",
+      "labs_interpret": "Čitanje nalaza",
+      "alerts_doctor": "Pitaj liječnika",
+      "alerts_health": "Zdravstvena oznaka",
+      "screening_note": "Probir",
+      "note": "Napomena"
+    },
+    "notTested": {
+      "title": "Nije testirano na tvom čipu",
+      "text": "Tvoj DNK čip ovo ne pokriva. Uz svaku stavku je klinički test koji bi dao odgovor.",
+      "test": "Test"
+    },
+    "traits": {
+      "title": "Osobine",
+      "text": "Svakodnevne osobine. Zanimljivo, nije medicinski savjet."
+    },
+    "explain": {
+      "title": "Genetika jednostavnim riječima",
+      "gene": {
+        "t": "Što je gen?",
+        "b": "Gen je dio DNK koji sadrži upute za jedan dio stroja tvog tijela, na primjer enzim koji obrađuje folat."
+      },
+      "snp": {
+        "t": "Što je SNP?",
+        "b": "SNP (čita se \"snip\") je jedno slovo DNK koje se razlikuje među ljudima. Njegovo ime, rsID (na primjer rs1801133), je poput adrese tog jednog slova."
+      },
+      "genotype": {
+        "t": "Što je genotip?",
+        "b": "Od svakog roditelja nasljeđuješ jednu kopiju svakog gena, pa SNP daje dva slova, na primjer AG. Ta dva slova su tvoj genotip na tom mjestu."
+      },
+      "allele": {
+        "t": "Što je rizični ili učinkovni alel?",
+        "b": "Alel je jedna verzija slova. Učinkovni alel je verzija proučavana zbog promjene osobine ili rizika. Njegovo nošenje je poticaj, a ne sudbina, a neke učinkovne alele nosi većina ljudi."
+      },
+      "level": {
+        "t": "Što znače razine dokaza?",
+        "b": "Jaki: potvrđeno u velikim ili ponovljenim studijama. Umjereni: više studija se slaže, ali su učinci mali ili se razlikuju po skupinama. Preliminarni: rano otkriće, samo naznaka. Slabiji dokazi manje mijenjaju aplikaciju."
+      },
+      "notDx": {
+        "t": "Zašto rezultat nije dijagnoza?",
+        "b": "Potrošački čip čita samo neka slova DNK, a većina stanja ovisi o mnogo gena, prehrani, načinu života i slučaju. Rezultat povećava ili smanjuje vjerojatnost. Dijagnozu mogu postaviti samo klinički test i tvoj liječnik."
+      }
+    },
+    "empty": {
+      "title": "Dodaj svoju DNK",
+      "text": "Dodaj sirovu datoteku iz svog DNK testa.",
+      "locked": "Otključaj aplikaciju za prikaz DNK rezultata.",
+      "loading": "Čitanje tvoje DNK...",
+      "error": "DNK rezultati nisu se mogli učitati."
+    },
+    "nt": {
+      "apoe": {
+        "name": "APOE genotip (e2/e3/e4)",
+        "test": "APOE genotipizacija u kliničkom laboratoriju, po mogućnosti uz genetsko savjetovanje"
+      },
+      "hfe_c282y": {
+        "name": "HFE C282Y (nasljedna hemokromatoza)",
+        "test": "Krvne pretrage feritina i saturacije transferina; HFE genotipizacija ako su povišeni"
+      },
+      "brca1_founders": {
+        "name": "BRCA1 osnivačke varijante (185delAG, 5382insC)",
+        "test": "Klinički BRCA1/BRCA2 sekvenciranje s analizom delecija i duplikacija, uz genetsko savjetovanje"
+      },
+      "brca2_6174delt": {
+        "name": "BRCA2 6174delT",
+        "test": "Klinički BRCA1/BRCA2 sekvenciranje s analizom delecija i duplikacija, uz genetsko savjetovanje"
+      },
+      "f5_leiden": {
+        "name": "Faktor V Leiden",
+        "test": "Test faktora V Leiden (probir otpornosti na aktivirani protein C, zatim F5 genotipizacija)"
+      },
+      "prothrombin": {
+        "name": "Protrombin G20210A",
+        "test": "Genotipizacija protrombina (F2) G20210A"
+      },
+      "serpina1_piz": {
+        "name": "Alfa-1 antitripsin PI*Z",
+        "test": "Razina alfa-1 antitripsina u krvi, zatim SERPINA1 genotipizacija ako je niska"
+      },
+      "g6pd": {
+        "name": "Manjak G6PD (varijanta A-)",
+        "test": "Test aktivnosti enzima G6PD"
+      },
+      "apol1": {
+        "name": "APOL1 genotip rizika za bubrege",
+        "test": "APOL1 genotipizacija kada je savjetuje nefrolog"
+      }
+    }
+  },
+  "cycle": {
+    "menstrual": "Menstrualna",
+    "follicular": "Folikularna",
+    "ovulatory": "Ovulacijska",
+    "luteal": "Lutealna",
+    "day": "{{n}}. dan",
+    "phase": "Faza ciklusa"
+  }
+}

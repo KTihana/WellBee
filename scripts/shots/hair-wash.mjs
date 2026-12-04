@@ -1,0 +1,72 @@
+// Hair care Wash days card (Plan + editor): every N / specific days, suggestion line. HEADLESS.
+// Usage: node scripts/shots/hair-wash.mjs [phone|desktop] [light|mono] [chromium|webkit] [en|hr]
+import { chromium, webkit } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const [form = 'phone', theme = 'light', eng = 'chromium', lang = 'en'] = process.argv.slice(2);
+const phone = form === 'phone';
+const OUT = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), 'screenshots');
+await mkdir(OUT, { recursive: true });
+const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+const PIN = '246810';
+let failed = false;
+const fail = (m) => { failed = true; console.error('FAIL', m); };
+const browser = await (eng === 'webkit' ? webkit : chromium).launch({ headless: true });
+const page = await (await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 }, deviceScaleFactor: 2 })).newPage();
+await page.addInitScript((l) => { try { localStorage.setItem('wellbee-settings', JSON.stringify({ state: { lang: l }, version: 0 })); } catch { /* ignore */ } }, lang);
+const enter = async () => { for (const d of PIN) await page.locator('.keypad__key', { hasText: new RegExp(`^${d}$`) }).click(); await page.locator('.keypad__key--ok').click(); };
+const unlock = async () => { if (await page.locator('.lock').isVisible().catch(() => false)) { await enter(); await page.locator('.lock').waitFor({ state: 'detached' }); } };
+const tid = (x) => page.locator(`[data-testid="${x}"]`);
+await page.goto(`http://localhost:3000/?theme=${theme}#/`, { waitUntil: 'networkidle' });
+if (await page.locator('[data-testid=create-pin]').waitFor({ timeout: 4000 }).then(() => true, () => false)) { await enter(); await page.waitForTimeout(200); await enter(); await page.locator('.lock').waitFor({ state: 'detached' }); }
+const later = tid('setup-later'); if (await later.waitFor({ timeout: 3000 }).then(() => true, () => false)) await later.click();
+const go = async (h) => { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(1500); await unlock(); await page.waitForTimeout(1500); await unlock(); await page.waitForTimeout(500); };
+const hot = async (n, f) => { const file = path.join(OUT, `hairwash-${n}-${form}-${theme}-${eng}-${lang}-${stamp}.png`); await page.screenshot({ path: file, fullPage: true }); console.log(file); };
+await go('#/haircare/plan');
+await page.evaluate(async () => {
+  const { logService, emitLogChange } = await import('/src/lib/log/index.ts');
+  for (const d of ['2026-11-11', '2026-11-12']) await logService('hairLog').repo.put({ id: 'scalp:' + d, kind: 'scalp', date: d, scalp: 'oily' });
+  emitLogChange('hairLog');
+});
+await page.waitForTimeout(600);
+await hot('plan-suggest');
+if (!(await tid('hair-wash-use').count())) fail('no suggestion line');
+await tid('hair-wash-use').click(); await page.waitForTimeout(400);
+if (await tid('hair-wash-suggest').count()) fail('suggestion stays after Use this');
+await tid('hair-wash-log').click(); await page.waitForTimeout(500);
+if (await tid('hair-week').count() || await tid('hair-sched').count()) fail('planned wash days still shown in When I wash');
+await hot('plan-free');
+await page.evaluate(async () => { const { logService } = await import('/src/lib/log/index.ts'); await logService('hairShelf').create({ name: 'Gentle shampoo', type: 'shampoo' }); }); // Hair Today shows its routine only once there is a product
+await go('#/haircare/today');
+await tid('hair-washed-today').click(); await page.waitForTimeout(500);
+if ((await tid('hair-washed-today').getAttribute('aria-pressed')) !== 'true') fail('Washed today not pressed');
+await tid('hair-other-day').click(); await page.waitForTimeout(300);
+await tid('hair-other-day-chip').nth(2).click(); await page.waitForTimeout(500);
+await hot('today-free');
+console.log('A', await page.evaluate(async () => { const { logService } = await import('/src/lib/log/index.ts'); return (await logService('calendarItems').list()).filter((i) => i.id.startsWith('hairwash:')).map((i) => i.id); }));
+await go('#/calendar');
+await page.waitForTimeout(800);
+console.log('calendar wash items:', await page.getByText(/Hair wash|Pranje kose/).count());
+await hot('calendar');
+await tid('hair-washed-today').click().catch(() => {});
+await go('#/haircare/today');
+await tid('hair-washed-today').click(); await page.waitForTimeout(500); // remove again
+if ((await tid('hair-washed-today').getAttribute('aria-pressed')) === 'true') fail('Washed today not removed');
+await tid('hair-washed-today').click(); await page.waitForTimeout(300);
+await tid('hair-edit').click().catch(() => {});
+await go('#/haircare/plan');
+await tid('hair-wash-plan').click(); await page.waitForTimeout(500);
+await hot('plan-back');
+await tid('hair-washed-today').click().catch(() => {});
+await go('#/haircare/today');
+await tid('hair-washed-today').click().catch(() => {}); await page.waitForTimeout(400);
+page.on('console', (m) => { if (m.type() === 'error') console.log('console error:', m.text().slice(0, 200)); });
+page.on('pageerror', (e) => console.log('pageerror:', String(e).slice(0, 200)));
+await go('#/haircare/progress');
+if (await page.locator('.rt-cal').count()) fail('Hair Progress still has the month calendar');
+console.log('items:', await page.evaluate(async () => { const { logService } = await import('/src/lib/log/index.ts'); return (await logService('calendarItems').list()).filter((i) => i.id.startsWith('hairwash:')).map((i) => i.id + ' ' + !!i.deletedAt); }));
+console.log('history card:', await tid('hair-history').count(), 'recent:', await tid('hair-recent-day').count());
+await hot('progress');
+await browser.close();
+if (failed) process.exit(1);

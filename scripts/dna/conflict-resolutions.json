@@ -1,0 +1,6 @@
+{
+  "rs4880": {
+    "action": "use, normalised",
+    "reason": "SOD2 Val16Ala: A=Val, G=Ala (Ensembl GRCh37 plus strand A/G; SOD2 minus strand, c.47T>C V/A). Interpretations of both domain files agree; hormones-skin was rewritten to effect allele G (copies==2 -> copies==0, frequencies of G) so the entries merge. Only consulted if a conflict reappears."
+  }
+}

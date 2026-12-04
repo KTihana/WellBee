@@ -1,0 +1,361 @@
+{
+  "brand": "WellBee",
+  "nav": {
+    "today": "Today",
+    "coach": "AI Coach",
+    "calendar": "Calendar",
+    "nutrition": "Nutrition",
+    "body": "Body",
+    "fitness": "Fitness",
+    "sleep": "Sleep",
+    "cycle": "Cycle",
+    "skincare": "Skincare",
+    "mind": "Mind",
+    "peptides": "Peptides",
+    "log": "Log",
+    "supplies": "Supplies",
+    "journal": "Journal",
+    "mood": "Mood",
+    "screen": "Reflection",
+    "meditate": "Meditate",
+    "cold": "Cold shower",
+    "calm": "Calm",
+    "vision": "Vision board",
+    "memories": "Memories",
+    "moodboard": "Mood board",
+    "bucket": "Bucket list",
+    "teeth": "Teeth",
+    "gums": "Gums",
+    "guide": "Guide",
+    "haircare": "Hair care",
+    "inventory": "Inventory",
+    "dna": "DNA",
+    "more": "More",
+    "moreTitle": "More sections",
+    "checkin": "Check in",
+    "language": "Language",
+    "main": "Main navigation",
+    "plan": "Plan",
+    "me": "Me",
+    "health": "Health",
+    "checkups": "Check-ups",
+    "symptoms": "Symptoms",
+    "gut": "Gut",
+    "history": "My history",
+    "review": "Review",
+    "experiments": "Experiments",
+    "diary": "Diary",
+    "recipes": "Recipes",
+    "supplements": "Supplements",
+    "stress": "Stress",
+    "labs": "Labs",
+    "connections": "Links",
+    "settings": "Settings",
+    "products": "Products",
+    "progress": "Progress",
+    "massage": "Massage",
+    "treatments": "Microneedling",
+    "masks": "Masks",
+    "routines": "Routines"
+  },
+  "day": { "today": "Today", "yesterday": "Yesterday", "prev": "Previous day", "next": "Next day" },
+  "common": {
+    "comingSoon": "Coming soon",
+    "comingSoonText": "This screen is being built.",
+    "add": "Add",
+    "addNew": "Add",
+    "close": "Close",
+    "expand": "Expand"
+  },
+  "kit": {
+    "title": "Component kit",
+    "eyebrow": "Dev only",
+    "sample": "Sample text",
+    "hero": "Hero card",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "logFood": "Log food",
+    "kcal": "kcal left",
+    "planDone": "1 of 4 done",
+    "water": "Water with lemon, 2.8 L",
+    "walk": "Incline walk, 35 min",
+    "addToCalendar": "+ Add to calendar"
+  },
+  "fab": "Add",
+  "quickAdd": {
+    "title": "Quick add",
+    "food": "Log food",
+    "water": "Water",
+    "workout": "Workout",
+    "mood": "Mood / Stress",
+    "period": "Period started",
+    "skincare": "Skincare done",
+    "supplement": "Supplement taken"
+  },
+  "settings": {
+    "language": "Language",
+    "prefs": "Preferences",
+    "lock": "Lock & security",
+    "pregnancy": "Pregnancy mode",
+    "pregOff": "Off",
+    "pregTrying": "Trying",
+    "pregPregnant": "Pregnant",
+    "online": "Online features",
+    "barcode": "Look up barcodes online",
+    "backup": "Backup & export",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeLight": "Sunset",
+    "themeLavender": "Lavender",
+    "themeMeadow": "Meadow",
+    "themeMono": "Black & white"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "The app hit an unexpected problem. Your data is safe. Try reloading.",
+    "reload": "Reload",
+    "today": "Go to Today",
+    "details": "Details"
+  },
+  "plan": {
+    "checkupsText": "Your check-ups will appear here, alongside the calendar.",
+    "routinesText": "Your routines will appear here, alongside the calendar.",
+    "addCheckup": "Check-up",
+    "addRoutine": "Routine"
+  },
+  "dna": {
+    "disclaimer": "Not a diagnosis. Results from a consumer DNA chip; confirm anything important with clinical testing. Curated with AI assistance, not reviewed by a clinician.",
+    "disclaimerTitle": "Please read",
+    "disclaimerShort": "Not a diagnosis",
+    "views": {
+      "short": "In short",
+      "label": "DNA views",
+      "results": "Results",
+      "changes": "What changed"
+    },
+    "geneSource": "NCBI Gene",
+    "short": {
+      "basedOn": "Based on {{count}} markers",
+      "usual": "Nothing unusual ({{count}})",
+      "mindful": "Be mindful of",
+      "strengths": "Your strengths",
+      "fun": "Fun facts",
+      "doctor": "Worth discussing with your doctor.",
+      "hbb": "This variant can cause mild anaemia that looks like iron deficiency. Tell your doctor before taking iron.",
+      "why": "Why?",
+      "empty": "Nothing to show yet."
+    },
+    "overview": {
+      "title": "Overview",
+      "strengths": "Strengths",
+      "sensitivities": "Sensitivities",
+      "none": "Nothing stands out here."
+    },
+    "search": {
+      "placeholder": "Search genes or words",
+      "label": "Search markers",
+      "evidence": "Evidence",
+      "all": "All",
+      "section": "Section",
+      "allSections": "All sections",
+      "none": "No markers match your search.",
+      "more": "Show {{n}} more",
+      "count_one": "{{count}} result",
+      "count_other": "{{count}} results",
+      "clear": "Clear",
+      "filter": "Filter",
+      "filterTitle": "Filter results",
+      "reset": "Reset filters"
+    },
+    "sections": {
+      "nutrition": "Nutrition",
+      "health": "Health risks",
+      "fitness": "Fitness",
+      "sleepMind": "Sleep & mind",
+      "hormones": "Hormones & cycle",
+      "skinHair": "Skin & hair",
+      "looks": "Looks & body",
+      "carrier": "Carrier status",
+      "traits": "Traits"
+    },
+    "evidence": {
+      "strong": "Strong",
+      "moderate": "Moderate",
+      "preliminary": "Preliminary",
+      "emerging": "Emerging"
+    },
+    "detail": {
+      "genotype": "Your genotype",
+      "common": "How common",
+      "europe": "In Europe",
+      "world": "Worldwide",
+      "oneIn": "about 1 in {{n}}",
+      "commonNote": "Estimated from allele frequencies (Hardy-Weinberg). Real populations vary.",
+      "meaning": "What it means",
+      "science": "In scientific terms",
+      "copies_one": "1 copy",
+      "copies_other": "{{count}} copies",
+      "changes": "What it changes in the app",
+      "changesNone": "Nothing in the app depends on this result yet.",
+      "evidence": "Evidence",
+      "caveat": "Caveat",
+      "sources": "Sources",
+      "majority": "Most people carry this.",
+      "variant": "Variant",
+      "open": "Open {{module}}"
+    },
+    "changes": {
+      "title": "What my DNA changed",
+      "empty": "Your DNA has not changed anything in the app yet.",
+      "total_one": "{{count}} change",
+      "total_other": "{{count}} changes",
+      "why": "Because of"
+    },
+    "modules": {
+      "nutrition": "Nutrition targets",
+      "foods": "Foods to prefer or avoid",
+      "supplements": "Supplements",
+      "fitness": "Fitness",
+      "sleep": "Sleep & mind",
+      "cycle": "Cycle",
+      "skin": "Skin & hair",
+      "labs": "Labs to watch",
+      "health": "Health notes & check-ups"
+    },
+    "num": {
+      "add": "{{v}} {{u}}",
+      "min": "at least {{v}} {{u}}",
+      "max": "at most {{v}} {{u}}",
+      "set": "{{v}} {{u}}"
+    },
+    "tg": {
+      "folateDfeMcg": "Folate goal",
+      "b12Mcg": "Vitamin B12 goal",
+      "cholineMg": "Choline goal",
+      "dhaEpaMg": "DHA + EPA goal",
+      "vitAMcgRae": "Vitamin A goal",
+      "caffeineMgMax": "Caffeine limit",
+      "vitDIu": "Vitamin D goal",
+      "satFatGMaxPct": "Saturated fat limit",
+      "fiberG": "Fibre goal",
+      "waterMl": "Water goal",
+      "vitCMg": "Vitamin C goal",
+      "zincMg": "Zinc goal",
+      "magnesiumMg": "Magnesium goal",
+      "seleniumMcg": "Selenium goal",
+      "vitB6Mg": "Vitamin B6 goal",
+      "addedSugarGMax": "Added sugar limit",
+      "sodiumMgMax": "Sodium limit",
+      "alcoholDrinksPerWeekMax": "Alcohol limit",
+      "calciumMg": "Calcium goal",
+      "caffeineCutoffHoursBeforeBed": "Caffeine cut-off",
+      "lateMealCutoffHoursBeforeBed": "Last meal",
+      "chronotypeShiftMin": "Sleep window shift",
+      "spfMin": "Sun protection",
+      "recoveryDays": "Extra recovery days",
+      "repRange": "Rep range"
+    },
+    "lbl": {
+      "prefer": "Prefer",
+      "avoid": "Avoid",
+      "suggest": "Consider",
+      "diet_watch": "Watch",
+      "diet_ok": "Fine",
+      "labs_watch": "Watch",
+      "labs_interpret": "Reading labs",
+      "alerts_doctor": "Ask your doctor",
+      "alerts_health": "Health flag",
+      "screening_note": "Screening",
+      "note": "Note"
+    },
+    "notTested": {
+      "title": "Not tested on your chip",
+      "text": "Your DNA chip does not cover these. The clinical test that would answer each one is listed.",
+      "test": "Test"
+    },
+    "traits": {
+      "title": "Traits",
+      "text": "Everyday traits. Interesting, not medical advice."
+    },
+    "explain": {
+      "title": "Genetics in plain words",
+      "gene": {
+        "t": "What is a gene?",
+        "b": "A gene is a stretch of DNA that holds the instructions for one part of your body's machinery, for example an enzyme that processes folate."
+      },
+      "snp": {
+        "t": "What is a SNP?",
+        "b": "A SNP (say \"snip\") is a single letter of DNA that differs between people. Its name, the rsID (for example rs1801133), is like a street address for that one letter."
+      },
+      "genotype": {
+        "t": "What is a genotype?",
+        "b": "You inherit one copy of each gene from each parent, so a SNP gives two letters, like AG. Those two letters are your genotype at that spot."
+      },
+      "allele": {
+        "t": "What is a risk or effect allele?",
+        "b": "An allele is one version of the letter. The effect allele is the version studied for a change in a trait or risk. Carrying it is a nudge, not a destiny, and some effect alleles are carried by most people."
+      },
+      "level": {
+        "t": "What do the evidence levels mean?",
+        "b": "Strong: confirmed in large or repeated studies. Moderate: several studies agree but effects are small or vary by group. Preliminary: early findings, treated as hints only. Weaker evidence changes the app less."
+      },
+      "notDx": {
+        "t": "Why is a result not a diagnosis?",
+        "b": "A consumer chip reads only some DNA letters, and most conditions depend on many genes, food, lifestyle and chance. A result raises or lowers a likelihood. Only a clinical test and your doctor can diagnose."
+      }
+    },
+    "empty": {
+      "title": "Add your DNA",
+      "text": "Add the raw data file from your DNA test.",
+      "locked": "Unlock the app to see your DNA results.",
+      "loading": "Reading your DNA...",
+      "error": "Your DNA results could not be loaded."
+    },
+    "nt": {
+      "apoe": {
+        "name": "APOE genotype (e2/e3/e4)",
+        "test": "APOE genotyping at a clinical laboratory, ideally with genetic counselling"
+      },
+      "hfe_c282y": {
+        "name": "HFE C282Y (hereditary haemochromatosis)",
+        "test": "Ferritin and transferrin saturation blood tests; HFE genotyping if they are raised"
+      },
+      "brca1_founders": {
+        "name": "BRCA1 founder variants (185delAG, 5382insC)",
+        "test": "Clinical BRCA1/BRCA2 sequencing with deletion/duplication analysis, with genetic counselling"
+      },
+      "brca2_6174delt": {
+        "name": "BRCA2 6174delT",
+        "test": "Clinical BRCA1/BRCA2 sequencing with deletion/duplication analysis, with genetic counselling"
+      },
+      "f5_leiden": {
+        "name": "Factor V Leiden",
+        "test": "Factor V Leiden test (activated protein C resistance screen, then F5 genotyping)"
+      },
+      "prothrombin": {
+        "name": "Prothrombin G20210A",
+        "test": "Prothrombin (F2) G20210A genotyping"
+      },
+      "serpina1_piz": {
+        "name": "Alpha-1 antitrypsin PI*Z",
+        "test": "Alpha-1 antitrypsin level in blood, then SERPINA1 genotyping if it is low"
+      },
+      "g6pd": {
+        "name": "G6PD deficiency (A- variant)",
+        "test": "G6PD enzyme activity test"
+      },
+      "apol1": {
+        "name": "APOL1 kidney-risk genotype",
+        "test": "APOL1 genotyping when a kidney specialist advises it"
+      }
+    }
+  },
+  "cycle": {
+    "menstrual": "Menstrual",
+    "follicular": "Follicular",
+    "ovulatory": "Ovulatory",
+    "luteal": "Luteal",
+    "day": "day {{n}}",
+    "phase": "Cycle phase"
+  }
+}

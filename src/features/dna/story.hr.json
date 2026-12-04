@@ -1,0 +1,297 @@
+{
+  "mthfr": {
+    "title": "Folatu možda treba mala pomoć",
+    "what": "Enzim kojim tijelo koristi folat, vitamin B, radi sporije. Uz dovoljno folata u hrani to obično ne stvara probleme.",
+    "tip": "Svaki dan jedi lisnato povrće, grah i leću. Ako bi mogla zatrudnjeti, standardni dodatak folne kiseline preporučuje se svima, pa i uz ovu varijantu. Inače dodatak uzmi samo ako ga preporuči nalaz krvi."
+  },
+  "lactose": {
+    "title": "Mlijeko ti zna biti teško",
+    "what": "Vjerojatno nakon djetinjstva slabije probavljaš mliječni šećer pa ti mlijeko zna biti teško.",
+    "tip": "Probaj mlijeko bez laktoze, jogurt, kefir ili tvrdi sir. I oni daju kalcij. Najbolji test je tvoj trbuh."
+  },
+  "caffeineSlow": {
+    "title": "Kofein ti dulje ostaje u tijelu",
+    "what": "Kofein možda razgrađuješ sporije od većine ljudi pa ti kava može dulje ostati u tijelu.",
+    "tip": "Kavu i čaj ostavi za jutro i rano poslijepodne."
+  },
+  "vitD": {
+    "title": "Vitamina D možda imaš malo manje",
+    "what": "Tvoji geni naginju nižem vitaminu D. Zima i mjesto življenja važniji su od gena.",
+    "tip": "Provodi vrijeme na dnevnom svjetlu i prije dodatka napravi krvni nalaz vitamina D."
+  },
+  "iron": {
+    "title": "Željeza možda imaš malo manje",
+    "what": "U krvi možeš imati nešto manje željeza od prosjeka, što više znači uz vegetarijansku prehranu.",
+    "tip": "Leću, tofu i bundevine sjemenke jedi uz nešto bogato vitaminom C, poput paprike ili limuna, i povremeno provjeri feritin."
+  },
+  "omega3": {
+    "title": "Biljne omega-3 ti manje koriste",
+    "what": "Biljne omega-3 masti (lan, orasi) tvoje tijelo nešto slabije pretvara u one korisne.",
+    "tip": "Dodatak iz algi daje ti korisni oblik izravno."
+  },
+  "choline": {
+    "title": "Kolina ti treba možda više",
+    "what": "Možda ti treba malo više kolina iz hrane nego prosjeku. Najvažnije je prije menopauze.",
+    "tip": "Jaja, soja, grah i brokula dobri su izvori."
+  },
+  "vitA": {
+    "title": "Iz narančastog povrća dobivaš manje vitamina A",
+    "what": "Tijelo ti teže pretvara beta-karoten iz narančastog i zelenog povrća u vitamin A.",
+    "tip": "Jaja i mliječni proizvodi daju gotov vitamin A. Šareno povrće i dalje jedi."
+  },
+  "lateMeals": {
+    "title": "Kasne večere mogu ti podići šećer",
+    "what": "Šećer u krvi možda ti jače reagira na kasno jelo navečer.",
+    "tip": "Završi večeru nekoliko sati prije spavanja i najveći obrok pomakni ranije u dan."
+  },
+  "triglycerides": {
+    "title": "Masnoće u krvi lakše ti rastu",
+    "what": "Masnoće u krvi (trigliceridi) možda ti budu više, osobito uz slatkiše, bijele škrobne namirnice i alkohol.",
+    "tip": "Češće biraj zob, grah i cjelovite žitarice i drži alkohol nisko."
+  },
+  "appetite": {
+    "title": "Sitost ti dolazi sporije",
+    "what": "Signali sitosti ti mogu biti malo tiši pa se poriv za grickanjem javlja češće.",
+    "tip": "Bjelančevine i vlakna u svakom obroku, u redovito vrijeme, jako pomažu."
+  },
+  "bloodSugar": {
+    "title": "Šećer u krvi voli kvalitetnu hranu",
+    "what": "Šećer u krvi možda ti malo jače reagira na to što jedeš i koliko se krećeš.",
+    "tip": "Cjelovite žitarice, grah i svakodnevna šetnja idu ti u prilog."
+  },
+  "uricAcid": {
+    "title": "Giht ti je malo vjerojatniji",
+    "what": "Tijelo ti slabije izlučuje mokraćnu kiselinu pa je giht malo vjerojatniji.",
+    "tip": "Pij vodu i pazi na zaslađena pića i pivo. Za vruć, otečen zglob javi se liječniku."
+  },
+  "alcohol": {
+    "title": "Alkohol te jače pogađa",
+    "what": "Nusprodukt alkohola razgrađuješ sporije. I od malo pića možeš pocrvenjeti, osjetiti mučninu ili glavobolju. Vrlo rijetko kod Europljana, a čipovi mogu krivo očitati rijetke varijante.",
+    "tip": "Manje je bolje: nakupljanje tog nusprodukta dugoročno povećava rizik za grlo i jednjak čak i kad crvenilo prođe. Ako piješ, neka bude malo i polako."
+  },
+  "alcoholTwo": {
+    "title": "Alkohol je najbolje izbjegavati",
+    "what": "Tvoje tijelo jedva razgrađuje nusprodukt alkohola. Vrlo rijetko kod Europljana, a čipovi mogu krivo očitati rijetke varijante.",
+    "tip": "Najsigurnije je ne piti alkohol. Ako pocrveniš ili ti pozli od gutljaja, shvati to kao jasan znak da staneš."
+  },
+  "salt": {
+    "title": "Sol može utjecati na tvoj tlak",
+    "what": "Tlak ti možda malo jače reagira na sol.",
+    "tip": "Začini biljem, limunom i začinima, a tlak povremeno izmjeri kod kuće."
+  },
+  "celiac": {
+    "title": "Česti genski tip za celijakiju",
+    "what": "Nosiš genski tip koji ima otprilike svaka četvrta osoba. Većina njih nikad ne razvije celijakiju.",
+    "tip": "Ako se dobro osjećaš, ne treba ništa mijenjati. Ako te dulje muče nadutost ili umor, zatraži krvni nalaz na celijakiju prije nego izbaciš gluten."
+  },
+  "restlessLegs": {
+    "title": "Navečer ti noge mogu biti nemirne",
+    "what": "Nemirne, trzave noge navečer malo su ti vjerojatnije.",
+    "tip": "Provjeri feritin jer nisko željezo pogoršava tegobe, i probaj kratku večernju šetnju ili istezanje."
+  },
+  "sun": {
+    "title": "Lakše ti se javlja opeklina",
+    "what": "Koža ti se na suncu može lakše opeći.",
+    "tip": "Svaki dan koristi SPF 30+, vitamin D uzimaj iz hrane (ili dodatak ako nalaz pokaže nizak) i pokaži liječniku madež koji se mijenja."
+  },
+  "skinBarrier": {
+    "title": "Koža ti se lako suši",
+    "what": "Zaštitni sloj tvoje kože može biti tanji pa se suha i svrbežna koža lakše javlja.",
+    "tip": "Odmah nakon pranja koristi bogatu hidratantnu kremu bez mirisa."
+  },
+  "liver": {
+    "title": "Jetra ti lakše skladišti masnoću",
+    "what": "Jetra ti može lakše skladištiti masnoću, uglavnom uz višu težinu ili redovit alkohol.",
+    "tip": "Stabilna težina, redovito kretanje i malo alkohola pomažu. Povremeni nalaz jetre laka je provjera."
+  },
+  "lipoproteinA": {
+    "title": "Masnoća u krvi koja može biti viša",
+    "what": "Tvoji geni upućuju na višu razinu lipoproteina(a), masnoće u krvi koju uglavnom određuju geni.",
+    "tip": "Jedan krvni nalaz daje jasan odgovor. Uglavnom je stabilan pa je obično dovoljan jedan nalaz."
+  },
+  "eyes": {
+    "title": "Pazi na oči za kasnije",
+    "what": "Tvoji geni upućuju na veću šansu za promjene očiju povezane s dobi, koje se tiču uglavnom kasnijih godina.",
+    "tip": "Jedi lisnato povrće, ne puši, nosi sunčane naočale i idi na redovite preglede očiju nakon pedesete."
+  },
+  "nightOwl": {
+    "title": "Tvoj biološki sat kasni",
+    "what": "Biološki sat ti može ići kasnije od prosjeka pa ti kasnije usnivanje i buđenje mogu biti prirodni. Čipovi mogu krivo očitati rijetke varijante.",
+    "tip": "Ubrzo nakon buđenja uhvati jaku svjetlost, navečer zatamni ekrane i drži stalno vrijeme buđenja."
+  },
+  "bones": {
+    "title": "Kosti ti mogu biti malo lakše",
+    "what": "Gustoća kostiju ti može biti malo niža od prosjeka.",
+    "tip": "Trening snage, hodanje te kalcij i vitamin D iz hrane grade kosti u svakoj dobi."
+  },
+  "muscleRecovery": {
+    "title": "Od teških treninga se možeš sporije oporavljati",
+    "what": "Nakon vrlo teškog treninga možeš se sporije oporavljati, a neki ljudi rano osjete umor ili grčeve.",
+    "tip": "Opterećenje povećavaj postupno i dodaj dane odmora. Neobične grčeve spomeni liječniku."
+  },
+  "joints": {
+    "title": "Zglobovi se mogu malo prije trošiti",
+    "what": "Hrskavica u zglobovima ti se kroz godine može malo više trošiti.",
+    "tip": "Jaki mišići štite zglobove pa nastavi s treningom snage i opterećenje diži polako."
+  },
+  "endometriosis": {
+    "title": "Šansa za endometriozu",
+    "what": "Tvoji geni čine endometriozu malo vjerojatnijom. Većina žena s ovom varijantom je nikad nema.",
+    "tip": "Bilježi bol u dnevniku ciklusa. Jaka ili sve gora bol uz menstruaciju zaslužuje posjet liječniku jer je česta i može se liječiti."
+  },
+  "carrier": {
+    "title": "Nosiš varijantu gena",
+    "what": "Tvoj čip pokazuje jednu kopiju varijante (gen: {{genes}}). Očitanja rijetkih varijanti na čipu često su pogrešna pa prvo zatraži klinički test.",
+    "tip": "Spomeni to liječniku ili genetskom savjetniku. Ako se potvrdi, partnerov test pokazuje je li važno za djecu."
+  },
+  "carrierTwo": {
+    "title": "Ovo treba pravu provjeru",
+    "what": "Tvoj čip pokazuje dvije kopije varijante ili više varijanti u istom genu (gen: {{genes}}). Čipovi mogu krivo očitati rijetke varijante pa to treba potvrditi prije nego išta znači.",
+    "tip": "Razgovaraj o tome s liječnikom i zatraži klinički test."
+  },
+  "lactaseOk": {
+    "title": "Mliječni proizvodi su ti laki",
+    "what": "Mliječni šećer probavljaš i kao odrasla pa ti mlijeko i mliječni proizvodi obično ne stvaraju probleme."
+  },
+  "hdl": {
+    "title": "\"Dobar\" kolesterol naginje višem",
+    "what": "Tvoji geni naginju višem HDL-u, \"dobrom\" kolesterolu."
+  },
+  "lpl": {
+    "title": "Masnoće u krvi idu ti u prilog",
+    "what": "Tvoji geni naginju nižim trigliceridima i višem \"dobrom\" kolesterolu."
+  },
+  "pparg": {
+    "title": "Inzulin radi malo bolje",
+    "what": "Varijanta povezana s nešto boljom osjetljivošću na inzulin i nešto manjom šansom za dijabetes tipa 2."
+  },
+  "ldlLow": {
+    "title": "\"Loš\" kolesterol naginje nižem",
+    "what": "Tvoji geni naginju malo nižem LDL-u, \"lošem\" kolesterolu."
+  },
+  "eyesOk": {
+    "title": "Povoljnije šanse za oči",
+    "what": "Varijanta povezana s manjom šansom za promjene očiju povezane s dobi."
+  },
+  "gutOk": {
+    "title": "Povoljnije šanse za crijeva i kožu",
+    "what": "Varijanta povezana s manjom šansom za Crohnovu bolest, ulcerozni kolitis i psorijazu."
+  },
+  "uricLow": {
+    "title": "Giht ti je manje vjerojatan",
+    "what": "Tijelo ti dobro izlučuje mokraćnu kiselinu pa je giht manje vjerojatan."
+  },
+  "kidneyOk": {
+    "title": "Povoljnije šanse za bubrege",
+    "what": "Varijanta povezana s manjom šansom za dugotrajnu bolest bubrega."
+  },
+  "adiponectin": {
+    "title": "Koristan hormon ti je viši",
+    "what": "Tvoji geni naginju višem adiponektinu, hormonu povezanom s dobrom osjetljivošću na inzulin."
+  },
+  "memory": {
+    "title": "Pamćenje naginje malo boljem",
+    "what": "Varijanta povezana s nešto boljim pamćenjem događaja. Učinak je malen."
+  },
+  "migraineLow": {
+    "title": "Migrena ti je malo manje vjerojatna",
+    "what": "Tvoji geni upućuju na malo manju šansu za migrenu od prosjeka."
+  },
+  "bitterHigh": {
+    "title": "Gorko povrće ti je oštro",
+    "what": "Jaka si \"kušačica\": brokula, prokulice i gorko lisnato povrće mogu ti biti oštrijeg okusa. Ispeci ih s maslinovim uljem i limunom."
+  },
+  "bitterLow": {
+    "title": "Gorko povrće ti je blago",
+    "what": "Gorke tvari jedva osjećaš pa ti brokula i lisnato povrće imaju blaži okus."
+  },
+  "coffeeMore": {
+    "title": "Možda ćeš željeti malo više kave",
+    "what": "Tvoji geni te guraju prema sasvim malo više kave, u prosjeku oko trećinu šalice dnevno."
+  },
+  "caffeineFast": {
+    "title": "Kofein ti brzo prolazi",
+    "what": "Kofein vjerojatno razgrađuješ brže od većine ljudi pa ti jutarnja kava lako odgovara."
+  },
+  "actn3Power": {
+    "title": "Mišićni profil naklonjen snazi",
+    "what": "U brzim mišićnim vlaknima stvaraš bjelančevinu koja pogoduje sprintu i snazi. To je blaga sklonost, ne sudbina."
+  },
+  "actn3Endurance": {
+    "title": "Mišićni profil naklonjen izdržljivosti",
+    "what": "Nemaš jednu bjelančevinu u brzim mišićnim vlaknima (oko 18 % Europljana), što malo naginje izdržljivosti. Neškodljivo je i ne govori što možeš."
+  },
+  "eyesBrown": {
+    "title": "Najvjerojatnije smeđe oči",
+    "what": "Tvoji geni upućuju na smeđe oči."
+  },
+  "eyesLight": {
+    "title": "Najvjerojatnije plave ili svijetle oči",
+    "what": "Tvoji geni upućuju na plave ili svijetle oči."
+  },
+  "eyesMixed": {
+    "title": "Smeđe su vjerojatne, moguće zelene ili boje lješnjaka",
+    "what": "Tvoji geni su negdje između: smeđe oči su česte, ali moguće su i zelene ili boje lješnjaka."
+  },
+  "shortSleep": {
+    "title": "Rijetka varijanta kratkog sna",
+    "what": "Nosiš rijetku varijantu \"prirodnog kratkog spavača\". Čipovi često krivo očitaju vrlo rijetke varijante, a ne pretpostavljaj da ti treba manje sna."
+  },
+  "adh1b": {
+    "title": "Alkohol brzo preradiš",
+    "what": "Tvoje tijelo brzo pretvara alkohol, što može izazvati crvenilo. To nije razlog da piješ više."
+  },
+  "deepSleep": {
+    "title": "Možda duboko spavaš",
+    "what": "Možda spavaš dublje i osjećaš veću pospanost nakon što ga propustiš. Ovo se temelji na maloj laboratorijskoj studiji."
+  },
+  "g6pd": {
+    "title": "Tvoj čip pokazuje promjenu G6PD",
+    "what": "G6PD je enzim koji štiti crvene krvne stanice. Čipovi često krivo očitaju rijetke varijante, pa potvrdi kliničkim testom. Ako je stvarna, bob bi mogao razgraditi crvene krvne stanice.",
+    "tip": "Zatraži od liječnika krvni test na G6PD, a do tada je najjednostavnije preskočiti bob."
+  },
+  "alpha1": {
+    "title": "Tvoj čip pokazuje promjenu u alfa-1 genu",
+    "what": "Tvoj čip pokazuje varijantu gena za alfa-1 antitripsin, bjelančevinu koja štiti pluća i jetru. Čipovi često krivo očitaju rijetke varijante, pa potvrdi kliničkim testom; jedna kopija obično je blaga.",
+    "tip": "Zatraži od liječnika krvni test na alfa-1 antitripsin i drži dim podalje od pluća."
+  },
+  "glaucomaGene": {
+    "title": "Tvoj čip pokazuje promjenu povezanu s glaukomom",
+    "what": "Tvoj čip pokazuje varijantu gena MYOC, povezanog s glaukomom, bolešću povišenog očnog tlaka. Čipovi često krivo očitaju rijetke varijante, pa potvrdi kliničkim testom.",
+    "tip": "Spomeni to liječniku ili očnom specijalistu; redovita mjerenja očnog tlaka rano otkrivaju glaukom."
+  },
+  "trem2": {
+    "title": "Tvoj čip pokazuje rijetku promjenu povezanu s Alzheimerovom bolešću",
+    "what": "Tvoj čip pokazuje rijetku varijantu gena TREM2 uz koju je Alzheimerova bolest u kasnijoj dobi nešto vjerojatnija; mnogi ljudi s njom nikad ne obole. Čipovi često krivo očitaju rijetke varijante, pa potvrdi kliničkim testom.",
+    "tip": "Razgovaraj s liječnikom ili genetskim savjetnikom prije nego što to protumačiš. Kretanje, san i dobra prehrana čuvaju mozak u svakom slučaju."
+  },
+  "apob": {
+    "title": "Tvoj čip pokazuje promjenu povezanu s kolesterolom",
+    "what": "Tvoj čip pokazuje varijantu gena APOB koja može uzrokovati vrlo visok LDL kolesterol koji se nasljeđuje u obitelji. Čipovi često krivo očitaju rijetke varijante, pa potvrdi kliničkim testom.",
+    "tip": "Zatraži od liječnika krvnu pretragu kolesterola i klinički genski test za potvrdu."
+  },
+  "vitDOk": {
+    "title": "Vitamin D se prenosi uobičajeno",
+    "what": "Gen koji prenosi vitamin D tijelom je uobičajenog tipa pa nema dodatne sklonosti niskim razinama."
+  },
+  "omega3Ok": {
+    "title": "Biljni omega-3 dobro se pretvara",
+    "what": "Tvoji geni biljni omega-3 (lan, orasi) pretvaraju u dulje EPA i DHA uobičajenom brzinom, što odgovara vegetarijanskoj prehrani."
+  },
+  "folateOk": {
+    "title": "Folat radi uobičajeno",
+    "what": "Tvoj enzim za iskorištavanje folata, vitamina B, radi uobičajenom brzinom."
+  },
+  "ironOk": {
+    "title": "Željezo se zadržava uobičajeno",
+    "what": "Gen koji regulira apsorpciju željeza je uobičajenog tipa, što pomaže uz vegetarijansku prehranu."
+  },
+  "lateMealsOk": {
+    "title": "Kasni obroci lakše sjedaju",
+    "what": "Tvoj gen za receptor melatonina je uobičajenog tipa pa kasnija večera manje vjerojatno podiže šećer u krvi."
+  },
+  "sunOk": {
+    "title": "Bez čestih varijanti osjetljivosti na sunce",
+    "what": "Nisu pronađene česte MC1R varijante povezane s kožom koja lako pocrveni. Dnevni SPF i dalje štiti svaku kožu."
+  }
+}

@@ -1,0 +1,30 @@
+/* First-launch setup / edit profile. Tokens only; large touch targets. */
+@layer components {
+  .setup { min-height: 100dvh; display: flex; align-items: center; justify-content: center; position: relative; box-sizing: border-box;
+    padding: calc(var(--space-6) + var(--sat)) calc(var(--space-6) + var(--sar)) calc(var(--space-6) + var(--sab)) calc(var(--space-6) + var(--sal)); }
+  .setup__lang { position: absolute; top: calc(var(--space-6) + var(--sat)); right: calc(var(--space-6) + var(--sar)); }
+  .setup__card { width: 100%; max-width: 480px; box-sizing: border-box; display: grid; gap: var(--space-5); background: var(--color-surface-solid);
+    border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-7); margin-top: calc(var(--tap) + var(--space-3)); }
+  @media (min-width: 900px) { .setup__card { margin-top: 0; } }
+  .setup__eyebrow { font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .setup__progress { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); }
+  .setup__progress span { height: 8px; border: var(--border); border-radius: var(--radius-track); background: var(--color-surface-solid); }
+  .setup__progress span.is-on { background: var(--color-black); }
+  .setup__title { margin: 0; font-size: var(--text-title); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .setup__hint { margin: 0; color: var(--color-ink-muted); }
+  .setup__body { display: grid; gap: var(--space-5); }
+  .setup__nav { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: var(--space-3); }
+  .setup__btn { min-height: 56px; width: 100%; padding-inline: var(--space-3); }
+  .setup__later { justify-self: center; min-height: var(--tap); padding: 0 var(--space-5); border: 0; background: none; font: inherit;
+    font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); text-decoration: underline; cursor: pointer; }
+  .setup__later:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .su-chips .ui-chip { min-height: 52px; padding-inline: var(--space-6); }
+  .su-fields { display: grid; gap: var(--space-5); }
+  .su-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .su-row--single { grid-template-columns: 1fr; }
+  .su-field { display: grid; gap: var(--space-1); font-size: var(--text-chip); font-weight: 600; min-width: 0; }
+  .su-field .ui-input { width: 100%; box-sizing: border-box; min-width: 0; min-height: 52px; }
+  .su-group { display: grid; gap: var(--space-3); }
+  .su-label { font-size: var(--text-chip); font-weight: 600; }
+  .su-value { font-size: var(--text-body); color: var(--color-ink-muted); }
+}

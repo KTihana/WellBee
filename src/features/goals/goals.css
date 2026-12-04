@@ -1,0 +1,13 @@
+/* My goals: personal goals with milestones. Tokens only. */
+@layer components {
+  .goal-row.goal-row--user { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: var(--space-3); align-items: stretch; width: 100%; box-sizing: border-box; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .goal-row__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; }
+  .goal-row__count { flex: none; font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); }
+  .goal-row__bar { display: block; width: 100%; box-sizing: border-box; }
+  .goals__add { width: 100%; }
+  .goal-fields { display: grid; gap: var(--space-5); }
+  .goal-ms { display: grid; gap: var(--gap-inner); }
+  .goal-ms__row { display: flex; align-items: center; gap: var(--space-3); }
+  .goal-ms__input { flex: 1; min-width: 0; }
+  .goal-ms__add { justify-self: start; margin-top: var(--gap-inner); }
+}

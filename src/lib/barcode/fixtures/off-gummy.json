@@ -1,0 +1,13 @@
+{
+  "code": "4001686301562",
+  "status": 1,
+  "product": {
+    "product_name": "Fruit gums",
+    "brands": "Sweet Co",
+    "serving_quantity": 25,
+    "nutriments": { "energy_100g": 1460, "proteins_100g": 6.9, "carbohydrates_100g": 77, "fat_100g": 0.1, "sodium_100g": 0.02 },
+    "ingredients_tags": ["en:sugar", "en:gelatin", "en:colour"],
+    "ingredients_analysis_tags": ["en:non-vegetarian"],
+    "labels_tags": []
+  }
+}

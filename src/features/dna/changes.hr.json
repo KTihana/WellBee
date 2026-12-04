@@ -1,0 +1,114 @@
+{
+  "fmt": {
+    "goal": "{{label}}: {{from}} → {{to}} {{unit}} dnevno",
+    "cap": "{{label}}: najviše {{from}} → {{to}} {{unit}} dnevno",
+    "water": "{{label}}: {{from}} → {{to}} čaša",
+    "plainAdd": "{{label}}: {{v}} {{unit}} više dnevno",
+    "plainAddNeg": "{{label}}: {{v}} {{unit}} manje dnevno",
+    "plainMax": "{{label}}: ostani ispod {{v}} {{unit}} dnevno",
+    "plainMin": "{{label}}: barem {{v}} {{unit}} dnevno",
+    "plainSet": "{{label}}: {{v}} {{unit}} dnevno"
+  },
+  "sp": {
+    "alcoholDrinksPerWeekMax": "Alkohol: ostani ispod {{v}} pića tjedno",
+    "caffeineCutoffHoursBeforeBed": "Kofein: ništa u zadnjih {{v}} sati prije spavanja",
+    "lateMealCutoffHoursBeforeBed": "Zadnji obrok: {{v}} sati prije spavanja",
+    "chronotypeShiftMin": "Vrijeme spavanja: oko {{v}} minuta kasnije",
+    "chronotypeShiftMinNeg": "Vrijeme spavanja: oko {{v}} minuta ranije",
+    "spfMin": "Zaštita od sunca: SPF {{v}} ili viši",
+    "recoveryDays": "Oporavak: {{v}} dodatnih dana odmora"
+  },
+  "name": {
+    "folateDfeMcg": "Folat", "b12Mcg": "Vitamin B12", "cholineMg": "Kolin", "dhaEpaMg": "Omega-3 (DHA i EPA)", "vitAMcgRae": "Vitamin A",
+    "caffeineMgMax": "Kofein", "vitDIu": "Vitamin D", "satFatGMaxPct": "Zasićene masti", "fiberG": "Vlakna", "waterMl": "Cilj za vodu",
+    "vitCMg": "Vitamin C", "zincMg": "Cink", "magnesiumMg": "Magnezij", "seleniumMcg": "Selen", "vitB6Mg": "Vitamin B6",
+    "addedSugarGMax": "Dodani šećer", "sodiumMgMax": "Sol (natrij)", "alcoholDrinksPerWeekMax": "Alkohol", "calciumMg": "Kalcij"
+  },
+  "unit": {
+    "folateDfeMcg": "mcg", "b12Mcg": "mcg", "cholineMg": "mg", "dhaEpaMg": "mg", "vitAMcgRae": "mcg", "caffeineMgMax": "mg", "vitDIu": "mcg",
+    "satFatGMaxPct": "% energije", "fiberG": "g", "waterMl": "ml", "vitCMg": "mg", "zincMg": "mg", "magnesiumMg": "mg", "seleniumMcg": "mcg",
+    "vitB6Mg": "mg", "addedSugarGMax": "g", "sodiumMgMax": "mg", "alcoholDrinksPerWeekMax": "pića", "calciumMg": "mg"
+  },
+  "reason": {
+    "nutrition_targets_waterMl": "Tvoji geni možda čine bubrežne kamence malo vjerojatnijima, a više vode pomaže ih spriječiti.",
+    "nutrition_targets_addedSugarGMax": "Zbog tvojih gena slatko ti može biti privlačnije, pa malo niža granica šećera pomaže.",
+    "nutrition_targets_caffeineMgMax": "Kofein ti možda dulje ostaje ili jače djeluje, pa blaža granica može biti ugodnija.",
+    "nutrition_targets_calciumMg": "Tvoji geni možda naginju malo lakšim kostima, pa malo više kalcija može pomoći.",
+    "nutrition_targets_fiberG": "Vlakna pomažu da šećer u krvi bude stabilan i da dulje budeš sita, što ti geni možda čine korisnijim.",
+    "nutrition_targets_vitAMcgRae": "Tvoje tijelo možda slabije pretvara biljni vitamin A u aktivni oblik, pa malo više pomaže.",
+    "nutrition_targets_vitDIu": "Tvoji geni možda smanjuju dostupnost vitamina D, pa malo više može pomoći.",
+    "nutrition_targets_folateDfeMcg": "Tvoje tijelo možda teže koristi folat, pa malo više može pomoći.",
+    "nutrition_targets_b12Mcg": "Tvoji geni možda snižavaju nalaz B12 ili to koliko ga dobro koristiš, pa malo više može pomoći.",
+    "nutrition_targets_cholineMg": "Tvoji geni možda povećavaju tvoju potrebu za kolinom, pa malo više može pomoći.",
+    "nutrition_targets_dhaEpaMg": "Tvoje tijelo možda stvara manje DHA i EPA iz biljnih omega-3, pa malo više iz hrane može pomoći.",
+    "nutrition_targets_magnesiumMg": "Tvoji geni možda malo podižu tvoju potrebu za magnezijem.",
+    "nutrition_targets_satFatGMaxPct": "Uz prehranu bogatu zasićenim mastima težina ti možda lakše raste, pa malo niža granica može pomoći.",
+    "nutrition_targets_seleniumMcg": "Tvoji geni možda malo podižu tvoju potrebu za selenom.",
+    "nutrition_targets_vitB6Mg": "Tvoji geni možda malo podižu tvoju potrebu za vitaminom B6.",
+    "nutrition_targets_vitCMg": "Tvoji geni možda malo podižu tvoju potrebu za vitaminom C.",
+    "nutrition_targets_zincMg": "Tvoji geni možda malo podižu tvoju potrebu za cinkom.",
+    "nutrition_targets_sodiumMgMax": "Tlak ti možda jače reagira na sol, pa niža granica može pomoći.",
+    "nutrition_targets_alcoholDrinksPerWeekMax": "Alkohol te možda jače pogađa nego prosjek, pa je niža granica ljubaznija prema tebi.",
+    "nutrition_lateMealCutoffHoursBeforeBed": "Šećer u krvi ti možda lošije podnosi kasne obroke, pa raniji zadnji obrok može pomoći.",
+    "sleep_caffeineCutoffHoursBeforeBed": "Kofein ti možda dulje ostaje ili te jače razbuđuje, pa raniji prestanak može pomoći snu.",
+    "sleep_chronotypeShiftMin": "Tvoj biološki sat možda ide kasnije od prosjeka, pa se tvoje vrijeme spavanja pomiče s njim.",
+    "skin_spfMin": "Tvoja koža možda je osjetljivija na sunce, pa se jača zaštita isplati.",
+    "fitness_recoveryDays": "Tvom tijelu možda treba malo više vremena za oporavak, pa dodatni dani odmora mogu pomoći.",
+    "fitness_repRange": "Tvoji geni možda naginju jednoj vrsti treninga, pa ti ovaj broj ponavljanja može odgovarati.",
+    "alerts_doctor": "Vrijedi razgovarati s liječnikom, koji ti može reći što to znači za tebe.",
+    "alerts_health": "Dobro je znati za to i spomenuti liječniku.",
+    "carrier_note": "Možda nosiš varijantu koja je važna uglavnom za planiranje obitelji.",
+    "cycle_note": "Tvoji geni možda utječu na hormone, pa je dobro to imati na umu.",
+    "cycle_phaseAdvice": "Tvoji geni možda mijenjaju kako se osjećaš u različitim fazama, pa ovo može pomoći.",
+    "cycle_symptomWatch": "Zbog tvojih gena ovaj simptom može biti malo vjerojatniji, pa ga vrijedi pratiti.",
+    "diet_avoid": "Tvoji geni ovo možda čine malo težim za tebe, pa manje toga može pomoći.",
+    "diet_ok": "Tvoji geni upućuju na to da bi ti ovo trebalo dobro leći.",
+    "diet_prefer": "Tvoji geni možda naginju ovome, pa ti ove namirnice mogu odgovarati.",
+    "diet_watch": "Tvoji geni ovo možda čine malo težim za tebe, pa ga vrijedi pratiti.",
+    "fitness_emphasis": "Tvoji geni možda naginju ovoj vrsti treninga, pa ti može odgovarati.",
+    "fitness_injuryPrevention": "Zbog tvojih gena ovo područje može biti malo ranjivije, pa ovo može pomoći da ga zaštitiš.",
+    "fitness_intensity": "Tvoji geni možda najbolje reagiraju na ovakvu mješavinu treninga.",
+    "fitness_note": "Tvoji geni možda utječu na to kako reagiraš na trening, pa je dobro to znati.",
+    "hair_care": "Tvoji geni možda utječu na kosu, pa ovo može pomoći.",
+    "labs_interpret": "Tvoji geni možda malo pomiču ovu laboratorijsku vrijednost, pa to imaj na umu kad čitaš nalaze.",
+    "labs_watch": "Tvoji geni ovu laboratorijsku vrijednost čine vrijednom pogleda pri sljedećem vađenju krvi.",
+    "lifestyle_prevent": "Tvoji geni ovo možda malo podižu, a svakodnevne navike mogu pomoći.",
+    "mind_note": "Tvoji geni možda malo utječu na raspoloženje ili fokus, pa je dobro to znati.",
+    "mind_stressTips": "Tvoji geni možda ovo čine korisnim načinom brige za um.",
+    "nutrition_calciumNote": "Tvoji geni možda čine kalcij i brigu za kosti malo važnijima za tebe.",
+    "nutrition_note": "Tvoji geni možda utječu na to kako hrana djeluje na tebe, pa je dobro to znati.",
+    "screening_note": "Tvoji geni možda čine pregled vrijednim razgovora s liječnikom.",
+    "skin_avoid": "Tvoja koža možda je osjetljivija na ovo, pa manje toga može pomoći.",
+    "skin_note": "Tvoji geni možda utječu na kožu, pa je dobro to znati.",
+    "skin_routine": "Tvoji geni možda utječu na kožu, pa ovaj dio rutine može pomoći.",
+    "sleep_idealWindow": "Tvoj biološki sat možda ide drukčije od prosjeka, pa ti ovo vrijeme spavanja može odgovarati.",
+    "sleep_note": "Tvoji geni možda utječu na san, pa je dobro to znati.",
+    "sleep_windDown": "Zbog tvojih gena smirivanje prije spavanja može biti važnije za tvoj san.",
+    "supplements_avoid": "Tvoji geni ovaj dodatak možda čine lošim izborom, pa prvo provjeri s liječnikom.",
+    "supplements_suggest": "Tvoji geni ovaj dodatak možda čine vrijednim razmišljanja.",
+    "training_note": "Tvoji geni možda utječu na to kako reagiraš na trening, pa je dobro to znati."
+  },
+  "reasonFor": {
+      "nutrition_targets_caffeineMgMax": {
+          "rs762551": "Kofein možda sporije razgrađuješ, pa blaža granica može biti ugodnija.",
+          "rs5751876": "Kofein na tebe možda jače djeluje, pa blaža granica može biti ugodnija."
+      },
+      "sleep_caffeineCutoffHoursBeforeBed": {
+          "rs762551": "Kofein ti možda dulje ostaje u tijelu, pa raniji prestanak može pomoći snu.",
+          "rs4680": "Kofein te možda jače razbuđuje, pa raniji prestanak može pomoći snu.",
+          "rs5751876": "Kofein te možda jače razbuđuje, pa raniji prestanak može pomoći snu."
+      },
+      "nutrition_targets_satFatGMaxPct": {
+          "APOE_haplotype": "Zasićene masti ti možda jače podižu kolesterol, pa malo niža granica može pomoći."
+      },
+      "nutrition_targets_fiberG": {
+          "rs7903146": "Šećer u krvi ti možda jače reagira na obroke, a vlakna to izglađuju.",
+          "rs1558902": "Geni ti možda ranije bude osjećaj gladi, a vlakna te dulje drže sitom.",
+          "rs9939609": "Geni ti možda ranije bude osjećaj gladi, a vlakna te dulje drže sitom."
+      },
+      "nutrition_targets_b12Mcg": {
+          "rs1801198": "Tvoji geni možda smanjuju koliko B12 stiže do stanica, pa malo više može pomoći.",
+          "rs34324219": "Tvoji geni možda snižavaju nalaz B12 u krvi i bez stvarnog manjka, pa je malo više neobavezno; krvni nalaz kaže više."
+      }
+  }
+}

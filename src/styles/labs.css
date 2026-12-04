@@ -1,0 +1,73 @@
+/* Me > Labs and Check-ups: result cards, trend line, check-up rows. Tokens only. */
+@layer components {
+  .labs, .checkups { display: grid; gap: var(--gap-stack); align-content: start; }
+  @media (min-width: 960px) { .labs, .checkups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .labs__add { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; color: var(--color-ink); background: none; border: 0; cursor: pointer; }
+  .labs__add:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .labs__card .fit-chart__y { padding-block: calc(var(--tap) * 2.5 * 0.12); } /* labels sit level with the highest and lowest point */
+  .labs__card .fit-chart__y > span { line-height: 1; }
+  .labs__card .fit-chart__y > span:first-child { transform: translateY(-50%); }
+  .labs__card .fit-chart__y > span:last-child { transform: translateY(50%); }
+  .checkups__kinds { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .labs__empty { margin: 0; }
+  .labs__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .labs__head .ui-card__title { flex: 1; min-width: 0; }
+  .labs__flag, .checkups__due { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-chip); font-weight: 700; }
+  .labs__flag .nav-icon, .checkups__due .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+  .labs__now { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); }
+  .labs__value { font-size: calc(var(--text-body) * 2); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .labs__unit { font-size: var(--text-body); font-weight: 600; }
+  .labs__date { margin-inline-start: auto; }
+  .labs__range { margin: 0; }
+  .labs__spark { display: block; width: 100%; height: auto; color: var(--color-ink); overflow: visible; }
+  .labs__band { fill: var(--color-chip-tint); }
+  .labs__line { stroke: currentColor; stroke-width: var(--border-w); stroke-linejoin: round; stroke-linecap: round; }
+  .labs__dot { fill: var(--color-surface-solid); stroke: currentColor; stroke-width: var(--border-w); }
+  .labs__dot--last { fill: currentColor; }
+  .labs__avg { display: grid; gap: var(--space-2); margin: 0; }
+  .labs__avg > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+  .labs__avg dt { color: var(--color-ink-muted); }
+  .labs__avg dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .labs__foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+  .labs__foot .ui-btn { margin-inline-start: auto; }
+  .labs__hist { list-style: none; margin: 0; padding: 0; display: grid; }
+  .labs__hist li + li { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .labs__row { display: flex; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--tap); align-items: center; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .labs__row:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .labs__why { display: grid; gap: var(--space-3); }
+  .labs__why p { margin: 0; }
+
+  .checkups__sub { margin: 0; }
+  .checkups__head { display: flex; align-items: center; gap: var(--space-4); }
+  .checkups__head .ui-card__title { flex: 1; min-width: 0; }
+  .checkups__edit { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; color: var(--color-ink); background: none; border: 0; cursor: pointer; }
+  .checkups__edit:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .checkups__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .checkups__done { flex: none; }
+  .checkups__sug > .rt-head { margin-block-end: var(--space-4); }
+  .checkups__sugrow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); min-height: calc(var(--tap) + var(--space-3)); }
+  .checkups__sug > .ui-disclosure { margin-block-start: var(--space-3); }
+  .ui-card > .checkups__sugrow:last-child { margin-block-end: calc(-1 * var(--space-1)); } /* card-final row, pill shorter than the row */
+  .checkups__sugrow + .checkups__sugrow { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .checkups__sugname { display: grid; min-width: 0; }
+  .checkups__sugname b { font-size: var(--text-body); font-weight: 600; }
+  /* Labs: one compact row per test */
+  .labs__list { gap: 0; }
+  .labs__list > .ui-btn { margin-block-end: var(--space-3); }
+  .labrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto var(--icon-sm); grid-template-areas: "name spark val go" "mark mark mark mark"; align-items: center; column-gap: var(--space-3); row-gap: var(--space-2); width: 100%; padding: var(--space-3) 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .labrow + .labrow, .labs__list > .labrow + a { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .labrow:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
+  .labrow__name { grid-area: name; display: grid; min-width: 0; }
+  .labrow__name b { font-weight: 600; overflow-wrap: anywhere; }
+  .labrow__flag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-chip); color: var(--color-ink-muted); }
+  .labrow__flag .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+  .labrow[data-flag="low"] .labrow__flag, .labrow[data-flag="high"] .labrow__flag { color: var(--color-ink); font-weight: 700; }
+  .labrow__spark { grid-area: spark; display: block; width: calc(var(--space-8) * 2 + var(--space-3)); height: auto; color: var(--color-ink); }
+  .labrow__val { grid-area: val; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .labrow__val b { font-weight: 800; }
+  .labrow__go { grid-area: go; }
+  .labrow .labrow__marker { grid-area: mark; }
+  .labrow__marker { position: relative; display: block; height: var(--space-2); border-radius: var(--radius-chip); background: var(--color-placeholder); }
+  .labrow__band { position: absolute; inset-block: 0; background: var(--color-chip-tint); border-radius: var(--radius-chip); }
+  .labrow__dot { position: absolute; top: 50%; width: var(--space-3); height: var(--space-3); border-radius: 50%; background: var(--color-black); transform: translate(-50%, -50%); }
+}

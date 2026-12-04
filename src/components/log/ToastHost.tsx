@@ -1,0 +1,46 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Undo2 } from 'lucide-react';
+import '../../lib/log/strings.ts';
+import { TOAST_MS, useToast } from '../../lib/log/toast.ts';
+
+/** Global themed toast: "Saved  Undo". Polite live region; sits above the FAB / bottom bar; pauses while focused or hovered. */
+export function ToastHost() {
+  const { t } = useTranslation();
+  const toast = useToast((s) => s.toast);
+  const show = useToast((s) => s.show);
+  const dismiss = useToast((s) => s.dismiss);
+  const [paused, setPaused] = useState(false);
+  const timer = useRef<number>(undefined);
+
+  useEffect(() => {
+    window.clearTimeout(timer.current);
+    if (!toast || paused) return;
+    timer.current = window.setTimeout(dismiss, toast.undo ? TOAST_MS : 2500);
+    return () => window.clearTimeout(timer.current);
+  }, [toast, paused, dismiss]);
+
+  const undo = async () => {
+    const u = toast?.undo;
+    if (!u) return;
+    const ok = await u.undo();
+    show(ok ? t('log.undone') : t('log.error'));
+  };
+
+  return (
+    <div className="toast-host" role="status" aria-live="polite" aria-atomic="true">
+      {toast && (
+        <div key={toast.id} className="snack" data-testid="toast"
+          onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+          <span className="snack__text">{toast.message}</span>
+          {toast.undo && (
+            <button type="button" className="snack__action" onClick={undo}>
+              <Undo2 className="snack__icon" aria-hidden="true" />{t('log.undo')}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

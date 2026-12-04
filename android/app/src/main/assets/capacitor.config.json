@@ -1,0 +1,11 @@
+{
+	"appId": "app.wellbee.personal",
+	"appName": "WellBee",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": false
+	}
+}

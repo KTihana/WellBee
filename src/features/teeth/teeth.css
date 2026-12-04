@@ -1,0 +1,47 @@
+/* Teeth & gums. Tokens only. */
+@layer components {
+  /* card-final tap rows: the visible bottom = the card padding (npm run check:padding) */
+  .ui-card[data-testid=teeth-today] > .rt-foot:last-child { margin-block-end: calc(-1 * var(--tap-trim-text)); }
+  .ui-card[data-testid=teeth-ready] > .rt-ready__group:last-child .rt-ready__row:last-child { margin-block-end: calc(-1 * var(--tap-trim-text)); }
+  .teeth-slot { display: grid; gap: var(--space-2); }
+  .teeth-timer { gap: var(--gap-inner); }
+  .teeth-timer__clock { font-size: calc(var(--text-body) * 3.2); font-weight: 700; letter-spacing: -0.02em; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .teeth-timer__cue { text-align: center; font-size: calc(var(--text-body) * 1.2); font-weight: 600; min-height: calc(var(--text-body) * 1.2 * 1.4); }
+  .teeth-timer__quads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-inner); }
+  .teeth-timer__quads li { display: grid; place-items: center; min-height: var(--tap); padding: var(--space-2); text-align: center; font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); border: var(--border); border-radius: var(--radius-chip); }
+  .teeth-timer__quads li[data-past] { color: var(--color-ink); }
+  .teeth-timer__quads li[data-on] { background: var(--color-black); color: var(--color-on-dark); }
+
+  .teeth-bleed { flex: 0 0 100%; display: flex; align-items: center; flex-wrap: nowrap; gap: var(--space-3); padding-inline-start: calc(var(--tap) - var(--space-3)); opacity: .55; }
+  .teeth-bleed[data-on] { opacity: 1; }
+  .teeth-bleed__q { flex: none; font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .teeth-bleed__seg { flex: 1 1 0; min-width: 0; }
+
+  .teeth-trend, .teeth-dentist, .teeth-guide { display: grid; gap: var(--gap-inner); align-content: start; }
+  .teeth-trend .ui-card__title, .teeth-dentist .ui-card__title, .teeth-guide .ui-card__title { margin: 0; }
+  .teeth-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gap-inner); align-items: end; }
+  .teeth-bars li { display: grid; gap: var(--space-1); justify-items: stretch; text-align: center; }
+  .teeth-group { display: grid; gap: var(--space-2); }
+  .teeth-bars__col { width: 100%; height: var(--tap); display: flex; align-items: flex-end; border-bottom: var(--hairline-w) solid var(--color-placeholder); }
+  .teeth-bars__bar { width: 100%; min-height: 0; background: var(--color-black); border-radius: 0; }
+  .teeth-bars__bar[data-empty] { height: calc(var(--hairline-w) * 2); } /* a week without bleeding: a thin mark on the baseline */
+  .teeth-bars__n { font-size: var(--text-eyebrow); font-weight: 700; }
+  .teeth-bars__x { font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .teeth-trend__word, .teeth-trend__line, .teeth-guide__body, .teeth-guide__src { margin: 0; }
+  .teeth-trend__word { font-weight: 600; }
+  .teeth-guide__src { display: grid; gap: var(--space-1); font-size: var(--text-eyebrow); }
+  .teeth-guide__src a { color: var(--color-ink-muted); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .teeth-dentist__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .teeth-dentist__row b { font-weight: 600; }
+  .teeth-dentist__actions { display: flex; flex-wrap: wrap; gap: var(--gap-inner); }
+  .teeth-hist { display: grid; gap: var(--space-1); }
+  .teeth-hist__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-weight: 600; }
+  .teeth-hist__avg { margin: 0; }
+  .teeth-nudge { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .teeth-nudge .ui-btn.ui-btn--sm { flex: none; white-space: nowrap; width: auto; }
+  .teeth-nudge__text { min-width: 0; font-weight: 600; }
+  .teeth-day { list-style: none; margin: 0; padding: 0; display: grid; }
+  .teeth-day li { display: flex; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-3); }
+  .teeth-day li + li { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .teeth-day time { font-weight: 600; color: var(--color-ink-muted); }
+}

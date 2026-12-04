@@ -1,0 +1,274 @@
+/* Component styles. Tokens only; no one-off hex values. */
+@layer components {
+  .ui-card { background: var(--color-surface); border: var(--border); border-radius: var(--radius-card);
+    padding: var(--card-pad); box-shadow: var(--shadow-card); }
+  .ui-card--hero { background: var(--hero-gradient); padding: var(--card-pad-hero); box-shadow: var(--shadow-hero);
+    color: var(--color-hero-ink, var(--color-ink)); }
+  .ui-card--hero .ui-ring__label { color: var(--color-hero-ink); }
+  .ui-card--hero .ui-ring__track { stroke: var(--color-hero-track); }
+  .ui-card--hero .ui-ring__fill { stroke: var(--color-hero-ink); }
+  .ui-card--hero .ui-muted { color: var(--color-ink-muted-hero); }
+  .ui-card--fitness { background: var(--hero-gradient-fitness); }
+  .ui-card--sleep { background: var(--hero-gradient-sleep); }
+  .ui-card--skin { background: var(--hero-gradient-skin); }
+  .ui-stack { display: grid; gap: var(--gap-inner); align-content: start; }
+  .ui-stack > p { margin: 0; }
+  .ui-stack > :empty { display: none; } /* an empty list/div must not add a trailing grid gap under the last real content */
+  /* header row whose tallest visible part is a 36px ring inside a 44px .icon-btn: the ring sits --space-1 below the box edge, pull the row up so the ring top meets the card padding */
+  .ui-card > .rt-head:first-child:has(.icon-btn) { margin-block-start: calc(-1 * var(--space-1)); }
+  .ui-card > .fit-head:first-child:has(> .ui-link) { margin-block-start: calc(-1 * var(--tap-trim)); }
+  .ui-card > .sleep-dream__head:first-child { margin-block-start: calc(-1 * var(--space-1)); }
+  .ui-cluster { display: flex; align-items: center; gap: var(--gap-stack); }
+  .ui-cluster--inner { gap: var(--gap-inner); }
+  .ui-grow { flex: 1; }
+  .ui-muted { color: var(--color-ink-muted); font-size: var(--text-eyebrow); text-wrap: balance; }
+  .ui-empty { margin: 0; color: var(--color-ink-muted); font-size: var(--text-eyebrow); text-wrap: balance; } /* the one empty-state look: muted text, no extra margin: the card padding and stack gap are the only space, inside a titled card */
+  .ui-card__title { font-weight: 700; font-size: var(--text-body); }
+
+  .ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3);
+    min-height: var(--tap); padding: var(--space-4) var(--space-5) var(--space-4) var(--space-5); font: inherit;
+    font-size: var(--text-chip); font-weight: 600; color: var(--color-btn-ink, var(--color-ink)); cursor: pointer;
+    background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip);
+    text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .08s; }
+  .ui-btn:active { transform: scale(.97); }
+  .ui-btn:disabled { opacity: .35; cursor: default; } /* answered cards keep their buttons in place, greyed out */
+  .ui-btn:active:not(:disabled) { background: var(--color-black); color: var(--color-on-dark); } /* pressed = black in every theme */
+  .ui-btn:focus-visible, .ui-chip:focus-visible, .ui-check:focus-visible + .ui-check__box,
+  .ui-input:focus-visible, a:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .ui-btn--primary, .ui-chip.ui-chip--active { background: var(--color-black); color: var(--color-on-dark); }
+  .ui-btn--block { width: 100%; min-height: var(--btn-block-h); padding-block: 0; }
+  .ui-btn--add { background: var(--color-btn-add, var(--color-soft-pink)); }
+  .ui-btn--sm { padding: var(--space-3) var(--space-5); }
+  .ui-btn--light { background: var(--color-btn-light); }
+
+  /* Segmented control: pick one of a few, equal columns, selected = black. Chips are for multi-select. */
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); overflow: hidden; }
+  .seg--2col { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } /* four or more long labels: two rows instead of truncating */
+  .seg--fit { grid-auto-columns: minmax(max-content, 1fr); } /* five short labels of unequal length: every one fits whole, extra width is shared */
+  .seg--fit .seg__btn { min-width: max-content; }
+  .seg__btn { min-width: 0; height: calc(var(--tap) - 2 * var(--border-w)); padding: 0 var(--space-2); font: inherit; font-size: var(--text-chip); font-weight: 600; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--color-btn-ink, var(--color-ink)); background: none; border: 0; }
+  .seg__btn:disabled { cursor: default; }
+  .seg__btn--on { background: var(--color-black); color: var(--color-on-dark); }
+  .seg__btn:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: -3px; } /* inside: the track clips outside rings */
+  .seg__btn--on:focus-visible { outline-color: var(--color-on-dark); }
+
+  .ui-link { display: inline-flex; align-items: center; justify-self: start; gap: var(--space-1); min-height: var(--tap); font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); text-decoration: none; }
+  .ui-link:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  /* A tap box (44px) around a ~20px visible control inside a card edge pulls into the card padding so the visible top/bottom inset equals --card-pad (npm run check:padding). Closed <dialog> siblings do not count as last. */
+  .ui-card > :is(.ui-link, .sheet__more):nth-last-child(1 of :not(dialog)) { margin-block-end: calc(-1 * (var(--tap) - var(--icon)) / 2); }
+  .ui-card > :is(.ui-link, .sheet__more):nth-child(1 of :not(dialog)) { margin-block-start: calc(-1 * (var(--tap) - var(--icon)) / 2); }
+
+  .ui-clear { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; color: var(--color-ink-muted); background: none; border: 0; cursor: pointer; }
+  .ui-clear__x { width: var(--icon-sm); height: var(--icon-sm); }
+  .ui-clear:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: 50%; }
+
+  :where(svg.lucide) { stroke-width: var(--stroke-icon); }
+  .ui-chip { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap);
+    padding: var(--space-3) var(--space-5); font: inherit; font-size: var(--text-chip); font-weight: 600; cursor: pointer;
+    color: var(--color-btn-ink, var(--color-ink)); background: var(--color-btn-fill, var(--color-chip-tint)); border: var(--border); border-radius: var(--radius-chip); }
+  .ui-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .ui-check { position: relative; display: inline-flex; width: var(--tap); height: var(--tap);
+    align-items: center; justify-content: center; cursor: pointer; }
+  .ui-check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  /* the visual of the box is the shared round tick (.cal-occ__box in calendar.css); only the native-input state lives here */
+  .ui-check input:checked + .ui-check__box { background: var(--color-black); color: var(--color-on-dark); }
+  .ui-check .ui-check__box { margin-inline: auto; }
+
+  .ui-ring { position: relative; display: inline-grid; place-items: center; }
+  .ui-ring svg { transform: rotate(-90deg); }
+  .ui-ring__track { stroke: var(--color-placeholder); }
+  .ui-ring__edge { stroke: var(--color-border); stroke-width: var(--border-w); }
+  .ui-ring__fill { stroke: var(--color-accent); stroke-linecap: round; }
+  .ui-ring__label { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700;
+    font-size: calc(20px * var(--text-scale)); color: var(--color-focus-text); }
+
+  .ui-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
+    min-height: var(--tap); font-size: var(--text-body); }
+  /* card-edge ListRow: the 44px row is taller than what shows; trim by what the row really shows so the visible edge = card padding */
+  .ui-card > .ui-row { --edge: var(--tap-trim-text); }
+  .ui-card > .ui-row:has(.seg, .ui-btn, button) { --edge: var(--space-1); }
+  .ui-card > .ui-row:has(.ui-check) { --edge: var(--tap-trim-tick); }
+  .ui-card > .ui-row:first-child { margin-block-start: calc(-1 * var(--edge)); }
+  .ui-card > .ui-row:nth-last-child(1 of :not(dialog)) { margin-block-end: calc(-1 * var(--edge)); }
+  .ui-row__value { color: var(--color-ink-muted); font-size: var(--text-eyebrow); }
+
+  .ui-header { color: var(--color-ink); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); }
+  .ui-header .ui-muted { color: var(--color-ink-muted); }
+  .ui-eyebrow { line-height: 1.25; min-height: 1.25em; } /* always reserved, so the title sits at the same height on every page */
+  .ui-title { margin: 0 0 var(--space-2); font-size: var(--text-title); font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.02em; }
+  .ui-progress { height: 8px; background: var(--color-input-bg, var(--color-surface-solid)); border: var(--border);
+    border-radius: var(--radius-track); overflow: hidden; }
+  .ui-progress > span { display: block; height: 100%; background: var(--color-black); }
+
+  .ui-input { min-height: var(--tap); padding: 0 var(--space-5); font: inherit; font-size: calc(16px * var(--text-scale)); font-weight: 600; color: var(--color-ink);
+    background: var(--color-input-bg, var(--color-surface-solid)); border: var(--border); border-radius: var(--radius-chip); }
+  .ui-photo { background: var(--color-placeholder); color: var(--color-placeholder-text); border: var(--border);
+    border-radius: var(--radius-photo); display: grid; place-items: center; font-size: var(--text-eyebrow); min-height: 80px; }
+  .ui-stat { font-size: var(--text-stat); font-weight: 700; line-height: 1.1; }
+  .ui-stat-label { font-size: var(--text-body); }
+}
+
+/* ---------- layout shell ---------- */
+@layer components {
+  .shell { min-height: 100dvh; --content-max: 1200px; --card-max: 800px; --card-single: 560px; }
+  .shell__sidebar, .shell__desktop-only { display: none; }
+  @media (max-width: 899px) { .demo-banner { position: absolute; z-index: 5; inset-inline: calc(var(--page-x) + var(--sar)); top: calc(var(--sat) + var(--space-3)); margin: 0; padding-block: var(--space-1); } } /* a strip above the floating + and search buttons */
+  .demo-banner { margin-bottom: var(--gap-stack); text-align: center; padding: var(--space-3) var(--space-4); border: var(--border); border-radius: var(--radius-card); background: var(--color-black); color: var(--color-on-dark); font-size: var(--text-eyebrow); font-weight: 700; }
+  /* Page = one vertical stack: header, sub-tabs and every card/grid are separated by exactly --gap-stack. */
+  .shell__main { display: flex; flex-direction: column; gap: var(--gap-stack); padding: calc(var(--space-page-top) + var(--sat)) calc(var(--page-x) + var(--sar))
+    var(--page-bottom) calc(var(--page-x) + var(--sal)); width: 100%; max-width: var(--card-single); margin: 0 auto; box-sizing: border-box; }
+  .page-grid { display: grid; gap: var(--gap-stack); }
+  .settings-col { display: contents; }
+
+  /* Phone bottom bar: floating black bar; every section is an item, sized by its label plus the same inline padding (equal gaps in every language); the row scrolls sideways and the peeking item is the hint. */
+  .tabbar { position: fixed; left: calc(var(--page-x) + var(--sal)); right: calc(var(--page-x) + var(--sar));
+    bottom: calc(var(--gap-nav) + var(--sab)); height: var(--nav-h); background: var(--color-nav-bg); border: var(--border);
+    border-radius: var(--radius-nav); box-shadow: var(--shadow-nav); z-index: 30; overflow: hidden; container-type: inline-size; }
+  .tabbar__row { display: flex; align-items: center; height: 100%; padding: 0 var(--space-3); gap: var(--space-1); overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    --nav-fade: var(--space-6); --fade-l: transparent; --fade-r: transparent;
+    -webkit-mask-image: linear-gradient(to right, var(--fade-l), #000 var(--nav-fade), #000 calc(100% - var(--nav-fade)), var(--fade-r));
+    mask-image: linear-gradient(to right, var(--fade-l), #000 var(--nav-fade), #000 calc(100% - var(--nav-fade)), var(--fade-r)); }
+  .tabbar__row::-webkit-scrollbar { display: none; }
+  /* Soft edge fade only on the side that has more items (set from the scroll position), so the peeking item reads as intentional. */
+  .tabbar__row:not([data-more~='left']) { --fade-l: #000; }
+  .tabbar__row:not([data-more~='right']) { --fade-r: #000; }
+  .tabbar a, .tabbar__row button { flex: 0 0 auto; min-width: var(--tap); height: var(--tab-h); box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+    padding: 0 var(--space-4); font: inherit; font-size: var(--text-eyebrow); font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer;
+    color: var(--color-nav-text); background: none; border: 0; text-decoration: none; border-radius: var(--radius-chip); }
+  .tabbar a.active, .tabbar__row button.active { background: var(--color-nav-active-bg); color: var(--color-nav-active-text); }
+  .tabbar a:focus-visible, .tabbar__row button:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .nav-icon { flex: none; width: var(--icon); height: var(--icon); stroke-width: var(--stroke-icon); }
+
+  .lang { width: calc(var(--tap) * 2); } /* Segmented EN/HR, compact */
+
+  @media (min-width: 900px) {
+    .shell { display: flex; gap: var(--page-pad-desktop); padding: var(--page-pad-desktop); }
+    .shell__sidebar { display: flex; flex-direction: column; width: var(--sidebar-w); flex: none; position: sticky;
+      margin-top: var(--sat); top: calc(var(--page-pad-desktop) + var(--sat)); height: calc(100dvh - 2 * var(--page-pad-desktop) - var(--sat)); background: var(--color-nav-bg); border: var(--border);
+      border-radius: var(--radius-sidebar); padding: var(--space-6) var(--space-3) var(--space-3); }
+    .shell__desktop-only { display: initial; }
+    .shell { --content-max: 1200px; --card-max: 800px; --card-single: 560px; } /* desktop rule: content never wider than --content-max, a card never wider than --card-max (npm run check:wide) */
+    .shell__main { flex: 1; min-width: 0; max-width: var(--content-max); margin: 0 auto; padding: var(--sat) 0 0; } /* balanced in viewport, same top offset as the sidebar */
+    .shell__main > .ui-card { width: 100%; max-width: var(--card-single); margin-inline: auto; } /* a lone card (empty states) sits cleanly centered */
+    .tabbar { display: none; }
+    .ui-eyebrow { line-height: 1.25; min-height: 1.25em; } /* always reserved, so the title sits at the same height on every page */
+  .ui-title { font-size: var(--text-title-desktop); margin: 0; }
+    .page-grid { grid-template-columns: repeat(3, 1fr); }
+    .page-grid > .span-2 { grid-column: span 2; }
+    .page-grid > .span-all { grid-column: 1 / -1; }
+    .settings-grid { grid-template-columns: repeat(2, 1fr); align-items: start; }
+    .settings-col { display: grid; gap: var(--gap-stack); align-content: start; }
+    .settings-flow { display: block; column-count: 2; column-gap: var(--gap-stack); margin-bottom: calc(-1 * var(--gap-stack)); } /* her card order flows top to bottom through two columns */
+    .settings-flow > .sortable-item { break-inside: avoid; margin-bottom: var(--gap-stack); }
+    .settings-grid > .backup { grid-column: 1; } /* one column wide like every other card (npm run check:wide) */
+    .ui-card--hero .ui-stat { font-size: var(--text-stat-desktop); }
+  }
+  .sidebar__logo { color: var(--color-nav-strong); font-size: var(--text-logo); font-weight: 800; padding: 0 var(--space-5) var(--space-5);
+    letter-spacing: -0.01em; }
+  .sidebar__nav { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; overflow-y: auto; scrollbar-width: none;
+    --fade-t: #000; --fade-b: #000; /* soft edge on the side that has more (AppShell sets data-more) */
+    -webkit-mask-image: linear-gradient(to bottom, var(--fade-t), #000 var(--space-8), #000 calc(100% - var(--space-8)), var(--fade-b));
+    mask-image: linear-gradient(to bottom, var(--fade-t), #000 var(--space-8), #000 calc(100% - var(--space-8)), var(--fade-b)); }
+  .sidebar__nav::-webkit-scrollbar { display: none; }
+  .sidebar__nav[data-more~="up"] { --fade-t: transparent; }
+  .sidebar__nav[data-more~="down"] { --fade-b: transparent; }
+  .sidebar__nav a, .sidebar__settings { min-height: calc(var(--tap) - var(--space-3)); /* 36px: compact desktop rows so all sections fit at 800px */ display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-5);
+    color: var(--color-nav-text); text-decoration: none; font-size: calc(15px * var(--text-scale)); font-weight: 700; border-radius: var(--radius-chip); }
+  .sidebar__nav a.active, .sidebar__settings.active { background: var(--color-nav-active-bg); color: var(--color-nav-active-text); }
+  .sidebar__foot { display: grid; gap: var(--space-4); justify-items: center; }
+  .sidebar__foot .sidebar__settings { width: 100%; box-sizing: border-box; }
+}
+
+@layer components {
+  .phone-only { display: inline-flex; }
+  @media (min-width: 900px) { .phone-only { display: none; } }
+}
+
+/* ---------- grouped navigation, quick-add, toast, settings ---------- */
+@layer components {
+  /* Sub-tab row sits below the title; scrolls edge to edge, first/last chip inset = page margin. Pill buttons keep the solid 2px chip look. */
+  .subtabs { display: flex; gap: var(--space-1); overflow-x: auto; margin: calc(-1 * var(--space-1)) calc(-1 * var(--page-x));
+    padding: var(--space-1) var(--page-x); scroll-padding: 0 var(--page-x); scrollbar-width: none; position: relative; overscroll-behavior-x: contain;
+    --fade: var(--space-8); --fade-l: #000; --fade-r: #000; /* soft edge fade only on the side that has more (data-more, set from the scroll position) */
+    -webkit-mask-image: linear-gradient(to right, var(--fade-l), #000 var(--fade), #000 calc(100% - var(--fade)), var(--fade-r));
+    mask-image: linear-gradient(to right, var(--fade-l), #000 var(--fade), #000 calc(100% - var(--fade)), var(--fade-r)); }
+  .subtabs[data-more~='left'] { --fade-l: transparent; }
+  .subtabs[data-more~='right'] { --fade-r: transparent; }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtabs .ui-chip { flex: none; white-space: nowrap; text-decoration: none; padding: var(--space-4); border: var(--border); }
+  .subtabs .ui-chip.active { background: var(--color-black); color: var(--color-on-dark); }
+
+  .settings-group { display: grid; gap: var(--space-2); }
+  .settings-group + .settings-group { margin-top: var(--gap-stack); }
+}
+
+@layer components {
+  @media (min-width: 900px) {
+    .subtabs { margin: calc(-1 * var(--space-1)) 0; padding: var(--space-1) 0; scroll-padding: 0; }
+    .sidebar__logo { padding-bottom: var(--space-3); }
+    .sidebar__nav { min-height: 0; padding-bottom: var(--space-3); }
+    .shell__sidebar { padding-top: var(--space-5); }
+  }
+}
+
+/* ---------- error page ---------- */
+@layer components {
+  .error-page { min-height: 100dvh; display: grid; place-items: center; padding: var(--space-6); box-sizing: border-box; }
+  .shell__main .error-page { min-height: 60dvh; padding: 0; }
+  .error-card { width: 100%; max-width: 480px; display: grid; gap: var(--space-5); padding: var(--space-7);
+    background: var(--color-sheet, var(--color-bg-end)); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .error-card__title { margin: 0; font-size: var(--text-title); font-weight: 800; }
+  .error-card__text { margin: 0; color: var(--color-ink); }
+  .error-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .error-card__details summary { cursor: pointer; font-size: var(--text-chip); font-weight: 600; }
+  .error-card__details pre { margin: var(--space-3) 0 0; padding: var(--space-4); border: var(--border); border-radius: var(--radius-chip);
+    white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-chip); }
+}
+
+/* ---------- settings: appearance, phase badge ---------- */
+@layer components {
+  .appearance { display: grid; gap: var(--space-4); }
+  .appearance__note { margin: 0; }
+  .appearance .ui-input { width: 120px; text-align: center; }
+  .phase-badge { display: flex; align-items: center; gap: var(--space-4); }
+  .phase-badge__dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); border: var(--border); }
+  .phase-badge__text { font-weight: 700; font-size: var(--text-body); }
+}
+@layer components {
+  .phase-card { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .phase-card .phase-badge { margin-top: var(--space-2); }
+}
+
+/* ---------- reduced motion: OS preference by default; html[data-motion] = reduce | full overrides ---------- */
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion='full']) *, html:not([data-motion='full']) *::before, html:not([data-motion='full']) *::after {
+      animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  }
+  html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-motion='reduce'] *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- day switcher pill ---------- */
+@layer components {
+  .day-switcher { display: flex; align-items: center; width: var(--switcher-w); max-width: 100%; box-sizing: border-box; margin-inline: 0; justify-self: start; background: var(--color-btn-fill, var(--color-chip-tint));
+    border: var(--border); border-radius: var(--radius-chip); color: var(--color-btn-ink, var(--color-ink)); }
+  .day-switcher--sleep { width: fit-content; justify-self: auto; } /* Sleep keeps its own pill (user: Sleep stays as it was) */
+  .day-switcher--sleep .day-switcher__label { flex: none; min-width: calc(var(--tap) * 2); }
+  .sleep .ui-muted, .sleep .ui-card__title { text-wrap: wrap; }
+  .day-switcher__label { flex: 1; min-width: 0; padding: 0 var(--space-1); text-align: center; font-size: var(--text-chip); font-weight: 600; white-space: nowrap; }
+  .day-switcher__btn { flex: none; width: var(--tap); height: calc(var(--tap) - 2 * var(--border-w)); display: grid; place-items: center; padding: 0; cursor: pointer;
+    color: inherit; background: none; border: 0; border-radius: var(--radius-chip); }
+  .day-switcher__btn:disabled { opacity: .35; cursor: default; }
+  .day-switcher__btn:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .started { display: grid; gap: var(--space-2); }
+  .started__row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+  .started__row .started__input { flex: 1; min-width: 0; min-height: var(--tap); box-sizing: border-box; }
+  .started__row select.started__input { appearance: none; -webkit-appearance: none; padding-right: var(--space-8); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - var(--space-6)) 50%, calc(100% - var(--space-5)) 50%; background-size: var(--space-2) var(--space-2); background-repeat: no-repeat; }
+  .started__unit { flex: none; }
+}

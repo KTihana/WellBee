@@ -1,0 +1,19 @@
+/* Diary extras: macro presets, Just calories. Tokens only. */
+@layer components {
+  /* ---------- macros (Daily calories > More > Macros) ---------- */
+  .macro-desc { display: grid; font-size: var(--text-chip); }
+  .macro-desc > p { grid-area: 1 / 1; margin: 0; visibility: hidden; } /* all four stacked: the box is as tall as the longest, so nothing moves on a tap */
+  .macro-desc > p[data-on] { visibility: visible; }
+  .macro-rows { display: grid; }
+  .macro-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+  .macro-row__label { flex: 1; min-width: 0; font-weight: 600; font-size: var(--text-body); }
+  .macro-row__value { font-size: var(--text-body); font-variant-numeric: tabular-nums; }
+  .macro-row__input { width: calc(var(--tap) * 2); text-align: center; padding-inline: var(--space-3); }
+  .macro-row__unit { width: var(--icon); }
+  .macro-note { min-height: calc(3 * 1.4em); }
+
+  /* ---------- Just calories ---------- */
+  .addfood__more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .quickcal { display: grid; gap: var(--space-5); align-content: start; }
+  .quickcal .sheet__more { padding-left: 0; }
+}

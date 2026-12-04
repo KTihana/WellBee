@@ -1,0 +1,41 @@
+/* Barcode scan (Add food sheet): search row, full-screen camera sheet, product card, unknown-product form. Tokens only. */
+@layer components {
+  .addfood__searchrow { display: flex; align-items: center; gap: var(--space-3); }
+  .addfood__searchrow .addfood__search { flex: 1; min-width: 0; }
+  .addfood__searchrow .ui-btn { flex: none; }
+
+  .scan-ask { display: grid; gap: var(--space-5); align-content: start; }
+  .scan-ask p { margin: 0; }
+
+  /* camera sheet: full screen on the phone, a tall dialog on desktop */
+  .scan { max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .scan[open] { display: flex; flex-direction: column; }
+  .scan__body { flex: 1; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .scan__view { position: relative; min-height: 0; overflow: hidden; background: var(--color-black); border: var(--border); border-radius: var(--radius-card); display: grid; place-items: center; }
+  .scan__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scan__frame { position: absolute; inset: 0; margin: auto; width: 72%; height: 34%; border: var(--border-w) solid var(--color-on-dark); border-radius: var(--radius-chip); overflow: hidden; pointer-events: none; }
+  .scan__line { position: absolute; left: 0; right: 0; top: 0; height: var(--border-w); background: var(--color-accent); animation: scan-sweep 1.8s ease-in-out infinite alternate; }
+  @keyframes scan-sweep { from { top: 0%; } to { top: 100%; } }
+  .scan__status { position: absolute; left: var(--space-5); right: var(--space-5); bottom: var(--space-5); margin: 0; padding: var(--space-3) var(--space-5); text-align: center;
+    font-size: var(--text-chip); font-weight: 600; color: var(--color-on-dark); background: var(--color-black); border-radius: var(--radius-chip); }
+  .scan__msg { position: relative; display: grid; gap: var(--space-5); justify-items: center; padding: var(--space-6); text-align: center; color: var(--color-on-dark); }
+  .scan__msg p { margin: 0; }
+  .scan__msg .ui-muted { color: var(--color-nav-text); }
+  .scan__type { display: grid; gap: var(--space-2); }
+  .scan__typerow { display: flex; gap: var(--space-3); }
+  .scan__typerow .ui-input { flex: 1; min-width: 0; }
+  .scan__bad { margin: 0; color: var(--color-danger); font-size: var(--text-eyebrow); font-weight: 600; }
+
+  .scancard { display: grid; gap: var(--space-2); }
+  .scancard__line { margin: 0; }
+  .scancard__veg { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-eyebrow); font-weight: 600; }
+  .scancard__veg .sheet__more { padding-left: 0; }
+
+  .unknown { display: grid; gap: var(--space-5); align-content: start; }
+  .unknown__code { margin: 0; }
+  .unknown__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+
+  @media (min-width: 900px) {
+    .scan { max-width: 520px; height: min(720px, 90dvh); margin: auto; border: var(--border); border-radius: var(--radius-card); }
+  }
+}

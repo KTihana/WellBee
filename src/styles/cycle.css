@@ -1,0 +1,184 @@
+/* Cycle page, daily log and Today period card. Tokens only (npm run check:spacing). */
+@layer components {
+  html { --flow: var(--color-cycle-menstrual); --flow-ink: var(--color-hero-ink); }
+  html[data-theme='mono'] { --flow-ink: var(--color-on-dark); }
+
+  .cycle-grid { display: grid; gap: var(--gap-stack); align-content: start; }
+  @media (min-width: 900px) {
+    .cycle-grid { display: block; column-count: 2; column-gap: var(--gap-stack); margin-bottom: calc(-1 * var(--gap-stack)); } /* the shared two-column stack (SortableStack packs it) */
+    .cycle-grid > .sortable-item { break-inside: avoid; margin-bottom: var(--gap-stack); }
+  }
+  /* hero: ring left, text right (phone and desktop), button under; the text block always has three rows so a tap never changes the height */
+  .cycle-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-5); row-gap: var(--gap-inner); }
+  .cycle-hero > .ui-btn { grid-column: 1 / -1; }
+  .cycle-hero__text { display: grid; align-content: center; justify-items: start; gap: var(--space-1); min-width: 0; }
+  .cycle-hero__line { min-height: 1.4em; }
+  .cycle-hero__text .cycle-hero__why { margin-block-start: var(--space-1); }
+  .cycle-hero__why .sheet__more { padding-inline-start: 0; }
+  @media (min-width: 900px) { .cycle-hero { column-gap: var(--space-8); } }
+  .cycle-hero__phase { font-size: var(--text-body); font-weight: 700; }
+  .cycle-hero__status { font-size: var(--text-stat); font-weight: 700; line-height: 1.15; }
+  .cycle-ring__day { font-size: var(--text-stat); }
+  .cycle-hero__why { display: grid; justify-items: start; gap: var(--space-1); }
+  .cycle-hero__note { grid-column: 1 / -1; }
+  .cycle-ring { width: calc(var(--tap) * 3); aspect-ratio: 1; position: relative; }
+  @media (min-width: 900px) { .cycle-ring { width: calc(var(--tap) * 4); } }
+  .cycle-ring svg { width: 100%; height: 100%; overflow: visible; }
+  .cycle-ring .ui-ring__edge { stroke: var(--color-ink); stroke-width: var(--stroke-strong); }
+  .cycle-ring__div { stroke: var(--color-ink); stroke-width: var(--stroke-strong); }
+  .cycle-ring__dot { fill: var(--color-surface-solid); stroke: var(--color-ink); stroke-width: var(--stroke-strong); }
+  .cycle-ring__label { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+  .cycle-ring__day { font-size: var(--text-stat); font-weight: 700; line-height: 1.05; color: var(--color-ink); }
+  .cycle-ring__phase { font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .cycle-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; }
+  .cycle-legend li { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .cycle-legend__dot { flex: none; width: var(--space-5); height: var(--space-5); border-radius: 50%; border: var(--border-w) solid var(--color-border); box-sizing: border-box; }
+  .cycle-legend__dot--period { background: var(--color-cycle-menstrual); }
+  .cycle-legend__dot--fertile { background: var(--color-cycle-ovulation); }
+  .cycle-legend__dot--expected { border-style: dashed; background: transparent; }
+  .cycle-legend__dot--menstrual { background: var(--color-cycle-menstrual); }
+  .cycle-legend__dot--follicular { background: var(--color-cycle-follicular); }
+  .cycle-legend__dot--ovulatory { background: var(--color-cycle-ovulation); }
+  .cycle-legend__dot--luteal { background: var(--color-cycle-luteal); }
+  .cycle-note { margin: 0; }
+  .cycle-empty__date { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; }
+  .cycle-empty__date .ui-input { min-width: 0; }
+
+  /* this phase: compact rows */
+  .cycle-tips__list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .cycle-tip + .cycle-tip { border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .ui-card > .cycle-tips__list > li:last-child > .cycle-tip__row:last-child { margin-block-end: calc(-1 * var(--space-1)); } /* card-final row */
+  .cycle-tip__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); width: 100%; min-height: var(--tap); padding: var(--space-1) 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .cycle-tip__row:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .cycle-tip__icon { display: grid; place-items: center; width: calc(var(--tap) - var(--space-3)); height: calc(var(--tap) - var(--space-3)); border: var(--border); border-radius: 50%; background: var(--color-chip-cycle); box-sizing: border-box; }
+  .cycle-tip__summary { display: grid; min-width: 0; }
+  .cycle-tip__kind { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .cycle-tip__short { font-size: var(--text-body); font-weight: 600; }
+  .cycle-tip__chev { color: var(--color-ink-muted); transition: transform .2s ease; }
+  .cycle-tip__chev--open { transform: rotate(90deg); }
+  .cycle-tip__more { display: grid; justify-items: start; gap: var(--space-1); padding: 0 0 var(--space-2) calc(var(--tap) - var(--space-3) + var(--space-4)); }
+  .cycle-tip__text { margin: 0; font-size: var(--text-body); }
+  .cycle-tip__why { display: grid; justify-items: start; gap: var(--space-3); }
+  .cycle-tip__why p { margin: 0; }
+  .cycle-dna { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .cycle-dna__line { display: grid; gap: var(--space-2); }
+  .cycle-dna__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  @media (prefers-reduced-motion: reduce) { .cycle-tip__chev { transition: none; } }
+
+  /* recent and predicted days */
+  /* --n whole cells fit the row (odd, set from the width in DayStrip), so today sits in the middle and both edges end on a cell edge */
+  .cycle-strip { --n: 7; --cell-min: 36px; display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; padding-block: var(--space-1); scrollbar-width: none; }
+  .cycle-strip::-webkit-scrollbar { display: none; }
+  .cycle-strip-card { gap: 0; }
+  .cycle-strip-card > .cycle-strip:first-child { margin-block-start: calc(-1 * var(--space-1)); } /* the strip's own 4px padding (focus ring room) must not add to the card padding */
+  .cycle-strip-card > .ui-link { margin-block: calc(-1 * var(--space-3)) calc(-1 * (var(--tap) - var(--icon)) / 2); }
+  .cycle-day { flex: none; scroll-snap-align: start; display: grid; justify-items: center; align-content: center; gap: var(--space-1); width: calc((100% - (var(--n) - 1) * var(--space-2)) / var(--n)); min-height: calc(var(--tap) + var(--space-5)); padding: 0;
+    font: inherit; color: var(--color-ink); background: var(--color-chip-tint); border: var(--border-w) solid transparent; border-radius: var(--radius-chip); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cycle-day:disabled { cursor: default; opacity: .7; }
+  .cycle-day:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .cycle-day__wd { font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); }
+  .cycle-day__n { font-size: var(--text-body); font-weight: 700; }
+  .cycle-day__mark { width: var(--space-3); height: var(--space-3); border-radius: 50%; background: transparent; }
+  .cycle-day__mark[data-on] { background: var(--color-ink); }
+  .cycle-day--period { background: var(--flow, var(--color-cycle-menstrual)); color: var(--flow-ink, var(--color-hero-ink)); }
+  .cycle-day--period .cycle-day__wd { color: inherit; }
+  .cycle-day--period .cycle-day__mark[data-on] { background: currentColor; }
+  .cycle-day--expected { border-style: dashed; border-color: var(--color-border); }
+  .cycle-day--fertile { --cyc: var(--color-cycle-ovulation); background: color-mix(in srgb, var(--cyc) var(--cyc-mix), transparent); }
+  .cycle-day--ovulation { background: var(--cyc); color: var(--color-hero-ink); }
+  .cycle-day--ovulation .cycle-day__wd { color: inherit; }
+  .cycle-day--ovulation .cycle-day__n { font-weight: 800; }
+  .cycle-day--ovulation .cycle-day__mark[data-on] { background: currentColor; }
+  .cycle-day--today { border: var(--border); }
+
+  /* daily log (Today card and day sheet) */
+  .daylog { display: grid; gap: var(--gap-inner); }
+  .daylog__group { display: grid; gap: var(--space-2); }
+  .daylog__label { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  /* flow colour: DATA swatches, coloured in every theme (docs/ui-consistency.md). Selected = black ring; same size always */
+  .swatch-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+  .swatch { display: grid; justify-items: center; align-content: start; gap: var(--space-2); padding: var(--space-1) 0; min-height: var(--tap); font: inherit; color: var(--color-ink); background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .swatch:disabled { cursor: default; opacity: .4; }
+  .swatch__dot { width: calc(var(--icon) + var(--space-3)); height: calc(var(--icon) + var(--space-3)); box-sizing: border-box; border-radius: 50%; border: var(--border); }
+  .swatch[aria-pressed='true'] .swatch__dot { border-color: var(--color-black); box-shadow: 0 0 0 var(--ring-w) var(--color-black); }
+  .swatch__label { max-width: 100%; font-size: var(--text-eyebrow); font-weight: 600; line-height: 1.2; text-align: center; hyphens: manual; overflow-wrap: anywhere; } /* the long Croatian names carry soft hyphens (Tamno-crvena) */
+  .swatch:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+
+  .period-prompt__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .period-prompt__done { display: flex; align-items: center; gap: var(--space-4); min-height: var(--tap); font-weight: 600; min-width: 0; }
+
+  /* flags card: one quiet card, items split by hairlines */
+  .cycle-flags__list { display: grid; gap: var(--gap-inner); margin: 0; padding: 0; list-style: none; }
+  .cycle-flag { display: grid; justify-items: start; gap: var(--space-1); }
+  .cycle-flag + .cycle-flag { padding-top: var(--gap-inner); border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .cycle-flag__title { font-size: var(--text-body); font-weight: 700; }
+  .cycle-flag__text { margin: 0; font-size: var(--text-body); }
+  .cycle-flag__why { display: grid; justify-items: start; gap: var(--space-3); padding-bottom: var(--space-2); }
+  .cycle-flag__why p { margin: 0; }
+
+
+  /* the 4 phases */
+  .cycle-phases__list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .cycle-phase { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: var(--border-w) solid transparent; border-radius: var(--radius-chip); }
+  .cycle-phase--now { border-color: var(--color-border); background: var(--color-chip-tint); }
+  .cycle-phase__badge { display: inline-flex; align-items: center; margin-inline-start: var(--space-3); padding: 0 var(--space-3); height: var(--space-8); border-radius: var(--radius-chip); background: var(--color-black); color: var(--color-on-dark); font-size: var(--text-eyebrow); font-weight: 700; vertical-align: middle; }
+  .cycle-phase .cycle-legend__dot { margin-block-start: var(--space-1); }
+  .cycle-phase__body { display: grid; gap: var(--space-1); min-width: 0; }
+  .cycle-phase__head { font-size: var(--text-body); font-weight: 600; }
+  .cycle-phase--now .cycle-phase__head { font-weight: 800; }
+  .cycle-phase__text { margin: 0; font-size: var(--text-body); color: var(--color-ink-muted); }
+
+  /* Calendar "Period" overlay (only rendered while the toggle is on). Works exactly like the Mood overlay: each day cell gets a soft tint of its
+     colour (--cyc, set from data-cyc = menstrual | follicular | ovulatory | luteal, the same tokens as the ring and the 4-phases card); the selected
+     day is black with a ring in that colour. Expected (predicted) period = lighter tint + dashed outline. Mood and Period are mutually exclusive. */
+  [data-cyc='menstrual'] { --cyc: var(--color-cycle-menstrual); }
+  [data-cyc='follicular'] { --cyc: var(--color-cycle-follicular); }
+  [data-cyc='ovulatory'] { --cyc: var(--color-cycle-ovulation); }
+  [data-cyc='luteal'] { --cyc: var(--color-cycle-luteal); }
+  .cal-cell { position: relative; isolation: isolate; }
+  .cal-cell[data-cyc] { background: color-mix(in srgb, var(--cyc) var(--cyc-mix), transparent); }
+  .cal-cell[data-cyc][data-cycle='expected'] { background: color-mix(in srgb, var(--cyc) calc(var(--cyc-mix) / 2), transparent); }
+  .cal-cell[data-cycle='ovulation']:not(.cal-cell--sel) { background: var(--cyc); color: var(--color-hero-ink); }
+  .cal-cell[data-cycle='ovulation'] .cal-cell__num { font-weight: 800; }
+  .cal-cell.cal-cell--sel[data-cyc] { background: var(--color-black); box-shadow: inset 0 0 0 var(--ring-w) var(--cyc); }
+  .cal-cell[data-cycle='expected']::before { content: ''; position: absolute; z-index: -1; inset: 0; box-sizing: border-box; pointer-events: none; border-radius: inherit; border: var(--border-w) dashed var(--cyc); }
+  .cal-cell--sel[data-cycle='expected']::before { display: none; }
+  .cycle-chip { display: inline-block; flex: none; box-sizing: border-box; width: var(--space-5); height: var(--space-5); border-radius: 50%; border: var(--border-w) solid var(--color-border); vertical-align: middle; margin-inline-start: var(--space-3); background: var(--cyc); }
+  .cycle-chip[data-cycle='ovulation'] { background: var(--cyc); }
+  .cycle-chip:not([data-cycle='ovulation'])[data-cyc='ovulatory'] { background: color-mix(in srgb, var(--cyc) var(--cyc-mix), transparent); }
+  .cycle-chip[data-cycle='expected'] { border-style: dashed; border-color: var(--cyc); background: color-mix(in srgb, var(--cyc) calc(var(--cyc-mix) / 2), transparent); border-radius: var(--space-2); }
+  .cycle-key { grid-column: 1 / -1; flex-direction: column; }
+  .cal-month .cycle-key { margin-top: var(--gap-inner); }
+  .cycle-key .mood-legend__item { align-items: flex-start; }
+  .cycle-key__dot { flex: none; box-sizing: border-box; width: var(--space-6); height: var(--space-6); border-radius: var(--space-3); border: var(--border-w) solid var(--color-border); background: color-mix(in srgb, var(--cyc) var(--cyc-mix), transparent); }
+  .cycle-key__dot[data-cycle='ovulation'] { background: var(--cyc); }
+  .cycle-key__dot[data-cycle='expected'] { border-style: dashed; border-color: var(--cyc); background: color-mix(in srgb, var(--cyc) calc(var(--cyc-mix) / 2), transparent); }
+  /* Black & white: the cycle states must read without colour. Period = solid black (white text), predicted = dashed outline,
+     fertile = hatched, ovulation day = ringed, follicular = dotted, luteal = light grey. Built from mono tokens only; the key, week/day chips,
+     month cells and the Cycle page strip all share these fills (--cyc-col / --cyc-img / --cyc-size / --cyc-ink). */
+  html[data-theme='mono'] [data-cyc='menstrual'] { --cyc-col: var(--color-black); --cyc-img: none; --cyc-size: auto; --cyc-ink: var(--color-on-dark); }
+  html[data-theme='mono'] [data-cyc='follicular'] { --cyc-col: var(--color-surface-solid); --cyc-img: radial-gradient(circle, var(--color-ink-muted) 1.3px, transparent 1.7px); --cyc-size: var(--space-3) var(--space-3); --cyc-ink: var(--color-ink); }
+  html[data-theme='mono'] [data-cyc='ovulatory'] { --cyc-col: var(--color-surface-solid); --cyc-img: repeating-linear-gradient(135deg, var(--color-ink-muted) 0 2px, transparent 2px 7px); --cyc-size: auto; --cyc-ink: var(--color-ink); }
+  html[data-theme='mono'] [data-cyc='luteal'] { --cyc-col: var(--color-soft-pink); --cyc-img: none; --cyc-size: auto; --cyc-ink: var(--color-ink); }
+  html[data-theme='mono'] [data-cycle='expected'], html[data-theme='mono'] [data-cycle='ovulation'] { --cyc-col: var(--color-surface-solid); --cyc-img: none; --cyc-size: auto; --cyc-ink: var(--color-ink); }
+  html[data-theme='mono'] .cal-cell[data-cyc]:not(.cal-cell--sel), html[data-theme='mono'] .cycle-chip, html[data-theme='mono'] .cycle-key__dot {
+    background: var(--cyc-col) var(--cyc-img, none) 0 0 / var(--cyc-size, auto); }
+  html[data-theme='mono'] .cal-cell[data-cyc]:not(.cal-cell--sel) { color: var(--cyc-ink); }
+  html[data-theme='mono'] .cal-cell[data-cycle='ovulation']:not(.cal-cell--sel) { color: var(--color-ink); box-shadow: inset 0 0 0 var(--ring-w) var(--color-black); }
+  html[data-theme='mono'] .cal-cell.cal-cell--sel[data-cyc] { box-shadow: inset 0 0 0 var(--ring-w) var(--color-on-dark); }
+  html[data-theme='mono'] .cycle-chip[data-cycle='expected'], html[data-theme='mono'] .cycle-key__dot[data-cycle='expected'] { border-color: var(--color-border); }
+  html[data-theme='mono'] .cycle-chip[data-cycle='ovulation'], html[data-theme='mono'] .cycle-key__dot[data-cycle='ovulation'] {
+    box-shadow: inset 0 0 0 var(--border-w) var(--color-surface-solid), inset 0 0 0 calc(var(--border-w) * 2) var(--color-black); }
+  html[data-theme='mono'] .cycle-day--fertile { background: var(--color-surface-solid) repeating-linear-gradient(135deg, var(--color-ink-muted) 0 2px, transparent 2px 7px); }
+  html[data-theme='mono'] .cycle-day--ovulation { background: var(--color-surface-solid); color: var(--color-ink); box-shadow: inset 0 0 0 var(--ring-w) var(--color-black); }
+  html[data-theme='mono'] .cycle-legend__dot--fertile { background: var(--color-surface-solid) repeating-linear-gradient(135deg, var(--color-ink-muted) 0 2px, transparent 2px 5px); }
+  /* Mono: ring arcs, the 4-phases dots, the strip and the Today dot use the same encoding (menstrual black, follicular dotted, ovulatory hatched, luteal light grey). */
+  html[data-theme='mono'] .cycle-pat__bg { fill: var(--color-surface-solid); }
+  html[data-theme='mono'] .cycle-pat__ink { fill: var(--color-ink-muted); }
+  html[data-theme='mono'] .cycle-ring__arc[data-cyc='menstrual'] { stroke: var(--color-black); }
+  html[data-theme='mono'] .cycle-ring__arc[data-cyc='follicular'] { stroke: url(#cyc-dots); }
+  html[data-theme='mono'] .cycle-ring__arc[data-cyc='ovulatory'] { stroke: url(#cyc-hatch); }
+  html[data-theme='mono'] .cycle-ring__arc[data-cyc='luteal'] { stroke: var(--color-soft-pink); }
+  html[data-theme='mono'] .cycle-legend__dot[data-cyc], html[data-theme='mono'] .phase-badge__dot[data-cyc], html[data-theme='mono'] .cycle-day[data-cyc] {
+    background: var(--cyc-col) var(--cyc-img, none) 0 0 / var(--cyc-size, auto); }
+}

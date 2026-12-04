@@ -1,0 +1,177 @@
+/* WellBee design tokens ("Mix" black-border theme). Single source of truth: see docs/design-spec.md.
+   Defined in @theme so Tailwind generates utilities AND they exist as CSS variables. */
+@theme static {
+  /* colours */
+  --color-ink: #1a1620;
+  --color-ink-muted: #4e485f;
+  --color-ink-muted-hero: #4a2a3c;
+  --color-border: #0b0a0f;
+  --color-black: #151218;
+  --color-nav-text: #cfc8d6;
+  --color-nav-bg: #151218;
+  --color-nav-strong: #ffffff;
+  --color-nav-active-bg: #ffffff;
+  --color-nav-active-text: #151218;
+  --color-btn-light: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-danger: #c21e56;
+  --color-backdrop: #151218;
+  --color-on-dark: #ffffff;
+  --color-surface: rgba(255, 255, 255, 0.86);
+  --color-surface-solid: #ffffff;
+  --color-placeholder: #e9e6f2;
+  --color-placeholder-text: #5d5873;
+  --color-focus-text: #1e1a33;
+  --color-chip-tint: #fff0e6;
+  --color-chip-food: #ffe6cf;
+  --color-chip-fitness: #ffe0ec;
+  --color-chip-sleep: #f3e3f8;
+  --color-chip-cycle: #ffdde8;
+  --color-chip-skin: #fbe3f0;
+  --color-soft-pink: #ffd3e3;
+  --color-accent: #f0508c;
+  --color-accent-orange: #ff9a4a;
+  --color-accent-orange-dot: #ff8a3d;
+  --color-fab-start: #ffa36b;
+  --color-cycle-menstrual: #e8457f;
+  --color-cycle-follicular: #ffb87a;
+  --color-cycle-ovulation: #ffd66b;
+  --color-cycle-luteal: #9b7fd6;
+  --color-bg-end: #fbf3f6;
+  --color-hero-1: #ffb4d5;
+  --color-hero-2: #ffc9a8;
+  --color-hero-ink: #1a1416;       /* text/ring on every hero gradient (light and dark) */
+  --color-hero-track: rgba(26, 20, 22, 0.28); /* ring track on hero gradients */
+  --color-hero-fitness-2: #ffa9a0;
+  --color-hero-sleep-1: #ddb9f5;
+  --color-hero-skin-1: #ffc1dd;
+  --color-hero-skin-2: #ffd3b8;
+
+  /* gradients (plain custom properties; Tailwind has no namespace for them) */
+  --bg-0: #ffd9a8;
+  --bg-1: #ffc3d6;
+  --bg-2: #fbeff3;
+  --bg-gradient: linear-gradient(180deg, var(--bg-0) 0, var(--bg-1) 38%, var(--bg-2) 85%, var(--color-bg-end) 100%);
+  /* gradient is sized to the whole page (index.css): stops sit at 38% / 85% of the page */
+  --hero-gradient: linear-gradient(150deg, var(--color-hero-1), var(--color-hero-2));
+  --hero-gradient-fitness: linear-gradient(150deg, var(--color-hero-1), var(--color-hero-fitness-2));
+  --hero-gradient-sleep: linear-gradient(150deg, var(--color-hero-sleep-1), var(--color-hero-1));
+  --hero-gradient-skin: linear-gradient(150deg, var(--color-hero-skin-1), var(--color-hero-skin-2));
+  --fab-gradient: linear-gradient(135deg, var(--color-fab-start), var(--color-accent));
+
+  /* mood ramp (soft tonal palette + 8 expressive moods): Today check-ins, Calendar overlay, legend. --mood-X-ink is the text/icon colour on it. Sleep reuses the 5-step ramp. */
+  --mood-great: #7ab896; --mood-great-ink: #1a1620;
+  --mood-good: #a8d5ba; --mood-good-ink: #1a1620;
+  --mood-low: #f0b89c; --mood-low-ink: #1a1620;
+  --mood-rough: #df9095; --mood-rough-ink: #1a1620;
+  --mood-happy: #f7d75c; --mood-happy-ink: #1a1620;
+  --mood-content: #a686e8; --mood-content-ink: #1a1620;
+  --mood-calm: #7ec49e; --mood-calm-ink: #1a1620;
+  --mood-okay: #ece0c8; --mood-okay-ink: #1a1620;
+  --mood-tired: #bcc4cc; --mood-tired-ink: #1a1620;
+  --mood-anxious: #ff965a; --mood-anxious-ink: #1a1620;
+  --mood-sad: #6c9ed9; --mood-sad-ink: #1a1620;
+  --mood-angry: #e25858; --mood-angry-ink: #1a1620;
+  /* Sleep "Last 7 nights" bars (on the normal card surface, outlined in ink): cream bar, peach = the picked night */
+  --color-chart-bar: #fff4ec; --color-chart-pick: #f2ab82;
+  /* protein / carbs / fat in the stacked bars (Diary summary, history, meals); mono uses black / mid grey / light grey */
+  --macro-protein: #e8457f; --macro-carbs: #ffb35c; --macro-fat: #9b7fd6; --macro-rest: var(--color-placeholder); --macro-sep: var(--color-border);
+
+  /* journal page (dream diary): ruled paper, margin line, highlighter, faint "write here" ink */
+  --paper: #fffdf7; --paper-rule: #e6daf6; --paper-margin: #f4a3c0; --paper-hl: #d9c8ff; --paper-faint: #8f84a8;
+  --paper-spine: rgba(80, 40, 120, 0.14);
+  --note-yellow: #ffe9a8; --note-lilac: #e8dcff;   /* sticky notes beside the book */
+
+  /* radii */
+  --radius-card: 22px;
+  --radius-chip: 14px;
+  --radius-nav: 22px;
+  --radius-cell: 12px;
+  --radius-photo: 14px;
+  --radius-input: 12px;
+  --radius-track: 3px;
+  --radius-sidebar: 26px;
+  --radius-q: 18px;
+
+  /* shadows */
+  --shadow-card: 0 10px 24px -14px rgba(190, 90, 110, 0.35);
+  --shadow-hero: 0 14px 28px -14px rgba(240, 80, 140, 0.5);
+  --shadow-nav: 0 14px 30px -8px rgba(21, 18, 24, 0.5);
+  --shadow-lift: 0 18px 30px -10px rgba(21, 18, 24, 0.45); /* a card lifted for drag-and-drop */
+  --shadow-fab: 0 12px 22px -6px rgba(240, 80, 140, 0.55);
+
+  /* typography */
+  --font-hand: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;   /* dream diary handwriting (bundled, works offline) */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-eyebrow: calc(12px * var(--text-scale));
+  --text-body: calc(14px * var(--text-scale));
+  --text-chip: calc(13px * var(--text-scale));
+  --text-title: calc(30px * var(--text-scale));
+  --text-title-desktop: calc(34px * var(--text-scale));
+  --text-stat: calc(24px * var(--text-scale));
+  --text-stat-desktop: calc(44px * var(--text-scale));
+  --text-logo: calc(26px * var(--text-scale));
+
+  /* spacing scale (spec: 4 6 8 10 14 18 22) */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 14px;
+  --space-6: 18px;
+  --space-7: 22px;
+  --space-8: 24px;
+  --space-page-top: 52px;
+}
+
+/* non-theme tokens */
+:root {
+  --border-w: 2px; /* the ONE outline width for every interactive control */
+  --ring-w: 3px; /* selected-day inset ring in the calendar overlays (mood and cycle) */
+  --cyc-mix: 42%; /* strength of the cycle colour tint on a calendar day */
+  --hairline-w: 1.5px; /* list dividers and decorative dots only, never a control */
+  --masonry-row: 1px; /* row unit of the two-column masonry stacks (SortableStack spans one row per px of card height) */
+  --stroke-icon: 2; /* every icon / glyph stroke (lucide default too) */
+  --stroke-strong: 3; /* tick, check and x marks, face dots, calm ring: marks that must read at a glance */
+  --focus-w: 3px; /* keyboard focus ring (outline) */
+  --border: var(--border-w) solid var(--color-border);
+  --tap: 44px;
+  --switcher-w: calc(var(--tap) * 5.5); /* the date / week switcher: one compact width everywhere, fits the longest label in EN and HR */
+  --btn-block-h: calc(var(--tap) + var(--space-3)); /* every full-width button, with or without an icon */
+  --sidebar-w: 230px;
+  /* text size: 1 / 1.15 / 1.3 / 1.5 (html[data-text]); scales type tokens and the tab bar cell, never spacing */
+  --text-scale: 1;
+  --tab-h: calc(var(--icon) + var(--space-1) + var(--text-eyebrow) + 14px);
+  --nav-h: calc(var(--tab-h) + 2 * var(--space-2));
+  --icon: 20px;
+  --paper-line: calc(30px * var(--text-scale));   /* one ruled line = one text row on the journal page */
+  --icon-sm: 16px;   /* glyph inside the 36px circle buttons, small row icons */
+  --sample-h: var(--tap);   /* the Sample data strip; reserved only while html.sample-on */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+
+  /* ---- layout spacing: THE semantic set. Every page, card, grid and bar uses these (npm run check:spacing enforces it). ---- */
+  --page-x: var(--space-6);            /* page side margin (phone); tab bar and FAB inset use it too */
+  --page-pad-desktop: var(--space-8);  /* desktop: outer padding of the shell and gap sidebar <-> content */
+  --card-pad: var(--space-5);          /* card inner padding (phone) */
+  --card-pad-hero: var(--space-6);     /* hero card inner padding */
+  --gap-stack: var(--space-4);         /* gap between cards / blocks, phone stack AND desktop grid (always identical) */
+  --gap-inner: var(--space-3);         /* gap between items inside a card */
+  --tap-trim: calc((var(--tap) - var(--icon)) / 2);      /* blank above/below a 20px icon inside a 44px tap box: negative margin on a card-edge tap row so the visible edge = --card-pad */
+  --tap-trim-text: calc((var(--tap) - 1.2em) / 2);       /* same around one line of text (em = that row's font size) */
+  --tap-trim-tick: calc((var(--tap) - var(--icon) - var(--space-2)) / 2); /* around a 26px round tick in a 44px row */
+  --tap-trim-text2: calc((var(--tap) - 2.4em) / 2);      /* same around a two-line row (name + sub line) */
+  --gap-nav: var(--space-5);           /* space under the floating tab bar */
+  --page-bottom: calc(var(--nav-h) + var(--gap-nav) + var(--gap-stack) + var(--sab)); /* scroll padding / toast offset: content clears the tab bar by one stack gap */
+}
+@media (min-width: 900px) {
+  :root { --card-pad: var(--space-6); }
+}
+
+html[data-text='large'] { --text-scale: 1.15; }
+html[data-text='larger'] { --text-scale: 1.3; }
+html[data-text='largest'] { --text-scale: 1.5; }
+
+:root.sample-on { --sat: calc(env(safe-area-inset-top, 0px) + var(--sample-h)); } /* every page already offsets by --sat, so the strip's space is the same everywhere */

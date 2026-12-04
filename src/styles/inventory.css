@@ -1,0 +1,76 @@
+/* Nutrition > Inventory: Use soon, Fridge / Freezer / Pantry, usuals, Shopping list by store; the Today use-soon line. Tokens only. */
+@layer components {
+  /* phone = one stack in her order; wide = two equal columns that flow the same order top to bottom (CSS columns), same gap as the phone stack */
+  .inv, .rec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-stack); }
+  @media (min-width: 960px) {
+    .inv, .rec { display: block; column-count: 2; column-gap: var(--gap-stack); margin-bottom: calc(-1 * var(--gap-stack)); }
+    .inv > .sortable-item, .rec > .sortable-item { break-inside: avoid; margin-bottom: var(--gap-stack); }
+  }
+
+  .inv__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .inv__group { display: grid; align-content: start; }
+  .inv__group + .inv__group { border-top: var(--hairline-w) solid var(--color-ink-muted); padding-top: var(--space-1); }
+  .inv__gtitle { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); margin: 0; font-size: var(--text-body); font-weight: 700; }
+  .ui-card > .inv__group:first-child { margin-block-start: calc(-1 * var(--tap-trim-text)); } /* card-first title row: visible top = card padding */
+  .inv__gtitle .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+  .inv__list { list-style: none; margin: 0; padding: 0; display: grid; }
+
+  .inv-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); }
+  .inv-row__main { flex: 1; min-width: 0; display: grid; gap: var(--space-1); padding: var(--space-2) 0; font: inherit; text-align: left; cursor: pointer; color: var(--color-ink); background: none; border: 0; }
+  .inv-row__main:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .inv-row__name { font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
+  .inv-row__sub { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .inv-row .ui-btn { flex: none; }
+
+  /* freshness: always an icon and a word, so it reads in black and white too */
+  .fresh { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink); border: var(--border); border-radius: var(--radius-chip); background: none; }
+  .fresh .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+  .fresh--soon { background: var(--color-chip-food); }
+  .fresh--today { background: var(--color-soft-pink); }
+
+  .inv__add { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); } /* grid: WebKit's intrinsic input width pushed the Add button past the card edge in a flex row */
+  .inv__add .ui-input { flex: 1; min-width: 0; }
+  .inv__add .ui-btn { flex: none; }
+  .inv__store { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); margin: 0; font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); text-transform: none; }
+  .inv__store .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+  .inv-tick { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+  .inv-tick__name { flex: 1; min-width: 0; font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; cursor: pointer; }
+  .inv__none { margin: 0; }
+
+  /* Today: one quiet line, like the eating-hours status */
+  .usenote { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); font-size: var(--text-body); color: var(--color-ink-muted); text-decoration: none; }
+  .usenote .nav-icon { flex: none; }
+  .usenote:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+
+  /* Recipes */
+  .rec__sub { margin: 0; font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .rec-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); }
+  .rec-row .ui-btn { flex: none; }
+  .ui-card > .inv__group:last-child > .inv__list > li:last-child > .inv-row { margin-block-end: calc(-1 * var(--border-w)); } /* card-final row whose pill is a bit shorter than the 44px row */
+  .ui-card > .inv__list > .rec-row:last-child, .ui-card > .inv__list > li:last-child > .rec-row { margin-block-end: calc(-1 * var(--tap-trim-text2)); } /* two-line row at the card bottom */
+  .rec-star { width: var(--icon-sm); height: var(--icon-sm); flex: none; fill: var(--color-accent); color: var(--color-accent); }
+  .rec-name { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .rec-ing { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); font-size: var(--text-body); }
+  .rec-ing__mark { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-eyebrow); font-weight: 700; }
+  .rec-ing__mark .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
+  .rec-steps { list-style: decimal; margin: 0; padding-left: var(--space-8); display: grid; gap: var(--space-3); font-size: var(--text-body); }
+  .rec-act { display: flex; align-items: center; gap: var(--space-3); }
+  .rec-act .ui-btn { flex: 1; }
+  .rec-form__ing { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-3); }
+  .rec-form__ing .ui-input { width: calc(var(--tap) * 2); text-align: center; }
+  .rec-form__hits { display: grid; }
+  .rec-form__area { min-height: calc(var(--tap) * 2); padding: var(--space-4) var(--space-5); resize: vertical; font-weight: 500; }
+  .rec-groups { gap: var(--space-2); }
+  .rec-group { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink); border: var(--border); border-radius: var(--radius-chip); background: var(--color-chip-tint); }
+}
+
+/* "Suggested for you" at the top of the shopping list: rows reuse the Suggestions block (.sug). Tokens only. */
+@layer components {
+  .foryou { display: grid; gap: var(--gap-inner); align-content: start; }
+  .foryou__toggle { padding-inline-start: 0; font-weight: 700; }
+  .foryou__list { display: grid; gap: var(--gap-inner); }
+  .foryou__list > .sug + .sug { padding-block-start: var(--gap-inner); border-top: var(--hairline-w) solid var(--color-placeholder); }
+  .foryou__sub, .foryou__why p, .foryou__foot { margin: 0; }
+  .foryou__why { display: grid; gap: var(--space-2); }
+  .foryou__acts { display: flex; align-items: center; gap: var(--space-4); }
+}

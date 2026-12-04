@@ -1,0 +1,114 @@
+{
+  "fmt": {
+    "goal": "{{label}}: {{from}} → {{to}} {{unit}} a day",
+    "cap": "{{label}}: at most {{from}} → {{to}} {{unit}} a day",
+    "water": "{{label}}: {{from}} → {{to}} glasses",
+    "plainAdd": "{{label}}: {{v}} {{unit}} more a day",
+    "plainAddNeg": "{{label}}: {{v}} {{unit}} less a day",
+    "plainMax": "{{label}}: keep it under {{v}} {{unit}} a day",
+    "plainMin": "{{label}}: at least {{v}} {{unit}} a day",
+    "plainSet": "{{label}}: {{v}} {{unit}} a day"
+  },
+  "sp": {
+    "alcoholDrinksPerWeekMax": "Alcohol: keep it under {{v}} drinks a week",
+    "caffeineCutoffHoursBeforeBed": "Caffeine: none in the last {{v}} hours before bed",
+    "lateMealCutoffHoursBeforeBed": "Last meal: {{v}} hours before bed",
+    "chronotypeShiftMin": "Sleep window: about {{v}} minutes later",
+    "chronotypeShiftMinNeg": "Sleep window: about {{v}} minutes earlier",
+    "spfMin": "Sun protection: SPF {{v}} or higher",
+    "recoveryDays": "Recovery: {{v}} extra rest days"
+  },
+  "name": {
+    "folateDfeMcg": "Folate", "b12Mcg": "Vitamin B12", "cholineMg": "Choline", "dhaEpaMg": "Omega-3 (DHA and EPA)", "vitAMcgRae": "Vitamin A",
+    "caffeineMgMax": "Caffeine", "vitDIu": "Vitamin D", "satFatGMaxPct": "Saturated fat", "fiberG": "Fibre", "waterMl": "Water goal",
+    "vitCMg": "Vitamin C", "zincMg": "Zinc", "magnesiumMg": "Magnesium", "seleniumMcg": "Selenium", "vitB6Mg": "Vitamin B6",
+    "addedSugarGMax": "Added sugar", "sodiumMgMax": "Salt (sodium)", "alcoholDrinksPerWeekMax": "Alcohol", "calciumMg": "Calcium"
+  },
+  "unit": {
+    "folateDfeMcg": "mcg", "b12Mcg": "mcg", "cholineMg": "mg", "dhaEpaMg": "mg", "vitAMcgRae": "mcg", "caffeineMgMax": "mg", "vitDIu": "mcg",
+    "satFatGMaxPct": "% of energy", "fiberG": "g", "waterMl": "ml", "vitCMg": "mg", "zincMg": "mg", "magnesiumMg": "mg", "seleniumMcg": "mcg",
+    "vitB6Mg": "mg", "addedSugarGMax": "g", "sodiumMgMax": "mg", "alcoholDrinksPerWeekMax": "drinks", "calciumMg": "mg"
+  },
+  "reason": {
+    "nutrition_targets_waterMl": "Your genes may make kidney stones a bit more likely, and more water helps prevent them.",
+    "nutrition_targets_addedSugarGMax": "Your genes may make sweets more tempting, so a slightly lower sugar limit helps.",
+    "nutrition_targets_caffeineMgMax": "Caffeine may linger longer or affect you more, so a gentler limit may feel better.",
+    "nutrition_targets_calciumMg": "Your genes may lean towards slightly lighter bones, so a bit more calcium may help.",
+    "nutrition_targets_fiberG": "Fibre helps keep blood sugar steady and you full for longer, which your genes may make more useful.",
+    "nutrition_targets_vitAMcgRae": "Your body may turn plant vitamin A into the active form less well, so a bit more helps cover it.",
+    "nutrition_targets_vitDIu": "Your genes may lower how much vitamin D your body has available, so a little extra may help.",
+    "nutrition_targets_folateDfeMcg": "Your body may find it harder to use folate, so a bit more may help.",
+    "nutrition_targets_b12Mcg": "Your genes may lower your B12 readings or how well you use it, so a little more may help.",
+    "nutrition_targets_cholineMg": "Your genes may raise your need for choline, so a bit more may help.",
+    "nutrition_targets_dhaEpaMg": "Your body may make less DHA and EPA from plant omega-3, so a little more from food may help.",
+    "nutrition_targets_magnesiumMg": "Your genes may nudge your magnesium need up a little.",
+    "nutrition_targets_satFatGMaxPct": "On a diet high in saturated fat your weight may creep up more easily, so a slightly lower limit may help.",
+    "nutrition_targets_seleniumMcg": "Your genes may nudge your selenium need up a little.",
+    "nutrition_targets_vitB6Mg": "Your genes may nudge your vitamin B6 need up a little.",
+    "nutrition_targets_vitCMg": "Your genes may nudge your vitamin C need up a little.",
+    "nutrition_targets_zincMg": "Your genes may nudge your zinc need up a little.",
+    "nutrition_targets_sodiumMgMax": "Your blood pressure may react more to salt, so a lower limit may help.",
+    "nutrition_targets_alcoholDrinksPerWeekMax": "Alcohol may hit you harder than average, so a lower limit is kinder to you.",
+    "nutrition_lateMealCutoffHoursBeforeBed": "Your blood sugar may handle late meals less well, so an earlier last meal may help.",
+    "sleep_caffeineCutoffHoursBeforeBed": "Caffeine may linger or keep you more alert, so stopping earlier may help your sleep.",
+    "sleep_chronotypeShiftMin": "Your body clock may run later than average, so your sleep window moves with it.",
+    "skin_spfMin": "Your skin may be more sensitive to the sun, so stronger sun protection is worth it.",
+    "fitness_recoveryDays": "Your body may need a little longer to recover, so extra rest days may help.",
+    "fitness_repRange": "Your genes may lean towards one kind of training, so this rep range may suit you.",
+    "alerts_doctor": "Worth a chat with your doctor, who can tell you what it means for you.",
+    "alerts_health": "Worth knowing about, and worth mentioning to your doctor.",
+    "carrier_note": "You may carry a variant that matters mostly for family planning.",
+    "cycle_note": "Your genes may influence your hormones, so this is worth keeping in mind.",
+    "cycle_phaseAdvice": "Your genes may change how you feel in different phases, so this may help.",
+    "cycle_symptomWatch": "Your genes may make this symptom a bit more likely, so it is worth watching.",
+    "diet_avoid": "Your genes may make this a bit harder on you, so less of it may help.",
+    "diet_ok": "Your genes suggest this should sit well with you.",
+    "diet_prefer": "Your genes may lean this way, so these foods may suit you.",
+    "diet_watch": "Your genes may make this a bit harder on you, so it is worth keeping an eye on.",
+    "fitness_emphasis": "Your genes may lean towards this kind of training, so it may suit you.",
+    "fitness_injuryPrevention": "Your genes may make this area a little more vulnerable, so this may help look after it.",
+    "fitness_intensity": "Your genes may respond best to this mix of training.",
+    "fitness_note": "Your genes may affect how you respond to training, so this is worth knowing.",
+    "hair_care": "Your genes may affect your hair, so this may help.",
+    "labs_interpret": "Your genes may shift this lab value a little, so keep it in mind when reading results.",
+    "labs_watch": "Your genes may make this lab value worth a look at your next blood test.",
+    "lifestyle_prevent": "Your genes may raise this a little, and everyday habits can help.",
+    "mind_note": "Your genes may affect your mood or focus a little, so this is worth knowing.",
+    "mind_stressTips": "Your genes may make this a helpful way to look after your mind.",
+    "nutrition_calciumNote": "Your genes may make calcium and bone care a bit more important for you.",
+    "nutrition_note": "Your genes may affect how food works for you, so this is worth knowing.",
+    "screening_note": "Your genes may make a check-up worth discussing with your doctor.",
+    "skin_avoid": "Your genes may make your skin more sensitive to this, so less of it may help.",
+    "skin_note": "Your genes may affect your skin, so this is worth knowing.",
+    "skin_routine": "Your genes may affect your skin, so this part of your routine may help.",
+    "sleep_idealWindow": "Your body clock may run differently from average, so this sleep window may suit you.",
+    "sleep_note": "Your genes may affect your sleep, so this is worth knowing.",
+    "sleep_windDown": "Your genes may make winding down more important for your sleep.",
+    "supplements_avoid": "Your genes may make this supplement a poor fit, so check with your doctor first.",
+    "supplements_suggest": "Your genes may make this supplement worth considering.",
+    "training_note": "Your genes may affect how you respond to training, so this is worth knowing."
+  },
+  "reasonFor": {
+      "nutrition_targets_caffeineMgMax": {
+          "rs762551": "You may clear caffeine more slowly, so a gentler limit may feel better.",
+          "rs5751876": "Caffeine may affect you more strongly, so a gentler limit may feel better."
+      },
+      "sleep_caffeineCutoffHoursBeforeBed": {
+          "rs762551": "Caffeine may stay in your system longer, so stopping earlier may help your sleep.",
+          "rs4680": "Caffeine may keep you more alert, so stopping earlier may help your sleep.",
+          "rs5751876": "Caffeine may keep you more alert, so stopping earlier may help your sleep."
+      },
+      "nutrition_targets_satFatGMaxPct": {
+          "APOE_haplotype": "Saturated fat may raise your cholesterol more than average, so a slightly lower limit may help."
+      },
+      "nutrition_targets_fiberG": {
+          "rs7903146": "Your blood sugar may react more to meals, and fibre helps even that out.",
+          "rs1558902": "Your genes may make you feel hungry sooner, and fibre keeps you full for longer.",
+          "rs9939609": "Your genes may make you feel hungry sooner, and fibre keeps you full for longer."
+      },
+      "nutrition_targets_b12Mcg": {
+          "rs1801198": "Your genes may lower how well B12 reaches your cells, so a little more may help.",
+          "rs34324219": "Your genes may lower your B12 blood reading without a real shortage, so a little more is optional; a blood test tells you more."
+      }
+  }
+}

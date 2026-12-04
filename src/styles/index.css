@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './themes.css';
+@import './components.css';
+@import './log.css';
+@import './calm.css';
+@import './nutrition.css';
+@import './diary-extras.css';
+@import './macrobar.css';
+@import './scan.css';
+@import './calendar.css';
+@import './labs.css';
+@import './review.css';
+@import './report.css';
+@import './sheetfields.css';
+@import './today.css';
+@import './uv.css';
+@import './sleep.css';
+@import './dreams.css';
+@import './dnabadge.css';
+@import './cycle.css';
+@import './phase-tip.css';
+@import './fitness.css';
+@import './inventory.css';
+@import './supplements.css';
+@import './staples.css';
+@import './routine.css';
+@import './skincare.css';
+@import './haircare.css';
+@import './products.css';
+@import './suggest.css';
+
+@layer base {
+  html { background: var(--color-bg-end); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: var(--text-body) var(--font-sans); font-variant-numeric: tabular-nums; /* after the shorthand, which would reset it */ color: var(--color-ink); min-height: 100dvh;
+    background: transparent;
+    -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--bg-gradient); background-repeat: no-repeat; background-color: var(--color-bg-end); pointer-events: none; }
+  button, input { font-family: inherit; }
+  /* No coloured ring on click or tap, no iOS tap flash. Keyboard focus keeps the black ring (class .kbd, set in main.tsx). */
+  * { -webkit-tap-highlight-color: transparent; }
+  html:not(.kbd) :focus, html:not(.kbd) :focus-visible, html:not(.kbd) .live-field:focus-within, html:not(.kbd) .dna-search:focus-within { outline: none !important; }
+}
