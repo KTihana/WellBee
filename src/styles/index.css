@@ -31,10 +31,11 @@
 @import './suggest.css';
 
 @layer base {
-  html { background: var(--color-bg-end); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font: var(--text-body) var(--font-sans); font-variant-numeric: tabular-nums; /* after the shorthand, which would reset it */ color: var(--color-ink); min-height: 100dvh;
+  html { background: var(--color-bg-end); -webkit-text-size-adjust: 100%; max-width: 100%; overflow-x: clip; }
+  body { margin: 0; font: var(--text-body) var(--font-sans); font-variant-numeric: tabular-nums; /* after the shorthand, which would reset it */ color: var(--color-ink); min-height: 100dvh; max-width: 100%; overflow-x: clip;
     background: transparent;
     -webkit-font-smoothing: antialiased; }
+  #root { max-width: 100%; overflow-x: clip; }
   body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--bg-gradient); background-repeat: no-repeat; background-color: var(--color-bg-end); pointer-events: none; }
   button, input { font-family: inherit; }
   /* No coloured ring on click or tap, no iOS tap flash. Keyboard focus keeps the black ring (class .kbd, set in main.tsx). */

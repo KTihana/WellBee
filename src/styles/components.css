@@ -1,7 +1,7 @@
 /* Component styles. Tokens only; no one-off hex values. */
 @layer components {
   .ui-card { background: var(--color-surface); border: var(--border); border-radius: var(--radius-card);
-    padding: var(--card-pad); box-shadow: var(--shadow-card); }
+    padding: var(--card-pad); box-shadow: var(--shadow-card); min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: clip; }
   .ui-card--hero { background: var(--hero-gradient); padding: var(--card-pad-hero); box-shadow: var(--shadow-hero);
     color: var(--color-hero-ink, var(--color-ink)); }
   .ui-card--hero .ui-ring__label { color: var(--color-hero-ink); }
@@ -11,7 +11,8 @@
   .ui-card--fitness { background: var(--hero-gradient-fitness); }
   .ui-card--sleep { background: var(--hero-gradient-sleep); }
   .ui-card--skin { background: var(--hero-gradient-skin); }
-  .ui-stack { display: grid; gap: var(--gap-inner); align-content: start; }
+  .ui-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-inner); align-content: start; min-width: 0; max-width: 100%; }
+  .ui-stack > * { min-width: 0; max-width: 100%; }
   .ui-stack > p { margin: 0; }
   .ui-stack > :empty { display: none; } /* an empty list/div must not add a trailing grid gap under the last real content */
   /* header row whose tallest visible part is a 36px ring inside a 44px .icon-btn: the ring sits --space-1 below the box edge, pull the row up so the ring top meets the card padding */
@@ -119,8 +120,10 @@
   .demo-banner { margin-bottom: var(--gap-stack); text-align: center; padding: var(--space-3) var(--space-4); border: var(--border); border-radius: var(--radius-card); background: var(--color-black); color: var(--color-on-dark); font-size: var(--text-eyebrow); font-weight: 700; }
   /* Page = one vertical stack: header, sub-tabs and every card/grid are separated by exactly --gap-stack. */
   .shell__main { display: flex; flex-direction: column; gap: var(--gap-stack); padding: calc(var(--space-page-top) + var(--sat)) calc(var(--page-x) + var(--sar))
-    var(--page-bottom) calc(var(--page-x) + var(--sal)); width: 100%; max-width: var(--card-single); margin: 0 auto; box-sizing: border-box; }
-  .page-grid { display: grid; gap: var(--gap-stack); }
+    var(--page-bottom) calc(var(--page-x) + var(--sal)); width: 100%; max-width: var(--card-single); margin: 0 auto; box-sizing: border-box; min-width: 0; overflow-x: clip; }
+  .shell__main > *, .sortable-item { min-width: 0; max-width: 100%; }
+  .page-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-stack); min-width: 0; max-width: 100%; }
+  .page-grid > * { min-width: 0; max-width: 100%; }
   .settings-col { display: contents; }
 
   /* Phone bottom bar: floating black bar; every section is an item, sized by its label plus the same inline padding (equal gaps in every language); the row scrolls sideways and the peeking item is the hint. */

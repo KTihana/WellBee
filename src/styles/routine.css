@@ -1,20 +1,20 @@
 /* Skin care and Hair care share ONE layout: today card, next 7 days, progress, More, the routine editor. Tokens only. */
 @layer components {
   /* phone = one stack; wide = two columns with the same gap */
-  .rt { display: grid; gap: var(--gap-stack); }
+  .rt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-stack); min-width: 0; max-width: 100%; }
   .rt__col { display: contents; }
   @media (min-width: 960px) {
     .rt { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .rt__col { display: grid; gap: var(--gap-stack); align-content: start; }
   }
   /* a sortable tab (drag any card): phone = one stack; wide = her card order flows top to bottom through two balanced CSS columns */
-  .rt-cols, .rt-grp { display: grid; gap: var(--gap-stack); align-content: start; }
+  .rt-cols, .rt-grp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-stack); align-content: start; min-width: 0; max-width: 100%; }
   @media (min-width: 960px) {
     .rt-cols { display: block; column-count: 2; column-gap: var(--gap-stack); margin-bottom: calc(-1 * var(--gap-stack)); }
     .rt-cols > .sortable-item { break-inside: avoid; margin-bottom: var(--gap-stack); }
   }
   .rt-o0 { order: 0; } .rt-o1 { order: 1; } .rt-o2 { order: 2; } .rt-o3 { order: 3; } .rt-o4 { order: 4; } /* phone = one stack in this order; wide = the two columns keep it */
-  .rt-sub { display: grid; gap: var(--gap-stack); align-content: start; }
+  .rt-sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-stack); align-content: start; min-width: 0; max-width: 100%; }
   .rt-dim { color: var(--color-ink-muted); }
 
   /* today card */
@@ -22,7 +22,8 @@
   .rt-head__text { display: grid; min-width: 0; }
   .rt-head__title { margin: 0; font-size: var(--text-body); font-weight: 700; overflow-wrap: anywhere; } /* one card title size (same as .ui-card__title) */
   .rt-head__sub { font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
-  .rt-steps, .rt-days { list-style: none; margin: 0; padding: 0; display: grid; }
+  .rt-steps, .rt-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+  .rt-steps li, .rt-days li { min-width: 0; max-width: 100%; }
   .rt-steps li + li, .rt-days li + li { border-top: var(--hairline-w) solid var(--color-placeholder); }
   .rt-steps__group { padding-block: var(--space-2) 0; font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); } /* wash-day subheading by hair state */
   .rt-steps__group + li { border-top: 0; }
@@ -32,13 +33,13 @@
   .rt-step__box { flex: none; }
   .rt-step[aria-checked='true'] .cal-occ__box, .rt-step[aria-checked='true'] .rt-step__box { background: var(--color-black); color: var(--color-on-dark); }
   .rt-step[aria-checked='true'] .rt-step__text { color: var(--color-ink-muted); }
-  .rt-step__text { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); font-size: var(--text-body); }
+  .rt-step__text { flex: 1; min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); font-size: var(--text-body); }
   .rt-step__name { font-weight: 600; overflow-wrap: anywhere; }
   .rt-step__sub { font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
   .rt-plan .rt-step__sub { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* Plan rows: the sub line is one line (a long one is cut, never a second line) */
   .rt-step__how { flex: 1 0 100%; min-width: 0; font-size: var(--text-eyebrow); font-weight: 500; color: var(--color-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* its own line under the name, clamped to ONE line so rows never jump */
   .rt-step[data-skipped] .rt-step__name { color: var(--color-ink-muted); font-weight: 500; } /* skipped: dimmed, the tick stays an empty circle; "Skipped" takes the sub line's place, so the row keeps its height */
-  .rt-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .rt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
   .rt-link .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
   .rt-today .skin-tag--inline { margin-inline-start: 0; }
 
