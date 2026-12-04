@@ -157,6 +157,38 @@ export function QuickLogCard({ day }: { day: DateKey }) {
       return;
     }
 
+    // Native Android APK speech recognition via MainActivity bridge
+    const nativeBridge = (window as unknown as {
+      WellBeeNative?: { startSpeech?: (locale: string) => void };
+      __wellbeeSpeechResult?: (spoken: string) => void;
+      __wellbeeSpeechError?: (code: string) => void;
+    }).WellBeeNative;
+    if (nativeBridge?.startSpeech) {
+      const prefix = text.trim() ? `${text.trim()} ` : '';
+      const w = window as unknown as {
+        __wellbeeSpeechResult?: (spoken: string) => void;
+        __wellbeeSpeechError?: (code: string) => void;
+      };
+      w.__wellbeeSpeechResult = (spoken: string) => {
+        setListening(false);
+        const combined = `${prefix}${spoken}`.trim();
+        if (combined) {
+          setText(combined);
+          void runParse(combined);
+        }
+      };
+      w.__wellbeeSpeechError = (code: string) => {
+        setListening(false);
+        if (code !== 'cancelled') {
+          setHint(t('today.qlog.voiceFallback'));
+          inputRef.current?.focus();
+        }
+      };
+      setListening(true);
+      nativeBridge.startSpeech(lang === 'hr' ? 'hr-HR' : 'en-US');
+      return;
+    }
+
     const Ctor = getSpeechCtor();
     if (!Ctor) {
       setHint(t('today.qlog.voiceFallback'));

@@ -201,15 +201,9 @@ export default function AddFoodSheet() {
                     {dict.listening ? <Square className="nav-icon" fill="currentColor" aria-hidden="true" /> : <Mic className="nav-icon" aria-hidden="true" />}
                   </button>
                 )}
-                {canPhoto && (
-                  <>
-                    <button type="button" className="icon-btn" aria-label={t('food.photo.button')} data-busy={photo.state?.busy || undefined} onClick={() => photoInput.current?.click()} data-testid="food-photo">
-                      <Camera className="nav-icon" aria-hidden="true" />
-                    </button>
-                    <input ref={photoInput} type="file" accept="image/*" hidden tabIndex={-1} data-testid="food-photo-input"
-                      onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void photo.start(f); }} />
-                  </>
-                )}
+                <button type="button" className="icon-btn" aria-label={t('food.photo.button')} onClick={() => setAiMealOpen(true)} data-testid="food-photo">
+                  <Camera className="nav-icon" aria-hidden="true" />
+                </button>
                 <button type="button" className="icon-btn" aria-label={t('food.scan.button')} onClick={startScan} data-testid="scan-btn"><ScanBarcode className="nav-icon" aria-hidden="true" /></button>
               </div>
               <Button block onClick={() => setAiMealOpen(true)} data-testid="food-ai-meal-btn">

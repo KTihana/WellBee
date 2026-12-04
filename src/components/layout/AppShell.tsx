@@ -71,22 +71,49 @@ export function AppShell() {
   // Hide the bottom nav when the mobile soft keyboard opens and keep focused inputs visible above the keyboard (§20).
   useEffect(() => {
     const vv = window.visualViewport;
-    const onResize = () => {
-      const open = vv ? window.innerHeight - vv.height > 120 : false;
-      document.documentElement.dataset.kb = open ? 'open' : '';
+    let baseH = Math.max(window.innerHeight, vv?.height ?? 0);
+    let blurTimer: number | null = null;
+    const isEditable = (el: Element | null) => {
+      if (!(el instanceof HTMLElement)) return false;
+      const tag = el.tagName;
+      if (tag === 'TEXTAREA' || el.isContentEditable) return true;
+      if (tag === 'INPUT') {
+        const type = (el as HTMLInputElement).type;
+        return !['checkbox', 'radio', 'range', 'file', 'button', 'submit', 'reset', 'color'].includes(type);
+      }
+      return false;
+    };
+    const syncKb = () => {
+      const curH = vv ? vv.height : window.innerHeight;
+      if (curH > baseH) baseH = curH;
+      const shrunk = baseH - curH > 120;
+      const mobileTyping = window.innerWidth < 900 && isEditable(document.activeElement);
+      document.documentElement.dataset.kb = (shrunk || mobileTyping) ? 'open' : '';
     };
     const onFocusIn = (e: FocusEvent) => {
+      if (blurTimer !== null) { window.clearTimeout(blurTimer); blurTimer = null; }
       const el = e.target as HTMLElement | null;
-      if (!el) return;
-      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable) {
-        window.setTimeout(() => { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 120);
-      }
+      if (!isEditable(el)) return;
+      syncKb();
+      window.setTimeout(() => {
+        syncKb();
+        el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 220);
     };
-    vv?.addEventListener('resize', onResize);
-    window.addEventListener('focusin', onFocusIn);
+    const onFocusOut = () => {
+      if (blurTimer !== null) window.clearTimeout(blurTimer);
+      blurTimer = window.setTimeout(syncKb, 120);
+    };
+    vv?.addEventListener('resize', syncKb);
+    window.addEventListener('resize', syncKb);
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
     return () => {
-      vv?.removeEventListener('resize', onResize);
-      window.removeEventListener('focusin', onFocusIn);
+      if (blurTimer !== null) window.clearTimeout(blurTimer);
+      vv?.removeEventListener('resize', syncKb);
+      window.removeEventListener('resize', syncKb);
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
       document.documentElement.dataset.kb = '';
     };
   }, []);

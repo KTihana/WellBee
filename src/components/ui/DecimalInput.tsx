@@ -15,7 +15,7 @@ const fmt = (v: number | undefined) => (v == null || !Number.isFinite(v) ? '' : 
  * Locale-friendly decimal input that preserves trailing `.` / `,` while typing
  * (e.g. typing `68,4` or `68.4` never strips the separator mid-keystroke).
  */
-export function DecimalInput({ value, onChange, decimals = 1, allowZero = false, className = 'ui-input', onFocus, onBlur, ...rest }: Props) {
+export function DecimalInput({ value, onChange, decimals = 2, allowZero = false, className = 'ui-input', onFocus, onBlur, ...rest }: Props) {
   const [text, setText] = useState(() => fmt(value));
   const [focused, setFocused] = useState(false);
 
@@ -26,14 +26,14 @@ export function DecimalInput({ value, onChange, decimals = 1, allowZero = false,
   const pattern = new RegExp(`^\\d{0,4}([.,]\\d{0,${decimals}})?$`);
 
   const handleChange = (raw: string) => {
-    if (!pattern.test(raw)) return;
-    setText(raw);
-    const trimmed = raw.trim();
-    if (!trimmed) {
+    const cleaned = raw.replace(/\s+/g, '');
+    if (!pattern.test(cleaned)) return;
+    setText(cleaned);
+    if (!cleaned) {
       onChange(undefined);
       return;
     }
-    const n = Number(trimmed.replace(',', '.'));
+    const n = Number(cleaned.replace(',', '.'));
     if (Number.isFinite(n) && (allowZero ? n >= 0 : n > 0)) {
       onChange(n);
     }

@@ -36,7 +36,12 @@ interface FsHandle {
   entries(): AsyncIterable<[string, { kind: 'file' | 'directory'; getFile?(): Promise<File> }]>;
 }
 
-export const fsAccessSupported = () => typeof window !== 'undefined' && 'showDirectoryPicker' in window;
+export const fsAccessSupported = () => {
+  if (typeof window === 'undefined') return false;
+  if ('Capacitor' in window && (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()) return false;
+  if (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return false;
+  return 'showDirectoryPicker' in window;
+};
 
 export async function pickDirectory(): Promise<FsHandle | null> {
   try {
