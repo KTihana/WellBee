@@ -104,7 +104,7 @@ export default function CalendarPage() {
     const occ = byDay.get(d) ?? [];
     return (
       <button key={d} type="button" className={`cal-cell${d === day ? ' cal-cell--sel' : ''}${d === today ? ' cal-cell--today' : ''}${inMonth ? '' : ' cal-cell--out'}`}
-        aria-label={dayLabel(d)} aria-pressed={d === day} onClick={() => (desktop && view === 'month' ? setDay(d) : goDay(d))}
+        aria-label={dayLabel(d)} aria-pressed={d === day} onClick={() => setDay(d)}
         data-testid="cal-cell" data-drop-date={d} {...cycAttrs(d)} data-mood={moods.get(d)?.mood} style={moods.get(d) ? ({ '--mood': moods.get(d)!.colour } as React.CSSProperties) : undefined}>
         <span className="cal-cell__num">{dayNum(d)}</span>
         <Dots occ={occ} />
@@ -131,7 +131,7 @@ export default function CalendarPage() {
           </>
         )}
       </Card>) },
-    { id: 'day', node: desktop ? (
+    { id: 'day', node: (
       <div className="cal-side">
         {dayCard(day, '')}
         {moodOn && day <= today && (
@@ -140,7 +140,7 @@ export default function CalendarPage() {
             <MoodPicker date={day} now={new Date()} label={t('today.mood.pastTitle')} />
           </Card>
         )}
-      </div>) : null },
+      </div>) },
     { id: 'patterns', className: 'span-all', node: moodOn ? <MoodPatterns /> : null },
   ] : view === 'week' ? [
     { id: 'week', className: 'span-all', node: (
