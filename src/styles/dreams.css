@@ -21,7 +21,7 @@
   .journal__book::before { inset: var(--j-peek) calc(-1 * var(--j-peek)) calc(-1 * var(--j-peek)) var(--j-peek); }
   .journal__book::after { z-index: -2; inset: calc(2 * var(--j-peek)) calc(-2 * var(--j-peek)) calc(-2 * var(--j-peek)) calc(2 * var(--j-peek)); }
 
-  .jpage { position: relative; display: flex; flex-direction: column; min-width: 0; height: clamp(calc(var(--paper-line) * 14), 58dvh, calc(var(--paper-line) * 20)); min-height: calc(var(--paper-line) * 14); box-sizing: border-box; color: var(--color-ink); font-family: var(--font-hand);
+  .jpage { position: relative; display: flex; flex-direction: column; min-width: 0; aspect-ratio: 210 / 297; height: auto; max-height: calc(var(--paper-line) * 16); box-sizing: border-box; color: var(--color-ink); font-family: var(--font-hand);
     background-color: var(--paper); border: var(--border); border-radius: var(--radius-cell);
     background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--paper-line) - 1px), var(--paper-rule) calc(var(--paper-line) - 1px), var(--paper-rule) var(--paper-line)); }
   .jpage--left { display: none; }
@@ -137,7 +137,7 @@
     .dd__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--page-pad-desktop); align-items: start; justify-items: center; }
     .dd__main:has(.dnotes) { grid-template-columns: minmax(0, 1fr) var(--note-w); justify-items: stretch; }
     .dd__main .dnotes { display: grid; gap: var(--space-8); align-content: start; padding-top: var(--space-8); }
-    .dd .jpage { height: clamp(calc(var(--paper-line) * 15), 62dvh, calc(var(--paper-line) * 21)); min-height: calc(var(--paper-line) * 15); }
+    .dd .jpage { aspect-ratio: 210 / 297; height: auto; max-height: calc(var(--paper-line) * 17); }
     .dd .jpage--right .jpage__nav--prev { display: none; }
     .journal:not(.journal--single) { max-width: calc(var(--space-8) * 28); }
     .journal--single { max-width: calc(var(--space-8) * 14); width: 100%; margin-inline: auto; }
