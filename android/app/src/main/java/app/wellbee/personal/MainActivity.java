@@ -454,18 +454,5 @@ public class MainActivity extends BridgeActivity {
         startActivity(intent);
       });
     }
-    startStepSensorIfReady();
-  }
-
-  @Override
-  public void onResume() {
-    super.onResume();
-    startStepSensorIfReady();
-  }
-
-  @Override
-  public void onPause() {
-    stopStepSensor();
-    super.onPause();
   }
 }
