@@ -115,6 +115,7 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     '  "ingredients": ["Aqua", "Glycerin", ...] (INCI ingredients in order if visible, else []),',
     '  "hairType": "shampoo"|"conditioner"|"mask"|"leaveIn"|"oil"|"scalp"|"heat"|"styling"|"dry",',
     '  "directions": "short usage instruction from label if visible, else empty string",',
+    '  "notes": "for supplements: if label says to take more than 1 pill/capsule/tablet/softgel/drop per day, write e.g. Take 2 capsules/day (or Uzmi 2 kapsule/dan in hr); else empty string",',
     '  "dose": number or null (amount of active per serving/pill, e.g. 1000 for 1000 IU or 400 for 400 mg),',
     '  "doseUnit": "mg" | "µg" | "IU" | "g" | "ml" | "caps" | "tabs" | "",',
     '  "form": "capsules" | "tablets" | "softgels" | "powder" | "drops" | "gummies" | "sachets" | "",',

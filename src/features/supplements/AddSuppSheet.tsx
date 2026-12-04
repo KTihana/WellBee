@@ -79,6 +79,10 @@ function Flow({ onClose, owned, dnaSuggest, dnaRecs, dnaEarly, onOwn, onOpenAiSc
         <label htmlFor="supp-q" className="field__label">{t('supp.search')}</label>
         <input id="supp-q" className="ui-input field__input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('supp.search')} autoComplete="off" data-autofocus data-testid="supp-search" />
       </div>
+      <div className="prod-quick">
+        <Button onClick={() => setScanning(true)} data-testid="supp-scan"><ScanBarcode className="nav-icon" aria-hidden="true" />{t('supp.scan')}</Button>
+        <Button onClick={onOpenAiScan} data-testid="supp-ai-photo"><Sparkles className="nav-icon" aria-hidden="true" />{t('scanner.btn')}</Button>
+      </div>
       {guide.length > 0 && (
         <div className="supp__sugg" data-testid="supp-guide">
           <span className="supp__label">{t('supp.fromGuide')}</span>
@@ -102,9 +106,7 @@ function Flow({ onClose, owned, dnaSuggest, dnaRecs, dnaEarly, onOwn, onOpenAiSc
           {why && <div className="ui-stack"><RecReason recs={dnaRecs} /><RecReason recs={dnaEarly} early /></div>}
         </div>
       )}
-      <Button block onClick={onOpenAiScan} data-testid="supp-ai-photo"><Sparkles className="nav-icon" aria-hidden="true" />{t('scanner.btn')}</Button>
       <div className="sheet__actions">
-        <Button onClick={() => setScanning(true)} data-testid="supp-scan"><ScanBarcode className="nav-icon" aria-hidden="true" />{t('supp.scan')}</Button>
         <Button variant="primary" className="sheet__save" onClick={() => { onClose(); onOwn({ name: q.trim() || undefined }); }} data-testid="supp-add-own"><Pill className="nav-icon" aria-hidden="true" />{t('supp.addOwn')}</Button>
       </div>
       {scanning && <Suspense fallback={null}><ProductScanSheet kind="skin" online={false} onResult={(r) => void scanned(r)} onClose={() => setScanning(false)} /></Suspense>}

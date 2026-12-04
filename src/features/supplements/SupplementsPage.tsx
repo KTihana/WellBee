@@ -24,12 +24,14 @@ function ItemRow({ r, date, onOpen }: { r: Row; date: string; onOpen: (id: strin
   const { t, i18n } = useTranslation();
   const id = `supp-${r.s.id}`;
   const dose = doseLabel(r.s, i18n.language);
+  const note = r.s.reason && !/^(guide:|dna:|self$)/i.test(r.s.reason) ? r.s.reason : '';
+  const sub = [dose, note].filter(Boolean).join(' · ');
   return (
     <li className="supp-row" data-testid="supp-row" data-taken={r.taken ? '1' : '0'} data-low={r.low ? '1' : '0'}>
       <Tick id={id} label={t('supp.taken', { name: suppLabel(r.s.name) })} checked={r.taken} onChange={() => void toggle(r.s, date)} data-testid="supp-tick" />
       <button type="button" className="supp-row__open" onClick={() => onOpen(r.s.id)} aria-label={t('supp.open', { name: suppLabel(r.s.name) })} data-testid="supp-row-open">
         <span className="supp-row__name">{suppLabel(r.s.name)}</span>
-        {dose && <span className="supp-row__sub"><span>{dose}</span></span>}
+        {sub && <span className="supp-row__sub"><span>{sub}</span></span>}
       </button>
     </li>
   );

@@ -45,10 +45,12 @@ function Pills({ day }: { day?: string }) {
             <div className="pills__list">
               {g.rows.map((r) => {
                 const id = `pill-${r.s.id}`, dose = doseLabel(r.s, i18n.language);
+                const extra = r.s.reason && !/^(guide:|dna:|self$)/i.test(r.s.reason) ? r.s.reason : '';
+                const pillHint = [dose, extra].filter(Boolean).join(' · ');
                 return (
                   <div className="pills__row" key={r.s.id} data-testid="pill" data-taken={r.taken ? '1' : '0'}>
                     <Tick id={id} label={t('supp.taken', { name: suppLabel(r.s.name) })} checked={r.taken} onChange={() => void toggle(r.s, date)} data-testid="pill-tick" />
-                    <button type="button" className="pills__open" onClick={() => open(r.s.id)} aria-label={t('supp.open', { name: suppLabel(r.s.name) })} data-testid="pill-open"><span className="pills__name">{suppLabel(r.s.name)}</span>{dose && <span className="pills__dose">{dose}</span>}</button>
+                    <button type="button" className="pills__open" onClick={() => open(r.s.id)} aria-label={t('supp.open', { name: suppLabel(r.s.name) })} data-testid="pill-open"><span className="pills__name">{suppLabel(r.s.name)}</span>{pillHint && <span className="pills__dose">{pillHint}</span>}</button>
                   </div>
                 );
               })}
