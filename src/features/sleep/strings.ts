@@ -45,6 +45,21 @@ const en = {
     dream: { title: 'Dream diary', last: 'Last night\'s dream', none: 'No dream noted for this night', add: 'Add dream', addTitle: 'Add a dream', lucid: 'Lucid', vividTag: 'Vivid', vivid: 'Vivid {{n}} of 5', removed: 'Dream removed', removeAria: 'Remove this dream' },
     dreamFields: { text: 'What did you dream?', ph: 'A few words are enough', lucid: 'Lucid dream', more: 'More', less: 'Less', vividness: 'How vivid was it?', save: 'Save dream', saved: 'Dream saved' },
     details: { save: 'Save details', saved: 'Sleep details saved' },
+    circ: {
+      title: 'Light & rhythm',
+      weekCount: '{{count}}/7 sunlight',
+      morning: 'Morning sunlight (10 min)',
+      morningSub: 'Within 1 h of waking anchors your body clock.',
+      blue: 'Low blue light before bed',
+      autoOn: 'Auto night mode on from {{time}}',
+      autoOff: 'Turn on auto night mode in Settings',
+      caff: 'No caffeine after {{time}}',
+      caffSub: 'Or log coffee in Habits — we track the cutoff automatically.',
+      lastCaff: 'Last caffeine at {{time}}',
+      caffOk: 'Before your {{time}} cutoff.',
+      caffLate: 'After your {{time}} cutoff.',
+      link: 'After mornings with sunlight, your sleep averaged {{withLight}}/5 vs {{without}}/5.',
+    },
   },
 };
 const hr = {
@@ -91,6 +106,21 @@ const hr = {
     dream: { title: 'Dnevnik snova', last: 'San prošle noći', none: 'Za ovu noć nema zabilježenog sna', add: 'Dodaj san', addTitle: 'Dodaj san', lucid: 'Lucidan', vividTag: 'Živ', vivid: 'Živost {{n}} od 5', removed: 'San uklonjen', removeAria: 'Ukloni ovaj san' },
     dreamFields: { text: 'Što si sanjala?', ph: 'Dovoljno je nekoliko riječi', lucid: 'Lucidan san', more: 'Više', less: 'Manje', vividness: 'Koliko je bio živ?', save: 'Spremi san', saved: 'San spremljen' },
     details: { save: 'Spremi detalje', saved: 'Detalji sna spremljeni' },
+    circ: {
+      title: 'Svjetlo i ritam',
+      weekCount: '{{count}}/7 sunce',
+      morning: 'Jutarnje sunce (10 min)',
+      morningSub: 'Unutar 1 h od buđenja podešava unutarnji sat.',
+      blue: 'Bez plavog svjetla prije sna',
+      autoOn: 'Auto noćni način od {{time}}',
+      autoOff: 'Uključi auto noćni način u Postavkama',
+      caff: 'Bez kofeina nakon {{time}}',
+      caffSub: 'Ili zabilježi kavu u Navikama — pratimo rok automatski.',
+      lastCaff: 'Zadnji kofein u {{time}}',
+      caffOk: 'Prije tvog roka u {{time}}.',
+      caffLate: 'Nakon tvog roka u {{time}}.',
+      link: 'Nakon jutra sa suncem, san ti je prosječno {{withLight}}/5 vs {{without}}/5.',
+    },
   },
 };
 i18n.addResourceBundle('en', 'translation', en, true, true);

@@ -107,7 +107,12 @@
     "themeLight": "Sunset",
     "themeLavender": "Lavender",
     "themeMeadow": "Meadow",
-    "themeMono": "Black & white"
+    "themeMono": "Black & white",
+    "blueLight": "Night blue-light mode",
+    "blueLightSub": "Automatically warms the screen and cuts blue light at night to support melatonin and better sleep.",
+    "blueLightFrom": "From",
+    "blueLightTo": "Until",
+    "blueLightActive": "Active now"
   },
   "error": {
     "title": "Something went wrong",

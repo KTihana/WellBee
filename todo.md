@@ -1,8 +1,28 @@
 # Todo (WellBee)
 
-_Updated 2026-12-03. Open work only; finished items are in git log / PROGRESS.md. Session detail: STATE.md._
+_Updated 2026-12-06. Open work only; finished items are in git log / PROGRESS.md. Session detail: STATE.md._
 
-_Sleep page + dream diary: hands off unless the user asks._
+_Sleep page + dream diary: hands off unless the user asks (user explicitly approved adding Morning sunlight + Blue-light/caffeine card in Sleep tab while keeping Dream Diary untouched)._
+
+## Longevity, Good Skin, Long Hair & Sleep Roadmap (2026-12-06 — User Approved)
+### Batch 1 — Sleep & Circadian Rhythm + Auto Blue-Light Mode
+- [x] **Auto Blue-Light Night Mode in Settings**: Optional toggle + start/end hour (e.g. `21:00–07:00`) that automatically shifts WellBee into a warm, low-blue-light amber/night screen mode after the chosen hour to support melatonin & better sleep.
+- [x] **Morning Sunlight & Circadian Anchor (Sleep tab)**: Dedicated movable card in Sleep (Dream Diary untouched) with 1-tap `Morning light (10 min)` + evening blue-light / caffeine cutoff tracking linked to Sleep quality trends.
+
+### Batch 2 — Longevity & Fitness
+- [ ] **Longevity Scorecard & Biomarker Optimal Ranges (Health › Labs / Review)**: Show "optimal" vs "normal" bands on key longevity labs (`Ferritin`, `Vit D`, `B12`, `HbA1c`, `ApoB`, `hs-CRP`, `TSH`, `Omega-3`) with trend arrows.
+- [ ] **VO2 Max / Zone 2 & Strength Balance (Fitness › Progress)**: Weekly Zone 2 cardio minutes + strength days tracker inside Fitness › Progress.
+
+### Batch 3 — Good Skin (Skincare › Progress)
+- [ ] **Skin-Trigger Pattern Finder**: Automatically correlates flare-ups / redness / dryness with cycle phase, dairy/sugar, sleep, stress, or new products introduced in the last 14 days.
+- [ ] **Collagen & Skin-Nutrient Tracker ("Skin Fuel")**: Combines Vitamin C, Zinc, Omega-3, Protein, and Hydration into a calm "Skin Fuel" meter on Skincare › Progress.
+
+### Batch 4 — Long, Healthy Hair (Hair care › Progress)
+- [ ] **Hair Length & Growth Photo Ruler**: Monthly back-of-head photo compare + cm/inch length log to track real cm/month growth rate over the year.
+- [ ] **Hair-Growth Nutrient & Lab Guard**: Connects Ferritin (optimal >50–70 for hair), Zinc, B12, Vitamin D, Iron & daily Protein directly to Hair care › Progress with gentle alerts when low.
+
+### Batch 5 — Weekly AI Digest
+- [ ] **Weekly "What Worked This Week" AI Digest**: Calm Sunday card summarizing your best wins & 1 gentle tweak across sleep, skin, hair, and nutrition.
 
 ## Easy-on-the-Eyes App-Wide Redesign (2026-12-04 — User Approved All 9 Batches)
 - [x] **Mood & Check-in (Remove Emoji/Face Overload)** *(User Approved)*: Replace 5-face `FaceRow` icons with:

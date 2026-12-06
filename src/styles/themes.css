@@ -138,3 +138,57 @@
   --shadow-card: none; --shadow-hero: none; --shadow-nav: none; --shadow-fab: none; --shadow-lift: 0 0 0 var(--border-w) var(--color-ink);
   --paper: #ffffff; --paper-rule: #d9d9d9; --paper-margin: #8c8c8c; --paper-hl: #dcdcdc; --paper-faint: #707070; --paper-spine: rgba(0, 0, 0, 0.12); --note-yellow: #ededed; --note-lilac: #f7f7f7;
 }
+
+/* ---------- Automatic low-blue-light night mode (<html data-night="on">).
+   Warm amber/candlelight dark palette with near-zero blue wavelengths to support melatonin and sleep. Overrides any base theme while active. ---------- */
+:root[data-night='on'] {
+  color-scheme: dark;
+  --color-ink: #f3dfc6;
+  --color-ink-muted: #b99e80;
+  --color-ink-muted-hero: #d9bc99;
+  --color-hero-ink: #f3dfc6;
+  --color-hero-track: rgba(243, 223, 198, 0.22);
+  --color-border: #5c4532;
+  --color-black: #e89c52;
+  --color-on-dark: #16110d;
+  --color-btn-light: #251d17;
+  --color-nav-text: #b99e80;
+  --color-nav-bg: #0e0a07;
+  --color-nav-strong: #f3dfc6;
+  --color-nav-active-bg: #e89c52;
+  --color-nav-active-text: #16110d;
+  --color-on-accent: #16110d;
+  --color-danger: #e87a58;
+  --color-backdrop: #0a0705;
+  --color-surface: rgba(33, 26, 20, 0.94);
+  --color-surface-solid: #211a14;
+  --color-sheet: #211a14;
+  --color-input-bg: #18120e;
+  --color-placeholder: #34281f;
+  --color-placeholder-text: #b99e80;
+  --color-focus-text: #f3dfc6;
+  --color-chip-tint: #2d2219;
+  --color-chip-food: #30241a;
+  --color-chip-fitness: #30231a;
+  --color-chip-sleep: #2a2019;
+  --color-chip-cycle: #33221a;
+  --color-chip-skin: #32231a;
+  --color-soft-pink: #4a3324;
+  --color-accent: #e89c52;
+  --color-accent-orange: #d9823c;
+  --color-accent-orange-dot: #e89c52;
+  --color-fab-start: #d9823c;
+  --color-bg-end: #140f0b;
+  --color-hero-1: #2a2018; --color-hero-2: #221912; --color-hero-fitness-2: #2a2018;
+  --color-hero-sleep-1: #251c16; --color-hero-skin-1: #2a2018; --color-hero-skin-2: #221912;
+  --bg-0: #16110d; --bg-1: #140f0b; --bg-2: #120d0a;
+  --fab-gradient: linear-gradient(135deg, #d9823c, #e89c52);
+  --hero-gradient: linear-gradient(150deg, #2a2018, #201812);
+  --hero-gradient-fitness: linear-gradient(150deg, #2a2018, #201812);
+  --hero-gradient-sleep: linear-gradient(150deg, #261d16, #1d1610);
+  --hero-gradient-skin: linear-gradient(150deg, #2a2018, #201812);
+  --color-chart-bar: #2d2219; --color-chart-pick: #e89c52;
+  --shadow-card: none; --shadow-hero: none; --shadow-nav: 0 12px 24px -8px rgba(0, 0, 0, 0.7); --shadow-fab: 0 10px 20px -6px rgba(0, 0, 0, 0.7);
+  --paper: #231b15; --paper-rule: #3a2c21; --paper-margin: #7a5436; --paper-hl: #4a3524; --paper-faint: #9e8368; --paper-spine: rgba(0, 0, 0, 0.35); --note-yellow: #362a1d; --note-lilac: #2f241c;
+}
+:root[data-night='on'] img { filter: brightness(0.86) sepia(0.16); }

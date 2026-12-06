@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { appStorage } from './storage';
+import { DEFAULT_BLUE_LIGHT, type BlueLightPref } from '../lib/theme/blueLight';
+
+export type { BlueLightPref };
 
 export type Lang = 'en' | 'hr';
 
@@ -66,6 +69,9 @@ interface SettingsState {
   /** Opt-in online features (off by default; not wired yet). */
   onlineBarcode: boolean;
   setOnlineBarcode: (v: boolean) => void;
+  /** Automatic warm low-blue-light night mode after a chosen hour (off by default). */
+  blueLight: BlueLightPref;
+  setBlueLight: (v: BlueLightPref) => void;
 }
 
 export type CalorieView = 'eaten' | 'left';
@@ -87,6 +93,8 @@ export const useSettings = create<SettingsState>()(
       sleepGoalMin: null, setSleepGoalMin: (sleepGoalMin) => set({ sleepGoalMin }),
       onlineBarcode: false,
       setOnlineBarcode: (onlineBarcode) => set({ onlineBarcode }),
+      blueLight: DEFAULT_BLUE_LIGHT,
+      setBlueLight: (blueLight) => set({ blueLight }),
     }),
     {
       name: 'wellbee-settings', storage: createJSONStorage(() => appStorage),

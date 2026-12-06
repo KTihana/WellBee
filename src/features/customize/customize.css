@@ -12,4 +12,5 @@
   .switch-row--fixed { cursor: default; }
   /* Language card: the switch keeps its natural height and the title sits at the normal card gap (the masonry column would otherwise stretch the grid rows) */
   .language-card { align-content: start; }
+  .night-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 }

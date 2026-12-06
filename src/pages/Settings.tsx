@@ -24,6 +24,7 @@ import { RestartCard } from '../features/restart/RestartCard';
 import '../features/setup/strings';
 import '../features/nutrition/strings';
 import { THEME_CHOICES, useSettings, type Lang, type ThemeChoice } from '../store/settings';
+import { isBlueLightActive } from '../lib/theme';
 import { enterSample, exitSample, isSampleMode } from '../lib/sample/mode';
 import '../features/sample/strings';
 import { LiveUvRows } from '../features/skincare/LiveUvRows';
@@ -120,6 +121,20 @@ export function Settings() {
         <Card className="ui-stack" data-testid="settings-prefs">
           <div className="ui-card__title">{t('settings.prefs')}</div>
           <Segmented className="seg--2col" label={t('settings.theme')} value={s.theme} onChange={s.setTheme} options={THEME_CHOICES.map((c) => ({ value: c, label: t(`settings.${THEME_KEY[c]}`), testId: `theme-${c}` }))} />
+          <SwitchRow label={t('settings.blueLight')} icon={<Moon className="opt__icon" aria-hidden="true" />} on={s.blueLight.on} onToggle={() => s.setBlueLight({ ...s.blueLight, on: !s.blueLight.on })} testId="settings-bluelight" />
+          <p className="ui-muted settings-note">{t('settings.blueLightSub')}{isBlueLightActive(s.blueLight) ? ` · ${t('settings.blueLightActive')}` : ''}</p>
+          {s.blueLight.on && (
+            <div className="night-times" data-testid="settings-bluelight-times">
+              <label className="field">
+                <span className="field__label">{t('settings.blueLightFrom')}</span>
+                <input type="time" className="ui-input field__input" value={s.blueLight.start} onChange={(e) => s.setBlueLight({ ...s.blueLight, start: e.target.value || '21:00' })} data-testid="bluelight-start" />
+              </label>
+              <label className="field">
+                <span className="field__label">{t('settings.blueLightTo')}</span>
+                <input type="time" className="ui-input field__input" value={s.blueLight.end} onChange={(e) => s.setBlueLight({ ...s.blueLight, end: e.target.value || '07:00' })} data-testid="bluelight-end" />
+              </label>
+            </div>
+          )}
           <Segmented<Lang> label={t('settings.language')} value={s.lang} onChange={s.setLang} options={(['hr', 'en'] as Lang[]).map((l) => ({ value: l, label: LANG_NAME[l], testId: `lang-${l}` }))} />
           <Segmented label={t('a11y.textSize')} value={s.textSize} onChange={s.setTextSize} options={TEXT_SIZES.map((z) => ({ value: z, label: t(`a11y.${z}`) }))} />
           <PinSwitch />

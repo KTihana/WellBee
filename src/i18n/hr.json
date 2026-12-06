@@ -107,7 +107,12 @@
     "themeLight": "Zalazak",
     "themeLavender": "Lavanda",
     "themeMeadow": "Livada",
-    "themeMono": "Crno-bijelo"
+    "themeMono": "Crno-bijelo",
+    "blueLight": "Noćni način (bez plavog svjetla)",
+    "blueLightSub": "Automatski ublažava ekran u tople tonove i smanjuje plavo svjetlo navečer za bolji san i melatonin.",
+    "blueLightFrom": "Od",
+    "blueLightTo": "Do",
+    "blueLightActive": "Aktivno sada"
   },
   "error": {
     "title": "Nešto je pošlo po zlu",
