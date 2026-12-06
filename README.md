@@ -25,59 +25,17 @@ Nutrition · Skincare · Hair Care · Teeth · Cycle · Sleep · Mind · AI Coac
 
 ## Inside WellBee
 
-<table align="center">
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/showcase/01-today.png" alt="Today screen" width="240" /><br />
-      <b>Today</b><br />
-      <sub>Voice quick log, calories, water &amp; daily summary</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/showcase/02-nutrition.png" alt="Nutrition Diary screen" width="240" /><br />
-      <b>Nutrition</b><br />
-      <sub>Macros, micronutrients, recipes &amp; pantry</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/showcase/03-skincare.png" alt="Skincare Routine screen" width="240" /><br />
-      <b>Skincare</b><br />
-      <sub>Smart AM/PM routines &amp; ingredient safety</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/showcase/04-microneedling.png" alt="Microneedling screen" width="240" /><br />
-      <b>Microneedling</b><br />
-      <sub>Next session planner &amp; gentle recovery window</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/showcase/05-haircare.png" alt="Hair Care screen" width="240" /><br />
-      <b>Hair Care</b><br />
-      <sub>Wash-day steps, scalp check &amp; scalp massage</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/showcase/06-sleep.png" alt="Sleep screen" width="240" /><br />
-      <b>Sleep &amp; Dreams</b><br />
-      <sub>Sleep rhythm, naps &amp; A4 dream diary</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/showcase/07-cycle.png" alt="Cycle screen" width="240" /><br />
-      <b>Cycle</b><br />
-      <sub>Phase ring, predictions &amp; phase-aware tips</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/showcase/08-mind.png" alt="Mind screen" width="240" /><br />
-      <b>Mind &amp; Mood</b><br />
-      <sub>Quick venting, 8-mood check-in &amp; journal</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/showcase/09-coach.png" alt="AI Coach screen" width="240" /><br />
-      <b>AI Coach</b><br />
-      <sub>Live context chat, photo scan &amp; 1-tap logging</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/showcase/01-today.png" alt="Today — Quick log, calories and daily summary" width="265" />
+  <img src="docs/showcase/02-nutrition.png" alt="Nutrition — Macros, micronutrients and pantry" width="265" />
+  <img src="docs/showcase/03-skincare.png" alt="Skincare — Smart AM/PM routines and safety" width="265" />
+  <img src="docs/showcase/04-microneedling.png" alt="Microneedling — Next session and gentle recovery" width="265" />
+  <img src="docs/showcase/05-haircare.png" alt="Hair Care — Wash-day steps and scalp massage" width="265" />
+  <img src="docs/showcase/06-sleep.png" alt="Sleep and Dreams — Sleep rhythm and A4 dream diary" width="265" />
+  <img src="docs/showcase/07-cycle.png" alt="Cycle — Phase ring and cycle-aware tips" width="265" />
+  <img src="docs/showcase/08-mind.png" alt="Mind and Mood — Quick venting, moods and journal" width="265" />
+  <img src="docs/showcase/09-coach.png" alt="AI Coach — Live context chat and 1-tap logging" width="265" />
+</p>
 
 ---
 
