@@ -3,6 +3,7 @@ import { useLog } from '../../lib/log';
 import type { InventoryItem, SupplementStackItem } from '../../lib/db/entities.ts';
 import type { ListEntry } from '../../lib/dna/types.ts';
 import { dnaAvoidFor, isOwned, pregnancyView, slotOf, SLOTS, type Slot } from '../../lib/supplements/stack.ts';
+import { matchingFoodEntries } from '../../lib/supplements/foodSync.ts';
 import { isLow, perDay, daysLeft } from '../../lib/supplements/stock.ts';
 import { factsOf, groupProducts, stockLinkOf, type ShelfFacts, type SuppProduct } from '../../lib/supplements/shelf.ts';
 import { useSettings } from '../../store/settings';
@@ -29,6 +30,7 @@ export function useStack(forDate?: string): { products: ShelfProduct[]; rows: Ro
   const stack = useLog('supplements');
   const inv = useLog('inventory');
   const taken = useLog('calendarCompletions', { date });
+  const food = useLog('foodLog', { date });
   const mode = useSettings((s) => s.pregnancy);
   const profile = useDnaTargetProfile();
   useEffect(() => { void migrateSuppListKinds(); }, []);
@@ -45,13 +47,13 @@ export function useStack(forDate?: string): { products: ShelfProduct[]; rows: Ro
       if (view === 'hide') continue;
       const stock = s.inventoryItemId ? inv.items.find((i) => i.id === s.inventoryItemId) : undefined;
       out.push({
-        s, slot: slotOf(s), taken: ticked.has(s.id), stock, bought: !!stock?.boughtOn,
+        s, slot: slotOf(s), taken: ticked.has(s.id) || matchingFoodEntries(s, food.items).length > 0, stock, bought: !!stock?.boughtOn,
         low: stock ? isLow(stock.quantity, perDay(s)) : false, left: stock ? daysLeft(stock.quantity, perDay(s)) : null,
         preg: view, avoid: dnaAvoidFor(s.name, avoidList),
       });
     }
     return out;
-  }, [stack.items, inv.items, taken.items, mode, avoidList]);
+  }, [stack.items, inv.items, taken.items, food.items, mode, avoidList]);
 
   // the shelf: one product per thing she owns (a twice-a-day supplement is one product with a morning and an evening record)
   const today = date;

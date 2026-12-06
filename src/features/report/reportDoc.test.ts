@@ -167,4 +167,14 @@ describe('buildReportDoc', () => {
     const h = doc.blocks.filter((b) => b.t === 'h2').map((b) => (b as { text: string }).text);
     expect(h).toEqual(['report.d.summary', 'report.d.meds', 'report.d.supplements', 'report.d.lifestyle', 'report.d.sleep', 'report.d.labs']);
   });
+
+  it('uses live medicalHistory allergies (translated) in About me over stale profile.allergies', () => {
+    const doc = buildReportDoc(input({
+      profile: { allergies: ['OldStale'] },
+      history: [{ ...base, id: 'a1', kind: 'allergy', name: 'animalFur', createdAt: '2026-11-01T00:00:00Z' }, { ...base, id: 'a2', kind: 'allergy', name: 'Penicillin', createdAt: '2026-11-02T00:00:00Z' }] as never,
+    }), defaultInclude(), t, 'hr');
+    const kv = doc.blocks.filter((b) => b.t === 'kv').flatMap((b) => (b as { rows: [string, string][] }).rows);
+    const row = kv.find(([k]) => k === 'report.d.allergies');
+    expect(row?.[1]).toBe('tracker.allergy.animalFur, Penicillin');
+  });
 });

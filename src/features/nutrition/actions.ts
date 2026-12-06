@@ -5,15 +5,18 @@ import { displayName, type NewFoodEntry } from './diary.ts';
 import { movePatch } from './entryEdit.ts';
 import type { DateKey } from '../../lib/db/entities.ts';
 import { caffeineHeadsUp } from '../sleep/caffeineHint.ts';
+import { syncSupplementsOnFoodAdded, syncSupplementsOnFoodRemoved } from '../supplements/actions.ts';
 import './strings.ts';
 import './diaryStrings.ts';
 
 /** Log one entry with the friendly "Added · Undo" toast. */
-export const logFood = (e: NewFoodEntry, message?: string) => {
+export async function logFood(e: NewFoodEntry, message?: string) {
   const base = message ?? i18n.t('food.added', { name: e.source === 'eating-out' ? e.name : displayName(e.name, e.foodRef?.kind === 'food' ? e.foodRef.id : undefined) });
   const hint = caffeineHeadsUp([e]);
-  return logCreate('foodLog', e as Parameters<typeof logCreate<'foodLog'>>[1], hint ? `${base}. ${hint}` : base);
-};
+  const rec = await logCreate('foodLog', e as Parameters<typeof logCreate<'foodLog'>>[1], hint ? `${base}. ${hint}` : base);
+  if (rec) void syncSupplementsOnFoodAdded(rec);
+  return rec;
+}
 
 /** Log several entries as one action: one toast, one Undo that reverses all of them. */
 export async function logFoods(list: NewFoodEntry[], message: string): Promise<FoodLogEntry[]> {
@@ -26,6 +29,7 @@ export async function logFoods(list: NewFoodEntry[], message: string): Promise<F
   if (!results.length) return [];
   const undo: UndoHandle = { expiresAt: Math.min(...results.map((r) => r.undo.expiresAt)), undo: async () => (await Promise.all(results.map((r) => r.undo.undo()))).every(Boolean) };
   useToast.getState().show(message, undo);
+  for (const r of results) void syncSupplementsOnFoodAdded(r.record);
   return results.map((r) => r.record);
 }
 
@@ -37,4 +41,8 @@ export async function moveEntry(e: FoodLogEntry, meal: MealSlot): Promise<boolea
 }
 
 /** Remove an entry (soft delete) with the Undo toast; no confirm dialog. */
-export const removeEntry = (id: string) => logRemove('foodLog', id, i18n.t('food.removed'));
+export async function removeEntry(id: string) {
+  const existing = await logService('foodLog').get(id).catch(() => undefined);
+  await logRemove('foodLog', id, i18n.t('food.removed'));
+  if (existing) void syncSupplementsOnFoodRemoved(existing);
+}

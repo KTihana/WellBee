@@ -1,13 +1,18 @@
 import i18n from '../../i18n';
 import { useToast, logService, type UndoHandle } from '../../lib/log';
-import type { CalendarCompletion, DateKey, InventoryItem, ShoppingItem, SupplementStackItem } from '../../lib/db/entities.ts';
+import type { CalendarCompletion, DateKey, FoodLogEntry, InventoryItem, ShoppingItem, SupplementStackItem } from '../../lib/db/entities.ts';
+import { Repo } from '../../lib/db/repo.ts';
 import { cheapestStore } from '../../lib/inventory/stores.ts';
-import { DNA_SUGGESTION, doseText, slotFields, slotOf, starterId, type Slot, type StarterItem } from '../../lib/supplements/stack.ts';
+import { DNA_SUGGESTION, doseText, isOwned, slotFields, slotOf, starterId, type Slot, type StarterItem } from '../../lib/supplements/stack.ts';
+import { fallbackProteinEntry, isFoodLikeSupplement, latestMatchingFood, matchingFoodEntries, mealForSuppSlot, supplementMatchesFoodName } from '../../lib/supplements/foodSync.ts';
+import { productToFood, type Product } from '../../lib/barcode/product.ts';
+import { search as searchFoods } from '../../lib/foods';
+import { entryFromFood, foodName } from '../nutrition/foodEntry.ts';
 import { afterTick, afterUntick, listAction, perDay, refilled, unitsPerTick } from '../../lib/supplements/stock.ts';
 import { tickItem } from '../inventory/actions.ts';
 import { blockDemoWrite } from '../../lib/dev/demoMode.ts';
 import '../../components/layout/demoStrings.ts';
-import { dayKeyOf } from '../nutrition/diary.ts';
+import { dayKeyOf, timeKeyOf } from '../nutrition/diary.ts';
 import { startPatch, type StartWhen } from '../../lib/approxDate.ts';
 import { suppLabel } from '../../lib/supplements/names.ts';
 import { groupKeyOf } from '../../lib/supplements/shelf.ts';
@@ -20,6 +25,68 @@ const stack = () => logService('supplements');
 const inv = () => logService('inventory');
 const done = () => logService('calendarCompletions');
 const list = () => logService('shoppingList');
+const foodLog = () => logService('foodLog');
+const productsRepo = new Repo<Product>('products');
+
+/** Build a Nutrition Diary entry for a food-linked supplement (reusing her past food log, saved product, food DB, or protein fallback). */
+async function buildFoodForSupplement(s: SupplementStackItem, date: DateKey): Promise<Omit<FoodLogEntry, 'id' | 'createdAt' | 'updatedAt'> | null> {
+  const time = timeKeyOf();
+  const allFoods = await foodLog().list();
+  const prev = latestMatchingFood(s, allFoods);
+  if (prev) {
+    return {
+      date, time, meal: prev.meal, foodRef: prev.foodRef, name: prev.name, grams: prev.grams,
+      ...(prev.unit ? { unit: prev.unit } : {}), ...(prev.pieces ? { pieces: prev.pieces } : {}),
+      ...(prev.servings ? { servings: prev.servings } : {}), ...(prev.portionLabel ? { portionLabel: prev.portionLabel } : {}),
+      nutrients: { ...prev.nutrients }, kcal: prev.kcal, source: 'repeat',
+      ...(prev.quick ? { quick: prev.quick } : {}),
+    };
+  }
+  const grams = s.dose > 0 && /^(g|gr|grams?|ml)$/i.test(s.doseUnit.trim()) ? Math.round(s.dose) : 30;
+  const meal = mealForSuppSlot(slotOf(s));
+  const saved = (await productsRepo.all().catch(() => [])).find((p) => !p.deletedAt && supplementMatchesFoodName(s.name, p.name));
+  if (saved) {
+    const f = productToFood(saved);
+    return entryFromFood(f, grams, meal, date, time, saved.name);
+  }
+  if (!isFoodLikeSupplement(s.name)) return null;
+  const hits = await searchFoods(s.name, 5).catch(() => []);
+  const hit = hits.find((h) => supplementMatchesFoodName(s.name, h.food.en) || (h.food.hr ? supplementMatchesFoodName(s.name, h.food.hr) : false));
+  if (hit) {
+    const lang = i18n.language === 'hr' ? 'hr' : 'en';
+    return entryFromFood(hit.food, grams, meal, date, time, foodName(hit.food, lang));
+  }
+  return fallbackProteinEntry(s, date, time);
+}
+
+/** When a food is logged in Nutrition Diary, tick any matching active supplement on that day. */
+export async function syncSupplementsOnFoodAdded(entry: Pick<FoodLogEntry, 'name' | 'date'>): Promise<void> {
+  try {
+    const owned = (await stack().list()).filter((s) => !s.stoppedOn && isOwned(s) && supplementMatchesFoodName(s.name, entry.name));
+    if (!owned.length) return;
+    const rows = await takenOn(entry.date);
+    for (const s of owned) {
+      if (rows.some((r) => r.itemId === s.id)) continue;
+      await tickOne(s, entry.date);
+      await syncList(s);
+    }
+  } catch { /* non-blocking sync */ }
+}
+
+/** When a food is removed from Nutrition Diary, untick any matching supplement on that day if no other matching food remains. */
+export async function syncSupplementsOnFoodRemoved(entry: Pick<FoodLogEntry, 'name' | 'date'>): Promise<void> {
+  try {
+    const owned = (await stack().list()).filter((s) => !s.stoppedOn && isOwned(s) && supplementMatchesFoodName(s.name, entry.name));
+    if (!owned.length) return;
+    const remaining = await foodLog().list(entry.date);
+    const rows = await takenOn(entry.date);
+    for (const s of owned) {
+      if (matchingFoodEntries(s, remaining).length > 0) continue;
+      const row = rows.find((r) => r.itemId === s.id);
+      if (row) { await untickOne(s, row); await syncList(s); }
+    }
+  } catch { /* non-blocking sync */ }
+}
 
 /** Several undo handles as one. */
 const all = (hs: UndoHandle[]): UndoHandle => ({ expiresAt: Math.min(...hs.map((h) => h.expiresAt)), undo: async () => (await Promise.all(hs.map((h) => h.undo()))).every(Boolean) });
@@ -89,11 +156,19 @@ async function untickOne(s: SupplementStackItem, row: CalendarCompletion): Promi
   return hs;
 }
 
-/** One tap on a row: tick, or untick when already ticked. */
+/** One tap on a row: tick, or untick when already ticked. Syncs food-linked supplements (e.g. protein powders) two-way with Nutrition Diary. */
 export async function toggle(s: SupplementStackItem, date: DateKey): Promise<void> {
   try {
     const row = (await takenOn(date)).find((r) => r.itemId === s.id);
-    if (row) await untickOne(s, row); else await tickOne(s, date);
+    const todaysFoods = matchingFoodEntries(s, await foodLog().list(date));
+    if (row || todaysFoods.length > 0) {
+      if (row) await untickOne(s, row);
+      for (const f of todaysFoods) await foodLog().remove(f.id);
+    } else {
+      await tickOne(s, date);
+      const entry = await buildFoodForSupplement(s, date);
+      if (entry) await foodLog().create(entry);
+    }
     await syncList(s);
   } catch { fail(); }
 }
@@ -102,12 +177,25 @@ export async function toggle(s: SupplementStackItem, date: DateKey): Promise<voi
 export async function setGroup(group: string, items: SupplementStackItem[], date: DateKey, on: boolean): Promise<void> {
   try {
     const rows = await takenOn(date);
+    const dayFoods = await foodLog().list(date);
     const hs: UndoHandle[] = [];
     const touched: SupplementStackItem[] = [];
     for (const s of items) {
       const row = rows.find((r) => r.itemId === s.id);
-      if (on && !row) { hs.push(...(await tickOne(s, date))); touched.push(s); }
-      if (!on && row) { hs.push(...(await untickOne(s, row))); touched.push(s); }
+      const matchedFoods = matchingFoodEntries(s, dayFoods);
+      if (on && !row) {
+        hs.push(...(await tickOne(s, date)));
+        if (matchedFoods.length === 0) {
+          const entry = await buildFoodForSupplement(s, date);
+          if (entry) hs.push((await foodLog().create(entry)).undo);
+        }
+        touched.push(s);
+      }
+      if (!on && (row || matchedFoods.length > 0)) {
+        if (row) hs.push(...(await untickOne(s, row)));
+        for (const f of matchedFoods) hs.push((await foodLog().remove(f.id)).undo);
+        touched.push(s);
+      }
     }
     if (!hs.length) return;
     for (const s of touched) await syncList(s, true);

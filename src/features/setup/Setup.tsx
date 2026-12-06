@@ -10,6 +10,9 @@ import { useBackup } from '../backup/store.ts';
 import { saveState } from '../../lib/backup/service.ts';
 import { BackupStep, BodyStep, CycleStep, GoalsStep, MoreStep, type Draft } from './steps.tsx';
 import { useProfile } from './profileStore.ts';
+import { repos } from '../../lib/db/repos.ts';
+import type { HistoryRecord } from '../../lib/db/health-entities.ts';
+import { emitLogChange } from '../../lib/log';
 import '../sync/strings.ts';
 import './strings.ts';
 import './setup.css';
@@ -55,7 +58,25 @@ export function Setup({ mode, onDone }: { mode: 'first' | 'edit'; onDone: () => 
     try {
       if (!(await guardCode())) return;
       const { allergies, ...rest } = draft;
-      await useProfile.getState().save({ ...rest, ...(allergies ? { allergies: allergies.map((a) => a.trim()).filter(Boolean) } : {}), setupDoneAt: existing?.setupDoneAt ?? new Date().toISOString() });
+      const cleanAllergies = allergies ? allergies.map((a) => a.trim()).filter(Boolean) : undefined;
+      await useProfile.getState().save({ ...rest, ...(cleanAllergies ? { allergies: cleanAllergies } : {}), setupDoneAt: existing?.setupDoneAt ?? new Date().toISOString() });
+      if (cleanAllergies) {
+        try {
+          const all = (await repos.medicalHistory.all()) as HistoryRecord[];
+          const live = all.filter((r) => !r.deletedAt && r.kind === 'allergy');
+          const norm = (s: string) => s.trim().toLowerCase();
+          const want = new Set(cleanAllergies.map(norm));
+          const have = new Set(live.map((r) => norm(r.name)));
+          let changed = false;
+          for (const rec of live) {
+            if (!want.has(norm(rec.name))) { await repos.medicalHistory.put({ ...rec, deletedAt: new Date().toISOString() }); changed = true; }
+          }
+          for (const name of cleanAllergies) {
+            if (!have.has(norm(name))) { await repos.medicalHistory.put({ kind: 'allergy', name } as never); changed = true; }
+          }
+          if (changed) emitLogChange('medicalHistory');
+        } catch { /* ignore if locked */ }
+      }
       if (skippedBackup && !useBackup.getState().hasCode) await saveState({ skippedAt: new Date().toISOString() });
       else await firstBackupIfSilent().catch(() => false);
     } finally { setBusy(false); }

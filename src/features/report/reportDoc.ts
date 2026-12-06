@@ -8,7 +8,9 @@ import type { TFunction } from 'i18next';
 import type { PracticeSession, SkinLogEntry, SkinProduct, BodyEntry, Checkup, CycleDay, DateKey, FoodLogEntry, HomeReading, LabReport, MoodEntry, Profile, Screening, SleepEntry, SupplementStackItem, Treatment, VentEntry, WaterEntry, Workout, ActivityDay } from '../../lib/db/entities.ts';
 import type { ChangeRec } from '../../lib/db/change-entities.ts';
 import type { HabitEntry } from '../../lib/db/habit-entities.ts';
+import type { HistoryRecord } from '../../lib/db/health-entities.ts';
 import type { HairLogEntry, HairProduct } from '../../lib/db/hair-entities.ts';
+import { ALLERGIES, historyLabel, ofHistoryKind } from '../../lib/medicalHistory.ts';
 import type { CycleRecord } from '../../lib/cycle-history.ts';
 import { summarizeHistory } from '../../lib/cycle-history.ts';
 import { medicationsIn } from '../../lib/habits.ts';
@@ -53,6 +55,8 @@ export interface ReportInput {
   cycles: CycleRecord[]; cycleDays: CycleDay[]; checkups: Checkup[]; sleep: SleepEntry[]; mood: MoodEntry[]; screenings: Screening[];
   body: BodyEntry[]; changes: ChangeRec[]; food: FoodLogEntry[]; water: WaterEntry[]; activity: ActivityDay[]; workouts: Workout[];
   habits: HabitEntry[]; vent: VentEntry[]; dna?: DnaLineIn[];
+  /** live medical history records (used so About me -> Allergies always matches My history, translated to the report language) */
+  history?: readonly HistoryRecord[];
   /** skin and hair care: their own section, never part of the medicines */
   practice?: PracticeSession[];
   /** calendar completions (the routine's done days; with the skin steps they give the sunscreen line) */
@@ -95,7 +99,12 @@ export function buildReportDoc(i: ReportInput, include: Include, t: TFunction, l
   // about me
   if (include.profile && i.profile) {
     const p = i.profile, rows: [string, string][] = [];
-    if (p.allergies?.length) rows.push([r('allergies'), p.allergies.join(', ')]);
+    const tStr = (k: string, o?: Record<string, unknown>) => t(k as never, o as never) as unknown as string;
+    const hasHistoryAllergies = (i.history ?? []).some((rec) => rec.kind === 'allergy');
+    const allergyList = hasHistoryAllergies
+      ? ofHistoryKind(i.history!, 'allergy').map((rec) => historyLabel(rec, tStr)).reverse()
+      : (p.allergies ?? []).map((a) => ((ALLERGIES as readonly string[]).includes(a) ? tStr(`tracker.allergy.${a}`) : a));
+    if (allergyList.length) rows.push([r('allergies'), allergyList.join(', ')]);
     if (p.diet) rows.push([r('diet'), (t(`report.d.dietKind.${dietOf(p)}`, { defaultValue: p.diet } as never) as unknown as string)]);
     if (p.dislikes?.length) rows.push([r('dislikes'), p.dislikes.join(', ')]);
     if (p.pregnancyMode && p.pregnancyMode !== 'off') rows.push([r('pregnancy'), r(`preg.${p.pregnancyMode}`)]);

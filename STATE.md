@@ -9,16 +9,16 @@ _Last updated: 2026-12-06. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **Local (unpushed)** — Redesigned Microneedling **Sessions** history card ([NeedleSessions.tsx](./src/features/skincare/NeedleSessions.tsx), [moreStrings.ts](./src/features/skincare/moreStrings.ts), [skincare.css](./src/styles/skincare.css)): header count (`N logged`), vertical theme accent bar per session, bold date + relative time (`Yesterday` / `2 weeks ago`), product subtitle, structured `DEPTH` / `NEEDLE` / `WHERE` specs, `TREATED` areas section, and visual `REDNESS` timeline (`Day 0` → `Day 1` → `Day 2`) with theme-adaptive severity dots. Verified Light/Mono/HR phone (`390x844`) & Desktop (`1280x800`), `0px` overflow, `typecheck`, `check:spacing`, `build`, and 15/15 skin tests (165/165).
-2. **`c893f94`** — Redesigned Microneedling **Next session** card ([TreatmentsCard.tsx](./src/features/skincare/TreatmentsCard.tsx), [SkinToday.tsx](./src/features/skincare/SkinToday.tsx), [moreStrings.ts](./src/features/skincare/moreStrings.ts), [skincare.css](./src/styles/skincare.css)).
-3. **`26325b7`** — Redrew WellBee launcher & web app icon in pure vectors on a pinkish gradient with zero white box (`ic_launcher_foreground_bee.xml`, `ic_launcher_bg_gradient.xml`, `favicon.svg`, regenerated PNGs).
-4. **`bef8b8d`** — Cleaned up Microneedling **Next session** card initial layout.
-5. **`0c3bd0c`** — 10-item batch: shorter toasts (`1.8s`/`3s`), AI expired product scan warning, bilingual allergies & family history pickers, per-food micronutrients under `More`, post-microneedling AM+PM active pause, product usage frequency & cooldown scheduling (`frequency.ts`), flexible custom nap minutes, pumpkin seed oil staple, and sub-tab swipe (`AppShell.tsx`).
+1. **Local (unpushed)** — Fixed live **Allergies → Doctor Report** sync & translation ([reportDoc.ts](./src/features/report/reportDoc.ts), [useReportData.ts](./src/features/report/useReportData.ts), [Setup.tsx](./src/features/setup/Setup.tsx)) + **Two-way Supplements ↔ Nutrition Diary sync** for food/protein supplements like *Iced coffee protein* ([foodSync.ts](./src/lib/supplements/foodSync.ts), [supplements/actions.ts](./src/features/supplements/actions.ts), [supplements/hooks.ts](./src/features/supplements/hooks.ts), [nutrition/actions.ts](./src/features/nutrition/actions.ts)). Verified `typecheck`, `build`, and 6/6 test files (42/42 tests).
+2. **`d2ad195`** — Redesigned Microneedling **Sessions** history card ([NeedleSessions.tsx](./src/features/skincare/NeedleSessions.tsx), [moreStrings.ts](./src/features/skincare/moreStrings.ts), [skincare.css](./src/styles/skincare.css)).
+3. **`c893f94`** — Redesigned Microneedling **Next session** card ([TreatmentsCard.tsx](./src/features/skincare/TreatmentsCard.tsx), [SkinToday.tsx](./src/features/skincare/SkinToday.tsx), [moreStrings.ts](./src/features/skincare/moreStrings.ts), [skincare.css](./src/styles/skincare.css)).
+4. **`26325b7`** — Redrew WellBee launcher & web app icon in pure vectors on a pinkish gradient with zero white box.
+5. **`bef8b8d`** — Cleaned up Microneedling **Next session** card initial layout.
 
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**
 - `npm run check:spacing`: **0 violations**
-- `npx vitest run src/lib/skin/ src/features/skincare/`: **15/15 files (165/165 tests) passed**
+- `npx vitest run src/lib/supplements/ src/features/report/`: **6/6 files (42/42 tests) passed**
 - `npm run build`: **succeeded**
 - Headless Chrome phone (`390x844`) Light EN, Mono EN, Light HR & Desktop (`1280x800`) screenshots verified (`0px` overflow).
 
