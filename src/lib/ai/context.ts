@@ -1,6 +1,9 @@
 import { repos } from '../db/repos.ts';
 import { dayKey } from '../../features/water/water.ts';
+import { dayTotals } from '../../features/nutrition/diary.ts';
 import { averageTotals } from '../../features/nutrition/macroSplit.ts';
+import { mergeSupplementAverages, mergeSupplementNutrients } from '../../features/nutrition/supplementNutrients.ts';
+import { treatmentsOf } from '../skin/treatments.ts';
 
 export type AiDomain =
   | 'nutrition'
@@ -91,6 +94,19 @@ export async function buildWellBeeContext(scope: AiScope, lang: 'en' | 'hr' = 'e
     if (bits.length) sections.push(`## Profile\n- ${bits.join(', ')} (today is ${today})`);
   }
 
+  // Shared supplement stack + completion ticks so both Nutrition (combined micronutrients) and Supplements (taken today / 7-day log) stay 100% live and in sync.
+  const [allSupps, allCompletions] = (scope.nutrition || scope.supplements)
+    ? await Promise.all([
+      safeList(() => repos.supplements.all()),
+      safeList(() => repos.calendarCompletions.all()),
+    ])
+    : [[], []];
+  const liveSupps = allSupps.filter((s) => !s.deletedAt && !s.stoppedOn);
+  const suppById = new Map(liveSupps.map((s) => [s.id, s]));
+  const suppCompletions = allCompletions.filter((c) => !c.deletedAt && c.status === 'done' && suppById.has(c.itemId));
+  const takenTodayIds = new Set(suppCompletions.filter((c) => c.date === today).map((c) => c.itemId));
+  const takenTodaySupps = liveSupps.filter((s) => takenTodayIds.has(s.id));
+
   if (scope.nutrition) {
     const [foods, water, inv, shop] = await Promise.all([
       safeList(() => repos.foodLog.all()),
@@ -112,13 +128,23 @@ export async function buildWellBeeContext(scope: AiScope, lang: 'en' | 'hr' = 'e
     } else if (last7Dates.length) {
       const latestDay = last7Dates[last7Dates.length - 1];
       const latestMeals = liveFoods.filter((f) => f.date === latestDay);
-      lines.push(`- Nothing logged yet today; last logged day (${latestDay}): ${latestMeals.map((f) => `${f.name} (${f.meal}, ${Math.round(f.kcal ?? 0)} kcal)`).join('; ')}`);
+      lines.push(`- Nothing eaten yet today; last food day (${latestDay}): ${latestMeals.map((f) => `${f.name} (${f.meal}, ${Math.round(f.kcal ?? 0)} kcal)`).join('; ')}`);
+    }
+    const fmtTotals = (t: ReturnType<typeof dayTotals>['totals']) => {
+      const fmt = (k: keyof typeof t, unit: string) => (t[k] != null ? `${Math.round((t[k] as number) * 10) / 10} ${unit}` : '0 ' + unit);
+      return `kcal=${fmt('kcal', 'kcal')}, protein=${fmt('protein', 'g')}, carbs=${fmt('carbs', 'g')}, fat=${fmt('fat', 'g')}, fibre=${fmt('fibre', 'g')}, iron=${fmt('fe', 'mg')}, B12=${fmt('b12', 'µg')}, zinc=${fmt('zn', 'mg')}, omega3(ALA/EPA/DHA)=${fmt('ala', 'g')}, calcium=${fmt('ca', 'mg')}, vitD=${fmt('vitD', 'µg')}, vitC=${fmt('vitC', 'mg')}, magnesium=${fmt('mg', 'mg')}, folate=${fmt('folate', 'µg')}`;
+    };
+    if (todayFoods.length || (scope.supplements && takenTodaySupps.length)) {
+      const todayBase = dayTotals(todayFoods);
+      const todayCombined = scope.supplements ? mergeSupplementNutrients(todayBase, takenTodaySupps) : todayBase;
+      lines.push(`- Today's nutrient totals (${today}, food${scope.supplements ? ' + taken supplements' : ''}): ${fmtTotals(todayCombined.totals)}`);
     }
     if (last7Dates.length) {
-      const avg = averageTotals(liveFoods, last7Dates[0], last7Dates[last7Dates.length - 1]);
-      const t = avg.totals;
-      const fmt = (k: keyof typeof t, unit: string) => (t[k] != null ? `${Math.round((t[k] as number) * 10) / 10} ${unit}` : 'unknown');
-      lines.push(`- Last ${last7Dates.length} logged days daily averages (${last7Dates[0]} to ${last7Dates[last7Dates.length - 1]}): kcal=${fmt('kcal', 'kcal')}, protein=${fmt('protein', 'g')}, carbs=${fmt('carbs', 'g')}, fat=${fmt('fat', 'g')}, fibre=${fmt('fibre', 'g')}, iron=${fmt('fe', 'mg')}, B12=${fmt('b12', 'µg')}, zinc=${fmt('zn', 'mg')}, omega3(ALA)=${fmt('ala', 'g')}, calcium=${fmt('ca', 'mg')}, vitD=${fmt('vitD', 'µg')}, vitC=${fmt('vitC', 'mg')}, magnesium=${fmt('mg', 'mg')}, folate=${fmt('folate', 'µg')}`);
+      const avgBase = averageTotals(liveFoods, last7Dates[0], last7Dates[last7Dates.length - 1]);
+      const avgCombined = scope.supplements
+        ? mergeSupplementAverages(avgBase, liveSupps, suppCompletions, last7Dates[0], last7Dates[last7Dates.length - 1])
+        : avgBase;
+      lines.push(`- Last ${last7Dates.length} logged days daily averages (${last7Dates[0]} to ${last7Dates[last7Dates.length - 1]}, food${scope.supplements ? ' + taken supplements' : ''}): ${fmtTotals(avgCombined.totals)}`);
     }
     if (recentFoods.length) {
       lines.push(`- Recent foods logged: ${[...new Set(recentFoods.map((f) => f.name))].slice(0, 18).join(', ')}`);
@@ -134,10 +160,30 @@ export async function buildWellBeeContext(scope: AiScope, lang: 'en' | 'hr' = 'e
   }
 
   if (scope.supplements) {
-    const supps = (await safeList(() => repos.supplements.all())).filter((s) => !s.deletedAt);
-    counts.supplements = supps.length;
-    if (supps.length) {
-      sections.push(`## Supplements\n${supps.map((s) => `- ${s.name}${s.dose ? ` (${s.dose})` : ''}${s.brand ? ` · ${s.brand}` : ''}`).join('\n')}`);
+    const recentSuppDates = [...new Set(suppCompletions.map((c) => c.date))].sort().slice(-7).reverse();
+    counts.supplements = liveSupps.length + suppCompletions.filter((c) => recentSuppDates.includes(c.date)).length;
+    if (liveSupps.length || suppCompletions.length) {
+      const fmtSupp = (s: typeof liveSupps[number]) => `${s.name}${s.dose ? ` (${s.dose}${s.doseUnit ? ` ${s.doseUnit}` : ''})` : ''}${s.brand ? ` · ${s.brand}` : ''}`;
+      const lines: string[] = [];
+      if (takenTodaySupps.length) {
+        lines.push(`- TAKEN TODAY (${today}): ${takenTodaySupps.map(fmtSupp).join('; ')}`);
+      } else {
+        lines.push(`- TAKEN TODAY (${today}): none ticked yet`);
+      }
+      const notTakenToday = liveSupps.filter((s) => !takenTodayIds.has(s.id));
+      if (notTakenToday.length) {
+        lines.push(`- Not yet taken today: ${notTakenToday.map(fmtSupp).join('; ')}`);
+      }
+      const pastDates = recentSuppDates.filter((d) => d !== today).slice(0, 6);
+      if (pastDates.length) {
+        const hist = pastDates.map((d) => {
+          const names = [...new Set(suppCompletions.filter((c) => c.date === d).map((c) => suppById.get(c.itemId)?.name).filter(Boolean))];
+          return `${d}: ${names.join(', ')}`;
+        });
+        lines.push(`- Recent days taken: ${hist.join(' | ')}`);
+      }
+      lines.push(`- Full active supplement stack: ${liveSupps.map(fmtSupp).join('; ')}`);
+      sections.push(`## Supplements & Vitamins\n${lines.join('\n')}`);
     }
   }
 
@@ -185,18 +231,21 @@ export async function buildWellBeeContext(scope: AiScope, lang: 'en' | 'hr' = 'e
   }
 
   if (scope.care) {
-    const [skin, hair, teeth] = await Promise.all([
+    const [skin, skinLog, hair, teeth] = await Promise.all([
       safeList(() => repos.skinShelf.all()),
+      safeList(() => repos.skinLog.all()),
       safeList(() => repos.hairShelf.all()),
       safeList(() => repos.teethShelf.all()),
     ]);
     const s = skin.filter((x) => !x.deletedAt);
+    const treats = treatmentsOf(skinLog).slice(0, 5);
     const h = hair.filter((x) => !x.deletedAt);
     const te = teeth.filter((x) => !x.deletedAt);
-    counts.care = s.length + h.length + te.length;
+    counts.care = s.length + treats.length + h.length + te.length;
     if (counts.care) {
       const lines: string[] = [];
       if (s.length) lines.push(`- Skincare shelf: ${s.slice(0, 20).map((x) => `${x.name} (${x.type ?? 'product'})`).join(', ')}`);
+      if (treats.length) lines.push(`- Recent skin treatments: ${treats.map((tr) => `${tr.date} ${tr.kind}${tr.depth ? ` (${tr.depth} mm)` : ''}`).join('; ')}`);
       if (h.length) lines.push(`- Hair care shelf: ${h.slice(0, 15).map((x) => x.name).join(', ')}`);
       if (te.length) lines.push(`- Teeth shelf: ${te.slice(0, 10).map((x) => x.name).join(', ')}`);
       sections.push(`## Skincare, Hair & Teeth\n${lines.join('\n')}`);
