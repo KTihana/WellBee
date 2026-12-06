@@ -125,6 +125,37 @@
   .skin-treat__actions .atc { display: flex; }
   .skin-treat__actions .atc__btn { flex: 1; justify-content: center; min-height: var(--tap); }
   .skin-treat__actions .atc__label { align-items: center; text-align: center; }
+
+  /* Microneedling sessions history cards */
+  .skin-sess__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .skin-sess__count { flex: none; font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .skin-sess-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+  .skin-sess + .skin-sess { border-top: var(--hairline-w) solid var(--color-placeholder); padding-top: var(--space-5); }
+  .skin-sess__btn { position: relative; display: grid; gap: var(--space-4); width: 100%; box-sizing: border-box; padding: var(--space-1) 0 var(--space-1) var(--space-5); font: inherit; color: var(--color-ink); text-align: left; background: none; border: 0; cursor: pointer; }
+  .skin-sess__btn::before { content: ''; position: absolute; inset-block: var(--space-1); inset-inline-start: 0; width: var(--space-1); border-radius: 999px; background: var(--color-accent); }
+  .skin-sess__btn:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; border-radius: var(--radius-chip); }
+  .skin-sess__header { display: grid; gap: var(--space-1); }
+  .skin-sess__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .skin-sess__date { font-size: var(--text-stat); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-ink); }
+  .skin-sess__ago { flex: none; font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink-muted); white-space: nowrap; }
+  .skin-sess__product { font-size: var(--text-body); font-weight: 500; color: var(--color-ink-muted); line-height: 1.35; overflow-wrap: anywhere; }
+  .skin-sess__specs { display: flex; flex-wrap: wrap; column-gap: var(--space-6); row-gap: var(--space-3); }
+  .skin-sess__spec { display: grid; gap: var(--space-1); min-width: 0; }
+  .skin-sess__val { font-size: calc(16px * var(--text-scale)); font-weight: 800; line-height: 1.2; color: var(--color-ink); white-space: nowrap; }
+  .skin-sess__lbl { font-size: calc(11px * var(--text-scale)); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-muted); line-height: 1.2; }
+  .skin-sess__sec { display: grid; gap: var(--space-2); border-top: var(--hairline-w) solid var(--color-placeholder); padding-top: var(--space-4); }
+  .skin-sess__spots { font-size: var(--text-body); font-weight: 500; line-height: 1.45; color: var(--color-ink); overflow-wrap: anywhere; }
+  .skin-sess__trail { display: flex; align-items: flex-start; gap: var(--space-3); padding-top: var(--space-1); }
+  .skin-sess__node { display: grid; gap: var(--space-1); flex: none; justify-items: start; }
+  .skin-sess__node[data-align='center'] { justify-items: center; text-align: center; }
+  .skin-sess__node[data-align='end'] { justify-items: end; text-align: right; }
+  .skin-sess__dot { width: var(--space-6); height: var(--space-6); box-sizing: border-box; border-radius: 50%; border: var(--border); background: var(--color-surface-solid); }
+  .skin-sess__dot[data-level='mild'] { background: var(--color-soft-pink); }
+  .skin-sess__dot[data-level='red'] { background: var(--mood-rough); }
+  .skin-sess__dot[data-level='veryRed'] { background: var(--color-accent); }
+  .skin-sess__rval { font-size: var(--text-body); font-weight: 800; line-height: 1.2; color: var(--color-ink); white-space: nowrap; }
+  .skin-sess__rday { font-size: var(--text-eyebrow); font-weight: 500; line-height: 1.2; color: var(--color-ink-muted); white-space: nowrap; }
+  .skin-sess__line { flex: 1 1 var(--space-4); height: var(--border-w); margin-top: calc((var(--space-6) - var(--border-w)) / 2); border-radius: 999px; background: var(--color-placeholder); }
   .skin-photos__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
   .skin-photo { position: relative; display: block; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; cursor: pointer; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-chip); }
   .skin-photo:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }

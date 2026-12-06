@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Card, Chip, CloseButton, Segmented, SwipeRow, RemoveButton, Tick } from '../../components/ui';
 import type { DateKey } from '../../lib/db/entities.ts';
@@ -78,7 +78,20 @@ function Form({ onClose, session, today, selectedDate, last, api }: { onClose: (
   );
 }
 
-/** Session history, newest first: date, depth and place, and the redness trail (one bar per day 0 / 1 / 2). Tap a session to edit or remove it. */
+const diffDays = (from: DateKey, to: DateKey): number => Math.round((new Date(`${to}T12:00:00`).getTime() - new Date(`${from}T12:00:00`).getTime()) / 86400000);
+
+function relativeAgo(date: DateKey, today: DateKey, t: ReturnType<typeof useTranslation>['t']): string {
+  const d = diffDays(date, today);
+  if (d === 0) return t('skin.treat.agoToday');
+  if (d === 1) return t('skin.treat.agoYesterday');
+  if (d > 1 && d < 14) return t('skin.treat.agoDays', { count: d });
+  if (d >= 14 && d < 60) return t('skin.treat.agoWeeks', { count: Math.round(d / 7) });
+  if (d >= 60) return t('skin.treat.agoMonths', { count: Math.round(d / 30) });
+  if (d === -1) return t('skin.treat.inTomorrow');
+  return t('skin.treat.inDays', { count: Math.abs(d) });
+}
+
+/** Session history, newest first: date, product, depth/needle/where specs, treated spots, and redness timeline. Tap a session to edit or remove it. */
 export function SessionsCard({ sessions, today, selectedDate, last, api = skinNeedleApi }: { sessions: TreatmentEntry[]; today: DateKey; selectedDate?: DateKey; last?: TreatmentEntry; api?: NeedleApi }) {
   const { t } = useTranslation();
   const dateText = useDateText();
@@ -86,29 +99,70 @@ export function SessionsCard({ sessions, today, selectedDate, last, api = skinNe
   const [rev, setRev] = useState<string | null>(null);
   return (
     <Card className="skin-sessions ui-stack" data-testid="skin-sessions">
-      <div className="ui-card__title">{t('skin.treat.history')}</div>
+      <div className="skin-sess__head">
+        <h2 className="ui-card__title">{t('skin.treat.history')}</h2>
+        {sessions.length > 0 && <span className="skin-sess__count">{t('skin.treat.loggedCount', { count: sessions.length })}</span>}
+      </div>
       {sessions.length === 0 ? <p className="ui-muted skin-empty" data-testid="skin-treat-empty">{t('skin.treat.none')}</p> : (
-        <ul className="skin-list">
+        <ul className="skin-sess-list">
           {sessions.map((e) => {
-            const trail = ['0', '1', '2'].map((k) => e.redness?.[k] as Redness | undefined);
+            const specs = [
+              e.depth !== undefined ? { label: t('skin.treat.lblDepth'), value: t('skin.treat.mm', { n: e.depth }) } : null,
+              e.needle ? { label: t('skin.treat.lblNeedle'), value: t(`skin.treat.needleTypes.${e.needle}`, { defaultValue: e.needle }) } : null,
+              e.setting ? { label: t('skin.treat.lblWhere'), value: t(`skin.treat.${e.setting}`) } : null,
+            ].filter((x): x is { label: string; value: string } => x !== null);
+            const spotsText = e.spots?.length ? e.spots.map((s) => t(`skin.treat.spotNames.${s}`, { defaultValue: s })).join(', ') : '';
+            const trail = (['0', '1', '2'] as const)
+              .map((k, idx) => ({ day: idx, level: e.redness?.[k] as Redness | undefined }))
+              .filter((x): x is { day: number; level: Redness } => !!x.level);
             return (
-              <li key={e.id} className="skin-row" data-testid="skin-treat-row">
+              <li key={e.id} className="skin-sess" data-testid="skin-treat-row">
                 <SwipeRow id={e.id} revealed={rev === e.id} setRevealed={setRev} onRemove={() => void api.remove(e.id)} label={dateText(e.date)} className="rt-swipe">
-                <button type="button" className="skin-row__main" onClick={() => setEdit(e)} aria-label={`${t('skin.treat.editSession')} ${dateText(e.date)}`} data-testid="skin-treat-edit">
-                  <span className="skin-row__text">
-                    <span className="skin-row__name">{dateText(e.date)}</span>
-                    <span className="skin-row__sub">
-                      {[
-                        e.depth ? t('skin.treat.mm', { n: e.depth }) : '',
-                        e.needle ? t(`skin.treat.needleTypes.${e.needle}`, { defaultValue: e.needle }) : '',
-                        e.setting ? t(`skin.treat.${e.setting}`) : '',
-                        e.product ?? '',
-                        e.spots?.length ? e.spots.map((s) => t(`skin.treat.spotNames.${s}`, { defaultValue: s })).join(', ') : '',
-                      ].filter(Boolean).join(' · ')}
+                  <button type="button" className="skin-sess__btn" onClick={() => setEdit(e)} aria-label={`${t('skin.treat.editSession')} ${dateText(e.date)}`} data-testid="skin-treat-edit">
+                    <span className="skin-sess__header">
+                      <span className="skin-sess__top">
+                        <span className="skin-sess__date">{dateText(e.date)}</span>
+                        <span className="skin-sess__ago">{relativeAgo(e.date, today, t)}</span>
+                      </span>
+                      {e.product && <span className="skin-sess__product">{e.product}</span>}
                     </span>
-                    {trail.some(Boolean) && <span className="skin-row__sub" data-testid="skin-treat-trail">{t('skin.treat.trailLine', { list: trail.flatMap((r, k) => (r ? [`${t('skin.treat.dayN', { n: k })}: ${t(`skin.treat.rd.${r}`)}`] : [])).join(' · ') })}</span>}
-                  </span>
-                </button>
+                    {specs.length > 0 && (
+                      <span className="skin-sess__specs">
+                        {specs.map((s) => (
+                          <span key={s.label} className="skin-sess__spec">
+                            <span className="skin-sess__val">{s.value}</span>
+                            <span className="skin-sess__lbl">{s.label}</span>
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                    {spotsText && (
+                      <span className="skin-sess__sec">
+                        <span className="skin-sess__lbl">{t('skin.treat.lblTreated')}</span>
+                        <span className="skin-sess__spots">{spotsText}</span>
+                      </span>
+                    )}
+                    {trail.length > 0 && (
+                      <span className="skin-sess__sec">
+                        <span className="skin-sess__lbl">{t('skin.treat.lblRedness')}</span>
+                        <span className="skin-sess__trail" data-testid="skin-treat-trail">
+                          {trail.map((item, i) => {
+                            const align = trail.length === 1 || i === 0 ? 'start' : i === trail.length - 1 ? 'end' : 'center';
+                            return (
+                              <Fragment key={item.day}>
+                                {i > 0 && <span className="skin-sess__line" aria-hidden="true" />}
+                                <span className="skin-sess__node" data-align={align}>
+                                  <span className="skin-sess__dot" data-level={item.level} aria-hidden="true" />
+                                  <span className="skin-sess__rval">{t(`skin.treat.rd.${item.level}`)}</span>
+                                  <span className="skin-sess__rday">{t('skin.treat.dayShort', { n: item.day })}</span>
+                                </span>
+                              </Fragment>
+                            );
+                          })}
+                        </span>
+                      </span>
+                    )}
+                  </button>
                 </SwipeRow>
               </li>
             );
