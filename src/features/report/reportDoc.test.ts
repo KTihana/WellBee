@@ -165,7 +165,51 @@ describe('buildReportDoc', () => {
     const food = [{ ...base, id: 'f', date: '2026-11-01', meal: 'lunch', name: 'x', grams: 1, nutrients: { kcal: 500 }, kcal: 500, source: 'manual' }];
     const doc = buildReportDoc(input({ sleep: sleep as never, labs: [lab] as never, food: food as never, supplements: [{ ...base, id: 'su', name: 'D3', dose: 1, doseUnit: 'g', startedOn: '2026-09-01', ownedOn: '2026-09-01', inventoryItemId: 'x' }] as never, treatments: [{ ...base, id: 'm', name: 'Z', kind: 'medication', startedOn: '2026-09-01' }] as never }), defaultInclude(), t, 'en');
     const h = doc.blocks.filter((b) => b.t === 'h2').map((b) => (b as { text: string }).text);
-    expect(h).toEqual(['report.d.summary', 'report.d.meds', 'report.d.supplements', 'report.d.lifestyle', 'report.d.sleep', 'report.d.labs']);
+    expect(h).toEqual(['report.d.summary', 'report.d.meds', 'report.d.supplements', 'report.d.nutrition', 'report.d.lifestyle', 'report.d.sleep', 'report.d.labs']);
+  });
+
+  it('nutrition & micronutrients: combines food + taken supplements, flags low/high intake, adds supplement adherence, and respects include/short', () => {
+    const supps = [
+      { ...base, id: 's-d3', name: 'Vitamin D3', dose: 2000, doseUnit: 'IU', startedOn: '2026-11-01', ownedOn: '2026-11-01', inventoryItemId: 'inv1' },
+      { ...base, id: 's-fe', name: 'Iron', dose: 5, doseUnit: 'mg', startedOn: '2026-11-01', ownedOn: '2026-11-01', inventoryItemId: 'inv2' },
+    ];
+    const completions = [
+      { itemId: 's-d3', date: '2026-11-01', status: 'done' },
+      { itemId: 's-d3', date: '2026-11-02', status: 'done' },
+      { itemId: 's-fe', date: '2026-11-01', status: 'done' },
+    ];
+    const food = [
+      { ...base, id: 'f1', date: '2026-11-01', meal: 'lunch', name: 'Bowl', grams: 300, nutrients: { kcal: 600, protein: 30, carbs: 60, fat: 20, fibre: 10, fe: 4, na: 2500, vitA: 600 }, kcal: 600, source: 'manual' },
+    ];
+    const data = input({ range: { from: '2026-11-01', to: '2026-11-10' }, supplements: supps as never, completions: completions as never, food: food as never });
+    const full = buildReportDoc(data, defaultInclude(), t, 'en', 'full');
+
+    // Supplements table includes Taken column when completions exist
+    const suppIdx = full.blocks.findIndex((b) => b.t === 'h2' && b.text === 'report.d.supplements');
+    const suppTbl = full.blocks[suppIdx + 1] as { t: 'table'; cols: { label: string }[]; rows: unknown[][] };
+    expect(suppTbl.cols.some((c) => c.label === 'report.d.colTaken')).toBe(true);
+
+    // Nutrition section has macros kv + micronutrient table with low (fe) and high (na) flags
+    const nutrIdx = full.blocks.findIndex((b) => b.t === 'h2' && b.text === 'report.d.nutrition');
+    expect(nutrIdx).toBeGreaterThan(suppIdx);
+    const nutrTbl = full.blocks.slice(nutrIdx + 1).find((b) => b.t === 'table') as { t: 'table'; rows: { text?: string; flag?: string }[][] };
+    expect(nutrTbl).toBeDefined();
+    const rowByKey = (k: string) => nutrTbl.rows.find((row) => (typeof row[0] === 'string' ? row[0] : row[0]?.text) === `food.nutrient.${k}`);
+    expect(rowByKey('vitD')?.[4]).toBe('report.d.nutrOk'); // 50 ug / 15 ug -> on target (under 100 ug UL)
+    expect((rowByKey('fe')?.[4] as { flag?: string })?.flag).toBe('low'); // 4 + 2.5 = 6.5 mg / 16 mg (<70%) -> low
+    expect((rowByKey('na')?.[4] as { flag?: string })?.flag).toBe('high'); // 2500 mg > 2000 mg max -> high
+    expect(rowByKey('vitA')).toBeDefined(); // extended nutrient included in full mode
+
+    // Short mode omits unflagged extended nutrients (vitA) while keeping core + flagged
+    const short = buildReportDoc(data, defaultInclude(), t, 'en', 'short');
+    const sNutrIdx = short.blocks.findIndex((b) => b.t === 'h2' && b.text === 'report.d.nutrition');
+    const sNutrTbl = short.blocks.slice(sNutrIdx + 1).find((b) => b.t === 'table') as { t: 'table'; rows: { text?: string }[][] };
+    const sHasVitA = sNutrTbl.rows.some((row) => (typeof row[0] === 'string' ? row[0] : row[0]?.text) === 'food.nutrient.vitA');
+    expect(sHasVitA).toBe(false);
+
+    // Turning include.nutrition off hides the section
+    const off = buildReportDoc(data, { ...defaultInclude(), nutrition: false }, t, 'en', 'full');
+    expect(off.blocks.some((b) => b.t === 'h2' && b.text === 'report.d.nutrition')).toBe(false);
   });
 
   it('uses live medicalHistory allergies (translated) in About me over stale profile.allergies', () => {

@@ -30,7 +30,7 @@ export function periodRange(p: ReportPeriod, today: DateKey, earliest?: DateKey,
 
 /** One switch per area. `def` = on by default. `sensitive` areas (journal, cannabis and alcohol, DNA) are off until she turns them on. */
 export const AREAS = [
-  { id: 'questions', def: true }, { id: 'profile', def: true }, { id: 'meds', def: true }, { id: 'supplements', def: true }, { id: 'lifestyle', def: true }, { id: 'sleep', def: true },
+  { id: 'questions', def: true }, { id: 'profile', def: true }, { id: 'meds', def: true }, { id: 'supplements', def: true }, { id: 'nutrition', def: true }, { id: 'lifestyle', def: true }, { id: 'sleep', def: true },
   { id: 'labs', def: true }, { id: 'readings', def: true }, { id: 'cycle', def: true }, { id: 'symptoms', def: true }, { id: 'history', def: true }, { id: 'checkups', def: true }, { id: 'teeth', def: true },
   { id: 'care', def: true }, { id: 'mood', def: true }, { id: 'screens', def: true }, { id: 'body', def: true }, { id: 'visits', def: true }, { id: 'peptides', def: true },
   { id: 'practice', def: false, sensitive: true }, { id: 'mindCycle', def: false, sensitive: true }, { id: 'mindHard', def: false, sensitive: true }, { id: 'mindGood', def: false, sensitive: true }, { id: 'journal', def: false, sensitive: true }, { id: 'private', def: false, sensitive: true }, { id: 'dna', def: false, sensitive: true },

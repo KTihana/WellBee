@@ -25,6 +25,11 @@ import type { Block, Cell, PdfDoc } from '../../lib/pdf/model.ts';
 import { dayText, whoLine } from '../pdf/header.ts';
 import { dueState } from '../../lib/checkups.ts';
 import { dayTotals } from '../nutrition/diary.ts';
+import { averageTotals } from '../nutrition/macroSplit.ts';
+import { mergeSupplementAverages } from '../nutrition/supplementNutrients.ts';
+import { dailyTargets } from '../nutrition/targets.ts';
+import { NUTRIENT_UNITS, type NutrientKey } from '../../lib/foods/types.ts';
+import '../nutrition/strings.ts';
 import { mergeWeights } from '../review/period.ts';
 import { formatStartWhen, sortKey, startWhenOf, type StartWhen } from '../../lib/approxDate.ts';
 import type { Detail, Include } from './areas.ts';
@@ -82,7 +87,7 @@ const fmtRef = (low: number | undefined, high: number | undefined, unit: string,
 
 export type { Detail };
 /** Report order of the sections: daily habits right after the medicines, then the clinical numbers, then the rest. Same order as the Include chips. */
-export const REPORT_ORDER = ['profile', 'meds', 'supplements', 'lifestyle', 'sleep', 'labs', 'readings', 'cycle', 'symptoms', 'history', 'checkups', 'teeth', 'care', 'mood', 'screens', 'body', 'visits', 'peptides', 'practice', 'journal', 'private', 'dna'] as const;
+export const REPORT_ORDER = ['profile', 'meds', 'supplements', 'nutrition', 'lifestyle', 'sleep', 'labs', 'readings', 'cycle', 'symptoms', 'history', 'checkups', 'teeth', 'care', 'mood', 'screens', 'body', 'visits', 'peptides', 'practice', 'journal', 'private', 'dna'] as const;
 /** The same areas in brief form: current items only, latest values, one chart where it helps, no long tables and no appendix. */
 const briefify = (blocks: Block[]): Block[] => blocks.map((b): Block => (b.t === 'table' ? { ...b, rows: b.rows.slice(0, 3) } : b.t === 'list' ? { ...b, items: b.items.slice(0, 5) } : b));
 
@@ -135,9 +140,11 @@ export function buildReportDoc(i: ReportInput, include: Include, t: TFunction, l
     section('meds', r('meds'), ...bs);
   }
 
+  const ed = (d: string) => Date.parse(`${d}T12:00:00Z`) / 864e5;
   // supplements: their own section, never mixed with medicines. An item logged in both stores is shown once, under the one logged first.
   if (include.supplements) {
-    const rows: Cell[][] = [];
+    const rawRows: { base: Cell[]; taken: string }[] = [];
+    const doneComps = (i.completions ?? []).filter((c) => !(c as { deletedAt?: unknown }).deletedAt && (c.status ?? 'done') === 'done' && inR(c.date, R));
     // one row per product: a supplement taken twice a day (a morning and an evening record) is ONE row, as on the shelf
     const hers = suppList.filter((s) => !(s.inventoryItemId == null && !s.ownedOn && !s.startedOn)); // a guide suggestion is not hers
     for (const g of groupRecords(hers)) {
@@ -156,16 +163,120 @@ export function buildReportDoc(i: ReportInput, include: Include, t: TFunction, l
         : doseText(g.records[0]);
       const brief = (v?: string) => { const s = (v ?? '').trim(); if (!s || /^notes:/i.test(s) || (lang === 'hr' && s.length > 60)) return ''; return s.length > 45 ? `${s.slice(0, 42)}…` : s; };
       const reasons = [...new Set(g.records.map((s) => brief(s.reason)).filter(Boolean))];
-      rows.push([{ text: suppLabel(g.name, lang), bold: true }, dose, first.startWhen ? formatStartWhen(first.startWhen, lang) : D(start), stop ? D(stop) : r('ongoing'), [reasons.join('. '), ch.length ? ch.map((c) => `${D(c.day)}: ${String(c.from)} > ${String(c.to ?? '')}`).join('; ') : ''].filter(Boolean).join('. ')]);
+      const recIds = new Set(g.records.map((s) => s.id));
+      const takenDates = new Set(doneComps.filter((c) => recIds.has(c.itemId)).map((c) => c.date));
+      const winFrom = start > R.from ? start : R.from;
+      const winTo = stop && stop < R.to ? stop : R.to;
+      const totalDays = Math.max(1, Math.round(ed(winTo) - ed(winFrom)) + 1);
+      const taken = takenDates.size > 0
+        ? r('takenDays', { done: takenDates.size, total: totalDays, pct: Math.min(100, Math.round((takenDates.size / totalDays) * 100)) })
+        : '';
+      rawRows.push({
+        base: [{ text: suppLabel(g.name, lang), bold: true }, dose, first.startWhen ? formatStartWhen(first.startWhen, lang) : D(start), stop ? D(stop) : r('ongoing'), [reasons.join('. '), ch.length ? ch.map((c) => `${D(c.day)}: ${String(c.from)} > ${String(c.to ?? '')}`).join('; ') : ''].filter(Boolean).join('. ')],
+        taken,
+      });
     }
     const txt = (c: Cell | undefined) => (c === undefined ? '' : typeof c === 'string' ? c : c.text);
+    const hasTaken = rawRows.some((x) => x.taken);
     // short: the names and doses are in the summary line, so only what it lacks (the start date) is added, in one line
-    if (short && rows.length) section('supplements', r('supplements'), { t: 'p', text: rows.map((row) => `${txt(row[0])} (${r('sinceDate', { date: txt(row[2]) })})`).join('; ') });
-    else if (rows.length) section('supplements', r('supplements'), { t: 'table', cols: [{ label: r('colName'), w: 2.3 }, { label: r('colDose'), w: 2.4 }, { label: r('colStart'), w: 1.5 }, { label: r('colStop'), w: 1.5 }, { label: r('colNote'), w: 2.2 }], rows });
+    if (short && rawRows.length) section('supplements', r('supplements'), { t: 'p', text: rawRows.map((x) => `${txt(x.base[0])} (${r('sinceDate', { date: txt(x.base[2]) })}${x.taken ? `, ${x.taken}` : ''})`).join('; ') });
+    else if (rawRows.length) {
+      const cols = hasTaken
+        ? [{ label: r('colName'), w: 2.1 }, { label: r('colDose'), w: 2.1 }, { label: r('colTaken'), w: 1.7 }, { label: r('colStart'), w: 1.3 }, { label: r('colStop'), w: 1.3 }, { label: r('colNote'), w: 1.8 }]
+        : [{ label: r('colName'), w: 2.3 }, { label: r('colDose'), w: 2.4 }, { label: r('colStart'), w: 1.5 }, { label: r('colStop'), w: 1.5 }, { label: r('colNote'), w: 2.2 }];
+      const rows = hasTaken
+        ? rawRows.map((x) => [x.base[0], x.base[1], x.taken, x.base[2], x.base[3], x.base[4]])
+        : rawRows.map((x) => x.base);
+      section('supplements', r('supplements'), { t: 'table', cols, rows });
+    }
+  }
+
+  // nutrition & micronutrients: daily averages (food + taken supplements combined, skipping unlogged days) with EFSA targets and low/high flags
+  if (include.nutrition !== false) {
+    const foodInR = alive(i.food).filter((e) => inR(e.date, R));
+    const foodDays = new Set(foodInR.map((e) => e.date)).size;
+    const baseAvg = averageTotals(foodInR, R.from, R.to);
+    const normComps = (i.completions ?? []).map((c) => ({
+      itemId: c.itemId,
+      date: c.date,
+      status: c.status ?? 'done',
+      deletedAt: (c as { deletedAt?: string }).deletedAt,
+    }));
+    const combined = mergeSupplementAverages(baseAvg, suppList, normComps, R.from, R.to);
+    const T = combined.totals;
+    const targets = dailyTargets({ ageYears: i.profile?.ageYears, weightKg: i.profile?.weightKg });
+    // EFSA safe upper limits (in Nutrition DB units: ug / mg) for flagging very high daily averages
+    const UL: Partial<Record<NutrientKey, number>> = {
+      vitD: 100, fe: 45, zn: 25, ca: 2500, se: 255, vitA: 3000, vitE: 300, vitC: 2000, folate: 1000, i: 600,
+    };
+    const CORE_MICROS: NutrientKey[] = ['vitD', 'fe', 'b12', 'folate', 'ca', 'mg', 'zn', 'vitC', 'ala'];
+    const EXT_MICROS: NutrientKey[] = ['vitA', 'vitE', 'vitK', 'choline', 'k', 'na', 'se', 'i'];
+    const allMicros: NutrientKey[] = [...CORE_MICROS, ...EXT_MICROS];
+    const fmtN = (v: number, unit: string, key?: NutrientKey) => ((unit === 'g' && key !== 'ala') || v >= 100 ? num(v, lang, 0) : num(v, lang, 1));
+    const microRows: Cell[][] = [];
+    for (const k of allMicros) {
+      const v = T[k];
+      if (v == null || !(v > 0)) continue;
+      const unit = NUTRIENT_UNITS[k] === 'ug' ? 'µg' : NUTRIENT_UNITS[k];
+      const tgt = targets[k];
+      const ul = UL[k];
+      const pctVal = tgt ? Math.round((v / tgt.amount) * 100) : null;
+      const isOverUl = ul != null && v > ul;
+      const isHighMax = tgt?.kind === 'max' && v > tgt.amount;
+      const isLow = tgt?.kind === 'min' && pctVal != null && pctVal < 70;
+      const flag = isOverUl || isHighMax ? ('high' as const) : isLow ? ('low' as const) : undefined;
+      if (short && !CORE_MICROS.includes(k) && !flag) continue;
+      const partial = k !== 'i' && combined.unknownCount[k] > 0 && foodDays > 0;
+      const valText = `${fmtN(v, unit, k)}${partial ? '+' : ''} ${unit}`;
+      const tgtText = tgt ? `${tgt.kind === 'max' ? '≤ ' : ''}${fmtN(tgt.amount, unit, k)} ${unit}` : '';
+      const pctText = pctVal != null ? `${pctVal}%` : '';
+      const statusCell: Cell = flag === 'high'
+        ? { text: r('nutrHigh'), flag: 'high' }
+        : flag === 'low'
+          ? { text: r('nutrLow'), flag: 'low' }
+          : tgt ? r('nutrOk') : '';
+      microRows.push([
+        { text: t(`food.nutrient.${k}`) as unknown as string, bold: true },
+        { text: valText, flag },
+        tgtText,
+        pctText,
+        statusCell,
+      ]);
+    }
+    const kvRows: [string, string][] = [];
+    if (foodDays > 0) kvRows.push([r('nutrLoggedDays'), r('daysN', { count: foodDays })]);
+    if (T.kcal != null && T.kcal > 0) kvRows.push([r('nutrEnergy'), `${num(T.kcal, lang, 0)} kcal`]);
+    const macroParts = [
+      T.protein != null && T.protein > 0 ? `${r('protein')} ${num(T.protein, lang, 0)} g` : '',
+      T.carbs != null && T.carbs > 0 ? `${r('nutrCarbs')} ${num(T.carbs, lang, 0)} g` : '',
+      T.fat != null && T.fat > 0 ? `${r('nutrFat')} ${num(T.fat, lang, 0)} g` : '',
+    ].filter(Boolean);
+    if (macroParts.length) kvRows.push([r('nutrMacros'), macroParts.join(' · ')]);
+    const fibreOmegaParts = [
+      T.fibre != null && T.fibre > 0 ? `${r('nutrFibre')} ${num(T.fibre, lang, 0)} g${targets.fibre ? ` (${Math.round((T.fibre / targets.fibre.amount) * 100)}%)` : ''}` : '',
+      T.ala != null && T.ala > 0 ? `${r('nutrOmega3')} ${num(T.ala, lang, 1)} g` : '',
+    ].filter(Boolean);
+    if (fibreOmegaParts.length) kvRows.push([r('nutrFibreOmega'), fibreOmegaParts.join(' · ')]);
+    const nutrBlocks: Block[] = [];
+    if (kvRows.length) nutrBlocks.push({ t: 'kv', rows: kvRows });
+    if (microRows.length) {
+      nutrBlocks.push({
+        t: 'table',
+        cols: [
+          { label: r('colNutrient'), w: 2.6 },
+          { label: r('colDailyAvg'), w: 1.8, align: 'r' },
+          { label: r('colTarget'), w: 1.8, align: 'r' },
+          { label: r('colPct'), w: 1.3, align: 'r' },
+          { label: r('colStatus'), w: 2.3 },
+        ],
+        rows: microRows,
+        note: r('nutrNote'),
+      });
+    }
+    if (nutrBlocks.length) section('nutrition', r('nutrition'), ...nutrBlocks);
   }
 
   const appendix: Block[] = [];
-  const ed = (d: string) => Date.parse(`${d}T12:00:00Z`) / 864e5;
   const mm = (l: number[], dp = 0) => `${num(Math.min(...l), lang, dp)} – ${num(Math.max(...l), lang, dp)}`;
   const pct = (n: number, of: number) => `${Math.round((n / of) * 100)} %`;
 
