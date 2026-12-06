@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, Chip, CloseButton, Disclosure, RemoveButton, Segmented, StartedField } from '../../components/ui';
 import type { HistoryKind, HistoryRecord } from '../../lib/db/health-entities.ts';
 import { useLog } from '../../lib/log';
-import { historyStart, historyStartFields, REACTIONS, RELATIVES, SEVERITIES, VACCINES, whenText } from '../../lib/medicalHistory.ts';
+import { ALLERGIES, FAMILY_CONDITIONS, historyStart, historyStartFields, REACTIONS, RELATIVES, SEVERITIES, VACCINES, whenText } from '../../lib/medicalHistory.ts';
 import type { StartWhen } from '../../lib/approxDate.ts';
 import { dayKey } from '../water/water.ts';
 import { Sheet } from '../calendar/Sheet.tsx';
@@ -34,6 +34,8 @@ function Form({ onClose, kind, entry }: Omit<Props, 'open'>) {
   const [showChanges, setShowChanges] = useState(false);
   const changes = useLog('changes').items.filter((c) => c.store === 'medicalHistory' && c.entityId === entry?.id && c.from !== undefined && c.field !== '$deleted').sort((a, b) => b.at.localeCompare(a.at));
   const vaccineKey = (VACCINES as readonly string[]).includes(name);
+  const allergyKey = kind === 'allergy' && (ALLERGIES as readonly string[]).includes(name);
+  const familyKey = kind === 'family' && (FAMILY_CONDITIONS as readonly string[]).includes(name);
   const ok = name.trim() !== '' || kind === 'family' && relative !== '';
   const label = kind === 'allergy' ? t('tracker.h.allergen') : kind === 'vaccine' ? t('tracker.h.vaccineName') : kind === 'family' ? t('tracker.h.condition') : t('tracker.h.name');
   const ph = kind === 'diagnosis' ? t('tracker.h.namePh') : kind === 'surgery' ? t('tracker.h.surgeryPh') : kind === 'family' ? t('tracker.h.conditionPh') : undefined;
@@ -59,12 +61,22 @@ function Form({ onClose, kind, entry }: Omit<Props, 'open'>) {
           </div>
         </div>
       )}
+      {kind === 'allergy' && (
+        <div className="ui-chips" role="group" aria-label={t('tracker.h.allergen')}>
+          {ALLERGIES.map((a) => <Chip key={a} active={name === a} onClick={() => setName(name === a ? '' : a)} data-testid={`history-allergy-${a}`}>{t(`tracker.allergy.${a}`)}</Chip>)}
+        </div>
+      )}
+      {kind === 'family' && (
+        <div className="ui-chips" role="group" aria-label={t('tracker.h.condition')}>
+          {FAMILY_CONDITIONS.map((fc) => <Chip key={fc} active={name === fc} onClick={() => setName(name === fc ? '' : fc)} data-testid={`history-family-${fc}`}>{t(`tracker.familyCond.${fc}`)}</Chip>)}
+        </div>
+      )}
       {kind === 'vaccine' && (
         <div className="ui-chips" role="group" aria-label={t('tracker.h.vaccineName')}>
           {VACCINES.map((v) => <Chip key={v} active={name === v} onClick={() => setName(name === v ? '' : v)} data-testid={`history-vac-${v}`}>{t(`tracker.vaccine.${v}`)}</Chip>)}
         </div>
       )}
-      {!(kind === 'vaccine' && vaccineKey) && (
+      {!(kind === 'vaccine' && vaccineKey) && !allergyKey && !familyKey && (
         <div className="field">
           <label htmlFor={`${uid}-n`} className="field__label">{label}</label>
           <input id={`${uid}-n`} className="ui-input field__input" value={name} placeholder={ph} onChange={(e) => setName(e.target.value)} autoComplete="off" autoFocus={!entry} data-autofocus={!entry ? '' : undefined} data-testid="history-name" />

@@ -42,9 +42,13 @@ export interface ScannedProduct {
   uva: string;
   storage: 'shelf' | 'fridge';
   ingredients: string[];
-  // Hair care
+  // Hair care & usage frequency
   hairType: HairProductType;
   directions: string;
+  timesPerWeek: number | null;
+  // Expiry check
+  expiryDate: string;
+  isExpired: boolean;
   // Supplements
   dose: number | null;
   doseUnit: string;
@@ -115,6 +119,9 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     '  "ingredients": ["Aqua", "Glycerin", ...] (INCI ingredients in order if visible, else []),',
     '  "hairType": "shampoo"|"conditioner"|"mask"|"leaveIn"|"oil"|"scalp"|"heat"|"styling"|"dry",',
     '  "directions": "short usage instruction from label if visible, else empty string",',
+    '  "timesPerWeek": number or null (if label specifies weekly frequency e.g. "2 times a week" -> 2, "once a week" -> 1, "every 2 days" -> 3.5, "daily" -> 7; else null),',
+    '  "expiryDate": "YYYY-MM-DD or YYYY-MM if a best-before / EXP / MHD / Najbolje upotrijebiti do date is printed on the pack, else empty string",',
+    '  "isExpired": boolean (true if the printed expiry/best-before date is in the past compared to today ' + new Date().toISOString().slice(0, 10) + '),',
     '  "notes": "for supplements: if label says to take more than 1 pill/capsule/tablet/softgel/drop per day, write e.g. Take 2 capsules/day (or Uzmi 2 kapsule/dan in hr); else empty string",',
     '  "dose": number or null (amount of active per serving/pill, e.g. 1000 for 1000 IU or 400 for 400 mg),',
     '  "doseUnit": "mg" | "µg" | "IU" | "g" | "ml" | "caps" | "tabs" | "",',
@@ -204,6 +211,16 @@ export function parseScannedProduct(rawText: string, fallbackDomain: ScanDomain 
   const rawDoseUnit = asString(obj.doseUnit);
   const doseUnit = rawDoseUnit || 'mg';
 
+  const expiryDate = asString(obj.expiryDate);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const parsedExpired = (() => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(expiryDate)) return expiryDate < todayIso;
+    if (/^\d{4}-\d{2}$/.test(expiryDate)) return expiryDate < todayIso.slice(0, 7);
+    return false;
+  })();
+  const isExpired = Boolean(obj.isExpired) || parsedExpired;
+  const timesPerWeek = asNum(obj.timesPerWeek, 0.25, 14);
+
   return {
     domain: asEnum(obj.domain, SCAN_DOMAINS, fallbackDomain),
     name: asString(obj.name),
@@ -218,6 +235,9 @@ export function parseScannedProduct(rawText: string, fallbackDomain: ScanDomain 
     ingredients,
     hairType: asEnum(obj.hairType, HAIR_TYPES_LIST, 'shampoo'),
     directions: asString(obj.directions),
+    timesPerWeek,
+    expiryDate,
+    isExpired,
     dose: asNum(obj.dose, 0.01, 50000),
     doseUnit,
     form: asString(obj.form),

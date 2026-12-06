@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { UndoHandle } from './service.ts';
 
-export const TOAST_MS = 6000;
+export const TOAST_MS = 3000;
 
 export interface ToastItem { id: number; message: string; undo?: UndoHandle; actionLabel?: string }
 interface ToastState { toast: ToastItem | null; show: (message: string, undo?: UndoHandle) => void; dismiss: () => void }

@@ -38,6 +38,8 @@ const en = {
     react: { rash: 'Rash', hives: 'Hives', swelling: 'Swelling', breathing: 'Trouble breathing', stomach: 'Stomach upset', anaphylaxis: 'Anaphylaxis' },
     rel: { mother: 'Mother', father: 'Father', sibling: 'Sibling', grandparent: 'Grandparent', other: 'Someone else' },
     vaccine: { tetanus: 'Tetanus', hepatitisB: 'Hepatitis B', mmr: 'MMR (measles, mumps, rubella)', hpv: 'HPV', flu: 'Flu', covid: 'COVID-19', tickBorne: 'Tick-borne encephalitis' },
+    allergy: { animalFur: 'Animal fur', pollen: 'Pollen', dustMites: 'Dust mites', peanuts: 'Peanuts', treeNuts: 'Tree nuts', dairy: 'Dairy / milk', gluten: 'Gluten / wheat', eggs: 'Eggs', shellfish: 'Shellfish', penicillin: 'Penicillin', latex: 'Latex', nickel: 'Nickel', fragrance: 'Fragrance' },
+    familyCond: { diabetes: 'Diabetes', highBloodSugar: 'High blood sugar', highBloodPressure: 'High blood pressure', heartDisease: 'Heart disease', thyroid: 'Thyroid condition', asthma: 'Asthma', cancer: 'Cancer', osteoporosis: 'Osteoporosis', migraine: 'Migraine', autoimmune: 'Autoimmune condition' },
     q: {
       title: 'Questions for my doctor', add: 'Add question', ph: 'What do you want to ask?', save: 'Save', saved: 'Question saved', removed: 'Question removed', empty: 'No questions yet.', answered: 'Answered', open: 'Mark answered',
       visit: 'After a visit', visitAdd: 'Add visit notes', visitTitle: 'Visit notes', date: 'Date', doctor: 'Doctor or clinic (optional)', notes: 'Notes', visitSaved: 'Visit notes saved', visitRemoved: 'Visit notes removed', last: 'Last visit',
@@ -87,6 +89,8 @@ const hr = {
     react: { rash: 'Osip', hives: 'Koprivnjača', swelling: 'Oticanje', breathing: 'Otežano disanje', stomach: 'Probavne tegobe', anaphylaxis: 'Anafilaksija' },
     rel: { mother: 'Majka', father: 'Otac', sibling: 'Brat ili sestra', grandparent: 'Baka ili djed', other: 'Netko drugi' },
     vaccine: { tetanus: 'Tetanus', hepatitisB: 'Hepatitis B', mmr: 'MPR (ospice, zaušnjaci, rubeola)', hpv: 'HPV', flu: 'Gripa', covid: 'COVID-19', tickBorne: 'Krpeljni meningoencefalitis' },
+    allergy: { animalFur: 'Životinjska dlaka', pollen: 'Pelud', dustMites: 'Grinje', peanuts: 'Kikiriki', treeNuts: 'Orašasti plodovi', dairy: 'Mliječni proizvodi', gluten: 'Gluten / pšenica', eggs: 'Jaja', shellfish: 'Školjkaši', penicillin: 'Penicilin', latex: 'Lateks', nickel: 'Nikal', fragrance: 'Mirisi / parfemi' },
+    familyCond: { diabetes: 'Dijabetes', highBloodSugar: 'Povišen šećer u krvi', highBloodPressure: 'Visoki krvni tlak', heartDisease: 'Srčane bolesti', thyroid: 'Bolesti štitnjače', asthma: 'Astma', cancer: 'Karcinom', osteoporosis: 'Osteoporoza', migraine: 'Migrena', autoimmune: 'Autoimune bolesti' },
     q: {
       title: 'Pitanja za liječnika', add: 'Dodaj pitanje', ph: 'Što želiš pitati?', save: 'Spremi', saved: 'Pitanje spremljeno', removed: 'Pitanje uklonjeno', empty: 'Još nema pitanja.', answered: 'Odgovoreno', open: 'Označi kao odgovoreno',
       visit: 'Nakon pregleda', visitAdd: 'Dodaj bilješke s pregleda', visitTitle: 'Bilješke s pregleda', date: 'Datum', doctor: 'Liječnik ili ustanova (neobavezno)', notes: 'Bilješke', visitSaved: 'Bilješke spremljene', visitRemoved: 'Bilješke uklonjene', last: 'Zadnji pregled',

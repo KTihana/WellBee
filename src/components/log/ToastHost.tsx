@@ -16,7 +16,7 @@ export function ToastHost() {
   useEffect(() => {
     window.clearTimeout(timer.current);
     if (!toast || paused) return;
-    timer.current = window.setTimeout(dismiss, toast.undo ? TOAST_MS : 2500);
+    timer.current = window.setTimeout(dismiss, toast.undo ? TOAST_MS : 1800);
     return () => window.clearTimeout(timer.current);
   }, [toast, paused, dismiss]);
 

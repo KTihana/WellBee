@@ -420,8 +420,10 @@ export interface ProductInfo {
   /** sun protection factor, when the product has one (sunscreen, moisturiser, foundation, lip balm); `spfPlus` = labelled "50+". See src/lib/skin/spf.ts */
   spf?: number;
   spfPlus?: boolean;
-  /** Hair care: how the label says to use it ("daily, on the scalp"; "leave 3 min"). Replaces the generic how-to of its type. Optional, editable under More. */
+  /** How the label says to use it ("2 times a week", "daily, on the scalp"; "leave 3 min"). Optional, editable under More. */
   directions?: string;
+  /** Recommended frequency in times per week (e.g. 2 for "2 times a week"). Used to auto-space the product after each use. */
+  timesPerWeek?: number;
   /** UVA mark: 'UVA' (circle / broad spectrum) or 'PA+' .. 'PA++++' */
   uva?: string;
 }

@@ -11,6 +11,10 @@ export const SEVERITIES = ['mild', 'moderate', 'severe'] as const;
 export const REACTIONS = ['rash', 'hives', 'swelling', 'breathing', 'stomach', 'anaphylaxis'] as const;
 /** Common vaccines in Croatia's schedule and for adults, offered as one-tap names. */
 export const VACCINES = ['tetanus', 'hepatitisB', 'mmr', 'hpv', 'flu', 'covid', 'tickBorne'] as const;
+/** Common allergies offered as one-tap bilingual keys (rendered in EN or HR automatically). */
+export const ALLERGIES = ['animalFur', 'pollen', 'dustMites', 'peanuts', 'treeNuts', 'dairy', 'gluten', 'eggs', 'shellfish', 'penicillin', 'latex', 'nickel', 'fragrance'] as const;
+/** Common family history conditions offered as one-tap bilingual keys (rendered in EN or HR automatically). */
+export const FAMILY_CONDITIONS = ['diabetes', 'highBloodSugar', 'highBloodPressure', 'heartDisease', 'thyroid', 'asthma', 'cancer', 'osteoporosis', 'migraine', 'autoimmune'] as const;
 
 const alive = (l: readonly HistoryRecord[]) => l.filter((r) => !r.deletedAt);
 const norm = (s: string) => s.trim().toLowerCase();
@@ -28,7 +32,12 @@ export const allergiesToMigrate = (profileAllergies: readonly string[], records:
 export const allergyNames = (records: readonly HistoryRecord[]): string[] => ofHistoryKind(records, 'allergy').map((r) => r.name.trim()).filter(Boolean).reverse();
 
 type T = (key: string, opts?: Record<string, unknown>) => string;
-const label = (r: HistoryRecord, t: T) => (r.kind === 'vaccine' && (VACCINES as readonly string[]).includes(r.name) ? t(`tracker.vaccine.${r.name}`) : r.name);
+const label = (r: HistoryRecord, t: T) => {
+  if (r.kind === 'vaccine' && (VACCINES as readonly string[]).includes(r.name)) return t(`tracker.vaccine.${r.name}`);
+  if (r.kind === 'allergy' && (ALLERGIES as readonly string[]).includes(r.name)) return t(`tracker.allergy.${r.name}`);
+  if (r.kind === 'family' && (FAMILY_CONDITIONS as readonly string[]).includes(r.name)) return t(`tracker.familyCond.${r.name}`);
+  return r.name;
+};
 
 /** Doctor report: each kind as a small table. Empty when there is nothing. */
 /** A full date (YYYY-MM-DD) or month (YYYY-MM) is shown the way the app writes dates (12 Apr 2024 / 12. 4. 2024.); a year or other text stays as she typed it. */
@@ -62,9 +71,9 @@ export function historyForReport(records: readonly HistoryRecord[], t: T, lang =
   };
   table('diagnosis', [{ label: t('tracker.r.name'), w: 3 }, { label: t('tracker.h.since'), w: 1.4 }], (r) => [r.name, historyWhenText(r, lang)]);
   table('surgery', [{ label: t('tracker.r.name'), w: 3 }, { label: t('tracker.h.when'), w: 1.4 }], (r) => [r.name, whenText(r.when, lang)]);
-  table('allergy', [{ label: t('tracker.h.allergen'), w: 2 }, { label: t('tracker.h.reaction'), w: 2.4 }, { label: t('tracker.h.severity'), w: 1.2 }], (r) => [r.name, r.reaction ? ((REACTIONS as readonly string[]).includes(r.reaction) ? t(`tracker.react.${r.reaction}`) : r.reaction) : '', r.severity ? t(`tracker.sev.${r.severity}`) : '']);
+  table('allergy', [{ label: t('tracker.h.allergen'), w: 2 }, { label: t('tracker.h.reaction'), w: 2.4 }, { label: t('tracker.h.severity'), w: 1.2 }], (r) => [label(r, t), r.reaction ? ((REACTIONS as readonly string[]).includes(r.reaction) ? t(`tracker.react.${r.reaction}`) : r.reaction) : '', r.severity ? t(`tracker.sev.${r.severity}`) : '']);
   table('vaccine', [{ label: t('tracker.h.vaccineName'), w: 3 }, { label: t('tracker.r.date'), w: 1.4 }], (r) => [label(r, t), whenText(r.when, lang)]);
-  table('family', [{ label: t('tracker.h.relative'), w: 1.6 }, { label: t('tracker.h.condition'), w: 3 }], (r) => [r.relative ? t(`tracker.rel.${r.relative}`) : '', r.name]);
+  table('family', [{ label: t('tracker.h.relative'), w: 1.6 }, { label: t('tracker.h.condition'), w: 3 }], (r) => [r.relative ? t(`tracker.rel.${r.relative}`) : '', label(r, t)]);
   return out;
 }
 export const historyLabel = label;

@@ -75,10 +75,11 @@ export function planNights(input: PlanInput): PlannedNight[] {
     let auto = (tpl[wd] ?? 'C') as SkinNight;
     for (const k of kinds) if (mine(k) && input.custom![k]!.includes(wd)) { auto = k; break; }
     let reason: NightReason | undefined;
-    if (auto !== 'C' && input.pause?.(date)) { auto = 'C'; reason = 'treatment'; }
+    const paused = !!input.pause?.(date);
+    if (auto !== 'C' && paused) { auto = 'C'; reason = 'treatment'; }
     else if (isStrongNight(auto) && input.gentle?.(date)) { auto = 'C'; reason = 'period'; }
     const want = input.swaps?.[date];
-    const ok = want && (want === 'C' || (input.have[want as ActiveNight] && !(preg && want === 'R')));
+    const ok = !paused && want && (want === 'C' || (input.have[want as ActiveNight] && !(preg && want === 'R')));
     const night = ok ? want : auto;
     out.push({ date, night, auto, swapped: !!ok && want !== auto, ...(reason && !ok ? { reason } : {}) });
   }

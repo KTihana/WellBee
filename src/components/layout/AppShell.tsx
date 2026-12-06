@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { NavLink, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Settings } from 'lucide-react';
@@ -11,7 +11,7 @@ import { useCalmUi } from '../../features/calm/ui';
 import { useFoodUi } from '../../features/nutrition/ui';
 import { useCaffeineCutoffSync } from '../../features/sleep/hooks';
 import '../../lib/log/strings';
-import { NAV_GROUPS } from './nav';
+import { GROUPS, NAV_GROUPS } from './nav';
 import { HiddenSection } from '../../features/customize/HiddenSection';
 import { isHidden, sectionOff, sectionOfPath, useHiddenSections } from '../../lib/sections';
 
@@ -136,7 +136,55 @@ export function AppShell() {
     };
   }, []);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const hiddenHere = sectionOfPath(pathname);
+  const swipeStart = useRef<{ x: number; y: number; t: number } | null>(null);
+
+  const onMainTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    if (e.touches.length !== 1) { swipeStart.current = null; return; }
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+    // Never hijack gestures on inputs, dialogs, Vision Board, Mood Board, SwipeRows, Journal/Dream pages, or horizontally scrollable strips
+    if (target.closest('dialog, input, textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"], .vision-board, .vision-stage, .mb-board, .swipe-row, .journal, .subtabs, .tabbar')) {
+      swipeStart.current = null;
+      return;
+    }
+    let cur: HTMLElement | null = target;
+    while (cur && cur !== e.currentTarget) {
+      const style = window.getComputedStyle(cur);
+      if ((style.overflowX === 'auto' || style.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 6) {
+        swipeStart.current = null;
+        return;
+      }
+      cur = cur.parentElement;
+    }
+    const touch = e.touches[0];
+    swipeStart.current = { x: touch.clientX, y: touch.clientY, t: Date.now() };
+  };
+
+  const onMainTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const s = swipeStart.current;
+    swipeStart.current = null;
+    if (!s || e.changedTouches.length !== 1) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - s.x;
+    const dy = touch.clientY - s.y;
+    const dt = Date.now() - s.t;
+    // Require a deliberate big horizontal swipe
+    if (Math.abs(dx) < 85 || Math.abs(dx) < Math.abs(dy) * 2 || dt > 650) return;
+
+    const segs = pathname.split('/').filter(Boolean);
+    const group = GROUPS.find((g) => g.path && g.path === segs[0] && g.sections.length > 1);
+    if (!group) return;
+    const visibleTabs = group.sections;
+    if (visibleTabs.length < 2) return;
+    const currentTab = segs[1] && visibleTabs.includes(segs[1]) ? segs[1] : visibleTabs[0];
+    const idx = visibleTabs.indexOf(currentTab);
+    const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+    if (nextIdx >= 0 && nextIdx < visibleTabs.length) {
+      void navigate(`/${group.path}/${visibleTabs[nextIdx]}`);
+    }
+  };
   const calm = useCalmUi();
   const foodUi = useFoodUi();
   useCaffeineCutoffSync();
@@ -173,7 +221,7 @@ export function AppShell() {
           </NavLink>
         </div>
       </aside>
-      <main className="shell__main">
+      <main className="shell__main" onTouchStart={onMainTouchStart} onTouchEnd={onMainTouchEnd}>
         <DemoBanner />
         <div className="topbar phone-only">
           <NavLink to="/settings" className="search-btn" aria-label={t('nav.settings')} data-testid="settings-btn">

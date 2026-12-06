@@ -309,6 +309,13 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
           </div>
         </div>
 
+        {result.isExpired && (
+          <div className="pscan__warn" role="alert" data-testid="pscan-expired-warn">
+            <TriangleAlert className="nav-icon" aria-hidden="true" />
+            <span>{result.expiryDate ? t('scanner.expiredWarn', { date: result.expiryDate }) : t('scanner.expiredWarnNoDate')}</span>
+          </div>
+        )}
+
         <div className="pscan__grid2">
           <div className="field">
             <label htmlFor="pscan-name" className="field__label">{t('scanner.name')}</label>

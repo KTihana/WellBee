@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { Minus, Plus } from 'lucide-react';
 import { Button, CloseButton, Disclosure, Segmented, TimeField, RemoveButton } from '../../components/ui';
 import { getFood } from '../../lib/foods';
+import { NUTRIENT_UNITS, type NutrientKey } from '../../lib/foods/types.ts';
 import type { FoodLogEntry, MealSlot } from '../../lib/db/entities.ts';
 import { EAT_OUT_SIZES, MEALS, displayName, readEatOutSize } from './diary.ts';
 import { editPatch } from './entryEdit.ts';
 import { quickPatch, quickValid, QUICK_G_MAX, QUICK_KCAL_MAX } from './quickAdd.ts';
 import { entryPieceGrams, gramsToPieces, pieceInfo, piecesToGrams } from './pieces.ts';
+import { useNutrientTargets } from './useNutrientTargets.ts';
 import type { EatOutSize } from '../../lib/db/entities.ts';
 import './strings.ts';
 import './mealStrings.ts';
@@ -31,8 +33,12 @@ export default function EntrySheet({ entry, onClose, onSave, onRemove }: Props) 
   );
 }
 
+const ITEM_NUTRIENTS: readonly NutrientKey[] = ['protein', 'carbs', 'fat', 'fibre', 'satFat', 'sugars', 'ala', 'fe', 'ca', 'mg', 'zn', 'k', 'na', 'se', 'i', 'b12', 'folate', 'vitD', 'vitC', 'vitA', 'vitE', 'vitK', 'choline'];
+const fmtN = (v: number) => (v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10));
+
 function EntryForm({ entry: e, onClose, onSave, onRemove }: Omit<Props, 'entry'> & { entry: FoodLogEntry }) {
   const { t } = useTranslation();
+  const { targets } = useNutrientTargets(e.date);
   const uid = useId();
   const out = e.source === 'eating-out';
   const quick = !!e.quick;
@@ -148,6 +154,36 @@ function EntryForm({ entry: e, onClose, onSave, onRemove }: Omit<Props, 'entry'>
             </>
           )}
           {!out && !quick && <div className="field"><span className="field__label">{t('food.edit.fullName')}</span><span className="ui-muted field__static">{e.name}</span></div>}
+          {(() => {
+            const liveG = byPiece && per && pc > 0 ? piecesToGrams(pc, per) : gr > 0 ? gr : e.grams;
+            const ratio = e.grams > 0 && liveG > 0 ? liveG / e.grams : 1;
+            const rows = ITEM_NUTRIENTS.map((k) => {
+              const raw = e.nutrients?.[k];
+              if (raw == null || raw <= 0) return null;
+              const val = raw * ratio;
+              const unit = NUTRIENT_UNITS[k] === 'ug' ? '\u00b5g' : NUTRIENT_UNITS[k];
+              const tgt = targets[k];
+              const pct = tgt && tgt.amount > 0 ? Math.round((val / tgt.amount) * 100) : null;
+              return { k, val, unit, pct };
+            }).filter((x): x is NonNullable<typeof x> => x !== null);
+            if (!rows.length) return null;
+            return (
+              <div className="field" data-testid="entry-nutrients">
+                <span className="field__label">{t('food.nutrients')}</span>
+                <ul className="nutrients__list">
+                  {rows.map((r) => (
+                    <li key={r.k} className="nutrients__row">
+                      <span className="nutrients__name">{t(`food.nutrient.${r.k}`)}</span>
+                      <span className="nutrients__val">
+                        {`${fmtN(r.val)}\u00a0${r.unit}`}
+                        {r.pct != null && r.pct > 0 ? ` (${r.pct}%)` : ''}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })()}
         </div>
       )}
 

@@ -31,7 +31,14 @@ export interface RoutineOpts {
   ranOut?: readonly SkinProduct[];
   /** ids kept beside the night's one active (azelaic she put on this evening, Experienced) */
   also?: ReadonlySet<string>;
+  /** true during post-treatment downtime (microneedling / peel / laser): strip ALL irritating actives (retinoid, azelaic, AHA/BHA, scrub, vitamin C) in both AM & PM */
+  downtime?: boolean;
 }
+
+const DOWNTIME_BLOCKED_TYPES = new Set<SkinProductType>(['retinoid', 'aha', 'scrub', 'azelaic', 'vitc']);
+const DOWNTIME_BLOCKED_RE = /retinol|retinoid|retinal|tretinoin|adapalene|azelaic|azelainsk|glycolic|glikoln|salicylic|saliciln|bha\b|\baha\b|lactic|mliječn|mandelic|vitamin\s*c|ascorb|benzoyl|scrub|piling|peel|exfoliat/i;
+export const isDowntimeBlocked = (p?: Pick<SkinProduct, 'type' | 'name'>): boolean =>
+  !!p && (DOWNTIME_BLOCKED_TYPES.has(p.type) || DOWNTIME_BLOCKED_RE.test(p.name));
 
 /**
  * The steps of one routine, in layering order: her routine (or the suggestion from the shelf) for the morning / evening, with only the night's own
@@ -39,10 +46,12 @@ export interface RoutineOpts {
  * Retinol and glycolic nights wait for dry skin and get the DNA buffer step before the active. The Lazy version is two steps:
  * cleanse + moisturise (evening), moisturise + SPF (morning). Skipped products are left out.
  */
-export function buildRoutine({ when, night, products, buffer, lazy, saved, skipped, addOns, ranOut, also }: RoutineOpts): RoutineStep[] {
-  const list = forNight(effective(products, when, saved, ranOut), night, when, also);
+export function buildRoutine({ when, night, products, buffer, lazy, saved, skipped, addOns, ranOut, also, downtime }: RoutineOpts): RoutineStep[] {
+  const safeProducts = downtime ? products.filter((p) => !isDowntimeBlocked(p)) : products;
+  const safeNight: SkinNight = downtime ? 'C' : night;
+  const list = forNight(effective(safeProducts, when, saved, ranOut), safeNight, when, downtime ? undefined : also);
   const steps: RoutineStep[] = list.map((p) => ({ key: KEY[p.type], type: p.type, product: p }));
-  const gone = (type: SkinProductType) => basicGone(type, saved, products);
+  const gone = (type: SkinProductType) => basicGone(type, saved, safeProducts);
   if (!steps.some((s) => s.key === 'cleanse') && !gone('cleanser')) steps.unshift({ key: 'cleanse', type: 'cleanser' });
   if (!steps.some((s) => s.key === 'moisturise') && !gone('moisturiser')) { const i = steps.findIndex((s) => s.key === 'oil' || s.key === 'spf'); steps.splice(i < 0 ? steps.length : i, 0, { key: 'moisturise', type: 'moisturiser' }); }
   if (when === 'am' && !steps.some((s) => s.key === 'spf') && !gone('spf')) { const i = steps.findIndex((s) => s.key === 'makeup'); steps.splice(i < 0 ? steps.length : i, 0, { key: 'spf', type: 'spf' }); } // makeup goes on after the SPF

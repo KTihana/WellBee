@@ -15,13 +15,13 @@ import './health.css';
 export default function HistoryPage() {
   const { items, loading } = useLog('medicalHistory');
   const profile = useProfile((s) => s.profile);
-  const busy = useRef(false);
+  const migrated = useRef(false);
   const [sheet, setSheet] = useState<{ kind: HistoryKind; entry?: HistoryRecord } | null>(null);
   useEffect(() => {
-    if (loading || busy.current || !profile) return;
-    busy.current = true;
-    void migrateProfileAllergies(profile.allergies ?? [], items).finally(() => { busy.current = false; });
-  }, [loading, profile, items]);
+    if (loading || migrated.current || !profile) return;
+    migrated.current = true;
+    void migrateProfileAllergies(profile.allergies ?? [], items);
+  }, [loading, profile]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <SortableStack pageId="history" className="page-grid settings-grid settings-flow" testId="history-page"
@@ -45,7 +45,8 @@ function KindCard({ kind, items, onOpen }: { kind: HistoryKind; items: HistoryRe
       {list.length === 0 ? <p className="ui-empty">{t('tracker.h.empty')}</p> : (
         <ul className="labs__hist">
           {list.map((r) => {
-            const title = kind === 'family' ? `${r.relative ? t(`tracker.rel.${r.relative}`) : ''}${r.relative && r.name ? ': ' : ''}${r.name}` : historyLabel(r, (k, o) => t(k, o as never) as unknown as string);
+            const itemLabel = historyLabel(r, (k, o) => t(k, o as never) as unknown as string);
+            const title = kind === 'family' ? `${r.relative ? t(`tracker.rel.${r.relative}`) : ''}${r.relative && itemLabel ? ': ' : ''}${itemLabel}` : itemLabel;
             return (
               <li key={r.id}>
                 <SwipeRow id={r.id} revealed={revealed === r.id} setRevealed={setRevealed} onRemove={() => { setRevealed(null); void removeRecord(r); }} label={title} testId="history-item">

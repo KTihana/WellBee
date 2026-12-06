@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, CloseButton, Disclosure, TimeStepper, RemoveButton } from '../../components/ui';
 import type { DateKey, SleepEntry } from '../../lib/db/entities.ts';
 import { logCreate, logRemove, logUpdate } from '../../lib/log';
-import { NAP_LENGTHS, napEntry, type Usual } from '../../lib/sleep.ts';
+import { napEntry, type Usual } from '../../lib/sleep.ts';
 import { Choice } from '../calendar/ScheduleFields.tsx';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { SLEEP_ICONS } from '../../components/ui/FaceIcons.tsx';
@@ -80,10 +80,13 @@ function NapForm({ onClose, date, entry }: { onClose: () => void; date: DateKey;
   const { t } = useTranslation();
   const [start, setStart] = useState(entry?.bedTime ?? timeKey());
   const [len, setLen] = useState<number>(entry?.durationMin ?? 30);
-  const lengths = NAP_LENGTHS.includes(len as (typeof NAP_LENGTHS)[number]) ? [...NAP_LENGTHS] : [...NAP_LENGTHS, len].sort((a, b) => a - b);
+  const [lenDraft, setLenDraft] = useState<string>(String(entry?.durationMin ?? 30));
+  const presets = [15, 20, 30, 45, 60, 90] as const;
+  const pickPreset = (m: number) => { setLen(m); setLenDraft(String(m)); };
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    const data = napEntry(date, start, len);
+    const minutes = Math.max(1, Math.min(360, Math.round(Number(lenDraft) || len)));
+    const data = napEntry(date, start, minutes);
     const ok = entry ? await logUpdate('sleepLog', entry.id, data, t('sleep.nap.updated')) : !!(await logCreate('sleepLog', data, t('sleep.nap.saved')));
     if (ok) onClose();
   };
@@ -99,7 +102,23 @@ function NapForm({ onClose, date, entry }: { onClose: () => void; date: DateKey;
       </div>
       <div className="field">
         <span className="field__label">{t('sleep.nap.length')}</span>
-        <Choice label={t('sleep.nap.length')} cols={lengths.length} options={lengths.map((m) => ({ key: String(m), label: t('sleep.nap.len', { min: m }), on: len === m, onPick: () => setLen(m), testId: `nap-len-${m}` }))} />
+        <Choice label={t('sleep.nap.length')} cols={3} options={presets.map((m) => ({ key: String(m), label: t('sleep.nap.len', { min: m }), on: len === m, onPick: () => pickPreset(m), testId: `nap-len-${m}` }))} />
+        <input
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={360}
+          className="ui-input field__input"
+          value={lenDraft}
+          onChange={(e) => {
+            setLenDraft(e.target.value);
+            const v = Number(e.target.value);
+            if (Number.isFinite(v) && v >= 1 && v <= 360) setLen(Math.round(v));
+          }}
+          placeholder="30"
+          aria-label={t('sleep.nap.length')}
+          data-testid="nap-len-custom"
+        />
       </div>
       <span className="ui-muted">{t('sleep.nap.separate')}</span>
       <div className="sheet__actions">

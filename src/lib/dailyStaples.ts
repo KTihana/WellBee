@@ -19,6 +19,8 @@ export interface StapleDef {
 export const DAILY_STAPLES: readonly StapleDef[] = [
   // USDA SR Legacy "Nuts, brazilnuts, dried, unblanched" (u-170569): 1 kernel = 5 g, selenium 1920 ug / 100 g (about 96 ug a nut; it varies a lot)
   { key: 'brazil-nut', foodId: 'u-170569', meal: 'snack', pieceGrams: 5, defaultPieces: 1, defaultOn: true, en: 'Brazil nut', hr: 'Brazilski orah', nutrient: { key: 'se', label: { en: 'selenium', hr: 'selen' }, lotFrom: 3 } },
+  // Cold-pressed pumpkin seed oil (1 tbsp = 14 g)
+  { key: 'pumpkin-seed-oil', foodId: 'hr-pumpkin-seed-oil', meal: 'snack', pieceGrams: 14, defaultPieces: 1, defaultOn: true, en: 'Spoon of pumpkin seed oil', hr: 'Žlica bučinog ulja' },
 ];
 
 export const stapleDef = (key: string): StapleDef | undefined => DAILY_STAPLES.find((s) => s.key === key);

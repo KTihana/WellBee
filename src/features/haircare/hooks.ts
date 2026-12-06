@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { isCoolingDown } from '../../lib/products/frequency.ts';
 import { onShelf } from '../../lib/products/ranOut.ts';
 import type { CalendarItem, DateKey } from '../../lib/db/entities.ts';
 import type { HairFeel, HairLogEntry, HairProduct, HairType } from '../../lib/db/hair-entities.ts';
@@ -135,9 +136,14 @@ export function useHair(): Hair {
   const steps = useCallback((d: PlannedDay, lazy = false, keepSkipped = false) => {
     // left out by the step's own days, and (unless the day sheet shows them struck) skipped that day
     const off = offToday(d.kind === 'wash' ? saved.wash?.days : saved.light?.days, d.date);
-    if (!keepSkipped) for (const id of skips[d.date] ?? []) off.add(id);
+    if (!keepSkipped) {
+      for (const id of skips[d.date] ?? []) off.add(id);
+      for (const p of products) {
+        if (isCoolingDown(p, stepTicks, d.date)) off.add(p.id);
+      }
+    }
     return buildRoutine({ kind: d.kind, mask: d.mask, oil: d.oil, products, ranOut: used, heat, lazy, saved, skipped: off.size ? off : undefined });
-  }, [products, used, heat, saved, skips]);
+  }, [products, used, heat, saved, skips, stepTicks]);
   const now = useMemo(() => days(today, 1)[0], [days, today]);
   return { loading: shelf.loading || log.loading, today, products, allProducts, ranOut: used, every, free, washes, suggestEvery, hairType: settings?.hairType, heat, heatWarn: heatWarning(heat, products), feels, saved, skips, extras, stepTicks, stepSkips, scalps, massages, sheds, daySnaps, days, steps, now };
 }

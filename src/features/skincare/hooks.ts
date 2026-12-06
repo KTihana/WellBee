@@ -15,7 +15,8 @@ import { isTesting, patchState } from '../../lib/skin/patch.ts';
 import { azelaicTonight, forLevel, levelFrom, type SkinLevel } from '../../lib/skin/level.ts';
 import { weekdayOf } from '../../lib/careDays.ts';
 import { haveFrom, planNights, type ActiveNight, type PlannedNight } from '../../lib/skin/plan.ts';
-import { buildRoutine, type RoutineStep, type When } from '../../lib/skin/routine.ts';
+import { isCoolingDown } from '../../lib/products/frequency.ts';
+import { buildRoutine, isDowntimeBlocked, type RoutineStep, type When } from '../../lib/skin/routine.ts';
 import type { SavedRoutine } from '../../lib/skin/suggest.ts';
 import { useSettings } from '../../store/settings';
 import { useCycle } from '../cycle/store.ts';
@@ -183,12 +184,20 @@ export function useSkin(): Skin {
   const clashes = useMemo(() => findClashes(routineProducts, pregnancy), [routineProducts, pregnancy]);
   const alsoPm = useCallback((date: DateKey) => azelaicTonight(level, saved.pm?.days, routineProducts, weekdayOf(date)), [level, saved.pm, routineProducts]);
   const steps = useCallback((when: When, lazy = false, night: SkinNight = tonight.night, date?: DateKey, keepSkipped = false) => {
+    const targetDate = date ?? today;
+    const downtime = inDowntime(treatments, targetDate);
     // skipped that day, or left out by the step's own days (actives follow the plan instead)
     const off = date ? offToday(saved[when]?.days, date, (id) => { const p = routineProducts.find((x) => x.id === id); return !!p && !!nightOfType(p.type) && !(level === 'experienced' && p.type === 'azelaic'); }) : new Set<string>(); // Experienced azelaic follows its own days (morning every day, an evening she set)
-    if (!keepSkipped) for (const id of date ? skips[date] ?? [] : []) off.add(id);
-    const built = buildRoutine({ when, night, products: routineProducts, ranOut: used, addOns, buffer: dna.buffer, lazy, saved: saved[when], skipped: off.size ? off : undefined, also: when === 'pm' && date ? alsoPm(date) : undefined });
-    return date && !lazy ? applyDay(built, dayOv[date], routineProducts, when).filter((s) => keepSkipped || !s.product || !(skips[date] ?? []).includes(s.product.id)) : built; // her edits for just that day
-  }, [routineProducts, used, addOns, dna.buffer, tonight.night, saved, skips, dayOv, level, alsoPm]);
+    if (!keepSkipped) {
+      for (const id of date ? skips[date] ?? [] : []) off.add(id);
+      for (const p of routineProducts) {
+        if (isCoolingDown(p, stepTicks, targetDate)) off.add(p.id);
+      }
+    }
+    const built = buildRoutine({ when, night, products: routineProducts, ranOut: used, addOns, buffer: dna.buffer, lazy, saved: saved[when], skipped: off.size ? off : undefined, also: when === 'pm' && date && !downtime ? alsoPm(date) : undefined, downtime });
+    const applied = date && !lazy ? applyDay(built, dayOv[date], routineProducts, when).filter((s) => keepSkipped || !s.product || !(skips[date] ?? []).includes(s.product.id)) : built; // her edits for just that day
+    return downtime ? applied.filter((s) => !isDowntimeBlocked(s.product)) : applied;
+  }, [routineProducts, used, addOns, dna.buffer, tonight.night, saved, skips, dayOv, level, alsoPm, treatments, today, stepTicks]);
   /** days with an edit of their own (a day record, a skipped step or a swapped night): marked in the month */
   const edited = useMemo(() => new Set<DateKey>([...Object.keys(dayOv).filter((d) => hasDayEdits(dayOv[d])), ...Object.keys(skips), ...Object.keys(swaps)]), [dayOv, skips, swaps]);
   return { loading: shelf.loading, today, products, allProducts, masks, maskUses, routineProducts, ranOut: used, addOns, treatments, settling, dna, pregnancy, level, alsoPm, plan, tonight, clashes, swaps, feels, extras, stepTicks, stepSkips, addonTicks, massages, saved, skips, dayOv, edited, steps, nights };

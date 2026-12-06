@@ -3,7 +3,7 @@ import type { Repo } from '../db/repo.ts';
 import { ENCRYPTED_STORES } from '../db/schema.ts';
 
 /** How long an Undo stays possible, and therefore how long a soft-deleted record survives before it is purged. */
-export const UNDO_MS = 6000;
+export const UNDO_MS = 3500;
 
 export interface Clock {
   now(): number;

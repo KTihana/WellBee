@@ -19,6 +19,8 @@ type MacroSpec = {
   fe?: number;
   zn?: number;
   b12?: number;
+  vitE?: number;
+  ala?: number;
   caffeine?: number;
 };
 
@@ -165,4 +167,7 @@ export const CROATIA_CURATED_FOODS: Food[] = [
   item('hr-zvijezda-majoneza', 'Zvijezda Delikates Mayonnaise', 'Zvijezda delikates majoneza', 'fat_oil',
     { kcal: 684, protein: 1.4, carbs: 2.8, sugars: 2.5, fat: 74, satFat: 8.5 },
     [['1 tbsp (15 g)', 'tbsp', 1, 15], ['1 tsp (5 g)', 'tsp', 1, 5]], false, '3850106001016'),
+  item('hr-pumpkin-seed-oil', 'Pumpkin Seed Oil', 'Bučino ulje', 'fat_oil',
+    { kcal: 884, protein: 0, carbs: 0, fat: 100, satFat: 18, vitE: 35, ala: 0.5 },
+    [['1 tbsp (14 g)', 'tbsp', 1, 14], ['1 tsp (5 g)', 'tsp', 1, 5]], true),
 ];
