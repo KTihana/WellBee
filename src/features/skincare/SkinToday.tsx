@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
+import { Moon } from 'lucide-react';
 import { logService } from '../../lib/log';
 import { Segmented } from '../../components/ui';
 import type { DateKey } from '../../lib/db/entities.ts';
 import { findClashes } from '../../lib/skin/clash.ts';
 import { routineMinutes, stepProducts, type When } from '../../lib/skin/routine.ts';
+import { pausedThrough } from '../../lib/skin/treatments.ts';
 import { AlsoRow } from '../routine/AlsoRow.tsx';
 import { TodayCard } from '../routine/TodayCard.tsx';
 import { useNow } from '../today/useNow';
@@ -25,6 +27,7 @@ import { eligible } from '../../lib/skin/suggest.ts';
 import { skippedSpfUv, spfNudge } from '../../lib/skin/spf.ts';
 import { summarise } from '../../lib/uv.ts';
 import { useUv, useUvSync } from './uvStore.ts';
+import { useDateText } from './TreatmentsCard.tsx';
 import './strings.ts';
 
 /** The Morning | Evening switch (auto-selected by the time of day) and today's routine as the shared today card: tick in place, a › on each step (edit it, hold and drag to reorder), + Add step, Guide me, Lazy. */
@@ -58,11 +61,26 @@ function SkinRoutine({ skin, date: dateProp }: { skin: Skin; date?: DateKey }) {
   const spares = sparesOf(skin.routineProducts, list, (p) => eligible(p, w)).map((sp) => ({ id: sp.product.id, label: sp.product.name, onSwap: () => void saveRoutine(w, swapIn(list, sp, insertByRank), skin.saved[w], skin.products) }));
   const clashes = [...findClashes(stepProducts(skin.steps('pm', false, plan.night, date)), skin.pregnancy, true), ...skin.clashes.filter((c) => c.id.startsWith('preg'))]
     .filter((c, i, a) => a.findIndex((x) => x.id === c.id) === i);
-  const note = w === 'pm' ? (plan.reason === 'period' ? t('skin.hero.gentle') : plan.reason === 'treatment' ? t('skin.hero.settling') : null) : null;
+  const dateText = useDateText();
+  const recoveryEnd = skin.treatments.reduce<DateKey | null>((best, tr) => {
+    const end = pausedThrough(tr);
+    if (!end || date < tr.date || date > end) return best;
+    return !best || end > best ? end : best;
+  }, null);
+  const note = !recoveryEnd && w === 'pm' ? (plan.reason === 'period' ? t('skin.hero.gentle') : plan.reason === 'treatment' ? t('skin.hero.settling') : null) : null;
   return (
     <>
       <Segmented<When> label={t('skin.routines.title')} value={w} onChange={setW} testId="skin-when" className="rt-o0"
         options={(['am', 'pm'] as const).map((k) => ({ value: k, label: t(`skin.sched.${k}`), testId: `skin-when-${k}` }))} />
+      {recoveryEnd && (
+        <div className="skin-treat__rec skin-today__rec" role="status" data-testid="skin-today-recovery">
+          <Moon className="skin-treat__rec-ic" aria-hidden="true" />
+          <div className="skin-treat__rec-body">
+            <span className="skin-treat__rec-k">{t('skin.treat.recovery')}</span>
+            <span className="skin-treat__rec-v">{t('skin.hero.settlingUntil', { date: dateText(recoveryEnd) })}</span>
+          </div>
+        </div>
+      )}
       <TodayCard prefix="skin" title={t('routine.today')} sub={t('routine.minutes', { n: routineMinutes(steps) })} steps={stepRows} ticked={ticked} skipped={skipped} drag={{ list: w, rowProps, endProps }} onAddStep={() => ss.openAdd(w)}
         onToggle={(id) => void tapStep(w, date, everyId, id, snap)}
         onGuide={() => navigate(routineTo(w, false, search, date !== skin.today ? date : undefined))} onLazy={() => navigate(routineTo(w, true, search, date !== skin.today ? date : undefined))}>

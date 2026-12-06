@@ -5,13 +5,19 @@ import './strings.ts';
 /** Skincare More screens (EN + HR): treatments, body / lips / hands, face massage, progress photos. */
 const en = {
   skin: {
-    hero: { settling: 'Gentle nights while your skin settles after your treatment.' },
+    hero: {
+      settling: 'Gentle routine while your skin settles after your treatment.',
+      settlingUntil: 'Be gentle until {{date}} — actives paused.',
+    },
     treat: {
       nextTitle: 'Next session', recovery: 'Recovery', calm: 'Skin is calm.', moreTitle: 'More', depthGuide: 'Needle depth guide', keepOff: 'Keep off the eyelids. At 0.5 mm and shallower, keep off the lips too.', yours: 'Your last session', guideMore: 'How to and safety',
+      badge: { suggested: 'Suggested', planned: 'Planned', none: 'Not planned' },
+      nothingYet: 'Nothing planned yet', nothingSub: 'Log a session and we’ll suggest your next date.',
+      inToday: 'Today', inTomorrow: 'Tomorrow', inDays_one: 'In {{count}} day', inDays_other: 'In {{count}} days', overdue_one: '{{count}} day overdue', overdue_other: '{{count}} days overdue',
       title: 'Microneedling', log: 'Log session', logged: 'Session logged', removed: 'Session removed', remove: 'Remove session from {{date}}', last: 'Last session', none: 'No sessions yet.',
       depth: 'Needle depth', mm: '{{n}} mm', setting: 'Where', home: 'At home', clinic: 'Clinic', date: 'Date', history: 'Sessions',
       next: 'Next session around {{date}}', every: 'Gap between sessions', weeks_one: '{{count}} week', weeks_other: '{{count}} weeks', fewer: 'Fewer weeks', more: 'More weeks',
-      settling: 'Gentle nights until {{date}}.', aftercare: 'Keep it gentle for now: no retinol or exfoliating acids. Cleanser, moisturiser and SPF in the morning.',
+      settling: 'Be gentle until {{date}} — actives paused.', aftercare: 'Keep it gentle for now: no retinol or exfoliating acids. Cleanser, moisturiser and SPF in the morning.',
       otherDay: 'Other day', editSession: 'Edit session', save: 'Save', redTitle: 'Redness', redDay_zero: 'Session day', redDay_one: 'Day {{count}} after', redDay_other: 'Day {{count}} after', rd: { none: 'None', mild: 'Mild', red: 'Red', veryRed: 'Very red' },
       hold: 'Skip the next session until your skin has settled.', trail: 'Redness', trailLine: 'Redness · {{list}}', dayN: 'day {{n}}', photos: 'Photos to compare', area: { wrinkles: 'Wrinkles', eyebags: 'Eye bags' }, addArea: 'Add area', areaPh: 'Area name', addPhoto: 'Add photo', before: 'Before', latest: 'Latest',
       aftercareTitle: 'Aftercare', needleDepths: 'Needle depths', colDepth: 'Depth', colWhy: 'Why', colWhere: 'Where', colOften: 'How often', who: { home: 'Home', careful: 'Careful', clinic: 'Clinic' }, howHome: 'How to do it at home', safeTo: 'Not if', seeDoctor: 'See a doctor if',
@@ -49,13 +55,19 @@ const en = {
 };
 const hr = {
   skin: {
-    hero: { settling: 'Nježne noći dok se koža smiruje nakon tretmana.' },
+    hero: {
+      settling: 'Nježna rutina dok se koža smiruje nakon tretmana.',
+      settlingUntil: 'Nježno do {{date}} — bez aktivnih sastojaka.',
+    },
     treat: {
       nextTitle: 'Sljedeća seansa', recovery: 'Oporavak', calm: 'Koža je mirna.', moreTitle: 'Više', depthGuide: 'Vodič za dubinu igle', keepOff: 'Izbjegavaj kapke. Kod 0,5 mm i pliće izbjegavaj i usne.', yours: 'Tvoja zadnja seansa', guideMore: 'Kako i sigurnost',
+      badge: { suggested: 'Predloženo', planned: 'Planirano', none: 'Nije planirano' },
+      nothingYet: 'Još ništa nije planirano', nothingSub: 'Zabilježi seansu i predložit ćemo sljedeći datum.',
+      inToday: 'Danas', inTomorrow: 'Sutra', inDays_one: 'Za {{count}} dan', inDays_few: 'Za {{count}} dana', inDays_other: 'Za {{count}} dana', overdue_one: 'Kasni {{count}} dan', overdue_few: 'Kasni {{count}} dana', overdue_other: 'Kasni {{count}} dana',
       title: 'Mikroigličanje', log: 'Zabilježi seansu', logged: 'Seansa spremljena', removed: 'Seansa uklonjena', remove: 'Ukloni seansu od {{date}}', last: 'Zadnja seansa', none: 'Još nema seansi.',
       depth: 'Dubina igle', mm: '{{n}} mm', setting: 'Gdje', home: 'Kod kuće', clinic: 'Klinika', date: 'Datum', history: 'Seanse',
       next: 'Sljedeća seansa oko {{date}}', every: 'Razmak između seansi', weeks_one: '{{count}} tjedan', weeks_few: '{{count}} tjedna', weeks_other: '{{count}} tjedana', fewer: 'Manje tjedana', more: 'Više tjedana',
-      settling: 'Nježne noći do {{date}}.', aftercare: 'Za sada nježno: bez retinola i kiselina za pilinge. Čistač, hidratantna krema i SPF ujutro.',
+      settling: 'Nježno do {{date}} — bez aktivnih sastojaka.', aftercare: 'Za sada nježno: bez retinola i kiselina za pilinge. Čistač, hidratantna krema i SPF ujutro.',
       otherDay: 'Drugi dan', editSession: 'Uredi seansu', save: 'Spremi', redTitle: 'Crvenilo', redDay_zero: 'Dan seanse', redDay_one: '{{count}}. dan nakon', redDay_other: '{{count}}. dan nakon', rd: { none: 'Nema', mild: 'Blago', red: 'Crveno', veryRed: 'Jako crveno' },
       hold: 'Preskoči sljedeću seansu dok se koža ne smiri.', trail: 'Crvenilo', trailLine: 'Crvenilo · {{list}}', dayN: 'dan {{n}}', photos: 'Fotografije za usporedbu', area: { wrinkles: 'Bore', eyebags: 'Podočnjaci' }, addArea: 'Dodaj područje', areaPh: 'Naziv područja', addPhoto: 'Dodaj fotografiju', before: 'Prije', latest: 'Zadnja',
       aftercareTitle: 'Njega nakon', needleDepths: 'Dubine igle', colDepth: 'Dubina', colWhy: 'Zašto', colWhere: 'Gdje', colOften: 'Koliko često', who: { home: 'Kod kuće', careful: 'Oprezno', clinic: 'Klinika' }, howHome: 'Kako kod kuće', safeTo: 'Ne ako', seeDoctor: 'Posjeti liječnika ako',
