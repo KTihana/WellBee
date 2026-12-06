@@ -109,6 +109,12 @@
   /* Extras: treatments, add-ons, massage, progress photos */
   .skin-treat__next { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--text-eyebrow); }
   .skin-treat__next .ui-btn { flex: none; }
+  .skin-treat__row { display: grid; gap: var(--space-1); }
+  .skin-treat__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .skin-treat__actions > .ui-btn, .skin-treat__actions > .atc { flex: 1 1 auto; }
+  .skin-treat__actions > .ui-btn { justify-content: center; }
+  .skin-treat__actions .atc { display: flex; }
+  .skin-treat__actions .atc__btn { flex: 1; justify-content: center; min-height: var(--tap); }
   .skin-photos__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
   .skin-photo { position: relative; display: block; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; cursor: pointer; background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-chip); }
   .skin-photo:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }

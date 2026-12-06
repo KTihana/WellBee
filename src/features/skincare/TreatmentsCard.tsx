@@ -43,17 +43,24 @@ export function NeedleCard({ today, actualToday, sessions, api, testId = 'skin-t
   const dueShown = onceDue ?? nn?.due;
   return (
     <Card className="skin-treat ui-stack" data-testid={testId} data-card={testId}>
-      <div className="rt-head">
-        <div className="ui-card__title">{t('skin.treat.nextTitle')}</div>
-        <Button size="sm" variant="primary" onClick={() => setSheet(true)} data-testid="skin-treat-add"><Plus className="nav-icon" aria-hidden="true" />{t('skin.treat.log')}</Button>
-      </div>
+      <h2 className="ui-card__title">{t('skin.treat.nextTitle')}</h2>
       {last && nn && (
         <div className="skin-treat__glance" data-testid="skin-treat-next">
-          <AddToCalendarToggle item={onceItem} when={whenText({ kind: 'once', startDate: dueShown ?? nn.due }, undefined, dueShown ?? nn.due, labels)} onAdd={() => putOnceOnCalendar({ id: api.calId(last.id), date: nn.due, title: t(api.calTitleKey) }, t(api.calTitleKey), whenText({ kind: 'once', startDate: nn.due }, undefined, nn.due, labels))} onRemove={() => takeOnceOff(api.calId(last.id))} testId="skin-treat-cal" />
-          <span className="skin-treat__k">{t('skin.treat.recovery')}</span>
-          <span className="skin-treat__v" data-testid="skin-treat-recovery">{settling && end ? t(api.settlingKey, { date: dateText(end) }) : t(api.calmKey)}</span>
+          <div className="skin-treat__row">
+            <span className="skin-treat__v" data-testid="skin-treat-due">{t('skin.treat.next', { date: dateText(dueShown ?? nn.due) })}</span>
+          </div>
+          <div className="skin-treat__row">
+            <span className="skin-treat__k">{t('skin.treat.recovery')}</span>
+            <span className="skin-treat__v" data-testid="skin-treat-recovery">{settling && end ? t(api.settlingKey, { date: dateText(end) }) : t(api.calmKey)}</span>
+          </div>
         </div>
       )}
+      <div className="skin-treat__actions">
+        <Button size="sm" variant="primary" onClick={() => setSheet(true)} data-testid="skin-treat-add"><Plus className="nav-icon" aria-hidden="true" />{t('skin.treat.log')}</Button>
+        {last && nn && (
+          <AddToCalendarToggle quiet item={onceItem} when={whenText({ kind: 'once', startDate: dueShown ?? nn.due }, undefined, dueShown ?? nn.due, labels)} onAdd={() => putOnceOnCalendar({ id: api.calId(last.id), date: nn.due, title: t(api.calTitleKey) }, t(api.calTitleKey), whenText({ kind: 'once', startDate: nn.due }, undefined, nn.due, labels))} onRemove={() => takeOnceOff(api.calId(last.id))} testId="skin-treat-cal" />
+        )}
+      </div>
       <SessionSheet open={sheet} onClose={() => setSheet(false)} session={null} today={actualToday ?? today} selectedDate={today} last={last} api={api} />
     </Card>
   );
