@@ -178,4 +178,21 @@
   .fit-steps-btn__ico { width: var(--icon-sm); height: var(--icon-sm); color: var(--color-ink-muted); flex: none; }
   .fit-steps-form { display: flex; align-items: center; gap: var(--space-2); }
   .fit-steps-form__in { flex: 1; min-width: 0; }
+
+  /* quick weight & single-metric log */
+  .fit-add-day { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .fit-add-day__input { width: auto; min-width: 0; }
+  .fit-qlog { display: grid; gap: var(--space-2); }
+  .fit-qlog__row { display: flex; align-items: center; gap: var(--space-2); }
+  .fit-qlog__field { position: relative; flex: 1; min-width: 0; display: block; }
+  .fit-qlog__input { width: 100%; min-width: 0; min-height: var(--tap); box-sizing: border-box; padding: 0 var(--space-8) 0 var(--space-4); font: inherit; font-size: var(--text-body); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-ink); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-input); }
+  .fit-qlog__input:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .fit-qlog__unit { position: absolute; top: 50%; right: var(--space-4); transform: translateY(-50%); font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); pointer-events: none; }
+  .fit-qlog__deltas { display: grid; gap: var(--space-2); }
+  .fit-delta__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-eyebrow); font-variant-numeric: tabular-nums; }
+  .fit-delta__diff { font-weight: 700; color: var(--color-ink); }
+  .fit-deltas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+  .fit-delta { min-height: var(--tap); padding: 0 var(--space-1); font: inherit; font-size: var(--text-chip); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-ink); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-chip); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .fit-delta:active { background: var(--color-chip-fitness); }
+  .fit-delta:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
 }

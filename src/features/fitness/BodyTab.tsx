@@ -8,7 +8,7 @@ import { useLog } from '../../lib/log';
 import { addDays } from '../../lib/recurrence.ts';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { dayKey } from '../water/water.ts';
-import { removeMeasureEntry, saveMeasures, type Measures } from './actions.ts';
+import { removeMeasureEntry, saveMeasures, saveWeight, type Measures } from './actions.ts';
 import { LineChart } from './LineChart.tsx';
 import { NumBox } from './NumBox.tsx';
 import { PhotosCard } from './PhotosTab.tsx';
@@ -121,12 +121,77 @@ export function MeasureRow({ m, pts, onOpen, flat }: { m: Metric; pts: Pt[]; onO
   );
 }
 
-/** The full chart of one measurement with history log, deltas and remove action. */
+const WEIGHT_DELTAS = [-0.5, -0.1, 0.1, 0.5] as const;
+
+/** Quick ± change chips for body weight: nudges from the current input value or the last logged weight. */
+function WeightDeltaChips({
+  current,
+  lastWeight,
+  onPick,
+}: {
+  current: number | undefined;
+  lastWeight: number | undefined;
+  onPick: (next: number) => void;
+}) {
+  const { t } = useTranslation();
+  const num = useNum();
+  const base = current != null && current > 0 ? current : lastWeight;
+  if (base == null) return null;
+  const diff = current != null && current > 0 && lastWeight != null ? round1(current - lastWeight) : null;
+  return (
+    <div className="fit-qlog__deltas">
+      <div className="fit-delta__meta ui-muted">
+        {lastWeight != null && <span>{t('fit.body.lastVal', { val: `${num(lastWeight)}\u00A0kg` })}</span>}
+        {diff != null && diff !== 0 && (
+          <span className="fit-delta__diff" data-testid="body-weight-delta">
+            {t('fit.body.changeHint', { delta: `${diff > 0 ? '+' : '\u2212'}${num(Math.abs(diff))}\u00A0kg` })}
+          </span>
+        )}
+      </div>
+      <div className="fit-deltas" role="group" aria-label={t('fit.body.weight')}>
+        {WEIGHT_DELTAS.map((d) => {
+          const label = `${d > 0 ? '+' : '\u2212'}${num(Math.abs(d))}`;
+          return (
+            <button
+              key={d}
+              type="button"
+              className="fit-delta"
+              data-testid={`body-delta-${d > 0 ? `p${d * 10}` : `m${Math.abs(d) * 10}`}`}
+              onClick={() => onPick(round1(Math.max(1, base + d)))}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** The full chart of one measurement with quick-log bar, history log, deltas and remove action. */
 export function ChartSheet({ m, pts, today, onClose }: { m: Metric; pts: Pt[]; today: string; onClose: () => void }) {
   const { t } = useTranslation();
   const loc = useLoc();
   const num = useNum();
   const f = useFacts(m, pts);
+  const [quickTxt, setQuickTxt] = useState('');
+  const [saving, setSaving] = useState(false);
+  const parsedQuick = useMemo(() => {
+    const n = parseFloat(quickTxt.replace(',', '.'));
+    return Number.isFinite(n) && n > 0 ? round1(n) : undefined;
+  }, [quickTxt]);
+  const saveQuick = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (parsedQuick == null || saving) return;
+    setSaving(true);
+    try {
+      if (m.key === 'weightKg') await saveWeight(parsedQuick, today);
+      else await saveMeasures({ [m.key]: parsedQuick }, today);
+      setQuickTxt('');
+    } finally {
+      setSaving(false);
+    }
+  };
   const from = pts.length > 0 && pts[0].date < addDays(today, -89) ? addDays(today, -89) : pts[0]?.date ?? today;
   const shown = pts.filter((p) => p.date >= from);
   return (
@@ -149,6 +214,41 @@ export function ChartSheet({ m, pts, today, onClose }: { m: Metric; pts: Pt[]; t
       ) : (
         <p className="ui-muted">{t('fit.body.noHistory')}</p>
       )}
+      <form className="fit-qlog" onSubmit={(e) => void saveQuick(e)}>
+        <div className="fit-qlog__row">
+          <label className="fit-qlog__field">
+            <input
+              className="fit-qlog__input"
+              type="text"
+              inputMode="decimal"
+              value={quickTxt}
+              placeholder={f.last ? num(f.last.value) : '0.0'}
+              aria-label={t('fit.body.addMetric', { name: t(`fit.body.${m.id}`) })}
+              data-testid="body-quick-input"
+              onChange={(e) => {
+                const raw = e.target.value.replace(',', '.');
+                if (/^\d{0,4}\.?\d{0,2}$/.test(raw)) setQuickTxt(raw);
+              }}
+            />
+            <span className="fit-qlog__unit" aria-hidden="true">{m.unit}</span>
+          </label>
+          <Button
+            type="submit"
+            variant="primary"
+            disabled={parsedQuick == null || saving}
+            data-testid="body-quick-save"
+          >
+            {t('calendar.sheet.save')}
+          </Button>
+        </div>
+        {m.key === 'weightKg' && (
+          <WeightDeltaChips
+            current={parsedQuick}
+            lastWeight={f.last?.value}
+            onPick={(next) => setQuickTxt(String(next))}
+          />
+        )}
+      </form>
       {pts.length > 0 && (
         <LineChart
           testId={`body-${m.id}-chart`}
@@ -214,14 +314,19 @@ export function ChartSheet({ m, pts, today, onClose }: { m: Metric; pts: Pt[]; t
   );
 }
 
-/** "Add measurements": every field is optional; saves all entered values for the selected day so graphs accumulate data over time. */
+/** "Add today": weight is front-and-center with quick ± change chips; other body measurements sit behind a Disclosure and only entered fields are saved. */
 export function AddSheet({ onClose, last, today }: { onClose: () => void; last: Measures; today: string }) {
   const { t } = useTranslation();
-  const [vals, setVals] = useState<Measures>(last);
+  const num = useNum();
+  const [vals, setVals] = useState<Measures>({});
+  const [showOthers, setShowOthers] = useState(false);
   const [more, setMore] = useState(false);
   const [day, setDay] = useState(today);
   const goal = useFitPrefs((s) => s.weightGoalKg);
   const [goalTxt, setGoalTxt] = useState(goal != null ? String(goal) : '');
+  const otherMetrics = METRICS.filter((m) => m.key !== 'weightKg');
+  const goalChanged = goalTxt.trim() !== (goal != null ? String(goal) : '');
+  const hasAnyMeasure = METRICS.some((m) => typeof vals[m.key] === 'number' && (vals[m.key] as number) > 0);
   const save = async () => {
     const patch: Measures = {};
     for (const m of METRICS) {
@@ -231,7 +336,10 @@ export function AddSheet({ onClose, last, today }: { onClose: () => void; last: 
     const g = parseFloat(goalTxt.replace(',', '.'));
     if (goalTxt.trim() === '') useFitPrefs.getState().setWeightGoal(undefined);
     else if (Number.isFinite(g) && g >= 20 && g <= 400) useFitPrefs.getState().setWeightGoal(round1(g));
-    await saveMeasures(patch, /^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today ? day : today);
+    const targetDay = /^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today ? day : today;
+    const keys = Object.keys(patch);
+    if (keys.length === 1 && patch.weightKg != null) await saveWeight(patch.weightKg, targetDay);
+    else if (keys.length > 0) await saveMeasures(patch, targetDay);
     onClose();
   };
   return (
@@ -240,30 +348,50 @@ export function AddSheet({ onClose, last, today }: { onClose: () => void; last: 
         <h2 id="body-add-title" className="ui-card__title">{t('fit.body.addTitle')}</h2>
         <CloseButton onClick={onClose} />
       </div>
-      <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-3)', marginBlockEnd: 'var(--space-3)' }}>
+      <label className="fit-add-day">
         <span className="field__label">{t('fit.weight.dayLabel')}</span>
         <input
-          className="ui-input"
+          className="ui-input fit-add-day__input"
           type="date"
           max={today}
           value={day}
           onChange={(e) => setDay(e.target.value)}
           data-testid="body-day"
-          style={{ width: 'auto', minWidth: '150px' }}
         />
       </label>
-      <div className="fit-boxes fit-boxes--2">
-        {METRICS.map((m) => (
-          <NumBox
-            key={m.key}
-            label={`${t(`fit.body.${m.id}`)} (${m.unit})`}
-            value={vals[m.key]}
-            decimal
-            onChange={(v) => setVals((c) => ({ ...c, [m.key]: v }))}
-            testId={`body-in-${m.id}`}
-          />
-        ))}
+      <div className="fit-qlog">
+        <NumBox
+          label={`${t('fit.body.weight')} (kg)`}
+          value={vals.weightKg}
+          placeholder={last.weightKg != null ? num(last.weightKg) : undefined}
+          decimal
+          onChange={(v) => setVals((c) => ({ ...c, weightKg: v }))}
+          testId="body-in-weight"
+        />
+        <WeightDeltaChips
+          current={vals.weightKg}
+          lastWeight={last.weightKg}
+          onPick={(next) => setVals((c) => ({ ...c, weightKg: next }))}
+        />
       </div>
+      <Disclosure open={showOthers} onToggle={() => setShowOthers(!showOthers)} testId="body-others">
+        {t('fit.body.otherMeasures')}
+      </Disclosure>
+      {showOthers && (
+        <div className="fit-boxes fit-boxes--2">
+          {otherMetrics.map((m) => (
+            <NumBox
+              key={m.key}
+              label={`${t(`fit.body.${m.id}`)} (${m.unit})`}
+              value={vals[m.key]}
+              placeholder={last[m.key] != null ? num(last[m.key] as number) : undefined}
+              decimal
+              onChange={(v) => setVals((c) => ({ ...c, [m.key]: v }))}
+              testId={`body-in-${m.id}`}
+            />
+          ))}
+        </div>
+      )}
       <Disclosure open={more} onToggle={() => setMore(!more)} testId="body-more">
         {more ? t('log.less') : t('fit.weight.goalLabel')}
       </Disclosure>
@@ -281,7 +409,7 @@ export function AddSheet({ onClose, last, today }: { onClose: () => void; last: 
         </label>
       )}
       <div className="sheet__actions">
-        <Button variant="primary" className="sheet__save" onClick={() => void save()} data-testid="body-save">
+        <Button variant="primary" className="sheet__save" disabled={!hasAnyMeasure && !goalChanged} onClick={() => void save()} data-testid="body-save">
           {t('calendar.sheet.save')}
         </Button>
       </div>
