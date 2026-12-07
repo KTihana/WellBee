@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Calculator, Camera, Check, ChevronLeft, Mic, Minus, Plus, ScanBarcode, Search, Sparkles, Square, Star, UtensilsCrossed } from 'lucide-react';
+import { Calculator, Camera, Check, ChevronLeft, Mic, Minus, Plus, ScanBarcode, Search, Square, Star, UtensilsCrossed } from 'lucide-react';
 import { Button, Chip, CloseButton, Disclosure, FavoriteStar, Segmented } from '../../components/ui';
 import type { MealSlot } from '../../lib/db/entities.ts';
 import { getFood, search, type Food } from '../../lib/foods';
@@ -206,10 +206,6 @@ export default function AddFoodSheet() {
                 </button>
                 <button type="button" className="icon-btn" aria-label={t('food.scan.button')} onClick={startScan} data-testid="scan-btn"><ScanBarcode className="nav-icon" aria-hidden="true" /></button>
               </div>
-              <Button block onClick={() => setAiMealOpen(true)} data-testid="food-ai-meal-btn">
-                <Sparkles className="nav-icon" aria-hidden="true" />
-                {t('scanner.mealBtn')}
-              </Button>
               {canTalk && (dict.loading || dict.listening || dict.note) && (
                 <p className="ui-muted" role="status" aria-live="polite" data-testid="food-voice-status">
                   {dict.loading ? t('food.voice.preparing', { pct: dict.progress }) : dict.listening ? t(dict.busy ? 'food.voice.writing' : 'food.voice.listening') : t(`food.voice.${dict.note}`)}
