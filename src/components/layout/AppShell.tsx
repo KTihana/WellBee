@@ -170,8 +170,8 @@ export function AppShell() {
     const dx = touch.clientX - s.x;
     const dy = touch.clientY - s.y;
     const dt = Date.now() - s.t;
-    // Require a deliberate big horizontal swipe
-    if (Math.abs(dx) < 85 || Math.abs(dx) < Math.abs(dy) * 2 || dt > 650) return;
+    // Natural horizontal swipe without hijacking vertical scroll or taps
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4 || dt > 800) return;
 
     const segs = pathname.split('/').filter(Boolean);
     const group = GROUPS.find((g) => g.path && g.path === segs[0] && g.sections.length > 1);
