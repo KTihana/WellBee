@@ -144,8 +144,7 @@ function ProgressBody({ hair }: { hair: Hair }) {
   const [selectedDay, setSelectedDay] = useSelectedHairDay(hair.today);
   const from = addDays(hair.today, -365);
   const routineTicks = useTicks(from, hair.today);
-  const ticks = hair.washes.length ? new Set([...routineTicks, ...hair.washes]) : routineTicks; // a logged wash is a done day (also after switching back to a plan)
-  const { data, lineOf } = hairHistory(hair, ticks, from, t);
+  const { data, lineOf } = hairHistory(hair, routineTicks, from, t);
   return (
     <>
       <DaySwitcher day={selectedDay} today={hair.today} onChange={setSelectedDay} data-testid="hair-progress-day" />

@@ -85,15 +85,10 @@ export async function logWash(date: DateKey): Promise<void> {
   try { if ((await washesOn(date)).length) return; await toggleWash(date); } catch { fail(); }
 }
 /**
- * "Washed today" (When I wash): the wash is logged and the routine is ticked as done in one tap; the same tap again removes the wash and clears the ticks.
- * The ticks are the card's own steps, so ticking the steps one by one reaches the same state (see `logWash`).
+ * "Washed today" (When I wash): logs or removes the wash for this day without ticking or clearing individual product steps.
  */
-export async function washedToday(date: DateKey, all: readonly string[], washed: boolean, snap?: DaySnap): Promise<void> {
-  try {
-    const cur = await readTicks(date);
-    if (washed === cur.complete) await writeTicks(date, cur, toggleAll(all, cur.stored, cur.complete, cur.skipped), snap); // not washed + not complete = tick all; washed + complete = clear
-    await toggleWash(date);
-  } catch { fail(); }
+export async function washedToday(date: DateKey, _all?: readonly string[], _washed?: boolean, _snap?: DaySnap): Promise<void> {
+  await toggleWash(date);
 }
 /** Hair type (optional): sets the wash interval unless she chose one herself. */
 export async function setHairType(h: HairType | undefined): Promise<void> { try { await syncItem(await putSettings({ hairType: h })); } catch { fail(); } }

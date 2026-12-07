@@ -33,6 +33,7 @@ function Body({ hair, date, onClose }: { hair: Hair; date: DateKey; onClose: () 
   const title = `${dowText(date, i18n.language, 'long')} ${new Date(`${date}T12:00:00`).toLocaleDateString(i18n.language === 'hr' ? 'hr-HR' : 'en-GB', { day: 'numeric', month: 'long' })}`;
   const { day, rows, also, everyId, ticked, skipped, snap } = hairDayRows(hair, date, done, t);
   const rest = day.kind === 'rest';
+  const isWash = day.kind === 'wash' || (hair.free && hair.washes.includes(date));
   return (
     <div className="sheet__body hair-dayview" data-testid="hair-dayview" data-date={date} data-kind={day.kind}>
       <div className="sheet__head">
@@ -40,7 +41,7 @@ function Body({ hair, date, onClose }: { hair: Hair; date: DateKey; onClose: () 
         <CloseButton onClick={onClose} />
       </div>
       <section className="hair-dayblock">
-        <h3 className="hair-routine__name">{rest ? t('hair.kind.rest') : day.kind === 'wash' ? t(day.mask ? 'hair.hero.mask' : 'hair.kind.wash') : t('hair.kind.light')}</h3>
+        <h3 className="hair-routine__name">{isWash ? t(day.mask ? 'hair.hero.mask' : 'hair.kind.wash') : rest ? t('hair.kind.rest') : t('hair.kind.light')}</h3>
         <StepList prefix="hair-day" steps={rows} ticked={ticked} skipped={skipped} onToggle={(id) => void tapStep(date, everyId, id, snap)} />
         <AlsoRow prefix="hair-day" items={also} ticked={ticked} onToggle={(id) => { void tapStep(date, everyId, id, snap); if (id === 'also:wash' && !ticked.has(id) && date === hair.today) void washOn(date); }} />
       </section>

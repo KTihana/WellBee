@@ -9,6 +9,8 @@ import { session } from '../../lib/db/session.ts';
 import { resetTrackerCache } from '../../lib/sync/tracker.ts';
 import { sectionOfItemType } from '../../lib/sections.ts';
 import { addProduct, backToSuggested, checkId, chooseEvery, ensureAnchor, ensureItem, finishGuided, ITEM_ID, markDone, removeProduct, routineTo, saveRoutine, setEvery, setFeel, setHairType, setOnCalendar, setScalp, setWashMode, stepsId, tapStep, toggleSkip, toggleWash, toggleTick, washedToday, washOn } from './actions.ts';
+import { hairHistory } from './history.ts';
+import type { Hair } from './hooks.ts';
 
 vi.hoisted(() => { (globalThis as Record<string, unknown>).document = { documentElement: {}, addEventListener: () => {}, removeEventListener: () => {}, visibilityState: 'hidden' }; });
 
@@ -133,7 +135,7 @@ describe('Hair care calendar item and ticks', () => {
     await washedToday(PAST, ['s1', 'c1'], false);
 
     expect((await repos.hairLog.get(stepsId(TODAY)))?.stepsDone).toEqual(['s1']);
-    expect((await repos.hairLog.get(stepsId(PAST)))?.stepsDone).toEqual(['s1', 'c1']);
+    expect((await repos.hairLog.get(stepsId(PAST)))?.stepsDone).toEqual(['c1']);
     expect((await repos.hairLog.get(checkId(TODAY)))?.feel).toBe('great');
     expect((await repos.hairLog.get(checkId(PAST)))?.feel).toBe('good');
     const washes = (await repos.calendarItems.all()).filter((i) => i.id.startsWith('hairwash:') && !i.deletedAt);
@@ -141,5 +143,65 @@ describe('Hair care calendar item and ticks', () => {
     await finishGuided('2026-04-09', ['s1', 'c1'], ['s1'], ['c1']);
     expect((await repos.hairLog.get(stepsId('2026-04-09')))?.stepsSkipped).toEqual(['c1']);
     expect(routineTo(true, '?dnaDemo=1', PAST)).toBe(`/haircare/routine?lazy=1&day=${PAST}`);
+  });
+  it('washedToday toggles only the wash record and never ticks or clears product steps', async () => {
+    await tapStep(D, ['s1', 'c1'], 's1');
+    await washedToday(D);
+    expect((await repos.hairLog.get(stepsId(D)))?.stepsDone).toEqual(['s1']);
+    let washes = (await repos.calendarItems.all()).filter((i) => i.id.startsWith('hairwash:') && !i.deletedAt);
+    expect(washes).toHaveLength(1);
+    await washedToday(D);
+    expect((await repos.hairLog.get(stepsId(D)))?.stepsDone).toEqual(['s1']);
+    washes = (await repos.calendarItems.all()).filter((i) => i.id.startsWith('hairwash:') && !i.deletedAt);
+    expect(washes).toHaveLength(0);
+  });
+});
+
+describe('Hair Progress history (hairHistory)', () => {
+  const t = ((key: string, opts?: Record<string, unknown>) => {
+    const map: Record<string, string> = {
+      'hair.kind.wash': 'Wash day',
+      'hair.kind.light': 'Light day',
+      'hair.kind.rest': 'Rest day',
+      'hair.hero.mask': 'Mask day',
+      'routine.hist.done': 'Done',
+      'today.mood.level.good': 'Good',
+    };
+    if (key === 'routine.steps') return `${opts?.count} steps`;
+    return map[key] ?? key;
+  }) as never;
+
+  const baseHair = (over: Partial<Hair>): Hair => ({
+    today: '2026-12-07',
+    free: true,
+    washes: [],
+    feels: {},
+    stepTicks: {},
+    stepSkips: {},
+    daySnaps: {},
+    ...over,
+  } as Hair);
+
+  it('in free mode, does not show Wash day unless wash day is checked (even with ticked steps or legacy wash snap)', () => {
+    const hair = baseHair({
+      stepTicks: { '2026-12-07': ['p1', 'p2'] },
+      daySnaps: { '2026-12-07': { kind: 'wash', mask: false, oil: false } },
+      feels: { '2026-12-07': 'good' },
+    });
+    const { data, lineOf } = hairHistory(hair, new Set(), '2026-12-01', t);
+    expect(data['2026-12-07']).toEqual({ status: 'partial', face: 'good' });
+    expect(lineOf('2026-12-07')).toBe('2 steps · Good');
+  });
+
+  it('in free mode, shows Wash day when wash day is checked (with 0 steps or partial steps)', () => {
+    const hair = baseHair({
+      washes: ['2026-12-07', '2026-12-06'],
+      stepTicks: { '2026-12-06': ['p1'] },
+    });
+    const { data, lineOf } = hairHistory(hair, new Set(), '2026-12-01', t);
+    expect(data['2026-12-07']?.status).toBe('done');
+    expect(lineOf('2026-12-07')).toBe('Wash day');
+    expect(data['2026-12-06']?.status).toBe('done');
+    expect(lineOf('2026-12-06')).toBe('Wash day · 1 steps');
   });
 });

@@ -42,14 +42,14 @@ export function HomeCare({ day: dayProp }: { day?: string } = {}) {
   if (hairOn && (day.kind !== 'rest' || hair.free) && !inPlan(HAIR_ITEM)) {
     const r = hairRows(hair, day, hairDay, t);
     const washed = hair.washes.includes(hairDay);
-    const isDone = hair.free ? (washed || hairDone) : hairDone;
+    const isDone = hair.free ? washed : hairDone;
     rows.push({
       id: 'hair',
       to: hairDay === hair.today ? '/haircare/today' : `/haircare/today?day=${hairDay}`,
       name: `${t('nav.haircare')} · ${day.kind === 'wash' ? t(day.mask ? 'hair.hero.mask' : 'hair.kind.wash') : t('hair.kind.light')}`,
       sub: t('routine.steps', { count: r.rows.length }),
       done: isDone,
-      tick: () => void (hair.free ? washedToday(hairDay, r.all, isDone, r.snap) : hairTapAll(hairDay, r.all, r.snap)),
+      tick: () => void (hair.free ? washedToday(hairDay) : hairTapAll(hairDay, r.all, r.snap)),
     });
   }
   const tslot = useNow().getHours() < 12 ? 'am' : 'pm';

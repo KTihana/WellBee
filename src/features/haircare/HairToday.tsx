@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 import { happensOn, skippedIds, tickedIds } from '../../lib/careDays.ts';
 import type { DateKey } from '../../lib/db/entities.ts';
 import { routineMinutes } from '../../lib/hair/routine.ts';
 import { TodayCard, type TodayStep } from '../routine/TodayCard.tsx';
-import { addExtra, logWash, routineTo, saveRoutine, setScalp, skipStep, tapStep, washedToday, washOn } from './actions.ts';
+import { addExtra, routineTo, saveRoutine, setScalp, skipStep, tapStep, washedToday, washOn } from './actions.ts';
 import { ScalpRow } from './ScalpRow.tsx';
 import { Plus } from 'lucide-react';
 import { Button, Chip, TickMark } from '../../components/ui';
@@ -67,22 +67,19 @@ function HairRoutine({ hair, date: dateProp }: { hair: Hair; date?: DateKey }) {
   const stepRows = rows.map((r) => (hs.lists[sk].some((p) => p.id === r.id) ? { ...r, onOpen: () => hs.open(sk, r.id), onRemove: () => hs.remove(sk, r.id) } : (r.onPick && (r.id === 'shampoo' || r.id === 'conditioner')) || PLAIN.includes(r.id) ? { ...r, onOpen: () => hs.openBasic(sk, r.id), onRemove: () => hs.removeBasicStep(sk, r.id) } : r));
   const also = hairAlso(hair, day, date, t);
   const everyId = [...all, ...also.map((a) => a.id)];
-  const snap = { labels: { ...Object.fromEntries(rows.map((r) => [r.id, r.label])), 'also:heat': heatProduct ? `${t('hair.plan.heat')} · ${heatProduct.name}` : t('hair.plan.heat') }, dayKind: day.kind, mask: day.mask, oil: day.oil };
+  const washed = hair.washes.includes(date);
+  const snap = { labels: { ...Object.fromEntries(rows.map((r) => [r.id, r.label])), 'also:heat': heatProduct ? `${t('hair.plan.heat')} · ${heatProduct.name}` : t('hair.plan.heat') }, dayKind: hair.free ? (washed ? 'wash' as const : 'light' as const) : day.kind, mask: day.mask, oil: day.oil };
   const ticked = tickedIds(everyId, hair.stepTicks[date] ?? [], done, hair.stepSkips[date] ?? []);
   const skipped = skippedIds(everyId, hair.stepSkips[date] ?? []);
   skipCtl.current = (id) => ({ skipped: skipped.has(id), onToggle: () => void skipStep(date, everyId, id, snap) });
-  const washed = hair.washes.includes(date);
   const [other, setOther] = useState(false);
-  // When I wash: ticking the routine's steps one by one logs the wash too (one record, never a second)
-  const allTicked = hair.free && all.length > 0 && all.every((id) => ticked.has(id));
-  useEffect(() => { if (allTicked && !washed) void logWash(date); }, [allTicked, washed, date]);
   const tap = (id: string) => { void tapStep(date, everyId, id, snap); if (id === 'also:wash' && !ticked.has(id)) void washOn(date); /* a wash on an unscheduled day: the plan counts from it */ };
   const title = rest ? t('hair.kind.rest') : day.kind === 'wash' ? t(day.mask ? 'hair.hero.mask' : 'hair.kind.wash') : t('hair.kind.light');
   return (
     <>
       <TodayCard prefix="hair" title={title} sub={hair.free ? lastWashText(hair, t, i18n.language) : rest ? undefined : t('routine.minutes', { n: routineMinutes(steps) })}
         actions={hair.free ? (
-          <button type="button" className="rt-rrow__tick" role="checkbox" aria-checked={washed || allTicked} aria-label={t('hair.free.today')} onClick={() => void washedToday(date, all, washed, snap)} data-testid="hair-washed-today"><TickMark /></button>
+          <button type="button" className="rt-rrow__tick" role="checkbox" aria-checked={washed} aria-label={t('hair.free.today')} onClick={() => void washedToday(date)} data-testid="hair-washed-today"><TickMark /></button>
         ) : rest ? (
           <Chip onClick={() => void washOn(date)} data-testid="hair-add-wash-day">{t('hair.plan.wash')}</Chip>
         ) : undefined}
