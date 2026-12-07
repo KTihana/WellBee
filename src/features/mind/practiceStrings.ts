@@ -2,7 +2,7 @@ import i18n from '../../i18n';
 
 const en = {
   practice: {
-    start: 'Start', pause: 'Pause', resume: 'Resume', end: 'End', custom: 'Custom', min: '{{n}} min', sec: '{{n}} s', minutesIn: 'Minutes', secondsIn: 'Seconds', more: 'More', bell: 'Interval bell', off: 'Off', every5: 'Every 5 min', every10: 'Every 10 min',
+    start: 'Start', startTimer: 'Start timer', logNow: 'Log now', pause: 'Pause', resume: 'Resume', end: 'End', custom: 'Custom', min: '{{n}} min', sec: '{{n}} s', minutesIn: 'Minutes', secondsIn: 'Seconds', more: 'More', bell: 'Interval bell', off: 'Off', every5: 'Every 5 min', every10: 'Every 10 min',
     keepOn: 'Keep the screen on so the bell can ring.', finished: 'All done', loggedToast: '{{what}} saved: {{len}}', removed: 'Session removed', remove: 'Remove session', type: 'Type',
     add: 'Add session', addTitle: 'Add a session', date: 'Date', length: 'Length', save: 'Save',
     bigOf: '{{n}} of {{goal}}', times_one: '{{count}} time', times_other: '{{count}} times', thisWeek: 'This week', daysWeek: '{{count}} days', ofGoal: '{{n}} of {{goal}} this week', daysOnly: '{{count}} days this week', goal: 'Weekly goal', noGoal: 'No goal', goalN: '{{n}} a week', prevMonth: 'Previous month', nextMonth: 'Next month', daysDone: 'Days done',
@@ -59,7 +59,7 @@ const en = {
 };
 const hr = {
   practice: {
-    start: 'Kreni', pause: 'Pauza', resume: 'Nastavi', end: 'Završi', custom: 'Drugo', min: '{{n}} min', sec: '{{n}} s', minutesIn: 'Minute', secondsIn: 'Sekunde', more: 'Više', bell: 'Zvono u razmacima', off: 'Isključeno', every5: 'Svakih 5 min', every10: 'Svakih 10 min',
+    start: 'Kreni', startTimer: 'Tajmer', logNow: 'Zabilježi', pause: 'Pauza', resume: 'Nastavi', end: 'Završi', custom: 'Drugo', min: '{{n}} min', sec: '{{n}} s', minutesIn: 'Minute', secondsIn: 'Sekunde', more: 'Više', bell: 'Zvono u razmacima', off: 'Isključeno', every5: 'Svakih 5 min', every10: 'Svakih 10 min',
     keepOn: 'Ostavi zaslon uključen da zvono može zazvoniti.', finished: 'Gotovo', loggedToast: '{{what}} spremljeno: {{len}}', removed: 'Sesija uklonjena', remove: 'Ukloni sesiju', type: 'Vrsta',
     add: 'Dodaj sesiju', addTitle: 'Dodaj sesiju', date: 'Datum', length: 'Trajanje', save: 'Spremi',
     bigOf: '{{n}} od {{goal}}', times_one: '{{count}} put', times_few: '{{count}} puta', times_other: '{{count}} puta', thisWeek: 'Ovaj tjedan', daysWeek: '{{count}} dana', ofGoal: '{{n}} od {{goal}} ovaj tjedan', daysOnly: 'Dana ovaj tjedan: {{count}}', goal: 'Tjedni cilj', noGoal: 'Bez cilja', goalN: '{{n}}× tjedno', prevMonth: 'Prethodni mjesec', nextMonth: 'Sljedeći mjesec', daysDone: 'Dani kad si radila',

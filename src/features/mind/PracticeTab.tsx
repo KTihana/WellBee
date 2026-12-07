@@ -45,6 +45,7 @@ function Timer({ kind, type, setType, bellOn, from, onLogged, day, onAdd }: { ki
   const [more, setMore] = useState(false);
   const [custom, setCustom] = useState(false); // the 'Custom' length with a stepper
   const [timer, setTimer] = useState<TimerState | null>(null);
+  const [logging, setLogging] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const finishing = useRef(false);
   useEffect(() => { // "Try it" from Learn: that type and its suggested length
@@ -90,6 +91,15 @@ function Timer({ kind, type, setType, bellOn, from, onLogged, day, onAdd }: { ki
   const pause = () => { if (!timer) return; const s = pauseTimer(timer, Date.now()); setTimer(s); persist(s); void keepAwake(false); };
   const resume = () => { if (!timer) return; const s = resumeTimer(timer, Date.now()); setNow(Date.now()); setTimer(s); persist(s); void keepAwake(true); };
   const end = () => { if (timer) void finish(timer, doneSeconds(timer, Date.now()), false); };
+  const logNow = async () => {
+    if (!valid || logging) return;
+    setLogging(true);
+    try {
+      if (await logSession(kind, { seconds, type, source: 'manual', date: day })) onLogged?.(type);
+    } finally {
+      setLogging(false);
+    }
+  };
 
   const running = !!timer;
   const paused = timer?.pausedLeftMs != null;
@@ -115,7 +125,14 @@ function Timer({ kind, type, setType, bellOn, from, onLogged, day, onAdd }: { ki
             {onAdd && <Button onClick={onAdd} data-testid="practice-add"><Plus className="nav-icon" aria-hidden="true" />{t('practice.add')}</Button>}
           </>
         )}
-        <Button variant="primary" block disabled={!valid} onClick={start} data-testid="timer-start">{t('practice.start')}</Button>
+        {kind === 'cold' ? (
+          <div className="mind-vent__actions">
+            <Button variant="primary" disabled={!valid || logging} onClick={() => void logNow()} data-testid="timer-log">{t('practice.logNow')}</Button>
+            <Button disabled={!valid || logging} onClick={start} data-testid="timer-start">{t('practice.startTimer')}</Button>
+          </div>
+        ) : (
+          <Button variant="primary" block disabled={!valid} onClick={start} data-testid="timer-start">{t('practice.start')}</Button>
+        )}
       </div>
       <div className="mind-step__view mind-timer__run" data-on={running} aria-hidden={!running} inert={!running}>
         <h2 className="ui-card__title">{type ? t(`practice.${kind}.type.${type}`) : t(`practice.${kind}.title`)}</h2>
@@ -346,6 +363,7 @@ function GuidedMethod({ id, day, onClose, onLogged }: { id: string; day: DateKey
   const steps = t(`practice.meditation.howTo.${id}`, { returnObjects: true }) as string[];
   const [stepIdx, setStepIdx] = useState(0);
   const [timer, setTimer] = useState<TimerState | null>(null);
+  const [logging, setLogging] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const finishing = useRef(false);
 
