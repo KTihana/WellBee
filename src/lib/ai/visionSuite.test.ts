@@ -74,6 +74,21 @@ describe('visionSuite', () => {
     expect(buildAutoPrompt('hr')).toContain('Croatian');
   });
 
+  it('extracts a valid retail barcode from a meal photo response', () => {
+    const raw = JSON.stringify({
+      kind: 'meal',
+      title: 'Oat Bar',
+      suggestedSlot: 'snack',
+      barcode: '3850102043613',
+      items: [
+        { name: 'Oat bar', grams: 50, kcal: 206, protein: 5, carbs: 30, fat: 7, confidence: 'high', portionNote: '1 bar' },
+      ],
+    });
+    const res = parseVisionResponse(raw, 'meal');
+    expect(res.kind).toBe('meal');
+    if (res.kind === 'meal') expect(res.meal.barcode).toBe('3850102043613');
+  });
+
   it('flags duplicate products, gelatin, and pregnancy retinoids in store-aisle buyCheck', () => {
     const retinoid = parseScannedProduct(JSON.stringify({
       domain: 'skin',

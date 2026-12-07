@@ -1,5 +1,13 @@
+import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { buildScanPrompt, parseScannedProduct } from './productScanner.ts';
+import { buildFoodBarcodeDraft } from './saveScannedProduct.ts';
+import { importAesKey } from '../crypto/aead.ts';
+import { randomBytes } from '../crypto/bytes.ts';
+import { deleteDatabase } from '../db/database.ts';
+import { session } from '../db/session.ts';
+import { cacheProduct, searchOwnFoods } from '../barcode/cache.ts';
+import { lookupBarcode } from '../barcode/lookup.ts';
 
 describe('productScanner', () => {
   it('parses a skincare JSON response with markdown fences, PAO, SPF and INCI', () => {
@@ -75,5 +83,57 @@ describe('productScanner', () => {
     const p = buildScanPrompt('teeth', 'hr');
     expect(p).toContain('"teeth"');
     expect(p).toContain('Croatian');
+    expect(p).toContain('"barcode"');
+  });
+
+  it('extracts valid barcodes, ignores invalid ones, and stores food products in the barcode database', async () => {
+    const valid = parseScannedProduct(JSON.stringify({
+      domain: 'food',
+      name: 'Protein Pudding Vanilla',
+      brand: 'Z bregov',
+      barcode: '3850102043613',
+      quantity: 200,
+      unit: 'g',
+      location: 'fridge',
+      kcalPer100: 80,
+      proteinPer100: 10,
+      carbsPer100: 6.5,
+      fatPer100: 1.5,
+    }), 'food');
+    expect(valid.barcode).toBe('3850102043613');
+
+    const invalid = parseScannedProduct(JSON.stringify({
+      domain: 'food',
+      name: 'Fake code snack',
+      barcode: '1234567890123',
+    }), 'food');
+    expect(invalid.barcode).toBe('');
+    expect(buildFoodBarcodeDraft(invalid)).toBeNull();
+
+    const draft = buildFoodBarcodeDraft(valid);
+    expect(draft).toMatchObject({
+      code: '3850102043613',
+      name: 'Protein Pudding Vanilla',
+      brand: 'Z bregov',
+      packG: 200,
+      source: 'manual',
+      nutrients: { kcal: 80, protein: 10, carbs: 6.5, fat: 1.5 },
+    });
+
+    await deleteDatabase();
+    session.unlock(await importAesKey(randomBytes(32)));
+    await cacheProduct(draft!);
+
+    const hit = await lookupBarcode('3850102043613', false, { bundled: async () => null });
+    expect(hit.kind).toBe('found');
+    if (hit.kind === 'found') {
+      expect(hit.from).toBe('cache');
+      expect(hit.food.en).toBe('Protein Pudding Vanilla (Z bregov)');
+      expect(hit.food.nutrients.kcal).toBe(80);
+      expect(hit.food.nutrients.protein).toBe(10);
+    }
+
+    const searched = await searchOwnFoods('bregov pudding');
+    expect(searched.some((p) => p.code === '3850102043613')).toBe(true);
   });
 });

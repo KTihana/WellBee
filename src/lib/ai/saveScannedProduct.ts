@@ -1,6 +1,8 @@
 import i18n from '../../i18n';
 import { logService, useToast } from '../log';
 import { cacheProduct } from '../barcode/cache.ts';
+import type { ProductDraft as BarcodeProductDraft } from '../barcode/product.ts';
+import { normalizeBarcode } from '../barcode/validate.ts';
 import { ownProduct, ownValid } from '../../features/nutrition/ownFood.ts';
 import { createOnShelfRecord, type AddedProduct } from '../../features/products/actions.ts';
 import { fullName, type ProductDraft } from '../../features/products/draft.ts';
@@ -12,9 +14,41 @@ import type { ScannedProduct } from './productScanner.ts';
 
 const t = (k: string, o: Record<string, unknown> = {}) => i18n.t(k, o) as string;
 
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+/**
+ * Build a local barcode database entry (`ProductDraft`) when an AI-scanned food product has a valid retail barcode.
+ * Next time the user scans that barcode, `lookupBarcode` resolves it immediately from this device's database.
+ */
+export function buildFoodBarcodeDraft(p: ScannedProduct): BarcodeProductDraft | null {
+  const name = p.name.trim();
+  const norm = normalizeBarcode(p.barcode ?? '');
+  if (!name || !norm) return null;
+
+  const nutrients: BarcodeProductDraft['nutrients'] = {};
+  if (p.kcalPer100 != null && Number.isFinite(p.kcalPer100) && p.kcalPer100 >= 0) nutrients.kcal = r1(p.kcalPer100);
+  if (p.proteinPer100 != null && Number.isFinite(p.proteinPer100) && p.proteinPer100 >= 0) nutrients.protein = r1(p.proteinPer100);
+  if (p.carbsPer100 != null && Number.isFinite(p.carbsPer100) && p.carbsPer100 >= 0) nutrients.carbs = r1(p.carbsPer100);
+  if (p.fatPer100 != null && Number.isFinite(p.fatPer100) && p.fatPer100 >= 0) nutrients.fat = r1(p.fatPer100);
+
+  const packG = (p.unit === 'g' || p.unit === 'ml') && p.quantity != null && p.quantity > 0
+    ? Math.round(p.quantity * 10) / 10
+    : undefined;
+
+  return {
+    code: norm.code,
+    name,
+    ...(p.brand.trim() ? { brand: p.brand.trim() } : {}),
+    nutrients,
+    ...(packG ? { packG } : {}),
+    ...(p.hasGelatin ? { vegDoubt: 'gelatin' as const } : {}),
+    source: 'manual',
+  };
+}
+
 /**
  * Save a reviewed ScannedProduct straight into the right WellBee domain store
- * (Skincare shelf, Hair care shelf, Supplements stack + stock, Teeth shelf, or Pantry + custom food).
+ * (Skincare shelf, Hair care shelf, Supplements stack + stock, Teeth shelf, or Pantry + barcode/custom food).
  */
 export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boolean; added?: AddedProduct }> {
   const name = p.name.trim();
@@ -86,8 +120,16 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
     note: p.notes.trim() || undefined,
   });
 
-  // Also cache nutrition facts as a custom food so it's immediately searchable in Nutrition Diary!
-  if (p.kcalPer100 != null && p.kcalPer100 > 0) {
+  // Save to the local barcode database when a valid barcode was noticed (so next time scanning the barcode finds it instantly),
+  // otherwise cache nutrition facts as a custom food so it's immediately searchable in Nutrition Diary!
+  const barcodeDraft = buildFoodBarcodeDraft(p);
+  if (barcodeDraft) {
+    try {
+      await cacheProduct(barcodeDraft);
+    } catch {
+      /* Pantry item still saved */
+    }
+  } else if (p.kcalPer100 != null && p.kcalPer100 > 0) {
     const ownInput = {
       name: displayName,
       kcal: p.kcalPer100,

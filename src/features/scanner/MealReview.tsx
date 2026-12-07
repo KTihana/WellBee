@@ -98,6 +98,13 @@ export function MealReview({
         </div>
       )}
 
+      {meal.barcode && totals.count === 1 && (
+        <div className="pscan__warn" style={{ fontWeight: 500 }} data-testid="pscan-meal-barcode">
+          <Info className="nav-icon" aria-hidden="true" />
+          <span>{t('scanner.mealBarcodeNote', { code: meal.barcode })}</span>
+        </div>
+      )}
+
       {meal.items.length === 0 ? (
         <p className="pscan__sub">{t('scanner.mealEmpty')}</p>
       ) : (

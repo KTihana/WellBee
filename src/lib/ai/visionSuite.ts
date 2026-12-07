@@ -1,4 +1,5 @@
 import type { MealSlot } from '../db/entities.ts';
+import { normalizeBarcode } from '../barcode/validate.ts';
 import { LAB_TESTS, flagOf, type LabFlag } from '../labs/tests.ts';
 import {
   buildScanPrompt,
@@ -34,6 +35,8 @@ export interface ScannedMeal {
   title: string;
   suggestedSlot: MealSlot;
   accuracyTip: string;
+  /** Valid retail barcode if a packaged food barcode was visible in the photo. */
+  barcode?: string;
   items: ScannedMealItem[];
 }
 
@@ -131,6 +134,7 @@ export function buildMealPrompt(lang: 'en' | 'hr' = 'en', hint?: string): string
     '  "title": "short meal name (e.g. Eggs, avocado toast & latte)",',
     '  "suggestedSlot": "breakfast" | "lunch" | "dinner" | "snack",',
     '  "accuracyTip": "1 short assumption/tip or empty string",',
+    '  "barcode": "EAN-13/EAN-8/UPC barcode digits if a packaged food barcode is clearly visible, else empty string",',
     '  "items": [',
     '    {',
     '      "name": "specific component name",',
@@ -188,7 +192,7 @@ export function buildHaulPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     hint,
     lang === 'hr' ? 'Keep product names clean as printed; short notes in Croatian.' : 'Keep product names clean as printed.',
     'Extract EVERY distinct product or grocery item visible (up to 25 items). Skip store headers, totals, VAT/PDV lines, and bag fees on receipts.',
-    'For each item, assign "domain": "skin" | "hair" | "supplement" | "teeth" | "food" and fill relevant fields (brand, skinType/hairType/teethType, dose/doseUnit/slot/packSize/hasGelatin, quantity/unit/location).',
+    'For each item, assign "domain": "skin" | "hair" | "supplement" | "teeth" | "food" and fill relevant fields (brand, barcode if visible, skinType/hairType/teethType, dose/doseUnit/slot/packSize/hasGelatin, quantity/unit/location).',
     'Return ONLY valid JSON:',
     '{',
     '  "kind": "haul",',
@@ -209,11 +213,11 @@ export function buildAutoPrompt(lang: 'en' | 'hr' = 'en', hint?: string, today =
     '- "product": a single skincare, haircare, supplement/vitamin, teeth, or packaged food product.',
     '',
     'Return ONLY valid JSON with `"kind"` set to `"meal" | "lab" | "haul" | "product"` plus the matching payload:',
-    '- If kind === "meal", include the exact meal fields (`title`, `suggestedSlot`, `accuracyTip`, `items[]` with component-level `grams`, `kcal`, `protein`, `carbs`, `fat`, `fibre`, `iron`, `b12`, `calcium`, `zinc`, `confidence`, `portionNote`). Follow precision dietitian rules (separate components + hidden cooking oils/sauces).',
+    '- If kind === "meal", include the exact meal fields (`title`, `suggestedSlot`, `accuracyTip`, `barcode` if a packaged food barcode is visible, `items[]` with component-level `grams`, `kcal`, `protein`, `carbs`, `fat`, `fibre`, `iron`, `b12`, `calcium`, `zinc`, `confidence`, `portionNote`). Follow precision dietitian rules (separate components + hidden cooking oils/sauces).',
     hint?.trim() ? `User context hint: "${hint.trim()}"` : '',
     `- If kind === "lab", include \`date\` (default ${today}), \`lab\`, \`fasting\`, \`note\`, \`results[]\` mapped to canonical IDs (${LAB_ID_LIST}).`,
-    '- If kind === "haul", include `sourceLabel` and `items[]` (each item with `domain`, `name`, `brand`, and domain fields).',
-    '- If kind === "product", include the single product fields (`domain`, `name`, `brand`, `notes`, `skinType`, `paoMonths`, `spf`, `spfPlus`, `uva`, `storage`, `ingredients`, `hairType`, `directions`, `dose`, `doseUnit`, `form`, `slot`, `packSize`, `hasGelatin`, `gelatinNote`, `teethType`, `size`, `quantity`, `unit`, `location`, `kcalPer100`, `proteinPer100`, `carbsPer100`, `fatPer100`).',
+    '- If kind === "haul", include `sourceLabel` and `items[]` (each item with `domain`, `name`, `brand`, `barcode` if visible, and domain fields).',
+    '- If kind === "product", include the single product fields (`domain`, `name`, `brand`, `barcode`, `notes`, `skinType`, `paoMonths`, `spf`, `spfPlus`, `uva`, `storage`, `ingredients`, `hairType`, `directions`, `dose`, `doseUnit`, `form`, `slot`, `packSize`, `hasGelatin`, `gelatinNote`, `teethType`, `size`, `quantity`, `unit`, `location`, `kcalPer100`, `proteinPer100`, `carbsPer100`, `fatPer100`).',
     lang === 'hr' ? 'Use natural Croatian for meal/lab labels and short notes.' : 'Use clear English for meal/lab labels and short notes.',
   ].filter(Boolean).join('\n');
 }
@@ -247,10 +251,13 @@ export function parseScannedMeal(obj: Record<string, unknown>): ScannedMeal {
   const rawSlot = str(obj.suggestedSlot) as MealSlot;
   const suggestedSlot: MealSlot = MEAL_SLOTS.includes(rawSlot) ? rawSlot : 'lunch';
 
+  const barcode = normalizeBarcode(str(obj.barcode))?.code ?? '';
+
   return {
     title: str(obj.title) || (items[0]?.name ?? 'Meal'),
     suggestedSlot,
     accuracyTip: str(obj.accuracyTip),
+    ...(barcode ? { barcode } : {}),
     items,
   };
 }

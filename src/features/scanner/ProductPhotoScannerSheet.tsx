@@ -39,6 +39,7 @@ import {
 import { runLiveBuyCheck, type BuyCheckResult } from '../../lib/ai/buyCheck.ts';
 import { saveScannedProduct } from '../../lib/ai/saveScannedProduct.ts';
 import { saveProductToShoppingList } from '../../lib/ai/saveVisionResult.ts';
+import { normalizeBarcode } from '../../lib/barcode/validate.ts';
 import type { AddedProduct } from '../products/actions.ts';
 import { MealReview } from './MealReview.tsx';
 import { HaulReview, LabReview } from './HaulLabReview.tsx';
@@ -55,6 +56,7 @@ import './scanner.css';
 interface PhotoItem {
   previewUrl: string;
   encoded: EncodedPhoto;
+  detectedBarcode?: string | null;
 }
 
 const MODES: readonly ScanMode[] = ['auto', 'product', 'haul', 'meal', 'lab'];
@@ -140,10 +142,12 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
     const room = Math.max(0, 2 - photos.length);
     const picked = Array.from(files).slice(0, room);
     const next: PhotoItem[] = [];
+    const decPromise = import('../../lib/barcode/decoder.ts').catch(() => null);
     for (const f of picked) {
       try {
-        const encoded = await compressPhotoToBase64(f);
-        next.push({ previewUrl: URL.createObjectURL(f), encoded });
+        const [encoded, dec] = await Promise.all([compressPhotoToBase64(f), decPromise]);
+        const detectedBarcode = dec ? await dec.decodeBarcodeFromFile(f).catch(() => null) : null;
+        next.push({ previewUrl: URL.createObjectURL(f), encoded, detectedBarcode });
       } catch {
         setErr(t('scanner.errGeneric'));
       }
@@ -174,8 +178,15 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
         photos.map((p) => p.encoded),
         { mode, hintDomain, lang, hint: mealHint, apiKey: effectiveKey || undefined, today: date },
       );
-      if (scanned.kind === 'product' && hintDomain) {
-        scanned.product = { ...scanned.product, domain: hintDomain };
+      const opticalBarcode = photos.find((p) => p.detectedBarcode)?.detectedBarcode ?? '';
+      if (scanned.kind === 'product') {
+        scanned.product = {
+          ...scanned.product,
+          ...(hintDomain ? { domain: hintDomain } : {}),
+          ...(opticalBarcode ? { barcode: opticalBarcode } : {}),
+        };
+      } else if (scanned.kind === 'meal' && opticalBarcode) {
+        scanned.meal = { ...scanned.meal, barcode: opticalBarcode };
       }
       setVision(scanned);
       setNeedsKey(false);
@@ -480,6 +491,22 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
                 <input className="ui-input" type="number" inputMode="decimal" placeholder={t('scanner.fat')} aria-label={t('scanner.fat')} value={result.fatPer100 ?? ''} onChange={(e) => patch({ fatPer100: numOrNull(e.target.value) })} />
               </div>
               <p className="pscan__note">{t('scanner.macrosHint')}</p>
+            </div>
+            <div className="field">
+              <label htmlFor="pscan-barcode" className="field__label">{t('scanner.barcode')}</label>
+              <input
+                id="pscan-barcode"
+                className="ui-input field__input"
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder={t('scanner.barcodePh')}
+                value={result.barcode}
+                onChange={(e) => patch({ barcode: e.target.value.replace(/[^\d\s-]/g, '') })}
+                data-testid="pscan-barcode"
+              />
+              {normalizeBarcode(result.barcode) && (
+                <p className="pscan__note">{t('scanner.barcodeSavedHint')}</p>
+              )}
             </div>
           </>
         )}

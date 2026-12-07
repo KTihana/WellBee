@@ -3,6 +3,7 @@
  * (Android Chrome), otherwise zxing-wasm (Safari on iPhone and Mac), both bundled; no CDN. Needs a secure context.
  */
 import wasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url';
+import { normalizeBarcode } from './validate.ts';
 
 export type ScanFailure = 'denied' | 'no-camera' | 'failed';
 export class ScanError extends Error { constructor(readonly reason: ScanFailure) { super(reason); } }
@@ -86,4 +87,44 @@ export async function startScanner(video: HTMLVideoElement, onCode: (raw: string
     void tick();
   } catch (e) { stop(); throw e instanceof ScanError ? e : new ScanError('failed'); }
   return { stop };
+}
+
+/**
+ * Try to optically decode a retail barcode (EAN-13/8, UPC-A/E) from a static image file.
+ * Uses native BarcodeDetector when available, otherwise bundled zxing-wasm. Never throws.
+ */
+export async function decodeBarcodeFromFile(file: File): Promise<string | null> {
+  if (typeof document === 'undefined' || typeof Image === 'undefined') return null;
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Image load failed'));
+      el.src = url;
+    });
+    const native = await nativeDetector();
+    if (native) {
+      const hits = await native.detect(img).catch(() => []);
+      for (const h of hits) {
+        const norm = h?.rawValue ? normalizeBarcode(h.rawValue) : null;
+        if (norm) return norm.code;
+      }
+    }
+    const zx = await zxingReader().catch(() => null);
+    if (!zx) return null;
+    const k = Math.min(1, 1400 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const raw = await zx(ctx.getImageData(0, 0, canvas.width, canvas.height)).catch(() => null);
+    return raw ? (normalizeBarcode(raw)?.code ?? null) : null;
+  } catch {
+    return null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }

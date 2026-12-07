@@ -1,6 +1,9 @@
 import i18n from '../../i18n';
 import type { DateKey, MealSlot, NutrientMap } from '../db/entities.ts';
 import { logCreate, logService, useToast } from '../log';
+import { cacheProduct } from '../barcode/cache.ts';
+import type { ProductDraft } from '../barcode/product.ts';
+import { normalizeBarcode } from '../barcode/validate.ts';
 import { logFoods } from '../../features/nutrition/actions.ts';
 import { dayKeyOf, timeKeyOf, type NewFoodEntry } from '../../features/nutrition/diary.ts';
 import { addToBuy } from '../../features/products/actions.ts';
@@ -40,6 +43,40 @@ export async function saveScannedMeal(meal: ScannedMeal, slot: MealSlot, date: D
   });
   const label = i18n.t('food.added', { name: meal.title.trim() || selected[0].name });
   const saved = await logFoods(entries, label);
+
+  // If a valid retail barcode was noticed on a single packaged food item, save it to the local barcode DB
+  // so scanning the barcode next time finds the product immediately.
+  const normBarcode = normalizeBarcode(meal.barcode ?? '');
+  if (saved.length > 0 && normBarcode && selected.length === 1 && selected[0].grams > 0) {
+    const it = selected[0];
+    const k = 100 / it.grams;
+    const r1 = (n: number) => Math.round(n * 10) / 10;
+    const nutrients: ProductDraft['nutrients'] = {
+      kcal: r1(it.kcal * k),
+      protein: r1(it.protein * k),
+      carbs: r1(it.carbs * k),
+      fat: r1(it.fat * k),
+    };
+    if (it.fibre != null && it.fibre > 0) nutrients.fibre = r1(it.fibre * k);
+    if (it.iron != null && it.iron > 0) nutrients.fe = r1(it.iron * k);
+    if (it.b12 != null && it.b12 > 0) nutrients.b12 = r1(it.b12 * k);
+    if (it.calcium != null && it.calcium > 0) nutrients.ca = Math.round(it.calcium * k);
+    if (it.zinc != null && it.zinc > 0) nutrients.zn = r1(it.zinc * k);
+
+    const draft: ProductDraft = {
+      code: normBarcode.code,
+      name: (meal.title.trim() || it.name.trim()),
+      nutrients,
+      servingG: it.grams,
+      source: 'manual',
+    };
+    try {
+      await cacheProduct(draft);
+    } catch {
+      /* Meal entry is already logged */
+    }
+  }
+
   return saved.length > 0;
 }
 

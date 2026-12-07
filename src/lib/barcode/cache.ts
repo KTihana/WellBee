@@ -14,12 +14,12 @@ export async function cacheProduct(draft: ProductDraft): Promise<Product> {
 }
 
 const fold = (s: string) => s.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '');
-/** Foods she added herself (code `own-...`) whose name contains every word of the query, newest first. */
+/** Foods she added herself (code `own-...` or manual/AI-scanned barcode products) whose name or brand contains every word of the query, newest first. */
 export async function searchOwnFoods(query: string): Promise<Product[]> {
   const words = fold(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const all = await repo.all();
   return all
-    .filter((p) => p.code.startsWith('own-') && words.every((w) => fold(p.name).includes(w)))
+    .filter((p) => (p.code.startsWith('own-') || p.source === 'manual') && words.every((w) => fold(`${p.name} ${p.brand ?? ''}`).includes(w)))
     .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
 }

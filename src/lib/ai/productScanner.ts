@@ -3,6 +3,7 @@ import type { HairProductType } from '../db/hair-entities.ts';
 import type { TeethProductType } from '../db/teeth-entities.ts';
 import type { Place } from '../inventory/shelfLife.ts';
 import type { Slot } from '../supplements/stack.ts';
+import { normalizeBarcode } from '../barcode/validate.ts';
 
 export type ScanDomain = 'skin' | 'hair' | 'supplement' | 'teeth' | 'food';
 
@@ -61,6 +62,7 @@ export interface ScannedProduct {
   teethType: TeethProductType;
   size: string;
   // Pantry / Food
+  barcode: string;
   quantity: number | null;
   unit: string;
   location: Place;
@@ -132,6 +134,7 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     '  "gelatinNote": "short warning if hasGelatin is true, else empty string",',
     '  "teethType": "toothpaste"|"brush"|"interdental"|"floss"|"mouthwash"|"scraper",',
     '  "size": "interdental brush mm size like 0.5 or empty string",',
+    '  "barcode": "EAN-13 / EAN-8 / UPC barcode digits only if a retail barcode is visible on the packaging, else empty string",',
     '  "quantity": number or null (package net weight/volume/count, e.g. 500 for 500 g, 1 for 1 pcs),',
     '  "unit": "g" | "ml" | "pcs" (use g for grams/kg converted to g, ml for ml/l converted to ml, pcs for items),',
     '  "location": "fridge" | "freezer" | "pantry",',
@@ -247,6 +250,7 @@ export function parseScannedProduct(rawText: string, fallbackDomain: ScanDomain 
     gelatinNote: asString(obj.gelatinNote),
     teethType: asEnum(obj.teethType, TEETH_TYPES_LIST, 'toothpaste'),
     size: asString(obj.size),
+    barcode: normalizeBarcode(asString(obj.barcode))?.code ?? '',
     quantity: asNum(obj.quantity, 0.1, 50000),
     unit,
     location: asEnum(obj.location, FOOD_PLACES, 'pantry'),
