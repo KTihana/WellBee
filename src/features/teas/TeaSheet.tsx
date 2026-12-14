@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Star, Trash2, TriangleAlert } from 'lucide-react';
+import { Sparkles, Star, TriangleAlert } from 'lucide-react';
 import { Button, Chip, CloseButton, Disclosure, FavoriteStar } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import type { InventoryItem, SupplementStackItem, TeaCaffeine, TeaForm, TeaMeta, TeaType } from '../../lib/db/entities.ts';
 import { defaultTeaStock, inferTeaMeta, TEA_CAFFEINE_LEVELS, TEA_DEFAULTS, TEA_FORMS, TEA_TYPES } from '../../lib/teas/catalog.ts';
 import { teaVitaminNotes } from '../../lib/teas/interactions.ts';
+import { teaColorFor, TeaSwatch } from './TeaCupIcon.tsx';
 import './strings.ts';
 
 export interface TeaSheetDraft {
@@ -18,7 +19,7 @@ export interface TeaSheetDraft {
 
 interface TeaSheetProps {
   open: boolean;
-  item: InventoryItem | null; // null = creating a new tea
+  item: InventoryItem | null;
   supplements: readonly Pick<SupplementStackItem, 'name'>[];
   onClose: () => void;
   onSave: (draft: TeaSheetDraft, existing: InventoryItem | null) => void;
@@ -28,6 +29,8 @@ interface TeaSheetProps {
 
 const UNITS = ['g', 'bags', 'pcs'] as const;
 
+const secToMinStr = (sec: number) => String(Math.round((sec / 60) * 10) / 10);
+
 export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, onMoveToWishlist }: TeaSheetProps) {
   const { t } = useTranslation();
 
@@ -35,15 +38,15 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
   const [brand, setBrand] = useState('');
   const [origin, setOrigin] = useState('');
   const [teaType, setTeaType] = useState<TeaType>('green');
-  const [form, setForm] = useState<TeaForm>('loose');
+  const [form, setForm] = useState<TeaForm>('bags');
   const [caffeine, setCaffeine] = useState<TeaCaffeine>('medium');
   const [caffeineMg, setCaffeineMg] = useState('35');
   const [tempC, setTempC] = useState('80');
-  const [steepSec, setSteepSec] = useState('120');
+  const [steepMin, setSteepMin] = useState('2');
   const [infusions, setInfusions] = useState('3');
   const [cupMl, setCupMl] = useState('250');
-  const [quantity, setQuantity] = useState('50');
-  const [unit, setUnit] = useState('g');
+  const [quantity, setQuantity] = useState('20');
+  const [unit, setUnit] = useState('bags');
   const [perCupG, setPerCupG] = useState('2.5');
   const [tastingNotes, setTastingNotes] = useState('');
   const [rating, setRating] = useState<1 | 2 | 3 | 4 | 5 | undefined>(undefined);
@@ -63,15 +66,16 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
       setCaffeine(m.caffeine);
       setCaffeineMg(String(m.caffeineMg ?? d.caffeineMg));
       setTempC(String(m.tempC ?? d.tempC));
-      setSteepSec(String(m.steepSec ?? d.steepSec));
+      setSteepMin(secToMinStr(m.steepSec ?? d.steepSec));
       setInfusions(String(m.infusions ?? d.infusions));
       setCupMl(String(m.cupMl ?? 250));
       setQuantity(String(item.quantity));
-      setUnit(item.unit || 'g');
+      setUnit(item.unit || 'bags');
       setPerCupG(String(m.perCupG ?? d.perCupG));
       setTastingNotes(m.tastingNotes ?? '');
       setRating(m.rating);
       setFavorite(!!m.favorite);
+      setMoreOpen(false);
     } else {
       const d = TEA_DEFAULTS.green;
       setName('');
@@ -82,7 +86,7 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
       setCaffeine(d.caffeine);
       setCaffeineMg(String(d.caffeineMg));
       setTempC(String(d.tempC));
-      setSteepSec(String(d.steepSec));
+      setSteepMin(secToMinStr(d.steepSec));
       setInfusions(String(d.infusions));
       setCupMl('250');
       const stock = defaultTeaStock(d.form);
@@ -92,6 +96,7 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
       setTastingNotes('');
       setRating(undefined);
       setFavorite(false);
+      setMoreOpen(false);
     }
   }, [open, item]);
 
@@ -101,7 +106,7 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
     setCaffeine(d.caffeine);
     setCaffeineMg(String(d.caffeineMg));
     setTempC(String(d.tempC));
-    setSteepSec(String(d.steepSec));
+    setSteepMin(secToMinStr(d.steepSec));
     setInfusions(String(d.infusions));
     setPerCupG(String(d.perCupG));
     if (!item) {
@@ -112,13 +117,18 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
     }
   };
 
+  const steepSecNum = useMemo(() => {
+    const m = Number(steepMin.replace(',', '.'));
+    return Number.isFinite(m) && m > 0 ? Math.round(m * 60) : undefined;
+  }, [steepMin]);
+
   const liveMeta: TeaMeta = useMemo(() => ({
     teaType,
     form,
     caffeine,
     caffeineMg: Number(caffeineMg) || 0,
     tempC: Number(tempC) || undefined,
-    steepSec: Number(steepSec) || undefined,
+    steepSec: steepSecNum,
     infusions: Number(infusions) || undefined,
     cupMl: Number(cupMl) || 250,
     perCupG: Number(perCupG) || undefined,
@@ -126,7 +136,7 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
     tastingNotes: tastingNotes.trim() || undefined,
     rating,
     favorite,
-  }), [teaType, form, caffeine, caffeineMg, tempC, steepSec, infusions, cupMl, perCupG, origin, tastingNotes, rating, favorite]);
+  }), [teaType, form, caffeine, caffeineMg, tempC, steepSecNum, infusions, cupMl, perCupG, origin, tastingNotes, rating, favorite]);
 
   const vitNotes = useMemo(
     () => teaVitaminNotes({ name: name || t(`tea.type.${teaType}`), tea: liveMeta }, supplements),
@@ -186,6 +196,7 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
           <div className="ui-chips">
             {TEA_TYPES.map((tp) => (
               <Chip key={tp} active={teaType === tp} onClick={() => applyTypeDefaults(tp)} data-testid={`tea-type-${tp}`}>
+                <TeaSwatch color={teaColorFor(name, tp)} />
                 {t(`tea.type.${tp}`)}
               </Chip>
             ))}
@@ -214,14 +225,20 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
           </div>
         </div>
 
-        <div className="tea-sheet__pair">
-          <label className="field">
-            <span className="field__label">{t('tea.qtyLabel')}</span>
-            <input className="ui-input" type="number" min="0" step="0.5" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
-          </label>
-          <div className="field">
-            <span className="field__label">{t('tea.unitLabel')}</span>
-            <div className="ui-chips">
+        <div className="field">
+          <span className="field__label">{t('tea.qtyLabel')}</span>
+          <div className="tea-sheet__amount-row">
+            <input
+              className="ui-input"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.5"
+              value={quantity}
+              onChange={(e) => setQuantity(e.target.value)}
+              data-testid="tea-qty-input"
+            />
+            <div className="tea-sheet__units">
               {UNITS.map((u) => (
                 <Chip key={u} active={unit === u} onClick={() => setUnit(u)}>
                   {u === 'bags' ? t('tea.bagsUnit') : u === 'g' ? t('tea.gUnit') : t('tea.pcsUnit')}
@@ -234,11 +251,11 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
         <div className="tea-sheet__pair">
           <label className="field">
             <span className="field__label">{t('tea.tempLabel')}</span>
-            <input className="ui-input" type="number" min="50" max="100" value={tempC} onChange={(e) => setTempC(e.target.value)} />
+            <input className="ui-input" type="number" inputMode="numeric" min="50" max="100" value={tempC} onChange={(e) => setTempC(e.target.value)} />
           </label>
           <label className="field">
-            <span className="field__label">{t('tea.steepLabel')}</span>
-            <input className="ui-input" type="number" min="15" max="900" step="15" value={steepSec} onChange={(e) => setSteepSec(e.target.value)} />
+            <span className="field__label">{t('tea.steepMinLabel')}</span>
+            <input className="ui-input" type="number" inputMode="decimal" min="0.5" max="20" step="0.5" value={steepMin} onChange={(e) => setSteepMin(e.target.value)} />
           </label>
         </div>
 
@@ -280,7 +297,7 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
           </div>
         )}
 
-        <div>
+        <div className="tea-sheet__divider">
           <Disclosure open={moreOpen} onToggle={() => setMoreOpen((v) => !v)}>
             {t('tea.brewSection')}
           </Disclosure>
@@ -330,18 +347,19 @@ export function TeaSheet({ open, item, supplements, onClose, onSave, onRemove, o
           )}
         </div>
 
-        <div className="tea-sheet__foot">
-          <Button type="submit" variant="primary" disabled={!name.trim()} data-testid="tea-save-btn">
-            {t('tea.save')}
-          </Button>
-          {item && onMoveToWishlist && (
-            <Button type="button" onClick={() => onMoveToWishlist(item)}>
-              {t('tea.moveToWishlist')}
+        <div className="tea-sheet__foot-wrap">
+          <div className="tea-sheet__foot">
+            <Button type="submit" variant="primary" disabled={!name.trim()} data-testid="tea-save-btn">
+              {t('tea.save')}
             </Button>
-          )}
+            {item && onMoveToWishlist && (
+              <Button type="button" onClick={() => onMoveToWishlist(item)}>
+                {t('tea.moveToWishlist')}
+              </Button>
+            )}
+          </div>
           {item && onRemove && (
-            <Button type="button" onClick={() => onRemove(item)} aria-label={t('tea.remove')}>
-              <Trash2 className="nav-icon" aria-hidden="true" />
+            <Button type="button" block onClick={() => onRemove(item)} aria-label={t('tea.remove')}>
               {t('tea.remove')}
             </Button>
           )}

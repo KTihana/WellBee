@@ -537,6 +537,31 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
             </div>
             <div className="pscan__row">
               <div className="field">
+                <label htmlFor="pscan-tea-qty" className="field__label">{t('tea.qtyLabel')}</label>
+                <input
+                  id="pscan-tea-qty"
+                  className="ui-input field__input"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  step="any"
+                  value={result.quantity ?? ''}
+                  onChange={(e) => patch({ quantity: numOrNull(e.target.value) })}
+                />
+              </div>
+              <div className="field">
+                <span className="field__label">{t('tea.unitLabel')}</span>
+                <div className="ui-chips">
+                  {(['bags', 'g', 'pcs'] as const).map((u) => (
+                    <Chip key={u} active={result.unit === u} onClick={() => patch({ unit: u })}>
+                      {u === 'bags' ? t('tea.bagsUnit') : u === 'g' ? t('tea.gUnit') : t('tea.pcsUnit')}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="pscan__row">
+              <div className="field">
                 <label htmlFor="pscan-tea-temp" className="field__label">{t('tea.tempLabel')}</label>
                 <input
                   id="pscan-tea-temp"
@@ -549,16 +574,17 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
                 />
               </div>
               <div className="field">
-                <label htmlFor="pscan-tea-steep" className="field__label">{t('tea.steepLabel')}</label>
+                <label htmlFor="pscan-tea-steep" className="field__label">{t('tea.steepMinLabel')}</label>
                 <input
                   id="pscan-tea-steep"
                   className="ui-input field__input"
                   type="number"
-                  min={15}
-                  max={900}
-                  step={15}
-                  value={result.steepSec ?? ''}
-                  onChange={(e) => patch({ steepSec: e.target.value ? Number(e.target.value) : null })}
+                  inputMode="decimal"
+                  min={0.5}
+                  max={20}
+                  step={0.5}
+                  value={result.steepSec != null ? Math.round((result.steepSec / 60) * 10) / 10 : ''}
+                  onChange={(e) => patch({ steepSec: e.target.value ? Math.round(Number(e.target.value) * 60) : null })}
                 />
               </div>
             </div>
@@ -635,7 +661,7 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
             );
           }
           return (
-            <button key={idx} type="button" className="pscan__slot" onClick={() => galleryRef.current?.click()} disabled={busy}>
+            <button key={idx} type="button" className="pscan__slot" onClick={() => camRef.current?.click()} disabled={busy}>
               <Camera className="nav-icon" aria-hidden="true" />
               <span className="pscan__slot-label">{label}</span>
             </button>

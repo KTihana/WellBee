@@ -1,18 +1,27 @@
-/* Nutrition > Teas: separate tea inventory, brew guide, steep timer, vitamin interactions, tea wishlist. Tokens only. */
+/* Nutrition > Teas & Today > Teas: redesigned tea shelf, teacup icons, color swatches, steep timer, vitamin interactions. Tokens only. */
 @layer components {
-  .tea-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+  .tea-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
   .tea-head__meta { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); }
+  .tea-count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-7); padding: var(--space-1) var(--space-3); border: var(--border); border-radius: var(--radius-chip); font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink); background: var(--color-surface); }
 
-  .tea-cutoff { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border); border-radius: var(--radius-input); background: var(--color-chip-tint); font-size: var(--text-eyebrow); font-weight: 600; color: var(--color-ink); }
-  .tea-cutoff .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+  /* Color swatch & teacup icons (pure grayscale in Mono theme) */
+  .tea-swatch { display: inline-block; width: var(--space-3); height: var(--space-3); margin-right: var(--space-2); border-radius: var(--space-1); border: var(--hairline-w) solid var(--color-ink); flex: none; vertical-align: middle; }
+  .tea-cup-svg { flex: none; color: var(--color-ink); }
+  [data-theme="mono"] .tea-swatch,
+  [data-theme="mono"] .tea-cup-svg { filter: grayscale(1); }
+
+  /* Today's tea visual cups strip */
+  .tea-cups-strip { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+  .tea-cups-icons { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .tea-cups-empty { font-size: var(--text-eyebrow); }
 
   .tea-cup-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap); border-top: var(--hairline-w) solid var(--color-ink-muted); }
   .tea-cup-row:first-child { border-top: 0; }
   .tea-cup-row__name { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
   .tea-cup-row__time { font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink-muted); flex: none; }
 
-  .tea-water-lbl { display: inline-flex; align-items: center; gap: var(--space-2); }
-  .tea-water-lbl .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+  /* Best for time-of-day card */
+  .tea-bestfor__head { display: grid; gap: var(--space-1); }
 
   /* Steep timer bar */
   .tea-timer { display: grid; gap: var(--space-3); padding: var(--space-4); border: var(--border); border-radius: var(--radius-input); background: var(--color-chip-food); }
@@ -25,20 +34,23 @@
   .tea-timer__clock { font-size: var(--text-title); font-weight: 800; line-height: 1; }
   .tea-timer__acts { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 
-  /* Tea shelf items */
+  /* Tea shelf items (matching redesign: 44x44 rounded icon badge, pills, italic tasting notes + Timer/Brew footer) */
   .tea-filters { gap: var(--space-2); }
   .tea-list { gap: var(--space-2); }
-  .tea-item { display: grid; gap: var(--space-2); padding-block: var(--space-3); border-top: var(--hairline-w) solid var(--color-ink-muted); }
-  .tea-item:first-child { border-top: 0; padding-block-start: 0; }
+  .tea-item { display: grid; gap: var(--space-3); padding-block: var(--space-4); border-top: var(--hairline-w) solid var(--color-ink-muted); }
+  .tea-item:first-child { border-top: 0; padding-block-start: var(--space-2); }
   .tea-item:last-child { padding-block-end: 0; }
-  .tea-item__top { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); }
-  .tea-item__acts { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+  .tea-item__top { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+  .tea-badge { display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); padding: 0; border: var(--border); border-radius: var(--radius-input); background: var(--color-surface); cursor: pointer; flex: none; }
   .tea-item__pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .tea-pill { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); font-size: var(--text-eyebrow); font-weight: 700; color: var(--color-ink); border: var(--border); border-radius: var(--radius-chip); background: var(--color-surface); }
-  .tea-pill--warn, .tea-pill--space { background: var(--color-soft-pink); }
+  .tea-pill--warn { background: var(--color-soft-pink); }
+  .tea-pill--space { background: var(--color-chip-tint); }
   .tea-pill--good { background: var(--color-chip-food); }
   .tea-pill--info { background: var(--color-chip-tint); }
-  .tea-item__notes { margin: 0; font-size: var(--text-eyebrow); color: var(--color-ink-muted); }
+  .tea-item__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .tea-item__notes { margin: 0; flex: 1; min-width: 0; font-size: var(--text-eyebrow); font-style: italic; color: var(--color-ink-muted); overflow-wrap: anywhere; }
+  .tea-item__acts { display: flex; align-items: center; gap: var(--space-2); flex: none; }
 
   /* Vitamin interactions list */
   .tea-vit-box { display: grid; gap: var(--space-2); padding: var(--space-4); border: var(--border); border-radius: var(--radius-input); background: var(--color-chip-tint); }
@@ -47,14 +59,20 @@
   .tea-vit-item { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--text-eyebrow); color: var(--color-ink); }
   .tea-vit-item .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; margin-top: var(--space-1); }
 
-  /* Tea detail sheet */
+  /* Tea detail sheet (matching redesign: inline amount + unit chips, Save + Ran out row, Remove below) */
   .tea-sheet__head-acts { display: flex; align-items: center; gap: var(--space-2); }
   .tea-sheet__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .tea-sheet__pair .field { min-width: 0; }
+  .tea-sheet__pair .ui-input, .tea-sheet__amount-row .ui-input { min-width: 0; width: 100%; }
+  .tea-sheet__amount-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
+  .tea-sheet__units { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .tea-sheet__divider { border-top: var(--hairline-w) solid var(--color-ink-muted); padding-top: var(--space-3); }
   .tea-sheet__more { padding-top: var(--space-3); }
   .tea-stars { display: flex; align-items: center; gap: var(--space-2); }
-  .tea-star-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); padding: 0; border: var(--border); border-radius: var(--radius-chip); background: var(--color-surface); color: var(--color-ink-muted); cursor: pointer; }
+  .tea-star-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); padding: 0; border: var(--border); border-radius: var(--radius-input); background: var(--color-surface); color: var(--color-ink-muted); cursor: pointer; }
   .tea-star-btn.is-on { background: var(--color-chip-food); color: var(--color-ink); }
   .tea-star-btn.is-on .nav-icon { fill: currentColor; }
+  .tea-sheet__foot-wrap { display: grid; gap: var(--space-3); }
   .tea-sheet__foot { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
   .tea-sheet__foot .ui-btn { flex: 1; }
 

@@ -108,16 +108,20 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
 
   if (p.domain === 'tea') {
     const inferred = inferTeaMeta(name, p.teaType);
+    const form = p.teaForm ?? (p.unit === 'bags' ? 'bags' : inferred.form);
+    const unit = p.unit === 'bags' || p.unit === 'g' || p.unit === 'pcs'
+      ? p.unit
+      : form === 'bags' ? 'bags' : undefined;
     await addTea({
       name,
       brand: p.brand.trim() || undefined,
       barcode: p.barcode.trim() || undefined,
       quantity: p.quantity && p.quantity > 0 ? p.quantity : undefined,
-      unit: p.unit === 'g' || p.unit === 'bags' || p.unit === 'pcs' ? p.unit : undefined,
+      unit,
       tea: {
         ...inferred,
         teaType: p.teaType ?? inferred.teaType,
-        form: p.teaForm ?? inferred.form,
+        form,
         caffeine: p.teaCaffeine ?? inferred.caffeine,
         tempC: p.tempC ?? inferred.tempC,
         steepSec: p.steepSec ?? inferred.steepSec,

@@ -190,9 +190,11 @@ export function buildHaulPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
   return [
     'You are reading a photo of MULTIPLE products (shopping haul, grocery/DM/Müller receipt, or bathroom shelfie) for WellBee.',
     hint,
-    lang === 'hr' ? 'Keep product names clean as printed; short notes in Croatian.' : 'Keep product names clean as printed.',
+    lang === 'hr'
+      ? 'Translate German or other foreign-language product/tea names and short notes into natural Croatian; keep brand names as printed (e.g. dmBio, Teekanne).'
+      : 'Translate German or other foreign-language product/tea names and short notes into natural English; keep brand names as printed (e.g. dmBio, Teekanne).',
     'Extract EVERY distinct product or grocery item visible (up to 25 items). Skip store headers, totals, VAT/PDV lines, and bag fees on receipts.',
-    'For each item, assign "domain": "skin" | "hair" | "supplement" | "teeth" | "food" and fill relevant fields (brand, barcode if visible, skinType/hairType/teethType, dose/doseUnit/slot/packSize/hasGelatin, quantity/unit/location).',
+    'For each item, assign "domain": "skin" | "hair" | "supplement" | "teeth" | "food" | "tea" and fill relevant fields (brand, barcode if visible, skinType/hairType/teethType, dose/doseUnit/slot/packSize/hasGelatin, quantity/unit/location, and for tea: teaType, teaForm, teaCaffeine, tempC, steepSec, origin, tastingNotes, with quantity = tea bag count and unit = "bags" for bagged teas).',
     'Return ONLY valid JSON:',
     '{',
     '  "kind": "haul",',
@@ -217,8 +219,10 @@ export function buildAutoPrompt(lang: 'en' | 'hr' = 'en', hint?: string, today =
     hint?.trim() ? `User context hint: "${hint.trim()}"` : '',
     `- If kind === "lab", include \`date\` (default ${today}), \`lab\`, \`fasting\`, \`note\`, \`results[]\` mapped to canonical IDs (${LAB_ID_LIST}).`,
     '- If kind === "haul", include `sourceLabel` and `items[]` (each item with `domain`, `name`, `brand`, `barcode` if visible, and domain fields).',
-    '- If kind === "product", include the single product fields (`domain`, `name`, `brand`, `barcode`, `notes`, `skinType`, `paoMonths`, `spf`, `spfPlus`, `uva`, `storage`, `ingredients`, `hairType`, `directions`, `dose`, `doseUnit`, `form`, `slot`, `packSize`, `hasGelatin`, `gelatinNote`, `teethType`, `size`, `quantity`, `unit`, `location`, `kcalPer100`, `proteinPer100`, `carbsPer100`, `fatPer100`).',
-    lang === 'hr' ? 'Use natural Croatian for meal/lab labels and short notes.' : 'Use clear English for meal/lab labels and short notes.',
+    '- If kind === "product", include the single product fields (`domain` including `"tea"`, `name`, `brand`, `barcode`, `notes`, `skinType`, `paoMonths`, `spf`, `spfPlus`, `uva`, `storage`, `ingredients`, `hairType`, `directions`, `dose`, `doseUnit`, `form`, `slot`, `packSize`, `hasGelatin`, `gelatinNote`, `teethType`, `size`, `quantity`, `unit` including `"bags"`, `location`, `kcalPer100`, `proteinPer100`, `carbsPer100`, `fatPer100`, `teaType`, `teaForm`, `teaCaffeine`, `tempC`, `steepSec`, `origin`, `tastingNotes`).',
+    lang === 'hr'
+      ? 'Translate German or other foreign-language product/tea names, tasting notes, and meal/lab labels into natural Croatian (keep brand names as printed).'
+      : 'Translate German or other foreign-language product/tea names, tasting notes, and meal/lab labels into clear English (keep brand names as printed).',
   ].filter(Boolean).join('\n');
 }
 

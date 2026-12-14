@@ -106,8 +106,8 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     ? `The user opened the scanner from the "${hintDomain}" section, so prefer "${hintDomain}" if it fits, but switch "domain" if the product is clearly another category.`
     : 'Pick the best matching "domain" from the product packaging.';
   const langNote = lang === 'hr'
-    ? 'Write the short "notes" and "directions" in natural Croatian when appropriate; keep product name/brand as printed on the label and INCI ingredients in standard INCI form.'
-    : 'Keep product name/brand as printed on the label and INCI ingredients in standard INCI form.';
+    ? 'Translate German or other foreign-language product names, tea names, tasting notes, notes, and directions into natural Croatian (e.g. "Grüner Tee Sencha" -> "Zeleni čaj Sencha", "Hagebutte Hibiskus Tee" -> "Čaj od šipka i hibiskusa", "Ingwer Tee" -> "Čaj od đumbira"). Keep the brand name as printed (e.g. dmBio, Teekanne, Alnatura) and keep skincare/hair INCI ingredients in standard INCI form.'
+    : 'Translate German or other foreign-language product names, tea names, tasting notes, notes, and directions into natural English (e.g. "Grüner Tee Sencha" -> "Green Tea Sencha", "Hagebutte Hibiskus Tee" -> "Rosehip Hibiscus Tea", "Ingwer Tee" -> "Ginger Tea", "fein-herber Geschmack" -> "Delicate, crisp tart flavour"). Keep the brand name as printed (e.g. dmBio, Teekanne, Alnatura) and keep skincare/hair INCI ingredients in standard INCI form.';
 
   return [
     'You are a careful product label reader for a personal health & care app (WellBee).',
@@ -144,20 +144,20 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     '  "teethType": "toothpaste"|"brush"|"interdental"|"floss"|"mouthwash"|"scraper",',
     '  "size": "interdental brush mm size like 0.5 or empty string",',
     '  "barcode": "EAN-13 / EAN-8 / UPC barcode digits only if a retail barcode is visible on the packaging, else empty string",',
-    '  "quantity": number or null (package net weight/volume/count, e.g. 500 for 500 g, 1 for 1 pcs),',
-    '  "unit": "g" | "ml" | "pcs" (use g for grams/kg converted to g, ml for ml/l converted to ml, pcs for items),',
+    '  "quantity": number or null (package net weight/volume/count; for tea bags ALWAYS read the bag count e.g. "20 Beutel"/"50 Aufgussbeutel"/"20 vrećica" -> 20 or 50; for loose leaf tea read net grams e.g. 100),',
+    '  "unit": "g" | "ml" | "pcs" | "bags" (use "bags" for tea bags/Beutel/vrećice, "g" for grams/kg converted to g, "ml" for ml/l converted to ml, "pcs" for items),',
     '  "location": "fridge" | "freezer" | "pantry",',
     '  "kcalPer100": number or null (per 100 g or 100 ml from nutrition table),',
     '  "proteinPer100": number or null,',
     '  "carbsPer100": number or null,',
     '  "fatPer100": number or null,',
     '  "teaType": "green"|"black"|"oolong"|"white"|"puerh"|"matcha"|"herbal"|"rooibos" (when domain is tea),',
-    '  "teaForm": "loose"|"bags"|"powder"|"cake" (when domain is tea),',
+    '  "teaForm": "loose"|"bags"|"powder"|"cake" (when domain is tea — use "bags" if Beutel/Aufgussbeutel/tea bags/vrećice),',
     '  "teaCaffeine": "none"|"low"|"medium"|"high" (when domain is tea),',
     '  "tempC": number or null (recommended water temp in °C printed on tea pack, e.g. 80 or 100),',
-    '  "steepSec": number or null (recommended steep time in seconds, e.g. 3 min -> 180),',
+    '  "steepSec": number or null (recommended steep time in seconds, e.g. "5-8 Min." -> 360, "2 min" -> 120),',
     '  "origin": "tea origin/region if printed, else empty string",',
-    '  "tastingNotes": "short flavour notes from tea pack, else empty string"',
+    '  "tastingNotes": "short flavour/tasting notes from tea pack translated into the user language, else empty string"',
     '}',
   ].join('\n');
 }

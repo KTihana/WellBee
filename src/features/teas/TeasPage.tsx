@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CupSoda, Leaf, Plus, Sparkles, Timer, TriangleAlert, Droplets, X } from 'lucide-react';
+import { Plus, Sparkles, Timer, TriangleAlert, X } from 'lucide-react';
 import { Button, Card, Chip, Disclosure, FavoriteStar, SortableStack, SwipeRow, SwitchRow, Tick } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { useLog } from '../../lib/log';
@@ -8,13 +8,14 @@ import { useSleepWindow } from '../sleep/hooks.ts';
 import type { InventoryItem, ShoppingItem, TeaType } from '../../lib/db/entities.ts';
 import { cupsRemaining, formatSteep, inferTeaMeta, isTeaLow, TEA_DEFAULTS, TEA_TYPES } from '../../lib/teas/catalog.ts';
 import { isTeaFoodEntry, stackTeaSummary, teaVitaminNotes, type TeaVitaminNote } from '../../lib/teas/interactions.ts';
+import { recommendTeasForSlot } from '../../lib/teas/recommend.ts';
 import { useStack } from '../supplements/hooks.ts';
 import { dayKey, timeKey } from '../water/water.ts';
-import { afterCutoff } from '../../lib/caffeine.ts';
 import { useNow } from '../today/useNow';
 import { removeEntry } from '../nutrition/actions.ts';
 import { SteepTimerBar, type ActiveTimer } from './SteepTimerBar.tsx';
 import { TeaSheet, type TeaSheetDraft } from './TeaSheet.tsx';
+import { teaColorFor, TeaCupIcon, TeaSwatch } from './TeaCupIcon.tsx';
 import {
   addTea,
   addTeaToWishlist,
@@ -67,6 +68,7 @@ export default function TeasPage() {
   const [quickName, setQuickName] = useState('');
   const [wishName, setWishName] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
+  const [showAllShelf, setShowAllShelf] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [editing, setEditing] = useState<InventoryItem | null>(null);
   const [ranOutItem, setRanOutItem] = useState<InventoryItem | null>(null);
@@ -89,6 +91,8 @@ export default function TeasPage() {
     [inv.items],
   );
 
+  const teaById = useMemo(() => new Map(teas.map((x) => [x.id, x])), [teas]);
+
   const wishlist = useMemo(
     () => list.items.filter((i) => !i.checked && i.kind === 'tea'),
     [list.items],
@@ -107,7 +111,16 @@ export default function TeasPage() {
     [todayCups],
   );
 
-  const isPastCutoff = afterCutoff(nowTime, caffeineCutoff);
+  const rec = useMemo(
+    () =>
+      recommendTeasForSlot(teas, {
+        hour: now.getHours(),
+        timeHHMM: nowTime,
+        caffeineCutoff,
+        limit: 3,
+      }),
+    [teas, now, nowTime, caffeineCutoff],
+  );
 
   const presentTypes = useMemo(() => {
     const set = new Set<TeaType>();
@@ -122,6 +135,7 @@ export default function TeasPage() {
     return teas.filter((x) => (x.tea ?? inferTeaMeta(x.name)).teaType === filter);
   }, [teas, filter]);
 
+  const visibleShelf = showAllShelf ? filteredTeas : filteredTeas.slice(0, 3);
   const vitSummary = useMemo(() => stackTeaSummary(teas, activeSupps), [teas, activeSupps]);
 
   const handleQuickAdd = (e: React.FormEvent) => {
@@ -176,6 +190,19 @@ export default function TeasPage() {
     setTeaCountsWater(next);
   };
 
+  // Visual row of at least 3 teacup icons (filled with brewed tea tint for each cup brewed today)
+  const cupIcons = useMemo(() => {
+    const totalSlots = Math.max(3, todayCups.length);
+    return Array.from({ length: totalSlots }, (_, idx) => {
+      const cup = todayCups[idx];
+      if (!cup) return { filled: false, color: undefined };
+      const linkedId = cup.portionLabel?.startsWith('tea:') ? cup.portionLabel.slice(4) : undefined;
+      const linked = linkedId ? teaById.get(linkedId) : undefined;
+      const tp = (linked?.tea ?? inferTeaMeta(cup.name)).teaType;
+      return { filled: true, color: teaColorFor(linked?.name ?? cup.name, tp) };
+    });
+  }, [todayCups, teaById]);
+
   return (
     <>
       <SortableStack
@@ -189,12 +216,10 @@ export default function TeasPage() {
               <Card className="ui-stack" data-slot="1" data-testid="tea-today">
                 <div className="tea-head">
                   <div className="ui-card__title">{t('tea.todayTitle')}</div>
-                  {todayCups.length > 0 && (
-                    <span className="tea-head__meta">
-                      {t('tea.cupsToday', { count: todayCups.length })}
-                      {todayCaffeineMg > 0 ? ` · ${t('tea.caffeineTotal', { mg: todayCaffeineMg })}` : ''}
-                    </span>
-                  )}
+                  <span className="tea-head__meta">
+                    {t('tea.cupsShort', { count: todayCups.length })}
+                    {todayCaffeineMg > 0 ? ` · ${t('tea.caffeineTotal', { mg: todayCaffeineMg })}` : ''}
+                  </span>
                 </div>
 
                 {activeTimer && (
@@ -205,16 +230,18 @@ export default function TeasPage() {
                   />
                 )}
 
-                {isPastCutoff && (
-                  <div className="tea-cutoff" data-testid="tea-cutoff-note">
-                    <Leaf className="nav-icon" aria-hidden="true" />
-                    <span>{t('tea.afterCutoff', { time: caffeineCutoff })}</span>
+                <div className="tea-cups-strip">
+                  <div className="tea-cups-icons" aria-hidden="true">
+                    {cupIcons.map((c, idx) => (
+                      <TeaCupIcon key={idx} filled={c.filled} color={c.color} size={24} />
+                    ))}
                   </div>
-                )}
+                  {todayCups.length === 0 && (
+                    <span className="ui-muted tea-cups-empty" data-testid="tea-today-empty">{t('tea.noCupsToday')}</span>
+                  )}
+                </div>
 
-                {todayCups.length === 0 ? (
-                  <p className="ui-muted inv__none" data-testid="tea-today-empty">{t('tea.noCupsToday')}</p>
-                ) : (
+                {todayCups.length > 0 && (
                   <ul className="inv__list" data-testid="tea-today-list">
                     {todayCups.map((cup) => (
                       <li key={cup.id} className="tea-cup-row">
@@ -233,7 +260,6 @@ export default function TeasPage() {
                 <SwitchRow
                   on={countWater}
                   onToggle={() => toggleWaterSync(!countWater)}
-                  icon={<Droplets className="nav-icon" aria-hidden="true" />}
                   label={t('tea.countWater', { ml: 250 })}
                 />
               </Card>
@@ -255,17 +281,14 @@ export default function TeasPage() {
                     data-testid="tea-quick-input"
                   />
                   <Button type="submit" variant={quickName.trim() ? 'primary' : 'secondary'} disabled={!quickName.trim()} data-testid="tea-quick-add">
-                    <Plus className="nav-icon" aria-hidden="true" />
                     {t('tea.addBtn')}
                   </Button>
                 </form>
                 <div className="inv__scans">
                   <Button onClick={() => setAiScan(true)} data-testid="tea-ai-scan">
-                    <Sparkles className="nav-icon" aria-hidden="true" />
                     {t('tea.scanBtn')}
                   </Button>
                   <Button onClick={() => { setEditing(null); setSheetOpen(true); }} data-testid="tea-detailed-add">
-                    <Plus className="nav-icon" aria-hidden="true" />
                     {t('tea.detailedAdd')}
                   </Button>
                 </div>
@@ -273,12 +296,42 @@ export default function TeasPage() {
             ),
           },
           {
+            id: 'bestfor',
+            node: teas.length > 0 ? (
+              <Card className="ui-stack" data-slot="3" data-testid="tea-bestfor">
+                <div className="tea-bestfor__head">
+                  <div className="ui-card__title">{t(`tea.todayCard.for.${rec.slot}`)}</div>
+                  <p className="tea-rec__hint">
+                    {rec.caffeineFreeOnly && rec.slot !== 'evening'
+                      ? t('tea.todayCard.hintCutoff', { time: caffeineCutoff })
+                      : t(`tea.todayCard.hint.${rec.slot}`)}
+                  </p>
+                </div>
+                {rec.picks.length > 0 ? (
+                  <div className="ui-chips">
+                    {rec.picks.map((item) => {
+                      const tp = (item.tea ?? inferTeaMeta(item.name)).teaType;
+                      return (
+                        <Chip key={item.id} onClick={() => void handleBrew(item)} data-testid="tea-rec-pick">
+                          <TeaSwatch color={teaColorFor(item.name, tp)} />
+                          {item.name}
+                        </Chip>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="ui-muted inv__none">{t('tea.todayCard.noMatch')}</p>
+                )}
+              </Card>
+            ) : null,
+          },
+          {
             id: 'shelf',
             node: (
-              <Card className="ui-stack" data-slot="3" data-testid="tea-shelf">
+              <Card className="ui-stack" data-slot="4" data-testid="tea-shelf">
                 <div className="tea-head">
                   <div className="ui-card__title">{t('tea.shelfTitle')}</div>
-                  {teas.length > 0 && <span className="tea-head__meta">{teas.length}</span>}
+                  {teas.length > 0 && <span className="tea-count-pill">{teas.length}</span>}
                 </div>
 
                 {teas.length > 0 && (
@@ -301,84 +354,108 @@ export default function TeasPage() {
                 {filteredTeas.length === 0 ? (
                   <p className="ui-muted inv__none" data-testid="tea-shelf-empty">{t('tea.shelfEmpty')}</p>
                 ) : (
-                  <ul className="inv__list tea-list">
-                    {filteredTeas.map((item) => {
-                      const meta = item.tea ?? inferTeaMeta(item.name);
-                      const d = TEA_DEFAULTS[meta.teaType];
-                      const temp = meta.tempC ?? d.tempC;
-                      const steep = formatSteep(meta.steepSec ?? d.steepSec);
-                      const low = isTeaLow(item.quantity, item.unit);
-                      const cups = cupsRemaining(item.quantity, item.unit, meta.perCupG ?? d.perCupG);
-                      const notes = teaVitaminNotes(item, activeSupps);
-                      const topNote = notes[0];
-                      const subParts = [
-                        item.brand,
-                        meta.origin,
-                        t(`tea.type.${meta.teaType}`),
-                        t(`tea.form.${meta.form}`),
-                      ].filter(Boolean);
+                  <>
+                    <ul className="inv__list tea-list">
+                      {visibleShelf.map((item) => {
+                        const meta = item.tea ?? inferTeaMeta(item.name);
+                        const d = TEA_DEFAULTS[meta.teaType];
+                        const temp = meta.tempC ?? d.tempC;
+                        const steep = formatSteep(meta.steepSec ?? d.steepSec);
+                        const low = isTeaLow(item.quantity, item.unit);
+                        const cups = cupsRemaining(item.quantity, item.unit, meta.perCupG ?? d.perCupG);
+                        const notes = teaVitaminNotes(item, activeSupps);
+                        const topNote = notes[0];
+                        const color = teaColorFor(item.name, meta.teaType);
+                        const subParts = [
+                          item.brand,
+                          meta.origin,
+                          t(`tea.type.${meta.teaType}`),
+                          t(`tea.form.${meta.form}`),
+                        ].filter(Boolean);
 
-                      return (
-                        <li key={item.id} className="tea-item" data-testid="tea-item">
-                          <div className="tea-item__top">
-                            <FavoriteStar
-                              on={!!meta.favorite}
-                              onToggle={() => void toggleTeaFavorite(item)}
-                            />
-                            <button
-                              type="button"
-                              className="inv-row__main"
-                              onClick={() => { setEditing(item); setSheetOpen(true); }}
-                            >
-                              <span className="inv-row__name">{item.name}</span>
-                              <span className="inv-row__sub">
-                                <span>{subParts.join(' · ')}</span>
-                              </span>
-                            </button>
-                            <div className="tea-item__acts">
-                              <Button
-                                size="sm"
-                                onClick={() => handleStartTimer(item)}
-                                aria-label={`${t('tea.timer')} ${item.name}`}
-                                data-testid="tea-timer-btn"
+                        const stockLabel = item.quantity <= 0
+                          ? t('tea.outOfStock')
+                          : item.unit === 'bags'
+                            ? `${item.quantity}\u00A0${unitText(item.unit, t)}`
+                            : `${item.quantity}\u00A0${unitText(item.unit, t)}${cups ? ` (${t('tea.cupsLeft', { count: cups })})` : ''}`;
+
+                        return (
+                          <li key={item.id} className="tea-item" data-testid="tea-item">
+                            <div className="tea-item__top">
+                              <button
+                                type="button"
+                                className="tea-badge"
+                                onClick={() => { setEditing(item); setSheetOpen(true); }}
+                                aria-label={item.name}
                               >
-                                <Timer className="nav-icon" aria-hidden="true" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="primary"
-                                onClick={() => void handleBrew(item)}
-                                data-testid="tea-brew-btn"
+                                <TeaCupIcon color={color} size={24} />
+                              </button>
+                              <button
+                                type="button"
+                                className="inv-row__main"
+                                onClick={() => { setEditing(item); setSheetOpen(true); }}
                               >
-                                <CupSoda className="nav-icon" aria-hidden="true" />
-                                {t('tea.brew')}
-                              </Button>
+                                <span className="inv-row__name">{item.name}</span>
+                                <span className="inv-row__sub">
+                                  <span>{subParts.join(' · ')}</span>
+                                </span>
+                              </button>
+                              <FavoriteStar
+                                on={!!meta.favorite}
+                                onToggle={() => void toggleTeaFavorite(item)}
+                              />
                             </div>
-                          </div>
 
-                          <div className="tea-item__pills">
-                            <span className="tea-pill">{temp}°C · {steep}</span>
-                            <span className="tea-pill">{t(`tea.caff.${meta.caffeine}`)}</span>
-                            <span className={`tea-pill ${low ? 'tea-pill--warn' : ''}`}>
-                              {item.quantity <= 0
-                                ? t('tea.outOfStock')
-                                : `${item.quantity}\u00A0${unitText(item.unit, t)}${cups ? ` (${t('tea.cupsLeft', { count: cups })})` : ''}`}
-                              {low && item.quantity > 0 ? ` · ${t('tea.lowStock')}` : ''}
-                            </span>
-                            {topNote && (
-                              <span className={`tea-pill tea-pill--${topNote.severity}`}>
-                                {t(pillKeyFor(topNote))}
+                            <div className="tea-item__pills">
+                              <span className="tea-pill">{temp}°C · {steep}</span>
+                              <span className="tea-pill">{t(`tea.caff.${meta.caffeine}`)}</span>
+                              <span className={`tea-pill ${low ? 'tea-pill--warn' : ''}`}>
+                                {stockLabel}
+                                {low && item.quantity > 0 ? ` · ${t('tea.lowStock')}` : ''}
                               </span>
-                            )}
-                          </div>
+                              {topNote && (
+                                <span className={`tea-pill tea-pill--${topNote.severity}`}>
+                                  {t(pillKeyFor(topNote))}
+                                </span>
+                              )}
+                            </div>
 
-                          {meta.tastingNotes && (
-                            <p className="tea-item__notes">{meta.tastingNotes}</p>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
+                            <div className="tea-item__foot">
+                              <span className="tea-item__notes">
+                                {meta.tastingNotes || ''}
+                              </span>
+                              <div className="tea-item__acts">
+                                <Button
+                                  size="sm"
+                                  onClick={() => handleStartTimer(item)}
+                                  aria-label={`${t('tea.timer')} ${item.name}`}
+                                  data-testid="tea-timer-btn"
+                                >
+                                  <Timer className="nav-icon" aria-hidden="true" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="primary"
+                                  onClick={() => void handleBrew(item)}
+                                  data-testid="tea-brew-btn"
+                                >
+                                  {t('tea.brew')}
+                                </Button>
+                              </div>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    {filteredTeas.length > 3 && (
+                      <Button block onClick={() => setShowAllShelf((v) => !v)} data-testid="tea-shelf-more">
+                        {showAllShelf
+                          ? t('tea.showLessShelf')
+                          : t('tea.showMoreShelf', { count: filteredTeas.length - 3 })}
+                      </Button>
+                    )}
+                  </>
                 )}
               </Card>
             ),
@@ -386,7 +463,7 @@ export default function TeasPage() {
           {
             id: 'vitamins',
             node: vitSummary.length > 0 ? (
-              <Card className="ui-stack" data-slot="4" data-testid="tea-vitamins">
+              <Card className="ui-stack" data-slot="5" data-testid="tea-vitamins">
                 <div className="ui-card__title">{t('tea.vitaminsTitle')}</div>
                 <ul className="tea-vit-list">
                   {vitSummary.map((n) => (
@@ -410,7 +487,7 @@ export default function TeasPage() {
           {
             id: 'wishlist',
             node: (
-              <Card className="ui-stack" data-slot="5" data-testid="tea-wishlist">
+              <Card className="ui-stack" data-slot="6" data-testid="tea-wishlist">
                 <div className="ui-card__title">{t('tea.wishlistTitle', { count: wishlist.length })}</div>
                 <form className="inv__add" onSubmit={handleAddWish}>
                   <input

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CloudSun, CupSoda, Moon, Plus, Sun, Sunrise, X } from 'lucide-react';
+import { CloudSun, Moon, Plus, Sun, Sunrise, X } from 'lucide-react';
 import { Button, Card, Chip, SeeLink } from '../../components/ui';
 import { useLog } from '../../lib/log';
 import { useSectionOn } from '../../lib/sections';
 import type { InventoryItem } from '../../lib/db/entities.ts';
+import { inferTeaMeta } from '../../lib/teas/catalog.ts';
 import { isTeaFoodEntry } from '../../lib/teas/interactions.ts';
 import { recommendTeasForSlot, type TeaDaySlot } from '../../lib/teas/recommend.ts';
 import { useStack } from '../supplements/hooks.ts';
@@ -12,6 +13,7 @@ import { useSleepWindow } from '../sleep/hooks.ts';
 import { dayKey, timeKey } from '../water/water.ts';
 import { useNow } from '../today/useNow';
 import { removeEntry } from '../nutrition/actions.ts';
+import { teaColorFor, TeaSwatch } from './TeaCupIcon.tsx';
 import { brewTeaCup } from './actions.ts';
 import './strings.ts';
 
@@ -106,16 +108,19 @@ export function TodayTeasCard({ day }: { day?: string }) {
         </p>
         {rec.picks.length > 0 ? (
           <div className="ui-chips" data-testid="today-teas-picks">
-            {rec.picks.map((item) => (
-              <Chip
-                key={item.id}
-                onClick={() => logCup(item)}
-                data-testid="today-tea-pick"
-              >
-                <CupSoda className="nav-icon" aria-hidden="true" />
-                {item.name}
-              </Chip>
-            ))}
+            {rec.picks.map((item) => {
+              const tp = (item.tea ?? inferTeaMeta(item.name)).teaType;
+              return (
+                <Chip
+                  key={item.id}
+                  onClick={() => logCup(item)}
+                  data-testid="today-tea-pick"
+                >
+                  <TeaSwatch color={teaColorFor(item.name, tp)} />
+                  {item.name}
+                </Chip>
+              );
+            })}
           </div>
         ) : (
           <p className="ui-muted tea-rec__empty">
