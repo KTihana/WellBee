@@ -29,6 +29,7 @@ export function MealReview({
   const [slot, setSlot] = useState<MealSlot>(defaultSlot ?? meal.suggestedSlot);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [draftGrams, setDraftGrams] = useState<Record<string, string>>({});
 
   const totals = mealTotals(meal.items);
 
@@ -135,11 +136,23 @@ export function MealReview({
                       inputMode="numeric"
                       min={1}
                       max={3000}
-                      value={it.grams}
+                      value={draftGrams[it.id] ?? String(it.grams)}
                       aria-label={`${it.name} (${t('scanner.grams')})`}
                       onChange={(e) => {
-                        const g = Number(e.target.value);
-                        if (Number.isFinite(g) && g > 0) updateItem(it.id, (x) => scaleMealItem(x, g));
+                        const raw = e.target.value;
+                        setDraftGrams((d) => ({ ...d, [it.id]: raw }));
+                        const g = Number(raw);
+                        if (raw.trim() !== '' && Number.isFinite(g) && g > 0) {
+                          updateItem(it.id, (x) => scaleMealItem(x, g));
+                        }
+                      }}
+                      onBlur={() => {
+                        setDraftGrams((d) => {
+                          if (!(it.id in d)) return d;
+                          const next = { ...d };
+                          delete next[it.id];
+                          return next;
+                        });
                       }}
                     />
                     <span>{t('scanner.grams')}</span>
@@ -150,7 +163,15 @@ export function MealReview({
                         key={m}
                         type="button"
                         className="pscan__mini-btn"
-                        onClick={() => updateItem(it.id, (x) => scaleMealItem(x, x.grams * m))}
+                        onClick={() => {
+                          setDraftGrams((d) => {
+                            if (!(it.id in d)) return d;
+                            const next = { ...d };
+                            delete next[it.id];
+                            return next;
+                          });
+                          updateItem(it.id, (x) => scaleMealItem(x, x.grams * m));
+                        }}
                       >
                         {m === 0.75 ? '−25%' : '+25%'}
                       </button>

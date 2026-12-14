@@ -9,11 +9,11 @@ _Last updated: 2026-12-14. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **Pending commit** — Added dedicated **Today › Teas** card (`TodayTeasCard.tsx`) with Morning / Midday / Afternoon / Evening tea recommendations (`src/lib/teas/recommend.ts`, respecting caffeine cutoff), 1-tap tea logging for the selected day, and Settings visibility toggle ([Today.tsx](./src/pages/Today.tsx), [Settings.tsx](./src/pages/Settings.tsx), [teas.css](./src/styles/teas.css)).
-2. **`911985a`** — Added **Nutrition › Teas** (`#/nutrition/teas`) with separate tea inventory (`kind: 'tea'`), tea wishlist, 8 tea types & caffeine filters, brew guide + steep timer, 1-tap Brew (Water + Caffeine cutoff + Diary + stock decrement), tasting notes/origin/brand/rating/favourites, AI photo scan (`hintDomain: 'tea'`), live Daily Vitamins & Tea interactions on Teas & Supplements, and AI Coach context.
-3. **`03356a1`** — Added 1-tap **Log now** (`Zabilježi`) primary button beside **Start timer** (`Tajmer`) on the Cold shower card in [PracticeTab.tsx](./src/features/mind/PracticeTab.tsx) & [practiceStrings.ts](./src/features/mind/practiceStrings.ts).
-4. **`32920f0`** — Removed duplicate full-width `Estimate meal (AI)` button from [AddFoodSheet.tsx](./src/features/nutrition/AddFoodSheet.tsx).
-5. **`99d0d88`** — Saved noticed barcodes from AI food & meal photo scans directly into the local encrypted `products` barcode database.
+1. **Pending commit** — Fixed stuck last-digit input bug when clearing grams/quantities in [MealReview.tsx](./src/features/scanner/MealReview.tsx), [ProductPhotoScannerSheet.tsx](./src/features/scanner/ProductPhotoScannerSheet.tsx), and [HaulLabReview.tsx](./src/features/scanner/HaulLabReview.tsx).
+2. **`bde7a35`** — Added dedicated **Today › Teas** card (`TodayTeasCard.tsx`) with Morning / Midday / Afternoon / Evening tea recommendations (`src/lib/teas/recommend.ts`, respecting caffeine cutoff), 1-tap tea logging for the selected day, and Settings visibility toggle.
+3. **`911985a`** — Added **Nutrition › Teas** (`#/nutrition/teas`) with separate tea inventory (`kind: 'tea'`), tea wishlist, 8 tea types & caffeine filters, brew guide + steep timer, 1-tap Brew (Water + Caffeine cutoff + Diary + stock decrement), tasting notes/origin/brand/rating/favourites, AI photo scan (`hintDomain: 'tea'`), live Daily Vitamins & Tea interactions on Teas & Supplements, and AI Coach context.
+4. **`03356a1`** — Added 1-tap **Log now** (`Zabilježi`) primary button beside **Start timer** (`Tajmer`) on the Cold shower card in [PracticeTab.tsx](./src/features/mind/PracticeTab.tsx) & [practiceStrings.ts](./src/features/mind/practiceStrings.ts).
+5. **`32920f0`** — Removed duplicate full-width `Estimate meal (AI)` button from [AddFoodSheet.tsx](./src/features/nutrition/AddFoodSheet.tsx).
 
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**

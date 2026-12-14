@@ -21,6 +21,7 @@ export function HaulReview({
 }) {
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
+  const [draftVals, setDraftVals] = useState<Record<string, string>>({});
   const selectedCount = haul.items.filter((i) => i.selected && i.name.trim()).length;
 
   const cycleDomain = (id: string, cur: ScanDomain) => {
@@ -121,6 +122,7 @@ export function LabReview({
 }) {
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
+  const [draftVals, setDraftVals] = useState<Record<string, string>>({});
   const selectedCount = lab.results.filter((r) => r.selected).length;
 
   const handleSave = async (e: React.FormEvent) => {
@@ -195,16 +197,26 @@ export function LabReview({
                     type="number"
                     step="any"
                     className="ui-input"
-                    value={r.value}
+                    value={draftVals[r.id] ?? String(r.value)}
                     aria-label={r.label}
                     onChange={(e) => {
-                      const v = Number(e.target.value);
-                      if (Number.isFinite(v)) {
+                      const raw = e.target.value;
+                      setDraftVals((d) => ({ ...d, [r.id]: raw }));
+                      const v = Number(raw);
+                      if (raw.trim() !== '' && Number.isFinite(v)) {
                         onChange({
                           ...lab,
                           results: lab.results.map((x) => (x.id === r.id ? { ...x, value: v } : x)),
                         });
                       }
+                    }}
+                    onBlur={() => {
+                      setDraftVals((d) => {
+                        if (!(r.id in d)) return d;
+                        const next = { ...d };
+                        delete next[r.id];
+                        return next;
+                      });
                     }}
                   />
                   <span className="pscan__flag" data-flag={r.flag}>{t(`scanner.flag.${r.flag}`)}</span>

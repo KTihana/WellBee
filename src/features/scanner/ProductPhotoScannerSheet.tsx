@@ -462,7 +462,7 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
             <div className="pscan__grid2">
               <div className="field">
                 <label htmlFor="pscan-qty" className="field__label">{t('scanner.qty')}</label>
-                <input id="pscan-qty" className="ui-input field__input" type="number" inputMode="decimal" step="any" value={result.quantity ?? 1} onChange={(e) => patch({ quantity: numOrNull(e.target.value) })} />
+                <input id="pscan-qty" className="ui-input field__input" type="number" inputMode="decimal" step="any" value={result.quantity ?? ''} onChange={(e) => patch({ quantity: numOrNull(e.target.value) })} />
               </div>
               <div className="field">
                 <span className="field__label">{t('scanner.unit')}</span>
