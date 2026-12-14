@@ -9,16 +9,16 @@ _Last updated: 2026-12-14. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **Pending commit** — Added **Nutrition › Teas** (`#/nutrition/teas`) with separate tea inventory (`kind: 'tea'`), tea wishlist, 8 tea types & caffeine filters, brew guide + steep timer, 1-tap Brew (Water + Caffeine cutoff + Diary + stock decrement), tasting notes/origin/brand/rating/favourites, AI photo scan (`hintDomain: 'tea'`), live Daily Vitamins & Tea interactions on Teas & Supplements, and AI Coach context ([TeasPage.tsx](./src/features/teas/TeasPage.tsx), [TeaSheet.tsx](./src/features/teas/TeaSheet.tsx), [SteepTimerBar.tsx](./src/features/teas/SteepTimerBar.tsx), [catalog.ts](./src/lib/teas/catalog.ts), [interactions.ts](./src/lib/teas/interactions.ts), [teas.css](./src/styles/teas.css)).
-2. **`03356a1`** — Added 1-tap **Log now** (`Zabilježi`) primary button beside **Start timer** (`Tajmer`) on the Cold shower card in [PracticeTab.tsx](./src/features/mind/PracticeTab.tsx) & [practiceStrings.ts](./src/features/mind/practiceStrings.ts).
-3. **`32920f0`** — Removed duplicate full-width `Estimate meal (AI)` button from [AddFoodSheet.tsx](./src/features/nutrition/AddFoodSheet.tsx).
-4. **`99d0d88`** — Saved noticed barcodes from AI food & meal photo scans directly into the local encrypted `products` barcode database.
-5. **`0e61d94`** — Made horizontal swiping between sub-tabs easier and more responsive in [AppShell.tsx](./src/components/layout/AppShell.tsx).
+1. **Pending commit** — Added dedicated **Today › Teas** card (`TodayTeasCard.tsx`) with Morning / Midday / Afternoon / Evening tea recommendations (`src/lib/teas/recommend.ts`, respecting caffeine cutoff), 1-tap tea logging for the selected day, and Settings visibility toggle ([Today.tsx](./src/pages/Today.tsx), [Settings.tsx](./src/pages/Settings.tsx), [teas.css](./src/styles/teas.css)).
+2. **`911985a`** — Added **Nutrition › Teas** (`#/nutrition/teas`) with separate tea inventory (`kind: 'tea'`), tea wishlist, 8 tea types & caffeine filters, brew guide + steep timer, 1-tap Brew (Water + Caffeine cutoff + Diary + stock decrement), tasting notes/origin/brand/rating/favourites, AI photo scan (`hintDomain: 'tea'`), live Daily Vitamins & Tea interactions on Teas & Supplements, and AI Coach context.
+3. **`03356a1`** — Added 1-tap **Log now** (`Zabilježi`) primary button beside **Start timer** (`Tajmer`) on the Cold shower card in [PracticeTab.tsx](./src/features/mind/PracticeTab.tsx) & [practiceStrings.ts](./src/features/mind/practiceStrings.ts).
+4. **`32920f0`** — Removed duplicate full-width `Estimate meal (AI)` button from [AddFoodSheet.tsx](./src/features/nutrition/AddFoodSheet.tsx).
+5. **`99d0d88`** — Saved noticed barcodes from AI food & meal photo scans directly into the local encrypted `products` barcode database.
 
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**
 - `npm run check:spacing`: **0 violations**
-- `npx vitest run src/lib/teas/ src/lib/inventory/ src/lib/ai/ src/features/supplements/`: **12/12 files (76/76 tests) passed**
+- `npx vitest run src/lib/teas/ src/lib/inventory/ src/lib/ai/ src/features/supplements/`: **12/12 files (79/79 tests) passed**
 - `npm run build`: **succeeded**
 - Headless Playwright (`390×844` Light/Mono + `1280×800` Desktop): **0px overflow, 0 runtime errors, 0 tea bleed into Food Inventory**
 

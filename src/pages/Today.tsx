@@ -29,6 +29,7 @@ import { PeptideDueRow } from '../features/peptides/PeptideDueRow';
 import { HabitsCard } from '../features/habits/HabitsCard';
 import { DailyStaplesCard } from '../features/nutrition/DailyStaplesCard';
 import { WaterToday } from '../features/water/WaterToday';
+import { TodayTeasCard } from '../features/teas/TodayTeasCard';
 import { SpfNote } from '../features/skincare/SpfNote';
 import { dateEyebrow } from './Placeholder';
 import '../features/scanner/strings.ts';
@@ -103,6 +104,7 @@ export function Today() {
     { id: 'staples', node: <TodayStaples day={day} />, className: 'sortable-item--half' },
     { id: 'eaten', node: <EatenToday day={day} />, className: 'sortable-item--half' },
     { id: 'water', node: <WaterToday date={day} />, className: 'sortable-item--half' },
+    { id: 'teas', node: <TodayTeasCard day={day} />, className: 'sortable-item--half' },
     { id: 'habits', node: <HabitsCard day={day} /> },
     ...(!checkinOnTop ? checkin : []),
   ];

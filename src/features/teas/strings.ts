@@ -129,6 +129,31 @@ const en = {
     },
     // Supplements page subtle banner
     suppBanner: 'You brewed tannin-rich tea today ({{names}}) — space ~1\u00A0h from {{supps}}.',
+    // Today card
+    todayCard: {
+      title: 'Teas',
+      shelfLink: 'Tea shelf',
+      cups_one: '{{count}} cup',
+      cups_other: '{{count}} cups',
+      for: {
+        morning: 'Best for morning',
+        noon: 'Best for midday',
+        afternoon: 'Best for afternoon',
+        evening: 'Best for evening',
+      },
+      hint: {
+        morning: 'Energising start with steady L-theanine focus — tap to log a cup.',
+        noon: 'Gentle focus and digestion for midday — tap to log a cup.',
+        afternoon: 'Lighter or caffeine-free picks for the afternoon.',
+        evening: 'Caffeine-free wind-down teas that pair nicely with evening magnesium.',
+      },
+      hintCutoff: 'Past caffeine cutoff ({{time}}) — caffeine-free picks are gentler for sleep.',
+      moreFromShelf: 'Or pick from your shelf',
+      showMore: '+{{count}} more',
+      showLess: 'Show less',
+      emptyShelf: 'Add your teas in Nutrition › Teas for 1-tap logging and daily picks.',
+      noMatch: 'No caffeine-free tea on your shelf right now — herbal or rooibos works great.',
+    },
   },
 };
 
@@ -254,6 +279,31 @@ const hr = {
       folate: 'Razmak od folata',
     },
     suppBanner: 'Danas si pila čaj s taninima ({{names}}) — ostavi ~1\u00A0h razmaka od {{supps}}.',
+    todayCard: {
+      title: 'Čajevi',
+      shelfLink: 'Polica čajeva',
+      cups_one: '{{count}} šalica',
+      cups_few: '{{count}} šalice',
+      cups_other: '{{count}} šalica',
+      for: {
+        morning: 'Preporuka za jutro',
+        noon: 'Preporuka za podne',
+        afternoon: 'Preporuka za poslijepodne',
+        evening: 'Preporuka za večer',
+      },
+      hint: {
+        morning: 'Razbuđujući početak uz stabilan fokus — dodirni za unos šalice.',
+        noon: 'Blagi fokus i probava u podne — dodirni za unos šalice.',
+        afternoon: 'Lagani čajevi ili oni bez kofeina za poslijepodne.',
+        evening: 'Umirujući čajevi bez kofeina koji se lijepo slažu uz večernji magnezij.',
+      },
+      hintCutoff: 'Prošlo je vrijeme za kofein ({{time}}) — biljni i rooibos su bolji za san.',
+      moreFromShelf: 'Ili odaberi sa svoje police',
+      showMore: '+{{count}} više',
+      showLess: 'Prikaži manje',
+      emptyShelf: 'Dodaj svoje čajeve u Prehrana › Čajevi za unos jednim dodirom.',
+      noMatch: 'Trenutno nemaš čaj bez kofeina na polici — biljni ili rooibos su super izbor.',
+    },
   },
 };
 

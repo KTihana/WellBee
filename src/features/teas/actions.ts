@@ -116,14 +116,14 @@ export async function removeTea(item: InventoryItem): Promise<void> {
  */
 export async function brewTeaCup(
   item: InventoryItem,
-  opts: { countWater?: boolean; supplements?: readonly Pick<SupplementStackItem, 'name'>[] } = {},
+  opts: { date?: string; countWater?: boolean; supplements?: readonly Pick<SupplementStackItem, 'name'>[] } = {},
 ): Promise<{ ranOut: boolean }> {
   const meta = item.tea ?? inferTeaMeta(item.name);
   const defaults = TEA_DEFAULTS[meta.teaType];
   const cupMl = meta.cupMl && meta.cupMl > 0 ? meta.cupMl : 250;
   const caffMg = meta.caffeine === 'none' ? 0 : (meta.caffeineMg ?? defaults.caffeineMg);
   const kcal = meta.teaType === 'matcha' ? 10 : 0;
-  const date = dayKey();
+  const date = opts.date ?? dayKey();
   const time = timeKey();
   const countWater = opts.countWater ?? getTeaCountsWater();
 

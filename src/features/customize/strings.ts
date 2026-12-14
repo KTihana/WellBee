@@ -7,7 +7,7 @@ const en = {
     cards: {
       summary: "Today's summary", checkin: 'How are you feeling?', lastnight: 'Last night (Sleep)', period: 'Period',
       actions: 'Quick actions', plan: 'Your plan', care: 'Care routines', supplements: 'Supplements',
-      staples: 'Daily foods', eaten: 'Eaten today', water: 'Water', habits: 'Habits',
+      staples: 'Daily foods', eaten: 'Eaten today', water: 'Water', teas: 'Teas', habits: 'Habits',
       peptides: 'Peptides',
     },
     goals: 'My goals', pregnancy: 'Pregnancy', water: 'Water', sleep: 'Sleep', useShort: 'Use {{value}}',
@@ -21,7 +21,7 @@ const hr = {
     cards: {
       summary: 'Sažetak dana', checkin: 'Kako se osjećaš?', lastnight: 'Prošla noć (San)', period: 'Menstruacija',
       actions: 'Brzi unos', plan: 'Tvoj plan', care: 'Rutine njege', supplements: 'Dodaci prehrani',
-      staples: 'Svakodnevna hrana', eaten: 'Pojedeno danas', water: 'Voda', habits: 'Navike',
+      staples: 'Svakodnevna hrana', eaten: 'Pojedeno danas', water: 'Voda', teas: 'Čajevi', habits: 'Navike',
       peptides: 'Peptidi',
     },
     goals: 'Moji ciljevi', pregnancy: 'Trudnoća', water: 'Voda', sleep: 'Spavanje', useShort: 'Koristi {{value}}',
