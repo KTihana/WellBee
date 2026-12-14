@@ -1,13 +1,13 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, Sparkles, Timer, TriangleAlert, X } from 'lucide-react';
-import { Button, Card, Chip, Disclosure, FavoriteStar, SortableStack, SwipeRow, SwitchRow, Tick } from '../../components/ui';
+import { Plus, Timer, X } from 'lucide-react';
+import { Button, Card, Chip, FavoriteStar, SortableStack, SwipeRow, SwitchRow, Tick } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { useLog } from '../../lib/log';
 import { useSleepWindow } from '../sleep/hooks.ts';
 import type { InventoryItem, ShoppingItem, TeaType } from '../../lib/db/entities.ts';
 import { cupsRemaining, formatSteep, inferTeaMeta, isTeaLow, TEA_DEFAULTS, TEA_TYPES } from '../../lib/teas/catalog.ts';
-import { isTeaFoodEntry, stackTeaSummary, teaVitaminNotes, type TeaVitaminNote } from '../../lib/teas/interactions.ts';
+import { isTeaFoodEntry, teaVitaminNotes, type TeaVitaminNote } from '../../lib/teas/interactions.ts';
 import { recommendTeasForSlot } from '../../lib/teas/recommend.ts';
 import { useStack } from '../supplements/hooks.ts';
 import { dayKey, timeKey } from '../water/water.ts';
@@ -63,7 +63,6 @@ export default function TeasPage() {
   const { rows: suppRows } = useStack(today);
   const { window: sleepWin } = useSleepWindow();
   const caffeineCutoff = sleepWin.caffeine.time;
-  const [whyOpen, setWhyOpen] = useState(false);
 
   const [quickName, setQuickName] = useState('');
   const [wishName, setWishName] = useState('');
@@ -136,7 +135,6 @@ export default function TeasPage() {
   }, [teas, filter]);
 
   const visibleShelf = showAllShelf ? filteredTeas : filteredTeas.slice(0, 3);
-  const vitSummary = useMemo(() => stackTeaSummary(teas, activeSupps), [teas, activeSupps]);
 
   const handleQuickAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -364,7 +362,6 @@ export default function TeasPage() {
                         const low = isTeaLow(item.quantity, item.unit);
                         const cups = cupsRemaining(item.quantity, item.unit, meta.perCupG ?? d.perCupG);
                         const notes = teaVitaminNotes(item, activeSupps);
-                        const topNote = notes[0];
                         const color = teaColorFor(item.name, meta.teaType);
                         const subParts = [
                           item.brand,
@@ -413,12 +410,18 @@ export default function TeasPage() {
                                 {stockLabel}
                                 {low && item.quantity > 0 ? ` · ${t('tea.lowStock')}` : ''}
                               </span>
-                              {topNote && (
-                                <span className={`tea-pill tea-pill--${topNote.severity}`}>
-                                  {t(pillKeyFor(topNote))}
+                              {notes.map((n) => (
+                                <span key={n.id} className={`tea-pill tea-pill--${n.severity}`}>
+                                  {t(pillKeyFor(n), { names: n.supplements.join(', ') })}
                                 </span>
-                              )}
+                              ))}
                             </div>
+
+                            {notes.length > 0 && (
+                              <p className="tea-item__vit-hint" data-testid="tea-item-vit-hint">
+                                {notes.map((n) => t(n.key, { names: n.supplements.join(', ') })).join(' ')}
+                              </p>
+                            )}
 
                             <div className="tea-item__foot">
                               <span className="tea-item__notes">
@@ -461,33 +464,9 @@ export default function TeasPage() {
             ),
           },
           {
-            id: 'vitamins',
-            node: vitSummary.length > 0 ? (
-              <Card className="ui-stack" data-slot="5" data-testid="tea-vitamins">
-                <div className="ui-card__title">{t('tea.vitaminsTitle')}</div>
-                <ul className="tea-vit-list">
-                  {vitSummary.map((n) => (
-                    <li key={n.id} className={`tea-vit-item tea-vit-item--${n.severity}`}>
-                      {n.severity === 'space'
-                        ? <TriangleAlert className="nav-icon" aria-hidden="true" />
-                        : <Sparkles className="nav-icon" aria-hidden="true" />}
-                      <span>{t(n.key, { names: n.supplements.join(', ') })}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div>
-                  <Disclosure open={whyOpen} onToggle={() => setWhyOpen((v) => !v)}>
-                    {t('tea.vitaminsWhy')}
-                  </Disclosure>
-                  {whyOpen && <p className="ui-muted inv__none tea-sheet__more">{t('tea.vitaminsWhyBody')}</p>}
-                </div>
-              </Card>
-            ) : null,
-          },
-          {
             id: 'wishlist',
             node: (
-              <Card className="ui-stack" data-slot="6" data-testid="tea-wishlist">
+              <Card className="ui-stack" data-slot="5" data-testid="tea-wishlist">
                 <div className="ui-card__title">{t('tea.wishlistTitle', { count: wishlist.length })}</div>
                 <form className="inv__add" onSubmit={handleAddWish}>
                   <input
