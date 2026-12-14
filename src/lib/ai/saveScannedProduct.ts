@@ -8,6 +8,8 @@ import { createOnShelfRecord, type AddedProduct } from '../../features/products/
 import { fullName, type ProductDraft } from '../../features/products/draft.ts';
 import { saveItem as saveSupplementItem } from '../../features/supplements/actions.ts';
 import { addStock, stockFor } from '../../features/inventory/actions.ts';
+import { addTea } from '../../features/teas/actions.ts';
+import { inferTeaMeta } from '../teas/catalog.ts';
 import { itemLabel } from '../inventory/names.ts';
 import { dayKeyOf } from '../../features/nutrition/diary.ts';
 import type { ScannedProduct } from './productScanner.ts';
@@ -101,6 +103,28 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
         reason: p.hasGelatin ? (p.gelatinNote.trim() || 'Contains gelatin') : (p.notes.trim() || undefined),
       },
     );
+    return { ok: true };
+  }
+
+  if (p.domain === 'tea') {
+    const inferred = inferTeaMeta(name, p.teaType);
+    await addTea({
+      name,
+      brand: p.brand.trim() || undefined,
+      barcode: p.barcode.trim() || undefined,
+      quantity: p.quantity && p.quantity > 0 ? p.quantity : undefined,
+      unit: p.unit === 'g' || p.unit === 'bags' || p.unit === 'pcs' ? p.unit : undefined,
+      tea: {
+        ...inferred,
+        teaType: p.teaType ?? inferred.teaType,
+        form: p.teaForm ?? inferred.form,
+        caffeine: p.teaCaffeine ?? inferred.caffeine,
+        tempC: p.tempC ?? inferred.tempC,
+        steepSec: p.steepSec ?? inferred.steepSec,
+        origin: p.origin?.trim() || undefined,
+        tastingNotes: p.tastingNotes?.trim() || p.notes.trim() || undefined,
+      },
+    });
     return { ok: true };
   }
 

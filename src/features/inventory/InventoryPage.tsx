@@ -72,7 +72,7 @@ export default function InventoryPage() {
   const [listText, setListText] = useState('');
   const [revealed, setRevealed] = useState<string | null>(null);
 
-  const soon = useMemo(() => useSoon(inv.items, today), [inv.items, today]);
+  const soon = useMemo(() => useSoon(inv.items.filter((i) => i.kind === 'food'), today), [inv.items, today]);
   const soonIds = new Set(soon.map((i) => i.id));
   const groups = PLACES.map((p) => ({ place: p, items: inv.items.filter((i) => !soonIds.has(i.id) && ((i.location as Place) ?? 'pantry') === p && i.kind === 'food')
     .sort((a, b) => (a.expiry ?? '9').localeCompare(b.expiry ?? '9') || a.name.localeCompare(b.name)) })).filter((g) => g.items.length);

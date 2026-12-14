@@ -12,9 +12,13 @@ import { suppLabel } from '../../lib/supplements/names.ts';
 import { fullName } from '../products/draft.ts';
 import { refill, removeProduct, saveProduct, setGroup, toggle } from './actions.ts';
 import { useStack, type Row, type ShelfProduct } from './hooks.ts';
+import { useLog } from '../../lib/log';
+import { inferTeaMeta } from '../../lib/teas/catalog.ts';
+import { isHighTanninTea, isTeaFoodEntry, teaVitaminNotes } from '../../lib/teas/interactions.ts';
 import { dayKey } from '../water/water.ts';
 import SuppSheet, { type Editing, type Prefill } from './SuppSheet.tsx';
 import AddSuppSheet from './AddSuppSheet.tsx';
+import '../teas/strings.ts';
 import './strings.ts';
 
 const SLOT_ICON = { morning: Sunrise, food: Utensils, evening: Moon } as const;
@@ -89,7 +93,33 @@ export default function SupplementsPage() {
   const { t, i18n } = useTranslation();
   const today = dayKey();
   const [day, setDay] = useSelectedSuppDay(today);
-  const { products, groups, done, total, date, suggest, loading } = useStack(day);
+  const { products, rows: stackRows, groups, done, total, date, suggest, loading } = useStack(day);
+  const foodForDay = useLog('foodLog', { date: day });
+  const invAll = useLog('inventory');
+  const teaTimingAlert = useMemo(() => {
+    const activeSupps = stackRows.map((r) => r.s);
+    if (!activeSupps.length) return null;
+    const teaShelfById = new Map(invAll.items.filter((i) => i.kind === 'tea').map((i) => [i.id, i]));
+    const brewedTanninNames: string[] = [];
+    const affectedSupps = new Set<string>();
+    for (const f of foodForDay.items) {
+      if (!isTeaFoodEntry(f)) continue;
+      const linkedId = f.portionLabel?.startsWith('tea:') ? f.portionLabel.slice(4) : undefined;
+      const linked = linkedId ? teaShelfById.get(linkedId) : undefined;
+      const teaObj = linked ?? { name: f.name, tea: inferTeaMeta(f.name) };
+      if (!isHighTanninTea(teaObj.name, teaObj.tea)) continue;
+      const notes = teaVitaminNotes(teaObj, activeSupps).filter((n) => n.severity === 'space');
+      if (notes.length) {
+        brewedTanninNames.push(linked?.name ?? f.name);
+        for (const n of notes) for (const s of n.supplements) affectedSupps.add(s);
+      }
+    }
+    if (!brewedTanninNames.length || !affectedSupps.size) return null;
+    return {
+      teas: [...new Set(brewedTanninNames)].slice(0, 3).join(', '),
+      supps: [...affectedSupps].join(', '),
+    };
+  }, [foodForDay.items, invAll.items, stackRows]);
   const profile = useDnaTargetProfile();
   const [editing, setEditing] = useState<Editing | null>(null);
   const [adding, setAdding] = useState(false);
@@ -115,6 +145,12 @@ export default function SupplementsPage() {
             <div className="ui-card__title">{t('supp.title')}</div>
             {total > 0 && <span className="supp__count" data-testid="supp-progress">{t('supp.progress', { done, total })}</span>}
           </div>
+          {teaTimingAlert && (
+            <div className="tea-supp-banner" data-testid="supp-tea-banner">
+              <TriangleAlert className="nav-icon" aria-hidden="true" />
+              <span>{t('tea.suppBanner', { names: teaTimingAlert.teas, supps: teaTimingAlert.supps })}</span>
+            </div>
+          )}
           {groups.map((g) => {
             const Icon = SLOT_ICON[g.slot as Slot];
             const all = g.rows.every((r) => r.taken);

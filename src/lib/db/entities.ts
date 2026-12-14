@@ -373,7 +373,25 @@ export interface LabReport extends Entity {
 }
 
 /* ---------- inventory & shopping ---------- */
-export type InventoryKind = 'food' | 'supplement' | 'skincare';
+export type InventoryKind = 'food' | 'supplement' | 'skincare' | 'tea';
+export type TeaType = 'green' | 'black' | 'oolong' | 'white' | 'puerh' | 'matcha' | 'herbal' | 'rooibos';
+export type TeaForm = 'loose' | 'bags' | 'powder' | 'cake';
+export type TeaCaffeine = 'none' | 'low' | 'medium' | 'high';
+export interface TeaMeta {
+  teaType: TeaType;
+  form: TeaForm;
+  caffeine: TeaCaffeine;
+  caffeineMg?: number;
+  tempC?: number;
+  steepSec?: number;
+  infusions?: number;
+  origin?: string;
+  tastingNotes?: string;
+  rating?: 1 | 2 | 3 | 4 | 5;
+  favorite?: boolean;
+  cupMl?: number;
+  perCupG?: number;
+}
 export interface StorePrice { store: string; price: number; currency: 'EUR'; perQuantity: number; unit: string; seenOn: DateKey; }
 export interface InventoryItem extends Entity {
   kind: InventoryKind;
@@ -401,6 +419,8 @@ export interface InventoryItem extends Entity {
   listedOn?: DateKey;
   /** Supplement stock: the day it was ticked off the shopping list; the stack row then offers "+pack size" */
   boughtOn?: DateKey;
+  /** Tea inventory metadata (when kind === 'tea'). Keeps teas separate from regular food pantry. */
+  tea?: TeaMeta;
 }
 
 /** What we know about a skincare or haircare product: brand, type, barcode, ingredient list (INCI order), where the list came from, and an optional link. */
@@ -437,8 +457,8 @@ export interface ShoppingItem extends Entity {
   priceId?: string;
   /** Optional short note, e.g. which pack */
   note?: string;
-  /** 'supplement' = belongs to the Supplements shopping list (Nutrition > Supplements), 'skin' / 'hair' = the "Shopping list" of Skin care / Hair care Products; absent = the food list */
-  kind?: 'supplement' | 'skin' | 'hair' | 'teeth';
+  /** 'supplement' = belongs to the Supplements shopping list (Nutrition > Supplements), 'skin' / 'hair' / 'teeth' = care Products, 'tea' = Tea wishlist/restock (Nutrition > Teas); absent = the food list */
+  kind?: 'supplement' | 'skin' | 'hair' | 'teeth' | 'tea';
   /** skin / hair entries: the product she wants, with the ingredients we found for it (shown on the product view) */
   product?: ProductInfo;
   checked: boolean;

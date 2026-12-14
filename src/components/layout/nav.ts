@@ -6,7 +6,7 @@ export interface NavGroup { key: string; path: string; icon: LucideIcon; section
 export const GROUPS: readonly NavGroup[] = [
   { key: 'today', path: '', icon: House, sections: [] },
   { key: 'calendar', path: 'calendar', icon: CalendarDays, sections: [] },
-  { key: 'nutrition', path: 'nutrition', icon: Apple, sections: ['diary', 'recipes', 'inventory', 'supplements'] },
+  { key: 'nutrition', path: 'nutrition', icon: Apple, sections: ['diary', 'recipes', 'inventory', 'teas', 'supplements'] },
   { key: 'fitness', path: 'fitness', icon: Dumbbell, sections: [] },
   { key: 'sleep', path: 'sleep', icon: Moon, sections: [] },
   { key: 'skincare', path: 'skincare', icon: Sparkles, sections: ['today', 'plan', 'products', 'progress', 'massage', 'treatments'] },

@@ -137,6 +137,18 @@ export async function saveProductToShoppingList(p: ScannedProduct): Promise<bool
     });
     return true;
   }
+  if (p.domain === 'tea') {
+    const label = p.brand.trim() ? `${p.brand.trim()} ${name}` : name;
+    const r = await logService('shoppingList').create({
+      name: label,
+      checked: false,
+      kind: 'tea',
+      note: p.origin?.trim() || undefined,
+      source: 'manual',
+    });
+    useToast.getState().show(i18n.t('inv.listAdded', { name: label }), r.undo);
+    return true;
+  }
   if (p.domain === 'supplement') {
     const label = p.brand.trim() ? `${p.brand.trim()} ${name}` : name;
     const r = await logService('shoppingList').create({

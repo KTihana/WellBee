@@ -36,6 +36,7 @@ const en = {
       supplement: 'Supplements',
       teeth: 'Teeth',
       food: 'Pantry',
+      tea: 'Teas',
     },
     buyCheck: {
       good: 'Good fit for your routine',
@@ -138,6 +139,7 @@ const hr = {
       supplement: 'Suplementi',
       teeth: 'Zubi',
       food: 'Smočnica',
+      tea: 'Čajevi',
     },
     buyCheck: {
       good: 'Odlično se uklapa u rutinu',

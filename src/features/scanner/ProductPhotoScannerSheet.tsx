@@ -16,6 +16,8 @@ import { Button, Chip, CloseButton, Disclosure, Segmented } from '../../componen
 import { Sheet } from '../calendar/Sheet.tsx';
 import type { DateKey, MealSlot } from '../../lib/db/entities.ts';
 import { INTERDENTAL_SIZES, sizeLabel } from '../../lib/teethCatalog.ts';
+import { TEA_FORMS, TEA_TYPES } from '../../lib/teas/catalog.ts';
+import '../teas/strings.ts';
 import {
   compressPhotoToBase64,
   FOOD_PLACES,
@@ -507,6 +509,58 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
               {normalizeBarcode(result.barcode) && (
                 <p className="pscan__note">{t('scanner.barcodeSavedHint')}</p>
               )}
+            </div>
+          </>
+        )}
+
+        {result.domain === 'tea' && (
+          <>
+            <div className="field">
+              <span className="field__label">{t('tea.typeLabel')}</span>
+              <div className="ui-chips">
+                {TEA_TYPES.map((tp) => (
+                  <Chip key={tp} active={(result.teaType ?? 'herbal') === tp} onClick={() => patch({ teaType: tp })}>
+                    {t(`tea.type.${tp}`)}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+            <div className="field">
+              <span className="field__label">{t('tea.formLabel')}</span>
+              <div className="ui-chips">
+                {TEA_FORMS.map((fm) => (
+                  <Chip key={fm} active={(result.teaForm ?? 'loose') === fm} onClick={() => patch({ teaForm: fm })}>
+                    {t(`tea.form.${fm}`)}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+            <div className="pscan__row">
+              <div className="field">
+                <label htmlFor="pscan-tea-temp" className="field__label">{t('tea.tempLabel')}</label>
+                <input
+                  id="pscan-tea-temp"
+                  className="ui-input field__input"
+                  type="number"
+                  min={50}
+                  max={100}
+                  value={result.tempC ?? ''}
+                  onChange={(e) => patch({ tempC: e.target.value ? Number(e.target.value) : null })}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="pscan-tea-steep" className="field__label">{t('tea.steepLabel')}</label>
+                <input
+                  id="pscan-tea-steep"
+                  className="ui-input field__input"
+                  type="number"
+                  min={15}
+                  max={900}
+                  step={15}
+                  value={result.steepSec ?? ''}
+                  onChange={(e) => patch({ steepSec: e.target.value ? Number(e.target.value) : null })}
+                />
+              </div>
             </div>
           </>
         )}

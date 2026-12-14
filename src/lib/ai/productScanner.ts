@@ -1,13 +1,14 @@
-import type { SkinProductType } from '../db/entities.ts';
+import type { SkinProductType, TeaCaffeine, TeaForm, TeaType } from '../db/entities.ts';
 import type { HairProductType } from '../db/hair-entities.ts';
 import type { TeethProductType } from '../db/teeth-entities.ts';
 import type { Place } from '../inventory/shelfLife.ts';
 import type { Slot } from '../supplements/stack.ts';
 import { normalizeBarcode } from '../barcode/validate.ts';
+import { TEA_CAFFEINE_LEVELS, TEA_FORMS, TEA_TYPES } from '../teas/catalog.ts';
 
-export type ScanDomain = 'skin' | 'hair' | 'supplement' | 'teeth' | 'food';
+export type ScanDomain = 'skin' | 'hair' | 'supplement' | 'teeth' | 'food' | 'tea';
 
-export const SCAN_DOMAINS: readonly ScanDomain[] = ['skin', 'hair', 'supplement', 'teeth', 'food'] as const;
+export const SCAN_DOMAINS: readonly ScanDomain[] = ['skin', 'hair', 'supplement', 'teeth', 'food', 'tea'] as const;
 
 export const SKIN_TYPES: readonly SkinProductType[] = [
   'cleanser', 'moisturiser', 'spf', 'retinoid', 'aha', 'scrub', 'azelaic',
@@ -70,6 +71,14 @@ export interface ScannedProduct {
   proteinPer100: number | null;
   carbsPer100: number | null;
   fatPer100: number | null;
+  // Tea
+  teaType?: TeaType;
+  teaForm?: TeaForm;
+  teaCaffeine?: TeaCaffeine;
+  tempC?: number | null;
+  steepSec?: number | null;
+  origin?: string;
+  tastingNotes?: string;
 }
 
 const API_KEY_STORAGE = 'wellbee:gemini-api-key';
@@ -108,7 +117,7 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     'Read ALL visible text across the provided photo(s) (front, back, INCI ingredients, nutrition table, PAO jar symbol like 6M/12M, SPF/UVA, dosage, gelatin/capsule shell).',
     'Return ONLY a valid JSON object matching this exact schema (use null for unknown numbers, "" for unknown strings, [] for unknown arrays, false for unknown booleans):',
     '{',
-    '  "domain": "skin" | "hair" | "supplement" | "teeth" | "food",',
+    '  "domain": "skin" | "hair" | "supplement" | "teeth" | "food" | "tea",',
     '  "name": "short clean product name without repeating the brand",',
     '  "brand": "brand name or empty string",',
     '  "notes": "1 short helpful note if relevant (e.g. fragrance-free, contains gelatin, high protein) or empty string",',
@@ -141,7 +150,14 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     '  "kcalPer100": number or null (per 100 g or 100 ml from nutrition table),',
     '  "proteinPer100": number or null,',
     '  "carbsPer100": number or null,',
-    '  "fatPer100": number or null',
+    '  "fatPer100": number or null,',
+    '  "teaType": "green"|"black"|"oolong"|"white"|"puerh"|"matcha"|"herbal"|"rooibos" (when domain is tea),',
+    '  "teaForm": "loose"|"bags"|"powder"|"cake" (when domain is tea),',
+    '  "teaCaffeine": "none"|"low"|"medium"|"high" (when domain is tea),',
+    '  "tempC": number or null (recommended water temp in °C printed on tea pack, e.g. 80 or 100),',
+    '  "steepSec": number or null (recommended steep time in seconds, e.g. 3 min -> 180),',
+    '  "origin": "tea origin/region if printed, else empty string",',
+    '  "tastingNotes": "short flavour notes from tea pack, else empty string"',
     '}',
   ].join('\n');
 }
@@ -209,7 +225,7 @@ export function parseScannedProduct(rawText: string, fallbackDomain: ScanDomain 
   const hasGelatin = Boolean(obj.hasGelatin) || gelatinInInci;
 
   const rawUnit = asString(obj.unit).toLowerCase();
-  const unit = rawUnit === 'g' || rawUnit === 'ml' || rawUnit === 'pcs' ? rawUnit : 'pcs';
+  const unit = rawUnit === 'g' || rawUnit === 'ml' || rawUnit === 'pcs' || rawUnit === 'bags' ? rawUnit : 'pcs';
 
   const rawDoseUnit = asString(obj.doseUnit);
   const doseUnit = rawDoseUnit || 'mg';
@@ -258,6 +274,13 @@ export function parseScannedProduct(rawText: string, fallbackDomain: ScanDomain 
     proteinPer100: asNum(obj.proteinPer100, 0, 100),
     carbsPer100: asNum(obj.carbsPer100, 0, 100),
     fatPer100: asNum(obj.fatPer100, 0, 100),
+    teaType: asEnum(obj.teaType, TEA_TYPES, 'herbal'),
+    teaForm: asEnum(obj.teaForm, TEA_FORMS, 'loose'),
+    teaCaffeine: asEnum(obj.teaCaffeine, TEA_CAFFEINE_LEVELS, 'none'),
+    tempC: asNum(obj.tempC, 50, 100),
+    steepSec: asNum(obj.steepSec, 15, 900),
+    origin: asString(obj.origin),
+    tastingNotes: asString(obj.tastingNotes),
   };
 }
 

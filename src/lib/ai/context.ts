@@ -150,7 +150,15 @@ export async function buildWellBeeContext(scope: AiScope, lang: 'en' | 'hr' = 'e
       lines.push(`- Recent foods logged: ${[...new Set(recentFoods.map((f) => f.name))].slice(0, 18).join(', ')}`);
     }
     if (inv.length) {
-      lines.push(`- Pantry / Fridge / Freezer on hand: ${inv.filter((i) => !i.deletedAt).slice(0, 30).map((i) => i.name).join(', ')}`);
+      const liveInv = inv.filter((i) => !i.deletedAt);
+      const pantryItems = liveInv.filter((i) => i.kind === 'food');
+      const teaItems = liveInv.filter((i) => i.kind === 'tea');
+      if (pantryItems.length) {
+        lines.push(`- Pantry / Fridge / Freezer on hand: ${pantryItems.slice(0, 30).map((i) => i.name).join(', ')}`);
+      }
+      if (teaItems.length) {
+        lines.push(`- Tea shelf (separate from pantry): ${teaItems.slice(0, 30).map((i) => `${i.name}${i.tea?.teaType ? ` [${i.tea.teaType}, ${i.tea.caffeine} caffeine]` : ''} (${i.quantity} ${i.unit})`).join(', ')}`);
+      }
     }
     if (shop.length) {
       const openShop = shop.filter((s) => !s.deletedAt && !s.checked);
