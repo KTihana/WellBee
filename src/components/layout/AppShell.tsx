@@ -91,12 +91,14 @@ export function AppShell() {
       if (shrunk) {
         wasShrunk = true;
         document.documentElement.dataset.kb = 'open';
+        document.documentElement.style.setProperty('--vvh', `${Math.round(curH)}px`);
         return;
       }
       // Keyboard just closed via Android's hide/back button: restore nav immediately even if input stayed focused
       if (fromResize && wasShrunk) {
         wasShrunk = false;
         document.documentElement.dataset.kb = '';
+        document.documentElement.style.removeProperty('--vvh');
         if (isEditable(document.activeElement)) {
           (document.activeElement as HTMLElement).blur();
         }
@@ -104,6 +106,7 @@ export function AppShell() {
       }
       const mobileTyping = !fromResize && window.innerWidth < 900 && isEditable(document.activeElement);
       document.documentElement.dataset.kb = mobileTyping ? 'open' : '';
+      if (!mobileTyping) document.documentElement.style.removeProperty('--vvh');
     };
     const onResize = () => syncKb(true);
     const onFocusIn = (e: FocusEvent) => {
@@ -112,7 +115,8 @@ export function AppShell() {
       if (!isEditable(el)) return;
       syncKb(false);
       window.setTimeout(() => {
-        el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        const inCoach = Boolean(el?.closest('.coach-composer'));
+        el?.scrollIntoView({ block: inCoach ? 'nearest' : 'center', behavior: 'smooth' });
       }, 220);
     };
     const onFocusOut = () => {

@@ -35,28 +35,33 @@
   .sleep-week__chip { align-self: center; margin-left: var(--space-1); padding: calc(var(--space-1) / 2) var(--space-4); font-size: var(--text-eyebrow); font-weight: 700; line-height: 1.25; white-space: nowrap;
     color: var(--color-hero-ink); background: var(--color-chart-bar); border: var(--border-w) solid var(--color-ink); border-radius: var(--radius-cell); }
   .sleep-week__sub { font-size: var(--text-chip); font-weight: 500; color: var(--color-ink-muted); }
+  .sleep-week__scroll { min-width: 0; }
+  .sleep-week__scroll--x { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: var(--space-1); }
   .sleep-week__chart { position: relative; padding-top: var(--space-1); }
+  .sleep-week__scroll--x .sleep-week__chart { width: max(100%, calc(var(--wk-cols, 7) * (var(--tap) + var(--space-1)))); }
   .sleep-week__zone { position: absolute; top: var(--space-1); right: 0; left: 0; height: var(--wk-h); pointer-events: none; }
   .sleep-week__line { position: absolute; right: 0; left: 0; border-top: var(--border-w) dashed color-mix(in srgb, var(--color-ink) 55%, transparent); }
-  .sleep-week__plot { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--wk-gap); }
+  .sleep-week__plot { position: relative; display: grid; grid-template-columns: repeat(var(--wk-cols, 7), minmax(0, 1fr)); gap: var(--wk-gap); }
   .sleep-bar { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0; font: inherit; color: inherit; background: none; border: 0; border-radius: var(--radius-chip); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .sleep-bar:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
   .sleep-bar__zone { position: relative; display: block; flex: none; width: 100%; max-width: calc(var(--tap) * 1.5); margin-inline: auto; height: var(--wk-h); }
   .sleep-bar__fill { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; box-sizing: border-box; min-height: calc(var(--space-8) + var(--space-3)); padding-top: var(--space-2);
     font-size: var(--text-body); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--bar-ink, var(--color-hero-ink));
     background: var(--bar, var(--color-chart-bar)); border: var(--border); border-radius: var(--wk-r); }
-  .sleep-bar__day { position: relative; }
+  .sleep-bar__day { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: var(--space-3); font-size: var(--text-chip); font-weight: 600; line-height: 1.2; text-align: center; }
+  .sleep-bar__num { font-variant-numeric: tabular-nums; }
+  .sleep-bar__mon { font-size: var(--text-eyebrow); font-weight: 500; color: var(--color-ink-muted); }
   .sleep-bar[aria-pressed='true'] .sleep-bar__day::after { content: ''; position: absolute; right: 25%; bottom: calc(var(--space-1) / -2); left: 25%; height: var(--border-w); border-radius: var(--border-w); background: var(--color-ink); }
   .sleep-bar__dot { position: absolute; bottom: var(--space-1); left: 50%; transform: translateX(-50%); width: var(--space-6); height: var(--space-6); box-sizing: border-box; border-radius: 50%; background: var(--bar, var(--color-chart-bar)); border: var(--border); }
   .sleep-bar__ghost { position: absolute; right: 0; bottom: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; height: min(calc(var(--wk-h) * .27), calc(var(--tap) + var(--space-3))); border: var(--border-w) dashed var(--color-border); border-radius: var(--wk-r); color: color-mix(in srgb, var(--color-ink) 55%, transparent); }
-    .sleep-bar__plus { width: var(--space-6); height: var(--space-6); stroke-width: var(--stroke-icon); }
-  .sleep-bar__day { padding-top: var(--space-3); font-size: var(--text-chip); font-weight: 600; line-height: 1.2; }
+  .sleep-bar__plus { width: var(--space-6); height: var(--space-6); stroke-width: var(--stroke-icon); }
   @media (max-width: 899px) {
     .sleep-week { --wk-h: min(calc((100vw - 2 * var(--page-x)) * .55), calc(var(--tap) * 5.5)); --wk-gap: var(--space-2); --wk-r: var(--radius-cell); }
     .sleep-week__chip { padding-inline: var(--space-3); font-size: calc(var(--text-eyebrow) * .92); }
   }
-  .sleep-week__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-1); padding-top: var(--space-5); font-size: var(--text-chip); font-weight: 500;
+  .sleep-week__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); margin-top: var(--space-1); padding-top: var(--space-5); font-size: var(--text-chip); font-weight: 500;
     border-top: var(--border-w) solid color-mix(in srgb, var(--color-ink) 18%, transparent); }
+  .sleep-week__stat { white-space: nowrap; }
   .sleep-wd__head { align-items: flex-start; }
 
   /* stats */

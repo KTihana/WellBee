@@ -16,7 +16,6 @@ import { StatsCard } from './StatsCard.tsx';
 import { WeekChart } from './WeekChart.tsx';
 import { WindDownCard } from './WindDownCard.tsx';
 import { WindowCard } from './WindowCard.tsx';
-import { CircadianCard } from './CircadianCard.tsx';
 import './strings.ts';
 
 const WIDE = '(min-width: 900px)';
@@ -58,7 +57,6 @@ export default function SleepPage() {
         {!loading && profileLoaded && (
           <SortableStack pageId="sleep" className="sleep__cols" items={[
             { id: 'night', node: <NightCard day={day} today={today} entries={items} usual={usual} /> },
-            { id: 'circadian', node: <CircadianCard day={day} entries={items} caffeineCutoff={win.caffeine.time} /> },
             { id: 'week', node: <WeekChart end={winEnd} /* stay put while she taps a bar of this week */ selected={day} entries={items} usual={usual} onPick={setDay} /> },
             // desktop: wind-down sits in the left column after the week chart (columns are filled in this order)
             ...(wide ? [{ id: 'winddown', node: <WindDownCard /> }] : []),

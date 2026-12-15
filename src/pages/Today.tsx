@@ -9,7 +9,6 @@ import { PendingCard } from '../features/pending/PendingCard';
 import { PillsCard } from '../features/today/PillsCard';
 import { BackupReminder } from '../features/backup/BackupReminder';
 import { CalmNudge } from '../features/calm/CalmNudge';
-import { EatenToday } from '../features/nutrition/EatenToday';
 import { FeelingCard, LastNightCard } from '../features/today/CheckInCard';
 import { CheckInExtras } from '../features/mind/CareCards';
 import { checkinFirst } from '../features/today/checkinLogic';
@@ -102,7 +101,6 @@ export function Today() {
     { id: 'care', node: <HomeCare day={day} />, className: 'sortable-item--half' },
     { id: 'supplements', node: <PillsCard day={day} />, className: 'sortable-item--half' },
     { id: 'staples', node: <TodayStaples day={day} />, className: 'sortable-item--half' },
-    { id: 'eaten', node: <EatenToday day={day} />, className: 'sortable-item--half' },
     { id: 'water', node: <WaterToday date={day} />, className: 'sortable-item--half' },
     { id: 'teas', node: <TodayTeasCard day={day} />, className: 'sortable-item--half' },
     { id: 'habits', node: <HabitsCard day={day} /> },

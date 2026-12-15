@@ -41,7 +41,6 @@ const TODAY_CARD_ROWS = [
   { id: 'care', icon: Sparkles },
   { id: 'supplements', icon: Pill },
   { id: 'staples', icon: Apple },
-  { id: 'eaten', icon: Utensils },
   { id: 'water', icon: Droplet },
   { id: 'teas', icon: CupSoda },
   { id: 'habits', icon: Leaf },

@@ -108,17 +108,17 @@ export function usualTimes(entries: SleepEntry[], profile: { bedTime?: string; w
 /* ---------- week, debt, regularity ---------- */
 
 export interface WeekDay { date: DateKey; minutes?: number; quality?: SleepEntry['quality']; logged: boolean; napMin: number }
-/** Up to the last 7 logged nights on or before `end` (oldest first), skipping unlogged nights. Falls back to 7 empty calendar days ending at `end` when nothing is logged yet. */
-export function weekSeries(entries: SleepEntry[], end: DateKey, tz?: string): WeekDay[] {
-  const dates = [...new Set(nightsOf(entries).filter((e) => e.date <= end).map((e) => e.date))].sort().slice(-7);
+/** Up to the last `count` logged nights on or before `end` (oldest first), skipping unlogged nights. Falls back to `count` empty calendar days ending at `end` when nothing is logged yet. */
+export function weekSeries(entries: SleepEntry[], end: DateKey, tz?: string, count = 7): WeekDay[] {
+  const dates = [...new Set(nightsOf(entries).filter((e) => e.date <= end).map((e) => e.date))].sort().slice(-count);
   if (dates.length) {
     return dates.map((date) => {
       const n = nightOn(entries, date)!;
       return { date, logged: true, minutes: entryMinutes(n, tz), quality: n.quality, napMin: napMinutes(entries, date) };
     });
   }
-  return Array.from({ length: 7 }, (_, i) => {
-    const date = addDays(end, i - 6);
+  return Array.from({ length: count }, (_, i) => {
+    const date = addDays(end, i - (count - 1));
     const n = nightOn(entries, date);
     return { date, logged: !!n, minutes: n ? entryMinutes(n, tz) : undefined, quality: n?.quality, napMin: napMinutes(entries, date) };
   });

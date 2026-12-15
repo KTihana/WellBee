@@ -131,6 +131,7 @@
     bottom: calc(var(--gap-nav) + var(--sab)); height: var(--nav-h); background: var(--color-nav-bg); border: var(--border);
     border-radius: var(--radius-nav); box-shadow: var(--shadow-nav); z-index: 30; overflow: hidden; container-type: inline-size; }
   [data-kb='open'] .tabbar { display: none; }
+  [data-kb='open'] .shell__main { padding-bottom: var(--space-2); }
   html, body, .shell { overflow-x: clip; max-width: 100%; }
   .sheet__actions--even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
   .sheet__actions--even .ui-btn { justify-content: center; width: 100%; }

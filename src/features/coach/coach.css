@@ -1,7 +1,8 @@
 @layer components {
   .coach-page { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: min(100%, 920px); margin-inline: auto; }
   .coach-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-3); width: 100%; min-width: 0; height: calc(100dvh - var(--nav-h) - var(--gap-nav) - var(--sab) - var(--space-page-top) - var(--sat) - var(--tap) - var(--space-5)); min-height: calc(var(--tap) * 8); padding: var(--space-4); }
-  [data-kb='open'] .coach-card { height: calc(100dvh - var(--sat) - var(--tap) - var(--space-4)); }
+  [data-kb='open'] .coach-page > header { display: none; }
+  [data-kb='open'] .coach-card { height: calc(var(--vvh, 100dvh) - var(--sat) - var(--space-page-top) - var(--space-2)); padding: var(--space-3); }
 
   .coach-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; padding-bottom: var(--space-3); border-bottom: var(--hairline-w) solid var(--color-placeholder); }
   .coach-head__left { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
