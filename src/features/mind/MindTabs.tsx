@@ -17,7 +17,8 @@ import { journalList, journalShown } from './journal.ts';
 import { useCalmUi } from '../calm/ui.ts';
 import { useNow } from '../today/useNow.ts';
 import { dayKey } from '../water/water.ts';
-import { burnDue, burnNeedsSupport, focusKey, ofKind, perDay, showSunday } from '../../lib/mind/care.ts';
+import { burnDue, burnNeedsSupport, energyKey, focusKey, ofKind, perDay, showSunday } from '../../lib/mind/care.ts';
+import { entryMinutes, nightsOf } from '../../lib/sleep.ts';
 import { BurnSummary, CheckInStepper, HighNote, WeekSummary, WhyNote, weekWords } from './CheckIn.tsx';
 import { CheckInExtras, GoodCard, GoodListCard, HardPatternCard, HardRow, HelpsCard, PhaseCard, SundayCard } from './CareCards.tsx';
 import { RecsCard } from './RecsCard.tsx';
@@ -112,12 +113,23 @@ export function MindMood() {
   const loc = useLoc();
   const log = useLog('moodLog');
   const mindLog = useLog('mindLog');
+  const sleepLog = useLog('sleepLog');
   const today = dayKey();
   const [span, setSpan] = useState<Span>('week');
   const [offset, setOffset] = useState(0);
   const pageSize = span === 'week' ? 7 : 30;
   const focusByDay = useMemo(() => perDay(mindLog.items, 'focus'), [mindLog.items]);
-  const allPts = useMemo(() => loggedDayPoints(log.items, today, focusByDay.keys()), [log.items, focusByDay, today]);
+  const energyByDay = useMemo(() => perDay(mindLog.items, 'energy'), [mindLog.items]);
+  const sleepByDay = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const n of nightsOf(sleepLog.items)) {
+      const m = entryMinutes(n);
+      if (m != null) map.set(n.date, Math.round((m / 60) * 10) / 10);
+    }
+    return map;
+  }, [sleepLog.items]);
+  const extraDays = useMemo(() => new Set([...focusByDay.keys(), ...energyByDay.keys(), ...sleepByDay.keys()]), [focusByDay, energyByDay, sleepByDay]);
+  const allPts = useMemo(() => loggedDayPoints(log.items, today, extraDays), [log.items, extraDays, today]);
   const hasLogged = allPts.length > 0;
   const endIdx = hasLogged ? Math.max(Math.min(pageSize, allPts.length), allPts.length - offset * pageSize) : 0;
   const startIdx = hasLogged ? Math.max(0, endIdx - pageSize) : 0;
@@ -160,6 +172,18 @@ export function MindMood() {
   const focusUse = focusPts.length ? focusPts : pts;
   const focuses = focusUse.map((p) => focusByDay.get(p.date)?.level);
   const focusLabels = focusUse.map((p) => dateLabel(p.date, loc, { weekday: 'short', day: 'numeric', month: 'short' }));
+  const energyPts = pts.filter((p) => energyByDay.get(p.date)?.level != null);
+  const energyUse = energyPts.length ? energyPts : pts;
+  const energies = energyUse.map((p) => energyByDay.get(p.date)?.level);
+  const energyLabels = energyUse.map((p) => dateLabel(p.date, loc, { weekday: 'short', day: 'numeric', month: 'short' }));
+  const sleepPts = pts.filter((p) => sleepByDay.get(p.date) != null);
+  const sleepUse = sleepPts.length ? sleepPts : pts;
+  const sleeps = sleepUse.map((p) => sleepByDay.get(p.date));
+  const sleepLabels = sleepUse.map((p) => dateLabel(p.date, loc, { weekday: 'short', day: 'numeric', month: 'short' }));
+  const sleepVals = sleeps.filter((v): v is number => v != null);
+  const sleepMin = sleepVals.length ? Math.min(4, Math.floor(Math.min(...sleepVals))) : 4;
+  const sleepMax = sleepVals.length ? Math.max(10, Math.ceil(Math.max(...sleepVals))) : 10;
+  const sleepAvg = avg(sleeps);
   return (
     <SortableStack pageId="mind.mood" className={GRID} testId="mind-mood" items={[
       { id: 'bar', node: (
@@ -172,7 +196,28 @@ export function MindMood() {
           </div>
         </Card>) },
       { id: 'mood', node: chartCard('mood') },
-      { id: 'stress', node: chartCard('stress') },
+      { id: 'sleep', node: (
+        <Card className="mind-trend" data-testid="mind-sleep">
+          <div className="mind-trend__head">
+            <h2 className="ui-card__title">{t('mind.mood.sleep')}</h2>
+            <span className="ui-muted mind-trend__avg" data-testid="sleep-avg">
+              {sleepAvg != null ? `${t('mind.mood.average')}: ${sleepAvg.toLocaleString(loc, { maximumFractionDigits: 1 })}\u00A0h` : ''}
+            </span>
+          </div>
+          <TrendChart values={sleeps} labels={sleepLabels} min={sleepMin} max={sleepMax} step={2} label={t('mind.mood.chart', { name: t('mind.mood.sleep') })} testId="sleep-chart" />
+          <div className="mind-trend__x" data-span={sleepUse.length <= 7 ? 'week' : 'month'} aria-hidden="true">{xOf(sleepUse)}</div>
+          <p className="ui-muted mind-trend__foot">{sleepVals.length ? t('mind.mood.days', { count: sleepVals.length }) : t('mind.mood.noData')}</p>
+        </Card>) },
+      { id: 'energy', node: (
+        <Card className="mind-trend" data-testid="mind-energy">
+          <div className="mind-trend__head">
+            <h2 className="ui-card__title">{t('mind.mood.energy')}</h2>
+            <span className="ui-muted mind-trend__avg" data-testid="energy-avg">{avg(energies) != null ? `${t('mind.mood.average')}: ${t(`care.energy.${energyKey(avg(energies)!)}`)}` : ''}</span>
+          </div>
+          <TrendChart values={energies} labels={energyLabels} label={t('mind.mood.chart', { name: t('mind.mood.energy') })} testId="energy-chart" />
+          <div className="mind-trend__x" data-span={energyUse.length <= 7 ? 'week' : 'month'} aria-hidden="true">{xOf(energyUse)}</div>
+          <p className="ui-muted mind-trend__foot">{energies.some((v) => v != null) ? t('mind.mood.days', { count: energies.filter((v) => v != null).length }) : t('mind.mood.noData')}</p>
+        </Card>) },
       { id: 'focus', node: (
         <Card className="mind-trend" data-testid="mind-focus">
           <div className="mind-trend__head">
@@ -183,6 +228,7 @@ export function MindMood() {
           <div className="mind-trend__x" data-span={focusUse.length <= 7 ? 'week' : 'month'} aria-hidden="true">{xOf(focusUse)}</div>
           <p className="ui-muted mind-trend__foot">{focuses.some((v) => v != null) ? t('mind.mood.days', { count: focuses.filter((v) => v != null).length }) : t('mind.mood.noData')}</p>
         </Card>) },
+      { id: 'stress', node: chartCard('stress') },
       { id: 'phase', node: <PhaseCard /> },
       { id: 'hardp', node: <HardPatternCard /> },
       { id: 'goodl', node: <GoodListCard /> },

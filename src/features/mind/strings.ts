@@ -27,7 +27,7 @@ const en = {
       more_one: 'Ask {{count}} more', more_other: 'Ask {{count}} more',
       done: "I'm done with this", saved: 'Saved to journal',
     },
-    mood: { week: 'Week', month: 'Month', range: 'Period', prev: 'Previous period', next: 'Next period', mood: 'Mood', stress: 'Stress', average: 'Average', days_one: '{{count}} day logged', days_other: '{{count}} days logged', noData: 'Nothing logged in this period.', notes: 'Notes', chart: '{{name}} chart',
+    mood: { week: 'Week', month: 'Month', range: 'Period', prev: 'Previous period', next: 'Next period', mood: 'Mood', stress: 'Stress', sleep: 'Sleep', energy: 'Energy', average: 'Average', days_one: '{{count}} day logged', days_other: '{{count}} days logged', noData: 'Nothing logged in this period.', notes: 'Notes', chart: '{{name}} chart',
       higherBetter: 'Higher is better', higherMore: 'Higher is more stress' },
     week: {
       title: 'Weekly reflection', stem: 'Thinking about this week', thisWeek: 'This week', saved: 'Reflection saved', removed: 'Reflection removed', remove: 'Remove reflection',
@@ -246,7 +246,7 @@ const hr = {
       more_one: 'Postavi još {{count}}', more_few: 'Postavi još {{count}}', more_other: 'Postavi još {{count}}',
       done: 'Gotova sam s ovim', saved: 'Spremljeno u dnevnik',
     },
-    mood: { week: 'Tjedan', month: 'Mjesec', range: 'Razdoblje', prev: 'Prethodno razdoblje', next: 'Sljedeće razdoblje', mood: 'Raspoloženje', stress: 'Stres', average: 'Prosjek', days: 'Zabilježeno dana: {{count}}', noData: 'U ovom razdoblju nema zapisa.', notes: 'Bilješke', chart: 'Grafikon: {{name}}',
+    mood: { week: 'Tjedan', month: 'Mjesec', range: 'Razdoblje', prev: 'Prethodno razdoblje', next: 'Sljedeće razdoblje', mood: 'Raspoloženje', stress: 'Stres', sleep: 'San', energy: 'Energija', average: 'Prosjek', days: 'Zabilježeno dana: {{count}}', noData: 'U ovom razdoblju nema zapisa.', notes: 'Bilješke', chart: 'Grafikon: {{name}}',
       higherBetter: 'Više je bolje', higherMore: 'Više je veći stres' },
     week: {
       title: 'Tjedni osvrt', stem: 'Kad pomislim na ovaj tjedan', thisWeek: 'Ovaj tjedan', saved: 'Osvrt spremljen', removed: 'Osvrt uklonjen', remove: 'Ukloni osvrt',
