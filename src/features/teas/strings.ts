@@ -139,8 +139,25 @@ const en = {
     todayCard: {
       title: 'Teas',
       shelfLink: 'Tea shelf',
+      shelfBtn: 'Shelf',
       cups_one: '{{count}} cup',
       cups_other: '{{count}} cups',
+      cupsToday_one: '{{count}} cup today',
+      cupsToday_other: '{{count}} cups today',
+      slotLabel: {
+        morning: 'Morning',
+        noon: 'Midday',
+        afternoon: 'Afternoon',
+        evening: 'Tonight',
+      },
+      shortHint: {
+        morning: 'Steady L-theanine focus',
+        noon: 'Gentle focus and digestion',
+        afternoon: 'Light or caffeine-free',
+        evening: 'Caffeine-free, pairs with your magnesium',
+      },
+      shortCutoff: 'Past {{time}} cutoff, caffeine-free',
+      yourShelf: 'Your shelf',
       for: {
         morning: 'Best for morning',
         noon: 'Best for midday',
@@ -295,9 +312,27 @@ const hr = {
     todayCard: {
       title: 'Čajevi',
       shelfLink: 'Polica čajeva',
+      shelfBtn: 'Polica',
       cups_one: '{{count}} šalica',
       cups_few: '{{count}} šalice',
       cups_other: '{{count}} šalica',
+      cupsToday_one: '{{count}} šalica danas',
+      cupsToday_few: '{{count}} šalice danas',
+      cupsToday_other: '{{count}} šalica danas',
+      slotLabel: {
+        morning: 'Jutro',
+        noon: 'Podne',
+        afternoon: 'Poslijepodne',
+        evening: 'Večeras',
+      },
+      shortHint: {
+        morning: 'Stabilan fokus uz L-teanin',
+        noon: 'Blagi fokus i probava',
+        afternoon: 'Lagani ili bez kofeina',
+        evening: 'Bez kofeina, odlično uz magnezij',
+      },
+      shortCutoff: 'Nakon {{time}}, bez kofeina',
+      yourShelf: 'Tvoja polica',
       for: {
         morning: 'Preporuka za jutro',
         noon: 'Preporuka za podne',
