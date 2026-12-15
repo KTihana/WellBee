@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { FoodLogEntry, SupplementStackItem } from '../db/entities.ts';
-import { fallbackProteinEntry, isFoodLikeSupplement, latestMatchingFood, matchingFoodEntries, supplementMatchesFoodName } from './foodSync.ts';
+import { fallbackProteinEntry, isFoodLikeSupplement, latestMatchingFood, matchingFoodEntries, supplementMatchesFoodName, supplementNutritionEntry } from './foodSync.ts';
 
 const baseFood = (o: Partial<FoodLogEntry>): FoodLogEntry => ({
   id: 'f1',
@@ -60,5 +60,24 @@ describe('supplement <-> food two-way matching', () => {
     const e = fallbackProteinEntry(baseSupp({ name: 'Iced coffee protein', dose: 30, doseUnit: 'g' }), '2026-12-06', '08:30');
     expect(e).toMatchObject({ meal: 'breakfast', grams: 30, kcal: 115, name: 'Iced coffee protein' });
     expect(e.nutrients.protein).toBe(23);
+  });
+
+  it('builds a calorie-scaled Nutrition Diary entry from supplement kcalPer100', () => {
+    const weizenkeime = baseSupp({
+      name: 'Bio Weizenkeime',
+      dose: 10,
+      doseUnit: 'g',
+      kcalPer100: 367,
+      proteinPer100: 28,
+    });
+    const e = supplementNutritionEntry(weizenkeime, '2026-12-15', '09:00');
+    expect(e).toMatchObject({
+      meal: 'breakfast',
+      grams: 10,
+      kcal: 37,
+      name: 'Bio Weizenkeime',
+    });
+    expect(e?.nutrients.protein).toBe(2.8);
+    expect(supplementNutritionEntry(baseSupp({ name: 'D3', dose: 2000, doseUnit: 'IU' }), '2026-12-15', '09:00')).toBeNull();
   });
 });

@@ -427,6 +427,15 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
                 <input id="pscan-form" className="ui-input field__input" value={result.form} onChange={(e) => patch({ form: e.target.value })} />
               </div>
             </div>
+            <div className="field">
+              <span className="field__label">{t('scanner.macrosTitle')}</span>
+              <div className="pscan__grid4">
+                <input className="ui-input" type="number" inputMode="decimal" placeholder={t('scanner.kcal')} aria-label={t('scanner.kcal')} value={result.kcalPer100 ?? ''} onChange={(e) => patch({ kcalPer100: numOrNull(e.target.value) })} />
+                <input className="ui-input" type="number" inputMode="decimal" placeholder={t('scanner.protein')} aria-label={t('scanner.protein')} value={result.proteinPer100 ?? ''} onChange={(e) => patch({ proteinPer100: numOrNull(e.target.value) })} />
+                <input className="ui-input" type="number" inputMode="decimal" placeholder={t('scanner.carbs')} aria-label={t('scanner.carbs')} value={result.carbsPer100 ?? ''} onChange={(e) => patch({ carbsPer100: numOrNull(e.target.value) })} />
+                <input className="ui-input" type="number" inputMode="decimal" placeholder={t('scanner.fat')} aria-label={t('scanner.fat')} value={result.fatPer100 ?? ''} onChange={(e) => patch({ fatPer100: numOrNull(e.target.value) })} />
+              </div>
+            </div>
           </>
         )}
 

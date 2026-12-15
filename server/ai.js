@@ -37,12 +37,30 @@ export function createAiRouter({ rootDir }) {
     }
 
     const contents = messages
-      .filter((m) => m && typeof m.text === 'string' && m.text.trim())
+      .filter((m) => m && ((typeof m.text === 'string' && m.text.trim()) || (Array.isArray(m.images) && m.images.length > 0)))
       .slice(-24)
-      .map((m) => ({
-        role: m.role === 'model' || m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.text }],
-      }));
+      .map((m) => {
+        const parts = [];
+        if (Array.isArray(m.images)) {
+          for (const img of m.images.slice(0, 4)) {
+            if (!img || typeof img.data !== 'string' || !img.data.trim()) continue;
+            parts.push({
+              inlineData: {
+                mimeType: typeof img.mimeType === 'string' && img.mimeType.startsWith('image/') ? img.mimeType : 'image/jpeg',
+                data: img.data,
+              },
+            });
+          }
+        }
+        if (typeof m.text === 'string' && m.text.trim()) {
+          parts.push({ text: m.text });
+        }
+        return {
+          role: m.role === 'model' || m.role === 'assistant' ? 'model' : 'user',
+          parts,
+        };
+      })
+      .filter((m) => m.parts.length > 0);
 
     const payload = {
       ...(systemPrompt ? { systemInstruction: { parts: [{ text: String(systemPrompt) }] } } : {}),

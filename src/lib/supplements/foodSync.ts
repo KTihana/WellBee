@@ -63,6 +63,38 @@ export function latestMatchingFood(s: Pick<SupplementStackItem, 'name'>, allEntr
   return best;
 }
 
+/** Build a FoodLogEntry payload from a supplement's stored per-100g nutrition (e.g. Bio Weizenkeime 367 kcal/100g). */
+export function supplementNutritionEntry(
+  s: SupplementStackItem,
+  date: DateKey,
+  time: string,
+): Omit<FoodLogEntry, 'id' | 'createdAt' | 'updatedAt'> | null {
+  if (!(s.kcalPer100 && s.kcalPer100 > 0)) return null;
+  const grams = s.dose > 0 && /^(g|gr|grams?|ml)$/i.test(s.doseUnit.trim())
+    ? Math.round(s.dose)
+    : s.dose > 0 && s.scoopG && s.scoopG > 0
+      ? Math.round(s.dose * s.scoopG)
+      : 30;
+  const scale = grams / 100;
+  const r1 = (n: number) => Math.round(n * 10) / 10;
+  const kcal = Math.round(s.kcalPer100 * scale);
+  const nutrients: FoodLogEntry['nutrients'] = { kcal };
+  if (s.proteinPer100 != null && s.proteinPer100 >= 0) nutrients.protein = r1(s.proteinPer100 * scale);
+  if (s.carbsPer100 != null && s.carbsPer100 >= 0) nutrients.carbs = r1(s.carbsPer100 * scale);
+  if (s.fatPer100 != null && s.fatPer100 >= 0) nutrients.fat = r1(s.fatPer100 * scale);
+  return {
+    date,
+    time,
+    meal: mealForSuppSlot(slotOf(s)),
+    foodRef: { kind: 'custom' },
+    name: s.name.trim(),
+    grams,
+    nutrients,
+    kcal,
+    source: 'manual',
+  };
+}
+
 /** Build a fallback FoodLogEntry payload for a food-like supplement (e.g. protein powder) when no prior food entry or DB hit exists. */
 export function fallbackProteinEntry(s: SupplementStackItem, date: DateKey, time: string): Omit<FoodLogEntry, 'id' | 'createdAt' | 'updatedAt'> {
   const grams = s.dose > 0 && /^(g|gr|grams?|ml)$/i.test(s.doseUnit.trim()) ? Math.round(s.dose) : 30;

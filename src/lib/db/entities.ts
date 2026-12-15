@@ -499,6 +499,11 @@ export interface SupplementStackItem extends Entity {
   barcode?: string;
   /** a powder: grams in one scoop ("1 scoop = 5 g"); the dose itself stays in grams */
   scoopG?: number;
+  /** optional nutrition per 100 g / 100 ml so calorie-bearing supplements (e.g. wheat germ, protein) log to Nutrition Diary */
+  kcalPer100?: number;
+  proteinPer100?: number;
+  carbsPer100?: number;
+  fatPer100?: number;
 }
 
 export interface Treatment extends Entity {

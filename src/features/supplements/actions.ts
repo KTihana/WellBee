@@ -4,7 +4,7 @@ import type { CalendarCompletion, DateKey, FoodLogEntry, InventoryItem, Shopping
 import { Repo } from '../../lib/db/repo.ts';
 import { cheapestStore } from '../../lib/inventory/stores.ts';
 import { DNA_SUGGESTION, doseText, isOwned, slotFields, slotOf, starterId, type Slot, type StarterItem } from '../../lib/supplements/stack.ts';
-import { fallbackProteinEntry, isFoodLikeSupplement, latestMatchingFood, matchingFoodEntries, mealForSuppSlot, supplementMatchesFoodName } from '../../lib/supplements/foodSync.ts';
+import { fallbackProteinEntry, isFoodLikeSupplement, latestMatchingFood, matchingFoodEntries, mealForSuppSlot, supplementMatchesFoodName, supplementNutritionEntry } from '../../lib/supplements/foodSync.ts';
 import { productToFood, type Product } from '../../lib/barcode/product.ts';
 import { search as searchFoods } from '../../lib/foods';
 import { entryFromFood, foodName } from '../nutrition/foodEntry.ts';
@@ -33,6 +33,10 @@ async function buildFoodForSupplement(s: SupplementStackItem, date: DateKey): Pr
   const time = timeKeyOf();
   const allFoods = await foodLog().list();
   const prev = latestMatchingFood(s, allFoods);
+  const fromSupp = supplementNutritionEntry(s, date, time);
+  if (fromSupp) {
+    return prev ? { ...fromSupp, meal: prev.meal } : fromSupp;
+  }
   if (prev) {
     return {
       date, time, meal: prev.meal, foodRef: prev.foodRef, name: prev.name, grams: prev.grams,
@@ -228,11 +232,21 @@ async function saveStock(s: SupplementStackItem, f: Pick<Form, 'count' | 'pack'>
   return hs;
 }
 
-export async function saveItem(existing: SupplementStackItem | null, f: Form, extra: { reason?: string; priceId?: string; form?: string; scoopG?: number } = {}): Promise<void> {
+export async function saveItem(
+  existing: SupplementStackItem | null,
+  f: Form,
+  extra: { reason?: string; priceId?: string; form?: string; scoopG?: number; kcalPer100?: number; proteinPer100?: number; carbsPer100?: number; fatPer100?: number } = {},
+): Promise<void> {
   try {
     const hs: UndoHandle[] = [];
     let s: SupplementStackItem;
-    const fields = { name: f.name.trim(), dose: f.dose, doseUnit: f.doseUnit, ...slotFields(f.slot) };
+    const nutrition = {
+      ...(extra.kcalPer100 != null && extra.kcalPer100 > 0 ? { kcalPer100: extra.kcalPer100 } : {}),
+      ...(extra.proteinPer100 != null && extra.proteinPer100 >= 0 ? { proteinPer100: extra.proteinPer100 } : {}),
+      ...(extra.carbsPer100 != null && extra.carbsPer100 >= 0 ? { carbsPer100: extra.carbsPer100 } : {}),
+      ...(extra.fatPer100 != null && extra.fatPer100 >= 0 ? { fatPer100: extra.fatPer100 } : {}),
+    };
+    const fields = { name: f.name.trim(), dose: f.dose, doseUnit: f.doseUnit, ...slotFields(f.slot), ...nutrition };
     const sp = f.start ? startPatch(f.start, dayKeyOf()) : null;
     if (existing) {
       const r = await stack().update(existing.id, { ...fields, ...(sp ? { startedOn: sp.exact, startWhen: sp.startWhen } : {}) } as never); s = r.record; hs.push(r.undo);
@@ -331,6 +345,10 @@ export interface ProductForm {
   paoMonths: number | null; bestBefore: string; note: string; barcode?: string;
   /** a powder: grams in one scoop; its stock is then counted in grams (`count` and `pack` are grams) */
   scoopG?: number | null;
+  kcalPer100?: number | null;
+  proteinPer100?: number | null;
+  carbsPer100?: number | null;
+  fatPer100?: number | null;
   start?: StartWhen;
 }
 
@@ -348,6 +366,10 @@ export async function saveProduct(existing: { key: string; records: SupplementSt
     const shared = {
       name: f.name.trim(), brand: f.brand.trim() || undefined, form: f.form ?? undefined, actives: f.actives.length ? f.actives : undefined,
       paoMonths: f.paoMonths ?? undefined, bestBefore: f.bestBefore || undefined, note: f.note.trim() || undefined, barcode: f.barcode || undefined, groupKey: key, scoopG: f.scoopG && f.scoopG > 0 ? f.scoopG : undefined,
+      kcalPer100: f.kcalPer100 && f.kcalPer100 > 0 ? f.kcalPer100 : undefined,
+      proteinPer100: f.proteinPer100 != null && f.proteinPer100 >= 0 ? f.proteinPer100 : undefined,
+      carbsPer100: f.carbsPer100 != null && f.carbsPer100 >= 0 ? f.carbsPer100 : undefined,
+      fatPer100: f.fatPer100 != null && f.fatPer100 >= 0 ? f.fatPer100 : undefined,
     };
     const made: SupplementStackItem[] = [];
     for (const slot of f.slots) {
@@ -365,6 +387,21 @@ export async function saveProduct(existing: { key: string; records: SupplementSt
     const owner = made.find((r) => r.inventoryItemId) ?? existing?.records.find((r) => r.inventoryItemId) ?? made[0];
     if (owner) hs.push(...(await saveStock((await stack().get(owner.id)) ?? owner, { ...f, stockUnit: f.form === 'powder' && f.doseUnit === 'g' ? 'g' : 'pcs' }, extra.priceId ?? (await stockOf(owner))?.priceId)));
     if (made[0]) await syncList((await stack().get(made[0].id)) ?? made[0]);
+    // If any saved record with kcalPer100 is already ticked today, immediately reflect its calories in today's Nutrition Diary
+    const takenToday = await takenOn(today);
+    const todaysFoods = await foodLog().list(today);
+    for (const rec of made) {
+      if (!(rec.kcalPer100 && rec.kcalPer100 > 0)) continue;
+      if (!takenToday.some((r) => r.itemId === rec.id)) continue;
+      const entry = supplementNutritionEntry(rec, today, timeKeyOf());
+      if (!entry) continue;
+      const existingFood = matchingFoodEntries(rec, todaysFoods)[0];
+      if (existingFood) {
+        hs.push((await foodLog().update(existingFood.id, { name: entry.name, grams: entry.grams, kcal: entry.kcal, nutrients: entry.nutrients })).undo);
+      } else {
+        hs.push((await foodLog().create(entry)).undo);
+      }
+    }
     useToast.getState().show(t(existing ? 'supp.saved' : 'supp.added', { name: suppLabel(shared.name) }), all(hs));
   } catch { fail(); }
 }

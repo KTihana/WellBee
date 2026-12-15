@@ -1,10 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, Mic, RotateCcw, Send, SlidersHorizontal, Sparkles, Square } from 'lucide-react';
+import { Camera, ImagePlus, Mic, RotateCcw, Send, SlidersHorizontal, Sparkles, Square, X } from 'lucide-react';
 import { Button, Card, CloseButton, SectionHeader, SortableStack, SwitchRow } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { AI_DOMAINS, buildWellBeeContext, loadAiScope, saveAiScope, type AiDomain, type AiScope, type WellBeeSnapshot } from '../../lib/ai/context.ts';
 import { COACH_ACTIONS_PROMPT, executeCoachActions, extractCoachActions } from '../../lib/ai/coachActions.ts';
+import { compressPhotoToBase64, type EncodedPhoto } from '../../lib/ai/productScanner.ts';
 import { appendDictation } from '../../lib/speech/text.ts';
 import { useDictation } from '../sleep/useDictation.ts';
 import { useToast } from '../../lib/log';
@@ -19,8 +20,11 @@ interface ChatMsg {
   id: string;
   role: 'user' | 'model' | 'error';
   text: string;
+  images?: EncodedPhoto[];
   logged?: string[];
 }
+
+const MAX_CHAT_PHOTOS = 4;
 
 const CHAT_KEY = 'wellbee:ai-chat';
 const API_KEY_STORAGE = 'wellbee:gemini-api-key';
@@ -92,14 +96,29 @@ function FormattedReply({ text }: { text: string }) {
   return <div className="coach-md">{blocks}</div>;
 }
 
-async function callGeminiDirect(apiKey: string, systemPrompt: string, messages: { role: string; text: string }[]): Promise<string> {
+async function callGeminiDirect(
+  apiKey: string,
+  systemPrompt: string,
+  messages: { role: string; text: string; images?: EncodedPhoto[] }[],
+): Promise<string> {
   const contents = messages
-    .filter((m) => m.text.trim())
+    .filter((m) => m.text.trim() || (m.images && m.images.length > 0))
     .slice(-24)
-    .map((m) => ({
-      role: m.role === 'model' ? 'model' : 'user',
-      parts: [{ text: m.text }],
-    }));
+    .map((m) => {
+      const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [];
+      if (m.images?.length) {
+        for (const img of m.images.slice(0, MAX_CHAT_PHOTOS)) {
+          parts.push({ inlineData: { mimeType: img.mimeType, data: img.data } });
+        }
+      }
+      if (m.text.trim()) {
+        parts.push({ text: m.text });
+      }
+      return {
+        role: m.role === 'model' ? 'model' : 'user',
+        parts,
+      };
+    });
   const data = await callGeminiGenerateContent(apiKey, {
     systemInstruction: { parts: [{ text: systemPrompt }] },
     contents,
@@ -126,6 +145,7 @@ export default function CoachPage() {
   const [scope, setScope] = useState<AiScope>(() => loadAiScope());
   const [messages, setMessages] = useState<ChatMsg[]>(() => loadChat());
   const [draft, setDraft] = useState('');
+  const [pendingImages, setPendingImages] = useState<EncodedPhoto[]>([]);
   const dictation = useDictation((piece) => setDraft((cur) => appendDictation(cur, piece)));
   const [busy, setBusy] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -136,6 +156,7 @@ export default function CoachPage() {
   });
   const [snapshot, setSnapshot] = useState<WellBeeSnapshot | null>(null);
   const threadRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -171,7 +192,16 @@ export default function CoachPage() {
   }, []);
 
   useEffect(() => {
-    try { localStorage.setItem(CHAT_KEY, JSON.stringify(messages.slice(-40))); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(CHAT_KEY, JSON.stringify(messages.slice(-40)));
+    } catch {
+      try {
+        localStorage.setItem(
+          CHAT_KEY,
+          JSON.stringify(messages.slice(-40).map(({ images: _imgs, ...rest }) => rest)),
+        );
+      } catch { /* ignore */ }
+    }
     if (threadRef.current) threadRef.current.scrollTop = threadRef.current.scrollHeight;
   }, [messages, busy]);
 
@@ -189,23 +219,57 @@ export default function CoachPage() {
     } catch { /* ignore */ }
   };
 
-  const sendText = async (text: string) => {
+  const onPickPhotos = async (files: FileList | null) => {
+    if (!files || !files.length) return;
+    const remaining = MAX_CHAT_PHOTOS - pendingImages.length;
+    if (remaining <= 0) {
+      useToast.getState().show(t('coach.photoLimit', { n: MAX_CHAT_PHOTOS }));
+      return;
+    }
+    const picked = Array.from(files).slice(0, remaining);
+    if (files.length > remaining) {
+      useToast.getState().show(t('coach.photoLimit', { n: MAX_CHAT_PHOTOS }));
+    }
+    try {
+      const encoded = await Promise.all(picked.map((f) => compressPhotoToBase64(f)));
+      setPendingImages((cur) => [...cur, ...encoded].slice(0, MAX_CHAT_PHOTOS));
+    } catch {
+      useToast.getState().show(lang === 'hr' ? 'Nije moguće učitati fotografiju.' : 'Could not load photo.');
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const sendText = async (text: string, attachedImages: EncodedPhoto[] = []) => {
     const clean = text.trim();
-    if (!clean || busy) return;
+    if ((!clean && attachedImages.length === 0) || busy) return;
     if (!hasServerKey && !apiKey.trim()) {
       setMessages((m) => [...m, { id: `e-${Date.now()}`, role: 'error', text: t('coach.noKeyErr') }]);
       setSheetOpen(true);
       return;
     }
-    const userMsg: ChatMsg = { id: `u-${Date.now()}`, role: 'user', text: clean };
+    const userMsg: ChatMsg = {
+      id: `u-${Date.now()}`,
+      role: 'user',
+      text: clean,
+      ...(attachedImages.length ? { images: attachedImages } : {}),
+    };
     const nextMsgs = [...messages.filter((m) => m.role !== 'error'), userMsg];
     setMessages(nextMsgs);
     setDraft('');
+    if (attachedImages.length) setPendingImages([]);
     setBusy(true);
     try {
       const snap = await refreshContext(scope);
       const fullSystemPrompt = `${snap.systemPrompt}\n\n${COACH_ACTIONS_PROMPT}`;
-      const cleanMsgs = nextMsgs.map((m) => ({ role: m.role, text: m.text }));
+      const cleanMsgs = nextMsgs.map((m, idx) => {
+        const keepImages = idx >= nextMsgs.length - 6 && m.images && m.images.length > 0;
+        return {
+          role: m.role,
+          text: m.text || (m.images?.length ? t('coach.photoDefaultPrompt') : ''),
+          ...(keepImages ? { images: m.images } : {}),
+        };
+      });
       let reply = '';
       if (apiKey.trim()) {
         try {
@@ -252,7 +316,7 @@ export default function CoachPage() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    void sendText(draft);
+    void sendText(draft, pendingImages);
   };
 
   const activeCount = AI_DOMAINS.filter((d) => scope[d]).length;
@@ -290,7 +354,7 @@ export default function CoachPage() {
                       <SlidersHorizontal className="nav-icon" aria-hidden="true" />
                       {t('coach.contextBtn')}
                     </Button>
-                    <Button type="button" variant="secondary" size="sm" disabled={messages.length === 0} onClick={() => setMessages([])} data-testid="coach-clear">
+                    <Button type="button" variant="secondary" size="sm" disabled={messages.length === 0 && pendingImages.length === 0} onClick={() => { setMessages([]); setPendingImages([]); }} data-testid="coach-clear">
                       <RotateCcw className="nav-icon" aria-hidden="true" />
                       {t('coach.newChat')}
                     </Button>
@@ -312,7 +376,7 @@ export default function CoachPage() {
                             type="button"
                             className="coach-prompt-card"
                             disabled={busy}
-                            onClick={() => void sendText(t(`coach.prompts.${k}`))}
+                            onClick={() => void sendText(t(`coach.prompts.${k}`), pendingImages)}
                             data-testid={`coach-prompt-${k}`}
                           >
                             {t(`coach.prompts.${k}`)}
@@ -325,7 +389,7 @@ export default function CoachPage() {
                       <div
                         key={m.id}
                         className={`coach-msg coach-msg--${m.role === 'error' ? 'err' : m.role}`}
-                        onClick={m.role === 'user' ? () => copyMsg(m.text) : undefined}
+                        onClick={m.role === 'user' && m.text ? () => copyMsg(m.text) : undefined}
                         onPointerDown={m.role === 'model' ? (e) => {
                           clearHold();
                           holdStartRef.current = { x: e.clientX, y: e.clientY };
@@ -342,7 +406,19 @@ export default function CoachPage() {
                         onPointerCancel={m.role === 'model' ? clearHold : undefined}
                         onPointerLeave={m.role === 'model' ? clearHold : undefined}
                       >
-                        {m.role === 'model' ? <FormattedReply text={m.text} /> : m.text}
+                        {m.images && m.images.length > 0 && (
+                          <div className="coach-msg__imgs" data-testid="coach-msg-imgs">
+                            {m.images.map((img, idx) => (
+                              <img
+                                key={idx}
+                                className="coach-msg__img"
+                                src={`data:${img.mimeType};base64,${img.data}`}
+                                alt=""
+                              />
+                            ))}
+                          </div>
+                        )}
+                        {m.role === 'model' ? <FormattedReply text={m.text} /> : m.text ? <span>{m.text}</span> : null}
                         {m.logged && m.logged.length > 0 && (
                           <div className="coach-logged" data-testid="coach-logged">
                             ✓ {m.logged.join(' · ')}
@@ -361,42 +437,85 @@ export default function CoachPage() {
                   {busy && <div className="coach-msg coach-msg--model coach-msg--thinking">{t('coach.thinking')}</div>}
                 </div>
 
-                <form className="coach-composer" onSubmit={onSubmit} data-no-drag>
-                  <textarea
-                    className="coach-composer__in"
-                    rows={1}
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault();
-                        void sendText(draft);
-                      }
-                    }}
-                    placeholder=""
-                    aria-label={t('coach.askPh')}
-                    data-testid="coach-input"
-                  />
-                  <button
-                    type="button"
-                    className={`coach-mic-btn${dictation.listening ? ' coach-mic-btn--on' : ''}`}
-                    aria-pressed={dictation.listening}
-                    aria-label={dictation.listening ? t('sleep.voice.stop') : t('sleep.voice.mic')}
-                    onClick={() => void dictation.toggle()}
-                    data-testid="coach-mic"
-                  >
-                    {dictation.listening ? <Square className="nav-icon" aria-hidden="true" /> : <Mic className="nav-icon" aria-hidden="true" />}
-                  </button>
-                  <button
-                    type="submit"
-                    className="coach-send-btn"
-                    disabled={busy || !draft.trim()}
-                    aria-label={t('coach.send')}
-                    data-testid="coach-send"
-                  >
-                    <Send className="nav-icon" aria-hidden="true" />
-                  </button>
-                </form>
+                <div className="coach-dock" data-no-drag>
+                  {pendingImages.length > 0 && (
+                    <div className="coach-attachments" data-testid="coach-attachments">
+                      {pendingImages.map((img, idx) => (
+                        <div key={idx} className="coach-att">
+                          <img
+                            className="coach-att__img"
+                            src={`data:${img.mimeType};base64,${img.data}`}
+                            alt=""
+                          />
+                          <button
+                            type="button"
+                            className="coach-att__rm"
+                            aria-label={t('coach.removePhoto')}
+                            onClick={() => setPendingImages((cur) => cur.filter((_, i) => i !== idx))}
+                            data-testid={`coach-att-rm-${idx}`}
+                          >
+                            <X className="nav-icon" aria-hidden="true" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <form className="coach-composer" onSubmit={onSubmit}>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      hidden
+                      onChange={(e) => void onPickPhotos(e.target.files)}
+                      data-testid="coach-file-input"
+                    />
+                    <button
+                      type="button"
+                      className="coach-attach-btn"
+                      disabled={busy || pendingImages.length >= MAX_CHAT_PHOTOS}
+                      aria-label={t('coach.attachPhoto')}
+                      onClick={() => fileInputRef.current?.click()}
+                      data-testid="coach-attach-btn"
+                    >
+                      <ImagePlus className="nav-icon" aria-hidden="true" />
+                    </button>
+                    <textarea
+                      className="coach-composer__in"
+                      rows={1}
+                      value={draft}
+                      onChange={(e) => setDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          void sendText(draft, pendingImages);
+                        }
+                      }}
+                      placeholder=""
+                      aria-label={t('coach.askPh')}
+                      data-testid="coach-input"
+                    />
+                    <button
+                      type="button"
+                      className={`coach-mic-btn${dictation.listening ? ' coach-mic-btn--on' : ''}`}
+                      aria-pressed={dictation.listening}
+                      aria-label={dictation.listening ? t('sleep.voice.stop') : t('sleep.voice.mic')}
+                      onClick={() => void dictation.toggle()}
+                      data-testid="coach-mic"
+                    >
+                      {dictation.listening ? <Square className="nav-icon" aria-hidden="true" /> : <Mic className="nav-icon" aria-hidden="true" />}
+                    </button>
+                    <button
+                      type="submit"
+                      className="coach-send-btn"
+                      disabled={busy || (!draft.trim() && pendingImages.length === 0)}
+                      aria-label={t('coach.send')}
+                      data-testid="coach-send"
+                    >
+                      <Send className="nav-icon" aria-hidden="true" />
+                    </button>
+                  </form>
+                </div>
               </Card>
             ),
           },

@@ -1,5 +1,5 @@
 # WellBee — Session State (`STATE.md`)
-_Last updated: 2026-12-14. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](./PROGRESS.md), [INDEX.md](./INDEX.md), [LESSONS.md](./LESSONS.md), [IDEAS.md](./IDEAS.md), [todo.md](./todo.md)._
+_Last updated: 2026-12-15. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](./PROGRESS.md), [INDEX.md](./INDEX.md), [LESSONS.md](./LESSONS.md), [IDEAS.md](./IDEAS.md), [todo.md](./todo.md)._
 
 ---
 
@@ -9,18 +9,18 @@ _Last updated: 2026-12-14. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **Pending commit** — Removed standalone *Daily vitamins & tea* box and placed live vitamin wait/pairing cues directly on each tea item ([TeasPage.tsx](./src/features/teas/TeasPage.tsx), [strings.ts](./src/features/teas/strings.ts), [teas.css](./src/styles/teas.css)).
-2. **`e74dc4c`** — Redesigned **Nutrition › Teas** & **Tea details** from `WellBee – Tea section redesign.html`, made Photo 1 & 2 open Camera first in AI Scanner, and added automatic German→EN/HR label translation + tea bag count extraction.
-3. **`a695c59`** — Fixed stuck last-digit input bug when clearing grams/quantities in [MealReview.tsx](./src/features/scanner/MealReview.tsx), [ProductPhotoScannerSheet.tsx](./src/features/scanner/ProductPhotoScannerSheet.tsx), and [HaulLabReview.tsx](./src/features/scanner/HaulLabReview.tsx).
-4. **`bde7a35`** — Added dedicated **Today › Teas** card (`TodayTeasCard.tsx`) with Morning / Midday / Afternoon / Evening tea recommendations (`src/lib/teas/recommend.ts`, respecting caffeine cutoff), 1-tap tea logging for the selected day, and Settings visibility toggle.
-5. **`911985a`** — Added **Nutrition › Teas** (`#/nutrition/teas`) with separate tea inventory (`kind: 'tea'`), tea wishlist, 8 tea types & caffeine filters, brew guide + steep timer, 1-tap Brew, tasting notes/favourites, AI photo scan, and AI Coach context.
+1. **Pending commit** — Added multimodal photo upload to **AI Coach** chat (`CoachPage.tsx`, `server/ai.js`, `coach.css`, `strings.ts`) and wired supplement calories (`kcalPer100`, e.g. Bio Weizenkeime 367 kcal/100g) into Nutrition Diary & AI scanner (`entities.ts`, `foodSync.ts`, `supplements/actions.ts`, `SuppSheet.tsx`, `saveScannedProduct.ts`).
+2. **Pending commit (prior)** — Removed standalone *Daily vitamins & tea* box and placed live vitamin wait/pairing cues directly on each tea item ([TeasPage.tsx](./src/features/teas/TeasPage.tsx), [strings.ts](./src/features/teas/strings.ts), [teas.css](./src/styles/teas.css)).
+3. **`e74dc4c`** — Redesigned **Nutrition › Teas** & **Tea details** from `WellBee – Tea section redesign.html`, made Photo 1 & 2 open Camera first in AI Scanner, and added automatic German→EN/HR label translation + tea bag count extraction.
+4. **`a695c59`** — Fixed stuck last-digit input bug when clearing grams/quantities in [MealReview.tsx](./src/features/scanner/MealReview.tsx), [ProductPhotoScannerSheet.tsx](./src/features/scanner/ProductPhotoScannerSheet.tsx), and [HaulLabReview.tsx](./src/features/scanner/HaulLabReview.tsx).
+5. **`bde7a35`** — Added dedicated **Today › Teas** card (`TodayTeasCard.tsx`) with Morning / Midday / Afternoon / Evening tea recommendations (`src/lib/teas/recommend.ts`, respecting caffeine cutoff), 1-tap tea logging for the selected day, and Settings visibility toggle.
 
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**
 - `npm run check:spacing`: **0 violations**
-- `npx vitest run src/lib/teas/ src/lib/inventory/ src/lib/ai/ src/features/supplements/`: **12/12 files (79/79 tests) passed**
+- `npx vitest run src/lib/supplements/ src/lib/ai/ src/features/supplements/`: **12/12 files (81/81 tests) passed**
 - `npm run build`: **succeeded**
-- Headless Playwright (`390×844` Light/Mono + `1280×800` Desktop): **0px overflow, 0 runtime errors, 0 tea bleed into Food Inventory**
+- Headless Chrome (`390×844` Light/Mono HR + `1280×800` Desktop on `#/coach`): **0px overflow, 0 runtime errors, photo attach enables Send**
 
 ## 4. Next 3 Steps
 1. Push to `origin/main` when the user asks so GitHub Actions builds the updated `WellBee.apk`.

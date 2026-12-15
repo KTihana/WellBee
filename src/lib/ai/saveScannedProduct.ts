@@ -48,6 +48,27 @@ export function buildFoodBarcodeDraft(p: ScannedProduct): BarcodeProductDraft | 
   };
 }
 
+async function cacheFoodNutrition(p: ScannedProduct, displayName: string): Promise<void> {
+  const barcodeDraft = buildFoodBarcodeDraft(p);
+  if (barcodeDraft) {
+    try { await cacheProduct(barcodeDraft); } catch { /* non-blocking */ }
+    return;
+  }
+  if (p.kcalPer100 != null && p.kcalPer100 > 0) {
+    const ownInput = {
+      name: displayName,
+      kcal: p.kcalPer100,
+      protein: p.proteinPer100,
+      carbs: p.carbsPer100,
+      fat: p.fatPer100,
+      basis: 'per100' as const,
+    };
+    if (ownValid(ownInput)) {
+      try { await cacheProduct(ownProduct(ownInput).draft); } catch { /* non-blocking */ }
+    }
+  }
+}
+
 /**
  * Save a reviewed ScannedProduct straight into the right WellBee domain store
  * (Skincare shelf, Hair care shelf, Supplements stack + stock, Teeth shelf, or Pantry + barcode/custom food).
@@ -101,8 +122,13 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
       {
         form: p.form.trim() || undefined,
         reason: p.hasGelatin ? (p.gelatinNote.trim() || 'Contains gelatin') : (p.notes.trim() || undefined),
+        ...(p.kcalPer100 != null && p.kcalPer100 > 0 ? { kcalPer100: p.kcalPer100 } : {}),
+        ...(p.proteinPer100 != null && p.proteinPer100 >= 0 ? { proteinPer100: p.proteinPer100 } : {}),
+        ...(p.carbsPer100 != null && p.carbsPer100 >= 0 ? { carbsPer100: p.carbsPer100 } : {}),
+        ...(p.fatPer100 != null && p.fatPer100 >= 0 ? { fatPer100: p.fatPer100 } : {}),
       },
     );
+    await cacheFoodNutrition(p, label);
     return { ok: true };
   }
 
@@ -150,30 +176,7 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
 
   // Save to the local barcode database when a valid barcode was noticed (so next time scanning the barcode finds it instantly),
   // otherwise cache nutrition facts as a custom food so it's immediately searchable in Nutrition Diary!
-  const barcodeDraft = buildFoodBarcodeDraft(p);
-  if (barcodeDraft) {
-    try {
-      await cacheProduct(barcodeDraft);
-    } catch {
-      /* Pantry item still saved */
-    }
-  } else if (p.kcalPer100 != null && p.kcalPer100 > 0) {
-    const ownInput = {
-      name: displayName,
-      kcal: p.kcalPer100,
-      protein: p.proteinPer100,
-      carbs: p.carbsPer100,
-      fat: p.fatPer100,
-      basis: 'per100' as const,
-    };
-    if (ownValid(ownInput)) {
-      try {
-        await cacheProduct(ownProduct(ownInput).draft);
-      } catch {
-        /* Pantry item still saved */
-      }
-    }
-  }
+  await cacheFoodNutrition(p, displayName);
 
   const placeLabel = t(`inv.${r.record.location ?? 'pantry'}`).toLowerCase();
   useToast.getState().show(t('inv.added', { name: itemLabel(r.record.name), place: placeLabel }), r.undo);

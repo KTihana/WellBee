@@ -83,6 +83,7 @@ function FormBody({ editing, suggest, avoid, onClose, onSave, onRemove, onRefill
   const [pao, setPao] = useState(p?.primary.paoMonths ? String(p.primary.paoMonths) : '');
   const [best, setBest] = useState(p?.records.find((r) => r.bestBefore)?.bestBefore ?? '');
   const [note, setNote] = useState(p?.records.find((r) => r.note)?.note ?? '');
+  const [kcal100, setKcal100] = useState(p?.primary.kcalPer100 ? String(p.primary.kcalPer100) : '');
   const maxLabel = labelMax(note || p?.records.find((r) => r.note)?.note);
   const [more, setMore] = useState(false);
   const [why, setWhy] = useState(false);
@@ -103,6 +104,10 @@ function FormBody({ editing, suggest, avoid, onClose, onSave, onRemove, onRefill
       count: c, pack: c === null ? null : num(pack),
       actives: actives.flatMap((a) => { const n = dec(a.amount); return a.name.trim() && n !== null ? [{ name: a.name.trim(), amount: n, unit: a.unit.trim() || 'mg' }] : []; }),
       paoMonths: num(pao), bestBefore: best, note, barcode: p?.records.find((r) => r.barcode)?.barcode ?? pre?.barcode, start,
+      kcalPer100: dec(kcal100),
+      proteinPer100: p?.primary.proteinPer100 ?? null,
+      carbsPer100: p?.primary.carbsPer100 ?? null,
+      fatPer100: p?.primary.fatPer100 ?? null,
     });
   };
   const packN = stock ? refillAmount(stock) : 0;
@@ -197,6 +202,10 @@ function FormBody({ editing, suggest, avoid, onClose, onSave, onRemove, onRefill
               <label htmlFor={`${uid}-bb`} className="field__label">{t('supp.bestBefore')}</label>
               <input id={`${uid}-bb`} className="ui-input field__input" type="date" value={best} onChange={(e) => setBest(e.target.value)} data-testid="supp-best" />
             </div>
+          </div>
+          <div className="field">
+            <label htmlFor={`${uid}-kc`} className="field__label">{t('supp.kcalPer100')}</label>
+            <input id={`${uid}-kc`} className="ui-input field__input" type="number" inputMode="decimal" min="0" step="any" value={kcal100} onChange={(e) => setKcal100(e.target.value)} placeholder={t('supp.optional')} data-testid="supp-kcal100" />
           </div>
           <div className="field">
             <label htmlFor={`${uid}-no`} className="field__label">{t('supp.note')}</label>
