@@ -9,11 +9,11 @@ _Last updated: 2026-12-15. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **Pending commit** — Added visible `Calories (kcal)` / `Protein (g)` / `Carbs (g)` / `Fat (g)` labels above each Nutrition per 100g input in [ProductPhotoScannerSheet.tsx](./src/features/scanner/ProductPhotoScannerSheet.tsx), [scanner.css](./src/features/scanner/scanner.css), and [strings.ts](./src/features/scanner/strings.ts).
-2. **`cb966e1`** — Added multimodal photo upload to **AI Coach** chat (`CoachPage.tsx`, `server/ai.js`, `coach.css`, `strings.ts`) and wired supplement calories (`kcalPer100`, e.g. Bio Weizenkeime 367 kcal/100g) into Nutrition Diary & AI scanner (`entities.ts`, `foodSync.ts`, `supplements/actions.ts`, `SuppSheet.tsx`, `saveScannedProduct.ts`).
-3. **`35fa241`** — Removed standalone *Daily vitamins & tea* box and placed live vitamin wait/pairing cues directly on each tea item ([TeasPage.tsx](./src/features/teas/TeasPage.tsx), [strings.ts](./src/features/teas/strings.ts), [teas.css](./src/styles/teas.css)).
-4. **`e74dc4c`** — Redesigned **Nutrition › Teas** & **Tea details** from `WellBee – Tea section redesign.html`, made Photo 1 & 2 open Camera first in AI Scanner, and added automatic German→EN/HR label translation + tea bag count extraction.
-5. **`a695c59`** — Fixed stuck last-digit input bug when clearing grams/quantities in [MealReview.tsx](./src/features/scanner/MealReview.tsx), [ProductPhotoScannerSheet.tsx](./src/features/scanner/ProductPhotoScannerSheet.tsx), and [HaulLabReview.tsx](./src/features/scanner/HaulLabReview.tsx).
+1. **Pending commit** — Fixed AI Coach mobile right-edge clipping (`grid-template-columns: minmax(0, 1fr)`) and redesigned composer into a full-width auto-growing textarea with a bottom `[Photo] ... [Mic] [Send]` bar ([CoachPage.tsx](./src/features/coach/CoachPage.tsx), [coach.css](./src/features/coach/coach.css)).
+2. **`30c1ad3`** — Added visible `Calories (kcal)` / `Protein (g)` / `Carbs (g)` / `Fat (g)` labels above each Nutrition per 100g input in [ProductPhotoScannerSheet.tsx](./src/features/scanner/ProductPhotoScannerSheet.tsx), [scanner.css](./src/features/scanner/scanner.css), and [strings.ts](./src/features/scanner/strings.ts).
+3. **`cb966e1`** — Added multimodal photo upload to **AI Coach** chat (`CoachPage.tsx`, `server/ai.js`, `coach.css`, `strings.ts`) and wired supplement calories (`kcalPer100`, e.g. Bio Weizenkeime 367 kcal/100g) into Nutrition Diary & AI scanner (`entities.ts`, `foodSync.ts`, `supplements/actions.ts`, `SuppSheet.tsx`, `saveScannedProduct.ts`).
+4. **`35fa241`** — Removed standalone *Daily vitamins & tea* box and placed live vitamin wait/pairing cues directly on each tea item ([TeasPage.tsx](./src/features/teas/TeasPage.tsx), [strings.ts](./src/features/teas/strings.ts), [teas.css](./src/styles/teas.css)).
+5. **`e74dc4c`** — Redesigned **Nutrition › Teas** & **Tea details** from `WellBee – Tea section redesign.html`, made Photo 1 & 2 open Camera first in AI Scanner, and added automatic German→EN/HR label translation + tea bag count extraction.
 
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**

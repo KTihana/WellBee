@@ -1,9 +1,9 @@
 @layer components {
-  .coach-page { display: grid; width: 100%; max-width: min(100%, 920px); margin-inline: auto; }
-  .coach-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-3); height: calc(100dvh - var(--nav-h) - var(--gap-nav) - var(--sab) - var(--space-page-top) - var(--sat) - var(--tap) - var(--space-5)); min-height: calc(var(--tap) * 8); padding: var(--space-4); }
+  .coach-page { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: min(100%, 920px); margin-inline: auto; }
+  .coach-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-3); width: 100%; min-width: 0; height: calc(100dvh - var(--nav-h) - var(--gap-nav) - var(--sab) - var(--space-page-top) - var(--sat) - var(--tap) - var(--space-5)); min-height: calc(var(--tap) * 8); padding: var(--space-4); }
   [data-kb='open'] .coach-card { height: calc(100dvh - var(--sat) - var(--tap) - var(--space-4)); }
 
-  .coach-head { display: grid; gap: var(--space-2); padding-bottom: var(--space-3); border-bottom: var(--hairline-w) solid var(--color-placeholder); }
+  .coach-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; padding-bottom: var(--space-3); border-bottom: var(--hairline-w) solid var(--color-placeholder); }
   .coach-head__left { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
   .coach-avatar { flex: none; aspect-ratio: 1; width: calc(var(--tap) - var(--space-2)); height: calc(var(--tap) - var(--space-2)); display: grid; place-items: center; border-radius: 50%; background: var(--color-black); color: var(--color-on-dark); }
   .coach-head__meta { display: grid; gap: 0; min-width: 0; }
@@ -11,7 +11,7 @@
   .coach-head__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); width: 100%; }
   .coach-head__actions .ui-btn { justify-content: center; text-align: center; font-size: var(--text-eyebrow); gap: var(--space-1); white-space: nowrap; padding-inline: var(--space-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
-  .coach-thread { display: flex; flex-direction: column; gap: var(--space-3); overflow-y: auto; min-height: 0; padding: var(--space-2) var(--space-1); -webkit-overflow-scrolling: touch; }
+  .coach-thread { display: flex; flex-direction: column; gap: var(--space-3); overflow-y: auto; overflow-x: hidden; min-width: 0; min-height: 0; padding: var(--space-2) var(--space-1); -webkit-overflow-scrolling: touch; }
   .coach-empty { margin: auto; display: grid; gap: var(--space-3); justify-items: center; text-align: center; padding: var(--space-4) var(--space-2); max-width: 540px; width: 100%; }
   .coach-empty__badge { width: calc(var(--tap) * 1.15); height: calc(var(--tap) * 1.15); display: grid; place-items: center; border-radius: 50%; background: var(--color-chip-tint); border: var(--border); color: var(--color-ink); }
   .coach-empty__title { font-size: calc(var(--text-body) * 1.15); font-weight: 800; color: var(--color-ink); margin: 0; }
@@ -41,21 +41,23 @@
   .coach-list li { padding-left: var(--space-1); }
   .coach-code { padding: 0 var(--space-1); border-radius: var(--radius-track); background: var(--color-chip-tint); font-size: 0.92em; }
 
-  .coach-dock { display: grid; gap: var(--space-2); }
+  .coach-dock { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); width: 100%; min-width: 0; }
   .coach-attachments { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-inline: var(--space-1); }
   .coach-att { position: relative; width: calc(var(--tap) * 1.45); height: calc(var(--tap) * 1.45); }
   .coach-att__img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-cell); border: var(--border); display: block; }
   .coach-att__rm { position: absolute; top: calc(var(--space-1) * -1); right: calc(var(--space-1) * -1); width: calc(var(--space-5) + var(--space-1)); height: calc(var(--space-5) + var(--space-1)); display: grid; place-items: center; padding: 0; border-radius: 50%; background: var(--color-black); color: var(--color-on-dark); border: var(--border); cursor: pointer; }
   .coach-att__rm .nav-icon { width: var(--space-4); height: var(--space-4); }
 
-  .coach-composer { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-2); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-card); }
-  .coach-composer__in { flex: 1; min-width: 0; min-height: 0; max-height: calc(var(--tap) * 3); padding: var(--space-2) var(--space-1); margin: 0; font: inherit; font-size: var(--text-body); line-height: 1.4; color: var(--color-ink); background: transparent; border: 0; outline: 0; resize: none; }
+  .coach-composer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); width: 100%; min-width: 0; padding: var(--space-2) var(--space-3) var(--space-2); background: var(--color-surface-solid); border: var(--border); border-radius: var(--radius-card); box-sizing: border-box; }
+  .coach-composer__in { width: 100%; min-width: 0; min-height: var(--space-6); max-height: calc(var(--tap) * 4); padding: var(--space-1) var(--space-1) var(--space-2); margin: 0; font: inherit; font-size: var(--text-body); line-height: 1.45; color: var(--color-ink); background: transparent; border: 0; outline: 0; resize: none; overflow-y: auto; box-sizing: border-box; }
   .coach-composer__in::placeholder { color: var(--color-ink-muted); }
+  .coach-composer__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+  .coach-composer__right { display: flex; align-items: center; gap: var(--space-1); }
   .coach-attach-btn,
-  .coach-mic-btn { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer; }
+  .coach-mic-btn { flex: none; width: calc(var(--tap) - var(--space-1)); height: calc(var(--tap) - var(--space-1)); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer; }
   .coach-attach-btn:disabled { opacity: 0.35; cursor: default; }
   .coach-mic-btn--on { background: var(--color-chip-tint); }
-  .coach-send-btn { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--color-black); color: var(--color-on-dark); cursor: pointer; }
+  .coach-send-btn { flex: none; width: calc(var(--tap) - var(--space-1)); height: calc(var(--tap) - var(--space-1)); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--color-black); color: var(--color-on-dark); cursor: pointer; }
   .coach-send-btn:disabled { opacity: 0.35; cursor: default; }
 
   .coach-scope-list { display: grid; gap: var(--space-1); max-height: 44dvh; overflow-y: auto; padding-right: var(--space-1); }

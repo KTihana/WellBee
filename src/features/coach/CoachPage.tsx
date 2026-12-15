@@ -157,6 +157,7 @@ export default function CoachPage() {
   const [snapshot, setSnapshot] = useState<WellBeeSnapshot | null>(null);
   const threadRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -190,6 +191,13 @@ export default function CoachPage() {
       .then((d: { hasServerKey?: boolean } | null) => { if (d?.hasServerKey) setHasServerKey(true); })
       .catch(() => undefined);
   }, []);
+
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 168)}px`;
+  }, [draft]);
 
   useEffect(() => {
     try {
@@ -470,17 +478,8 @@ export default function CoachPage() {
                       onChange={(e) => void onPickPhotos(e.target.files)}
                       data-testid="coach-file-input"
                     />
-                    <button
-                      type="button"
-                      className="coach-attach-btn"
-                      disabled={busy || pendingImages.length >= MAX_CHAT_PHOTOS}
-                      aria-label={t('coach.attachPhoto')}
-                      onClick={() => fileInputRef.current?.click()}
-                      data-testid="coach-attach-btn"
-                    >
-                      <ImagePlus className="nav-icon" aria-hidden="true" />
-                    </button>
                     <textarea
+                      ref={inputRef}
                       className="coach-composer__in"
                       rows={1}
                       value={draft}
@@ -495,25 +494,39 @@ export default function CoachPage() {
                       aria-label={t('coach.askPh')}
                       data-testid="coach-input"
                     />
-                    <button
-                      type="button"
-                      className={`coach-mic-btn${dictation.listening ? ' coach-mic-btn--on' : ''}`}
-                      aria-pressed={dictation.listening}
-                      aria-label={dictation.listening ? t('sleep.voice.stop') : t('sleep.voice.mic')}
-                      onClick={() => void dictation.toggle()}
-                      data-testid="coach-mic"
-                    >
-                      {dictation.listening ? <Square className="nav-icon" aria-hidden="true" /> : <Mic className="nav-icon" aria-hidden="true" />}
-                    </button>
-                    <button
-                      type="submit"
-                      className="coach-send-btn"
-                      disabled={busy || (!draft.trim() && pendingImages.length === 0)}
-                      aria-label={t('coach.send')}
-                      data-testid="coach-send"
-                    >
-                      <Send className="nav-icon" aria-hidden="true" />
-                    </button>
+                    <div className="coach-composer__bar">
+                      <button
+                        type="button"
+                        className="coach-attach-btn"
+                        disabled={busy || pendingImages.length >= MAX_CHAT_PHOTOS}
+                        aria-label={t('coach.attachPhoto')}
+                        onClick={() => fileInputRef.current?.click()}
+                        data-testid="coach-attach-btn"
+                      >
+                        <ImagePlus className="nav-icon" aria-hidden="true" />
+                      </button>
+                      <div className="coach-composer__right">
+                        <button
+                          type="button"
+                          className={`coach-mic-btn${dictation.listening ? ' coach-mic-btn--on' : ''}`}
+                          aria-pressed={dictation.listening}
+                          aria-label={dictation.listening ? t('sleep.voice.stop') : t('sleep.voice.mic')}
+                          onClick={() => void dictation.toggle()}
+                          data-testid="coach-mic"
+                        >
+                          {dictation.listening ? <Square className="nav-icon" aria-hidden="true" /> : <Mic className="nav-icon" aria-hidden="true" />}
+                        </button>
+                        <button
+                          type="submit"
+                          className="coach-send-btn"
+                          disabled={busy || (!draft.trim() && pendingImages.length === 0)}
+                          aria-label={t('coach.send')}
+                          data-testid="coach-send"
+                        >
+                          <Send className="nav-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
                   </form>
                 </div>
               </Card>
