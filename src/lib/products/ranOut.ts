@@ -28,7 +28,7 @@ export const countsOn = (p: MaybeRanOut, day: string): boolean => !p.ranOutAt ||
 
 /**
  * A routine step whose product ran out: another active product of the same role takes the step (the routine already has one, or the first one on the shelf);
- * with none, the used-up product itself stays in the list so the step remains visible, shown as "Ran out", until she removes it or buys a new one.
+ * with none, the ran-out product is NOT shown in today's routine (you cannot use what you no longer have). Buying it again clears `ranOutAt` and restores it.
  * `ids` = the ids of her edited routine (absent = the suggestion: every used-up product, newest first). `insert` puts a product at its place (the section's own rank).
  */
 export function fillRanOut<T extends { id: string; type: string; ranOutAt?: string }>(
@@ -40,7 +40,7 @@ export function fillRanOut<T extends { id: string; type: string; ranOutAt?: stri
   for (const u of want) {
     if (out.some((x) => sameRole(x, u))) continue; // the routine already has one of that role
     const sub = active.find((a) => !a.ranOutAt && sameRole(a, u) && !out.some((x) => x.id === a.id));
-    out = insert(out, sub ?? u);
+    if (sub) out = insert(out, sub);
   }
   return out;
 }

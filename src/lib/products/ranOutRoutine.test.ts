@@ -17,36 +17,34 @@ describe('a routine step whose product ran out', () => {
     const steps = skinRoutine({ when: 'pm', night: 'C', products: [spare, m], ranOut: [used], saved: { ids: ['c1', 'm1'], removed: [] } });
     expect(steps.filter((s) => s.key === 'cleanse').map((s) => s.product?.id)).toEqual(['c2']);
   });
-  it('skin: with no other one the step stays, on the used-up product (shown as "Ran out"), not as a silent gap or a plain "Missing" step twice', () => {
-    const used = sk('c1', 'cleanser', OUT);
+  it('skin: with no active replacement the ran-out product is omitted from today\'s routine', () => {
+    const used = sk('n1', 'niacinamide', OUT);
     const m = sk('m1', 'moisturiser');
-    const steps = skinRoutine({ when: 'pm', night: 'C', products: [m], ranOut: [used], saved: { ids: ['c1', 'm1'], removed: [] } });
-    const c = steps.filter((s) => s.key === 'cleanse');
-    expect(c).toHaveLength(1);
-    expect(c[0].product?.id).toBe('c1');
-    expect(c[0].product?.ranOutAt).toBe('2026-11-10');
+    const steps = skinRoutine({ when: 'pm', night: 'C', products: [m], ranOut: [used], saved: { ids: ['n1', 'm1'], removed: [] } });
+    expect(steps.some((s) => s.product?.id === 'n1')).toBe(false);
+    expect(steps.some((s) => s.product?.ranOutAt)).toBe(false);
   });
-  it('skin: the suggestion (nothing edited) keeps the step too; removing it from her routine drops it', () => {
-    const used = sk('c1', 'cleanser', OUT);
+  it('skin: the suggestion (nothing edited) also omits ran-out products when no spare exists', () => {
+    const used = sk('n1', 'niacinamide', OUT);
     const m = sk('m1', 'moisturiser');
-    expect(skinRoutine({ when: 'pm', night: 'C', products: [m], ranOut: [used] }).find((s) => s.key === 'cleanse')?.product?.id).toBe('c1');
-    const edited = skinRoutine({ when: 'pm', night: 'C', products: [m], ranOut: [used], saved: { ids: ['m1'], removed: [] } });
-    expect(edited.find((s) => s.key === 'cleanse')?.product).toBeUndefined(); // the ordinary plain "cleanse" step
+    const steps = skinRoutine({ when: 'pm', night: 'C', products: [m], ranOut: [used] });
+    expect(steps.some((s) => s.product?.id === 'n1')).toBe(false);
+    expect(steps.some((s) => s.product?.ranOutAt)).toBe(false);
   });
-  it('skin: buying a new one (same role) replaces the used-up step', () => {
+  it('skin: buying a new one (same role) brings the step back', () => {
     const used = sk('c1', 'cleanser', OUT);
     const fresh = sk('c3', 'cleanser');
     const steps = skinRoutine({ when: 'pm', night: 'C', products: [fresh], ranOut: [used] });
     expect(steps.filter((s) => s.key === 'cleanse').map((s) => s.product?.id)).toEqual(['c3']);
   });
-  it('hair: a spare shampoo takes over; with none the step stays as used-up', () => {
+  it('hair: a spare shampoo takes over; with none the ran-out shampoo is not shown', () => {
     const used = hr('s1', 'shampoo', OUT);
     const spare = hr('s2', 'shampoo');
     const a = hairRoutine({ kind: 'wash', mask: false, oil: false, heat: false, products: [spare], ranOut: [used], saved: { wash: { ids: ['s1'], removed: [] } } });
     expect(a.filter((s) => s.key === 'shampoo').map((s) => s.product?.id)).toEqual(['s2']);
     const b = hairRoutine({ kind: 'wash', mask: false, oil: false, heat: false, products: [], ranOut: [used], saved: { wash: { ids: ['s1'], removed: [] } } });
-    expect(b.filter((s) => s.key === 'shampoo')).toHaveLength(1);
-    expect(b.find((s) => s.key === 'shampoo')?.product?.ranOutAt).toBe('2026-11-10');
+    expect(b.some((s) => s.product?.id === 's1')).toBe(false);
+    expect(b.some((s) => s.product?.ranOutAt)).toBe(false);
   });
   it('fillRanOut leaves a list alone when nothing ran out', () => {
     const l = [sk('a', 'cleanser')];

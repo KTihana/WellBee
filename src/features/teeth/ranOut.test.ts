@@ -15,9 +15,9 @@ describe('Teeth: a step whose product ran out', () => {
     expect(productOf(tt, 'am', 'brush')?.id).toBe('b2');
     expect(stepSub(tt, 'am', 'brush', t)).not.toMatch(/Ran out/);
   });
-  it('with none, the step stays and says Ran out', () => {
+  it('with none, the ran-out product is not shown in the step subtitle', () => {
     const tt = teeth([], [P('b1', 'brush', { ranOutAt: '2026-11-10' })], { brush: 'b1' });
     expect(productOf(tt, 'am', 'brush')).toBeUndefined();
-    expect(stepSub(tt, 'am', 'brush', t)).toMatch(/brush b1 · Ran out/);
+    expect(stepSub(tt, 'am', 'brush', t)).toBe('Brush');
   });
 });

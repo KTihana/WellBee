@@ -19,10 +19,5 @@ export const stepName = (step: TeethStep, t: TFunction) => t(`teeth.step.${step}
 export function stepSub(teeth: Teeth, slot: TeethSlot, step: TeethStep, t: TFunction): string {
   const base = step === 'brush' && slot === 'pm' ? t('teeth.step.brushPm.sub') : t(`teeth.step.${step}.sub`);
   const p = productOf(teeth, slot, step);
-  if (!p) { // nothing else to use: a used-up product (the one she picked, else one of the step's type) keeps the step visible as "Ran out"
-    const id = teeth.chosen[slot]?.[step];
-    const used = teeth.ranOut.find((x) => x.id === id) ?? teeth.ranOut.find((x) => STEP_PRODUCT[step].includes(x.type));
-    if (used) return [base, used.name, t('ranOut.button')].filter(Boolean).join(' · ');
-  }
   return [base, p?.name].filter(Boolean).join(' · ');
 }

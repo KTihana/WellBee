@@ -7,6 +7,7 @@ _Distilled rules from user feedback, UI audits, and past bugs. Read before plann
 ## 1. User Preferences & Product Rules
 - **Sleep & Dream Diary = Hands Off**: The user loves the Sleep page and dream diary as restored in `4612729` / `fbf5571`. Never modify `src/features/sleep/` or `src/lib/sleep*` unless the user explicitly asks.
 - **No Unrequested Removals**: Never remove an existing control (e.g., the change-days pencil next to "Add to calendar") without asking first.
+- **Ran-Out Products Never Appear in Today's Routine**: When a product is marked `Ran out` / moved to the shopping list (`ranOutAt`), `fillRanOut` may swap in an active spare of the same role, but must NEVER keep the ran-out product in Skincare, Hair care, Teeth, or Today routines (you cannot use what you don't have). Buying it again clears `ranOutAt` and restores it.
 - **Ideas Go to `IDEAS.md` / `todo.md` Immediately**: When a new idea or audit observation comes up that isn't part of the current approved task, log it immediately in `IDEAS.md` (if unapproved) or `todo.md` (if approved) instead of scope-creeping the current turn.
 - **Present Choices as Multi-Select Checklists**: When proposing ideas or design options to the user, use multi-select questions (`ask_question` with `is_multi_select: true`) or concise tick lists.
 - **No Thin 1px Outlines**: Every interactive control uses `var(--border)` (`2px solid var(--color-border)`), never `1px` hairlines. Even list dividers (`--hairline-w`) are `1.5px` so nothing looks spindly or inconsistent with WellBee's crisp black ink aesthetic.
