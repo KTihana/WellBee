@@ -157,10 +157,10 @@ export default function AddFoodSheet() {
     void askOnline.answer({});
     setScanning(true);
   };
-  // Recents of every kind (foods, recipes, ate out, Just calories) for this meal come first; while typing, the matching ones sit above the catalogue results.
+  // Recents of every kind (foods, recipes, ate out, Just calories) for this meal come first when browsing; while typing, catalogue matches come first so 1-piece/standard portions aren't hidden by a previous multi-piece log.
   const recents = useMemo(() => rankRecents(recent, meal, q), [recent, meal, q]);
   const recentFoodIds = new Set(recents.flatMap((r) => (r.entry.foodRef?.kind === 'food' ? [r.entry.foodRef.id] : [])));
-  const rows = (hits ?? suggested).filter((f) => !recentFoodIds.has(f.id));
+  const rows = hits ?? suggested.filter((f) => !recentFoodIds.has(f.id));
   const mealName = t(`food.meal.${meal}`);
 
   const press1 = (food: Food) => ({
@@ -239,7 +239,7 @@ export default function AddFoodSheet() {
                   <Button block onClick={() => setStep({ kind: 'own' })} data-testid="add-own"><Plus className="nav-icon" aria-hidden="true" />{q.trim() ? t('food.own.cta', { name: q.trim().slice(0, 30) }) : t('food.own.ctaNoName')}</Button>
                 </div>
               )}
-              {recents.map((r) => (
+              {!hits && recents.map((r) => (
                 <button key={r.key} type="button" className="food-row" data-testid="recent-row" data-kind={r.entry.quick ? 'quick' : r.entry.source === 'eating-out' ? 'out' : r.entry.foodRef?.kind ?? 'food'}
                   onClick={() => { if (q.trim()) void pushRecent(q); void logFood(entryFromRecent(r.entry, meal, date, timeKeyOf())); close(); }}>
                   <span className="food-row__text">
@@ -257,6 +257,16 @@ export default function AddFoodSheet() {
                     <span className="ui-muted">{t('food.sheet.per100', { kcal: f.nutrients.kcal == null ? '?' : Math.round(f.nutrients.kcal) })}</span>
                   </span>
                   {favs.ids.includes(f.id) && <Star className="food-row__star" aria-label={t('food.sheet.fav')} />}
+                </button>
+              ))}
+              {hits && recents.map((r) => (
+                <button key={r.key} type="button" className="food-row" data-testid="recent-row" data-kind={r.entry.quick ? 'quick' : r.entry.source === 'eating-out' ? 'out' : r.entry.foodRef?.kind ?? 'food'}
+                  onClick={() => { if (q.trim()) void pushRecent(q); void logFood(entryFromRecent(r.entry, meal, date, timeKeyOf())); close(); }}>
+                  <span className="food-row__text">
+                    <span className="food-row__name">{r.entry.name}</span>
+                    <span className="ui-muted">{r.entry.quick || r.entry.source === 'eating-out' ? '' : `${amountText(r.entry, t)} · `}{Math.round(r.entry.kcal)} {t('food.kcal')}</span>
+                  </span>
+                  <Plus className="nav-icon" aria-hidden="true" />
                 </button>
               ))}
               {!hits && rows.length + recents.length > 0 && <p className="ui-muted addfood__hint">{t('food.sheet.favHint')}</p>}
@@ -408,7 +418,7 @@ function Portion({ food, lang, mealName, initial, last, fav, onFav, onAdd, extra
   const choices = useMemo(() => portionChoices(food, t, lang).filter((c) => !(CURATED_PIECES[food.id] && c.portion.unit === 'serving')), [food, t, lang]);
   const info: PieceInfo | null = info0;
   const [unit, setUnit] = useState<Unit>(() => defaultUnit(info, last?.unit));
-  const [pieces, setPieces] = useState(String(last?.unit === 'piece' && last.pieces ? last.pieces : 1));
+  const [pieces, setPieces] = useState('1');
   const [grams, setGrams] = useState(String(initial));
   const [label, setLabel] = useState<string | undefined>(() => choices.find((c) => Math.round(c.grams) === initial)?.label);
   const byPiece = unit === 'piece' && !!info;
