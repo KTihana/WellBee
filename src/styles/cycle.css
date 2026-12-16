@@ -181,4 +181,5 @@
   html[data-theme='mono'] .cycle-ring__arc[data-cyc='luteal'] { stroke: var(--color-soft-pink); }
   html[data-theme='mono'] .cycle-legend__dot[data-cyc], html[data-theme='mono'] .phase-badge__dot[data-cyc], html[data-theme='mono'] .cycle-day[data-cyc] {
     background: var(--cyc-col) var(--cyc-img, none) 0 0 / var(--cyc-size, auto); }
+  html[data-theme='mono'] .swatch__dot { filter: grayscale(1); }
 }

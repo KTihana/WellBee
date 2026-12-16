@@ -17,7 +17,7 @@
   .hist-fact { display: grid; gap: var(--space-1); font-size: var(--text-eyebrow); }
   .hist-fact__val { font-size: var(--text-body); font-weight: 600; min-height: var(--icon); display: flex; align-items: center; }
   .hist-swatches { gap: var(--space-2); }
-  .hist-dot { width: var(--icon); height: var(--icon); } /* flow colour dots: data colours, same in every theme */
+  .hist-dot { width: var(--icon); height: var(--icon); } /* flow colour dots (grayscale in mono theme) */
   .hist-drop svg { width: var(--icon); height: var(--icon); color: var(--color-ink); }
   .hist-card__syms { font-size: var(--text-body); }
 }
