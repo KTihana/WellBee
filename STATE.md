@@ -9,7 +9,8 @@ _Last updated: 2026-12-16. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **Visual Style Guide + Aesthetic Unification (`docs/style-guide.md`)** — Created [docs/style-guide.md](./docs/style-guide.md) documenting WellBee's Mix black-border theme, typography, colors, buttons, chips, segmented controls, and hairline-list rule; replaced boxy inner borders in `RipplesCard` (`ripples.css`, `RipplesCard.tsx`) with clean hairline-divided rows and removed purple/accent text from `TodayTeasCard` (`teas.css`).
+1. **GitHub Showcase Refresh (`docs/showcase/*.png`)** — Regenerated all 9 README showcase screenshots (`860×2008` @ 2×) showing the new **Today's connections** card, **Sleep `7 / 30 / All`**, and updated **AI Coach** composer.
+2. **`a3749a1` / `8c21a6d`** — Created [docs/style-guide.md](./docs/style-guide.md) and unified `RipplesCard` + `TodayTeasCard` with WellBee's aesthetic.
 2. **`b341772`** — Signal → Ripple → Nudge, Editable Every Day, Sleep 7/30/All & Short Report.
 2. **Ran-out products fix** (`ranOut.ts`, `rows.ts`).
 3. **`0142345`** — Redesigned **Today › Teas** card (`TodayTeasCard.tsx`, `teas.css`, `strings.ts`).
