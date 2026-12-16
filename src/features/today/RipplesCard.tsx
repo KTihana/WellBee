@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Card } from '../../components/ui';
 import type { DateKey, SleepEntry } from '../../lib/db/entities.ts';
 import { useLog } from '../../lib/log';
@@ -75,11 +75,8 @@ export function RipplesCard({ day }: { day: DateKey }) {
   return (
     <Card className="ripples" data-testid="ripples-card">
       <div className="ripples__head">
-        <div className="ui-card__title" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-          <Sparkles className="nav-icon" aria-hidden="true" />
-          <span>{t('ripples.title')}</span>
-        </div>
-        <span className="ui-muted" style={{ fontSize: 'var(--text-xs)' }}>{t('ripples.sub')}</span>
+        <div className="ui-card__title">{t('ripples.title')}</div>
+        <span className="ui-muted">{t('ripples.sub')}</span>
       </div>
       <div className="ripples__list">
         {ripples.map((r) => {
@@ -87,6 +84,7 @@ export function RipplesCard({ day }: { day: DateKey }) {
           const params = m != null ? { ...(r.params ?? {}), m } : (r.params ?? {});
           return (
             <div key={r.id} className="ripples__row" data-severity={r.severity} data-testid={`ripple-${r.id}`}>
+              <span className="ripples__dot" aria-hidden="true" />
               <span className="ripples__text">{t(r.key, params) as string}</span>
               {r.timerKind && (
                 <button
@@ -95,7 +93,7 @@ export function RipplesCard({ day }: { day: DateKey }) {
                   aria-label={t('ripples.clear')}
                   onClick={() => clearRippleTimer(r.timerKind!)}
                 >
-                  <X size={14} aria-hidden="true" />
+                  <X className="ui-clear__x" aria-hidden="true" />
                 </button>
               )}
             </div>

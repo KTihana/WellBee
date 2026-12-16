@@ -9,7 +9,8 @@ _Last updated: 2026-12-16. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **Signal → Ripple → Nudge, Editable Every Day, Sleep 7/30/All & Short Report** — Built `src/lib/ripples/` (`rules.ts`, `timers.ts`, `strings.ts`, `rules.test.ts`), `RipplesCard.tsx` (`Today's connections`), fat-soluble vitamin absorption boost (`supplementNutrients.ts`, `SummaryCard.tsx`), acidic drink enamel wait + tea/supplement nudges, user-editable `Every day` ticks (`dailyStaples.ts`, `DailyStaplesCard.tsx`, `DailyFoodsSettings.tsx`), `7 / 30 / All` Sleep range (`WeekChart.tsx`, `sleep.ts`), and frequent-only Short Doctor Report (`reportDoc.ts`).
+1. **Visual Style Guide + Aesthetic Unification (`docs/style-guide.md`)** — Created [docs/style-guide.md](./docs/style-guide.md) documenting WellBee's Mix black-border theme, typography, colors, buttons, chips, segmented controls, and hairline-list rule; replaced boxy inner borders in `RipplesCard` (`ripples.css`, `RipplesCard.tsx`) with clean hairline-divided rows and removed purple/accent text from `TodayTeasCard` (`teas.css`).
+2. **`b341772`** — Signal → Ripple → Nudge, Editable Every Day, Sleep 7/30/All & Short Report.
 2. **Ran-out products fix** (`ranOut.ts`, `rows.ts`).
 3. **`0142345`** — Redesigned **Today › Teas** card (`TodayTeasCard.tsx`, `teas.css`, `strings.ts`).
 4. **`ee1187f`** — Added **Sleep** (hours) and **Energy** trend charts in **Mind › Mood**.
