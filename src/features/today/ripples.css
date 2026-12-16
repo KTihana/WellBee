@@ -1,6 +1,5 @@
 /* Today's connections (Signal -> Ripple -> Nudge). Hairline list rows inside a standard Card; tokens only. */
 .ripples { display: grid; gap: var(--space-3); }
-.ripples__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
 .ripples__list { display: grid; }
 .ripples__row {
   display: flex;

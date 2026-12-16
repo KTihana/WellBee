@@ -74,10 +74,7 @@ export function RipplesCard({ day }: { day: DateKey }) {
 
   return (
     <Card className="ripples" data-testid="ripples-card">
-      <div className="ripples__head">
-        <div className="ui-card__title">{t('ripples.title')}</div>
-        <span className="ui-muted">{t('ripples.sub')}</span>
-      </div>
+      <div className="ui-card__title">{t('ripples.title')}</div>
       <div className="ripples__list">
         {ripples.map((r) => {
           const m = r.timerKind ? timerByKind.get(r.timerKind) : undefined;
