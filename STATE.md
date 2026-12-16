@@ -20,7 +20,7 @@ _Last updated: 2026-12-16. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**
 - `npm run check:spacing`: **0 violations**
-- `npx vitest run src/lib/ripples/ src/features/nutrition/dailyStaples.test.ts src/features/nutrition/supplementNutrients.test.ts src/lib/sleep.test.ts src/features/report/reportDoc.test.ts src/lib/sync/stapleMerge.test.ts src/lib/teas/ src/lib/supplements/`: **9/9 files (96/96 tests) passed**
+- `npx vitest run src/lib/ai/ src/features/nutrition/entryEdit.test.ts src/features/nutrition/diaryExtras.test.ts src/features/nutrition/nutrition.test.ts`: **10/10 files (83/83 tests) passed**
 - `npm run build`: **succeeded**
 - Note: `check:movable` / `screenshot` Playwright browser binaries are not installed (`npx playwright install` needed for headless screenshots).
 

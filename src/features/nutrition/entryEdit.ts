@@ -1,4 +1,4 @@
-import type { EatOutSize, FoodLogEntry, MealSlot } from '../../lib/db/entities.ts';
+import type { EatOutSize, FoodLogEntry, FoodNutrients, MealSlot } from '../../lib/db/entities.ts';
 import { eatingOutEstimate, readEatOutSize, scaleNutrients } from './diary.ts';
 import { entryPieceGrams, piecesToGrams } from './pieces.ts';
 
@@ -8,6 +8,8 @@ export interface EditValues {
   unit: 'g' | 'piece'; pieces?: number; grams?: number;
   /** grams per piece when the food has one (from the entry itself or the food database) */
   pieceGrams?: number | null;
+  /** Optional edited micronutrients/vitamins/minerals (for the current portion). */
+  nutrientsOverride?: FoodNutrients;
 }
 
 const mid = ([a, b]: [number, number]) => Math.round((a + b) / 2);
@@ -25,7 +27,18 @@ export function editPatch(e: FoodLogEntry, v: EditValues): Partial<FoodLogEntry>
   const per = v.pieceGrams ?? entryPieceGrams(e);
   const pieces = v.unit === 'piece' && per && Number(v.pieces) > 0 ? Number(v.pieces) : undefined;
   const grams = pieces && per ? piecesToGrams(pieces, per) : Number(v.grams) > 0 ? Number(v.grams) : e.grams;
-  const nutrients = scaleNutrients(e.nutrients, e.grams, grams);
+  const scaled = scaleNutrients(e.nutrients, e.grams, grams);
+  let nutrients = scaled;
+  if (v.nutrientsOverride) {
+    const merged: FoodNutrients = {};
+    for (const macro of ['kcal', 'protein', 'carbs', 'fat'] as const) {
+      if (scaled[macro] != null) merged[macro] = scaled[macro];
+    }
+    for (const [k, val] of Object.entries(v.nutrientsOverride)) {
+      if (val != null && Number.isFinite(val) && val > 0) merged[k] = val;
+    }
+    nutrients = merged;
+  }
   return {
     ...base, grams, nutrients, kcal: Math.round(nutrients.kcal ?? e.kcal * (grams / (e.grams || 1))), servings: undefined,
     unit: pieces ? 'piece' : undefined, pieces,

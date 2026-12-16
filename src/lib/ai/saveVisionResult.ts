@@ -9,6 +9,7 @@ import { dayKeyOf, timeKeyOf, type NewFoodEntry } from '../../features/nutrition
 import { addToBuy } from '../../features/products/actions.ts';
 import { addToList } from '../../features/inventory/actions.ts';
 import { saveScannedProduct } from './saveScannedProduct.ts';
+import { normalizeNutrientMap } from './nutrients.ts';
 import type { ScannedProduct } from './productScanner.ts';
 import type { ScannedHaul, ScannedLab, ScannedMeal } from './visionSuite.ts';
 
@@ -18,17 +19,19 @@ export async function saveScannedMeal(meal: ScannedMeal, slot: MealSlot, date: D
   if (!selected.length) return false;
   const time = timeKeyOf();
   const entries: NewFoodEntry[] = selected.map((it) => {
+    const extra = normalizeNutrientMap(it.extraNutrients as Record<string, unknown> | undefined);
     const nutrients: NutrientMap = {
+      ...extra,
       kcal: Math.round(it.kcal),
       protein: it.protein,
       carbs: it.carbs,
       fat: it.fat,
     };
     if (it.fibre != null && it.fibre > 0) nutrients.fibre = it.fibre;
-    if (it.iron != null && it.iron > 0) nutrients.iron = it.iron;
+    if (it.iron != null && it.iron > 0) nutrients.fe = it.iron;
     if (it.b12 != null && it.b12 > 0) nutrients.b12 = it.b12;
-    if (it.calcium != null && it.calcium > 0) nutrients.calcium = it.calcium;
-    if (it.zinc != null && it.zinc > 0) nutrients.zinc = it.zinc;
+    if (it.calcium != null && it.calcium > 0) nutrients.ca = it.calcium;
+    if (it.zinc != null && it.zinc > 0) nutrients.zn = it.zinc;
 
     return {
       date,

@@ -108,4 +108,29 @@ describe('visionSuite', () => {
     expect(check.verdict).toBe('skip');
     expect(check.reasons[0]).toMatch(/retinoid/i);
   });
+
+  it('preserves 2-decimal B12 and extraNutrients across parsing and scaling', () => {
+    const parsed = parseVisionResponse(JSON.stringify({
+      kind: 'meal',
+      title: 'Fortified soy bowl',
+      suggestedSlot: 'lunch',
+      items: [{
+        name: 'Fortified soy yoghurt',
+        grams: 100,
+        kcal: 80,
+        protein: 5,
+        carbs: 6,
+        fat: 3,
+        b12: 0.75,
+        extraNutrients: { vitD: 1.5, vitamin_c: 24 },
+      }],
+    }), 'meal');
+    expect(parsed.kind).toBe('meal');
+    if (parsed.kind !== 'meal') return;
+    expect(parsed.meal.items[0].b12).toBe(0.75);
+    expect(parsed.meal.items[0].extraNutrients).toEqual({ vitD: 1.5, vitC: 24 });
+    const scaled = scaleMealItem(parsed.meal.items[0], 200);
+    expect(scaled.b12).toBe(1.5);
+    expect(scaled.extraNutrients).toEqual({ vitD: 3, vitC: 48 });
+  });
 });

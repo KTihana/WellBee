@@ -1,9 +1,10 @@
 import { logService } from '../log';
-import type { DateKey, MealSlot, SupplementStackItem } from '../db/entities.ts';
+import type { DateKey, MealSlot, NutrientMap, SupplementStackItem } from '../db/entities.ts';
 import { applyQuickLogItems } from './applyQuickLog.ts';
 import type { QuickLogItem } from './quickLog.ts';
 import { applyPlanActions, type PlanAction } from './planAi.ts';
 import { addStock, addToList } from '../../features/inventory/actions.ts';
+import { normalizeNutrientMap } from './nutrients.ts';
 
 function todayKey(d = new Date()): DateKey {
   const y = d.getFullYear();
@@ -13,7 +14,18 @@ function todayKey(d = new Date()): DateKey {
 }
 
 export type CoachAction =
-  | { kind: 'food'; name: string; meal?: MealSlot; grams?: number; kcal?: number; protein?: number; carbs?: number; fat?: number }
+  | {
+      kind: 'food';
+      name: string;
+      meal?: MealSlot;
+      grams?: number;
+      kcal?: number;
+      protein?: number;
+      carbs?: number;
+      fat?: number;
+      nutrients?: NutrientMap;
+      [key: string]: unknown;
+    }
   | { kind: 'water'; ml: number }
   | { kind: 'supplement'; name: string }
   | { kind: 'mood'; mood: string; stress?: number }
@@ -35,7 +47,8 @@ export const COACH_ACTIONS_PROMPT = [
   '[{"kind":"food","name":"Oatmeal with banana","meal":"breakfast","grams":250,"kcal":310,"protein":10,"carbs":52,"fat":6}]',
   '```',
   'Allowed action objects:',
-  '- {"kind":"food","name":"...","meal":"breakfast"|"lunch"|"dinner"|"snack","grams":number,"kcal":number,"protein":number,"carbs":number,"fat":number}',
+  '- {"kind":"food","name":"...","meal":"breakfast"|"lunch"|"dinner"|"snack","grams":number,"kcal":number,"protein":number,"carbs":number,"fat":number,"nutrients":{"fibre":number,"satFat":number,"sugars":number,"ala":number,"fe":number,"ca":number,"zn":number,"mg":number,"k":number,"na":number,"se":number,"i":number,"b12":number,"folate":number,"vitD":number,"vitC":number,"vitA":number,"vitE":number,"vitK":number,"choline":number}}',
+  '  IMPORTANT FOR FOOD / NUTRITION PHOTOS: Always include any visible or known vitamins/minerals/fibre in "nutrients" using those exact keys and units (g for fibre/satFat/sugars/ala; mg for fe/ca/zn/mg/k/na/vitC/vitE/choline; µg as plain number for b12/folate/vitD/vitA/vitK/se/i). If a label shows % NRV / % RI / % PU / % DV (e.g. "30% B12"), convert it to absolute units (EU NRV: B12 2.5 µg -> 30% = 0.75, Vit D 5 µg, Vit C 80 mg, Iron 14 mg, Calcium 800 mg, Zinc 10 mg, Magnesium 375 mg, Folate 200 µg; US DV: B12 2.4 µg, Vit D 20 µg, Vit C 90 mg, Iron 18 mg, Calcium 1300 mg, Zinc 11 mg).',
   '- {"kind":"water","ml":number}',
   '- {"kind":"supplement","name":"Omega-3"} (matches user active supplements by name)',
   '- {"kind":"mood","mood":"happy"|"content"|"calm"|"okay"|"tired"|"anxious"|"sad"|"angry","stress":1..5}',
@@ -85,6 +98,7 @@ export async function executeCoachActions(actions: readonly CoachAction[], date:
       const meal: MealSlot = a.meal === 'breakfast' || a.meal === 'lunch' || a.meal === 'dinner' || a.meal === 'snack' ? a.meal : 'snack';
       const grams = a.grams && a.grams > 0 ? Math.round(a.grams) : 150;
       const kcal = a.kcal && a.kcal > 0 ? Math.round(a.kcal) : 200;
+      const nutrients = normalizeNutrientMap(a as Record<string, unknown>, a.nutrients as Record<string, unknown> | undefined);
       quick.push({
         id: `ca-food-${idx}`,
         kind: 'food',
@@ -92,9 +106,10 @@ export async function executeCoachActions(actions: readonly CoachAction[], date:
         meal,
         grams,
         kcal,
-        protein: a.protein ?? null,
-        carbs: a.carbs ?? null,
-        fat: a.fat ?? null,
+        protein: a.protein ?? nutrients.protein ?? null,
+        carbs: a.carbs ?? nutrients.carbs ?? null,
+        fat: a.fat ?? nutrients.fat ?? null,
+        ...(Object.keys(nutrients).length ? { nutrients } : {}),
       });
       done.push(`${a.name.trim()} (${kcal} kcal)`);
     } else if (a.kind === 'water' && a.ml > 0) {

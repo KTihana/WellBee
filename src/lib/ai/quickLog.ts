@@ -1,4 +1,4 @@
-import type { MealSlot } from '../db/entities.ts';
+import type { MealSlot, NutrientMap } from '../db/entities.ts';
 import type { Slot } from '../supplements/stack.ts';
 import { getStoredGeminiKey, MissingAiKeyError } from './productScanner.ts';
 
@@ -29,6 +29,7 @@ export type QuickLogItem =
       protein: number | null;
       carbs: number | null;
       fat: number | null;
+      nutrients?: NutrientMap;
     }
   | {
       id: string;

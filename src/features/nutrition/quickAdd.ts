@@ -32,8 +32,15 @@ export function quickEntry(q: QuickInput, meal: MealSlot, date: DateKey, time: s
 }
 
 /** What the edit sheet saves for a quick entry: name, energy and macros (a cleared macro becomes unknown again). */
-export function quickPatch(e: FoodLogEntry, q: QuickInput, v: { meal: FoodLogEntry['meal']; time?: string; date: string }, fallbackName: string): Partial<FoodLogEntry> {
-  return { meal: v.meal, time: v.time || undefined, date: v.date || e.date, name: cleanName(q.name, fallbackName), nutrients: quickNutrients(q), kcal: Math.round(q.kcal) };
+export function quickPatch(e: FoodLogEntry, q: QuickInput, v: { meal: FoodLogEntry['meal']; time?: string; date: string }, fallbackName: string, extraNutrients?: FoodLogEntry['nutrients']): Partial<FoodLogEntry> {
+  const base = quickNutrients(q);
+  if (extraNutrients) {
+    for (const [k, val] of Object.entries(extraNutrients)) {
+      if (k === 'kcal' || k === 'protein' || k === 'carbs' || k === 'fat') continue;
+      if (val != null && Number.isFinite(val) && val > 0) base[k] = val;
+    }
+  }
+  return { meal: v.meal, time: v.time || undefined, date: v.date || e.date, name: cleanName(q.name, fallbackName), nutrients: base, kcal: Math.round(q.kcal) };
 }
 
 const sig = (e: FoodLogEntry) => [e.name.trim().toLowerCase(), Math.round(e.kcal), e.nutrients?.protein ?? '', e.nutrients?.carbs ?? '', e.nutrients?.fat ?? ''].join('|');

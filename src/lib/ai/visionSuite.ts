@@ -1,6 +1,7 @@
-import type { MealSlot } from '../db/entities.ts';
+import type { MealSlot, NutrientMap } from '../db/entities.ts';
 import { normalizeBarcode } from '../barcode/validate.ts';
 import { LAB_TESTS, flagOf, type LabFlag } from '../labs/tests.ts';
+import { normalizeNutrientMap } from './nutrients.ts';
 import {
   buildScanPrompt,
   getStoredGeminiKey,
@@ -26,6 +27,7 @@ export interface ScannedMealItem {
   b12: number | null;
   calcium: number | null;
   zinc: number | null;
+  extraNutrients?: NutrientMap;
   confidence: 'high' | 'medium' | 'low';
   portionNote: string;
   selected: boolean;
@@ -90,6 +92,7 @@ const num = (v: unknown, min = 0, max = 100000): number | null => {
 };
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
+const r2 = (n: number) => Math.round(n * 100) / 100;
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 
@@ -126,7 +129,7 @@ export function buildMealPrompt(lang: 'en' | 'hr' = 'en', hint?: string): string
     '1. Anchor portion sizes using visual cues: standard dinner plate ~25 cm, side plate ~19 cm, bowl ~16 cm, fork ~19 cm, mug/glass ~250-300 ml, slice thickness, and food density.',
     '2. Decompose the meal into SEPARATE realistic components (e.g. protein, carb/grain, vegetables, bread, cheese, AND hidden cooking oil/butter/dressing/sauce/milk/sugar when visibly glossy, pan-fried, creamy, or dressed). Never lump everything into one vague number.',
     '3. Use USDA / EFSA nutritional density for cooked weights (e.g. cooked rice ~130 kcal/100g, cooked pasta ~150 kcal/100g, olive oil ~884 kcal/100g, grilled chicken ~165 kcal/100g, egg ~72 kcal each).',
-    '4. Also estimate fibre (g) and key vegetarian-relevant micronutrients when meaningful (iron mg, b12 µg, calcium mg, zinc mg); use null if negligible or unknown.',
+    '4. Also estimate fibre (g) and key vegetarian-relevant micronutrients when meaningful (iron mg, b12 µg, calcium mg, zinc mg); use null if negligible or unknown. If the photo shows a nutrition label / facts table, read exact values (scaled to the portion eaten), put any additional vitamins/minerals in "extraNutrients" (using keys: satFat, sugars, ala, mg, k, na, se, i, folate, vitD, vitC, vitA, vitE, vitK, choline), and ALWAYS convert % NRV / % RI / % PU / % DV percentages (e.g. "30% B12") to absolute µg or mg (EU NRV: B12 2.5 µg -> 30% = 0.75, Vit D 5 µg, Vit C 80 mg, Iron 14 mg, Calcium 800 mg, Zinc 10 mg, Magnesium 375 mg, Folate 200 µg; US DV: B12 2.4 µg, Vit D 20 µg, Vit C 90 mg, Iron 18 mg, Calcium 1300 mg, Zinc 11 mg).',
     '5. Keep accuracyTip to 1 short practical sentence noting any assumption (e.g. "Includes ~10 g olive oil estimate — adjust if cooked dry").',
     'Return ONLY valid JSON matching this schema:',
     '{',
@@ -148,6 +151,7 @@ export function buildMealPrompt(lang: 'en' | 'hr' = 'en', hint?: string): string
     '      "b12": number or null (µg),',
     '      "calcium": number or null (mg),',
     '      "zinc": number or null (mg),',
+    '      "extraNutrients": { "vitD": number, "vitC": number, "folate": number, "mg": number } (optional, only for additional vitamins/minerals visible on a label),',
     '      "confidence": "high" | "medium" | "low",',
     '      "portionNote": "brief visual cue e.g. ~1 cup cooked or 2 medium eggs"',
     '    }',
@@ -215,7 +219,7 @@ export function buildAutoPrompt(lang: 'en' | 'hr' = 'en', hint?: string, today =
     '- "product": a single skincare, haircare, supplement/vitamin, teeth, or packaged food product.',
     '',
     'Return ONLY valid JSON with `"kind"` set to `"meal" | "lab" | "haul" | "product"` plus the matching payload:',
-    '- If kind === "meal", include the exact meal fields (`title`, `suggestedSlot`, `accuracyTip`, `barcode` if a packaged food barcode is visible, `items[]` with component-level `grams`, `kcal`, `protein`, `carbs`, `fat`, `fibre`, `iron`, `b12`, `calcium`, `zinc`, `confidence`, `portionNote`). Follow precision dietitian rules (separate components + hidden cooking oils/sauces).',
+    '- If kind === "meal", include the exact meal fields (`title`, `suggestedSlot`, `accuracyTip`, `barcode` if a packaged food barcode is visible, `items[]` with component-level `grams`, `kcal`, `protein`, `carbs`, `fat`, `fibre`, `iron`, `b12`, `calcium`, `zinc`, optional `extraNutrients`, `confidence`, `portionNote`). Follow precision dietitian rules (separate components + hidden cooking oils/sauces), read nutrition labels directly if shown, and convert any % NRV/% DV vitamins (like 30% B12) into absolute µg/mg.',
     hint?.trim() ? `User context hint: "${hint.trim()}"` : '',
     `- If kind === "lab", include \`date\` (default ${today}), \`lab\`, \`fasting\`, \`note\`, \`results[]\` mapped to canonical IDs (${LAB_ID_LIST}).`,
     '- If kind === "haul", include `sourceLabel` and `items[]` (each item with `domain`, `name`, `brand`, `barcode` if visible, and domain fields).',
@@ -233,6 +237,17 @@ export function parseScannedMeal(obj: Record<string, unknown>): ScannedMeal {
     .map((x, idx) => {
       const conf = str(x.confidence);
       const confidence = conf === 'high' || conf === 'low' ? conf : 'medium';
+      const extra = normalizeNutrientMap(
+        x.extraNutrients as Record<string, unknown> | undefined,
+        x.nutrients as Record<string, unknown> | undefined,
+      );
+      const ironVal = num(x.iron, 0, 100) ?? num(x.fe, 0, 100) ?? (extra.fe ?? null);
+      const b12Val = num(x.b12, 0, 200) ?? (extra.b12 ?? null);
+      const caVal = num(x.calcium, 0, 3000) ?? num(x.ca, 0, 3000) ?? (extra.ca ?? null);
+      const znVal = num(x.zinc, 0, 100) ?? num(x.zn, 0, 100) ?? (extra.zn ?? null);
+      const fibreVal = num(x.fibre, 0, 200) ?? num(x.fiber, 0, 200) ?? (extra.fibre ?? null);
+      delete extra.kcal; delete extra.protein; delete extra.carbs; delete extra.fat;
+      delete extra.fibre; delete extra.fe; delete extra.b12; delete extra.ca; delete extra.zn;
       return {
         id: `m-${idx}-${Math.random().toString(36).slice(2, 6)}`,
         name: str(x.name) || 'Food item',
@@ -241,11 +256,12 @@ export function parseScannedMeal(obj: Record<string, unknown>): ScannedMeal {
         protein: r1(num(x.protein, 0, 500) ?? 0),
         carbs: r1(num(x.carbs, 0, 500) ?? 0),
         fat: r1(num(x.fat, 0, 500) ?? 0),
-        fibre: num(x.fibre, 0, 200) != null ? r1(num(x.fibre, 0, 200)!) : null,
-        iron: num(x.iron, 0, 100) != null ? r1(num(x.iron, 0, 100)!) : null,
-        b12: num(x.b12, 0, 200) != null ? r1(num(x.b12, 0, 200)!) : null,
-        calcium: num(x.calcium, 0, 3000) != null ? Math.round(num(x.calcium, 0, 3000)!) : null,
-        zinc: num(x.zinc, 0, 100) != null ? r1(num(x.zinc, 0, 100)!) : null,
+        fibre: fibreVal != null ? r1(fibreVal) : null,
+        iron: ironVal != null ? r2(ironVal) : null,
+        b12: b12Val != null ? r2(b12Val) : null,
+        calcium: caVal != null ? Math.round(caVal) : null,
+        zinc: znVal != null ? r2(znVal) : null,
+        ...(Object.keys(extra).length ? { extraNutrients: extra } : {}),
         confidence,
         portionNote: str(x.portionNote),
         selected: true,
@@ -269,6 +285,13 @@ export function parseScannedMeal(obj: Record<string, unknown>): ScannedMeal {
 export function scaleMealItem(item: ScannedMealItem, nextGrams: number): ScannedMealItem {
   const safeGrams = Math.max(1, Math.round(nextGrams));
   const factor = item.grams > 0 ? safeGrams / item.grams : 1;
+  const scaledExtra: NutrientMap | undefined = item.extraNutrients
+    ? Object.fromEntries(
+        Object.entries(item.extraNutrients)
+          .filter(([, v]) => v != null)
+          .map(([k, v]) => [k, r2(v * factor)]),
+      )
+    : undefined;
   return {
     ...item,
     grams: safeGrams,
@@ -277,10 +300,11 @@ export function scaleMealItem(item: ScannedMealItem, nextGrams: number): Scanned
     carbs: r1(item.carbs * factor),
     fat: r1(item.fat * factor),
     fibre: item.fibre != null ? r1(item.fibre * factor) : null,
-    iron: item.iron != null ? r1(item.iron * factor) : null,
-    b12: item.b12 != null ? r1(item.b12 * factor) : null,
+    iron: item.iron != null ? r2(item.iron * factor) : null,
+    b12: item.b12 != null ? r2(item.b12 * factor) : null,
     calcium: item.calcium != null ? Math.round(item.calcium * factor) : null,
-    zinc: item.zinc != null ? r1(item.zinc * factor) : null,
+    zinc: item.zinc != null ? r2(item.zinc * factor) : null,
+    ...(scaledExtra ? { extraNutrients: scaledExtra } : {}),
   };
 }
 

@@ -1,12 +1,40 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronLeft, Info } from 'lucide-react';
-import { Button, CloseButton, Segmented, Tick } from '../../components/ui';
-import type { DateKey, MealSlot } from '../../lib/db/entities.ts';
+import { Button, CloseButton, Disclosure, Segmented, Tick } from '../../components/ui';
+import { NutrientEditor } from '../nutrition/NutrientEditor.tsx';
+import type { DateKey, FoodNutrients, MealSlot, NutrientMap } from '../../lib/db/entities.ts';
 import { mealTotals, scaleMealItem, type ScannedMeal, type ScannedMealItem } from '../../lib/ai/visionSuite.ts';
 import { saveScannedMeal } from '../../lib/ai/saveVisionResult.ts';
 
 const MEALS: readonly MealSlot[] = ['breakfast', 'lunch', 'dinner', 'snack'];
+
+function itemMicros(it: ScannedMealItem): FoodNutrients {
+  const out: FoodNutrients = { ...(it.extraNutrients ?? {}) };
+  if (it.fibre != null) out.fibre = it.fibre;
+  if (it.iron != null) out.fe = it.iron;
+  if (it.b12 != null) out.b12 = it.b12;
+  if (it.calcium != null) out.ca = it.calcium;
+  if (it.zinc != null) out.zn = it.zinc;
+  return out;
+}
+
+function applyItemMicros(it: ScannedMealItem, next: FoodNutrients): ScannedMealItem {
+  const extra: NutrientMap = {};
+  for (const [k, v] of Object.entries(next)) {
+    if (k === 'fibre' || k === 'fe' || k === 'b12' || k === 'ca' || k === 'zn') continue;
+    if (v != null) extra[k] = v;
+  }
+  return {
+    ...it,
+    fibre: next.fibre ?? null,
+    iron: next.fe ?? null,
+    b12: next.b12 ?? null,
+    calcium: next.ca ?? null,
+    zinc: next.zn ?? null,
+    extraNutrients: Object.keys(extra).length ? extra : undefined,
+  };
+}
 
 export function MealReview({
   meal,
@@ -30,6 +58,7 @@ export function MealReview({
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [draftGrams, setDraftGrams] = useState<Record<string, string>>({});
+  const [openMicros, setOpenMicros] = useState<Record<string, boolean>>({});
 
   const totals = mealTotals(meal.items);
 
@@ -178,6 +207,24 @@ export function MealReview({
                     ))}
                   </div>
                 </div>
+              )}
+              {it.selected && (
+                <>
+                  <Disclosure
+                    open={Boolean(openMicros[it.id])}
+                    onToggle={() => setOpenMicros((m) => ({ ...m, [it.id]: !m[it.id] }))}
+                    testId={`meal-micros-toggle-${it.id}`}
+                  >
+                    {t('food.nutrients')}
+                  </Disclosure>
+                  {openMicros[it.id] && (
+                    <NutrientEditor
+                      values={itemMicros(it)}
+                      onChange={(next) => updateItem(it.id, (x) => applyItemMicros(x, next))}
+                      testIdPrefix={`meal-micros-${it.id}`}
+                    />
+                  )}
+                </>
               )}
             </li>
           ))}

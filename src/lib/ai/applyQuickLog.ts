@@ -26,6 +26,7 @@ export async function applyQuickLogItems(items: QuickLogItem[], date: DateKey): 
     const svc = logService('foodLog');
     for (const f of foods) {
       const nutrients: FoodNutrients = {
+        ...(f.nutrients ?? {}),
         kcal: f.kcal,
         ...(f.protein != null ? { protein: f.protein } : {}),
         ...(f.carbs != null ? { carbs: f.carbs } : {}),

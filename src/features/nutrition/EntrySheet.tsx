@@ -1,12 +1,12 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Minus, Plus } from 'lucide-react';
 import { Button, CloseButton, Disclosure, Segmented, TimeField, RemoveButton } from '../../components/ui';
 import { getFood } from '../../lib/foods';
-import { NUTRIENT_UNITS, type NutrientKey } from '../../lib/foods/types.ts';
-import type { FoodLogEntry, MealSlot } from '../../lib/db/entities.ts';
+import type { FoodLogEntry, FoodNutrients, MealSlot } from '../../lib/db/entities.ts';
 import { EAT_OUT_SIZES, MEALS, displayName, readEatOutSize } from './diary.ts';
 import { editPatch } from './entryEdit.ts';
+import { EDITABLE_NUTRIENTS, NutrientEditor } from './NutrientEditor.tsx';
 import { quickPatch, quickValid, QUICK_G_MAX, QUICK_KCAL_MAX } from './quickAdd.ts';
 import { entryPieceGrams, gramsToPieces, pieceInfo, piecesToGrams } from './pieces.ts';
 import { useNutrientTargets } from './useNutrientTargets.ts';
@@ -33,9 +33,6 @@ export default function EntrySheet({ entry, onClose, onSave, onRemove }: Props) 
   );
 }
 
-const ITEM_NUTRIENTS: readonly NutrientKey[] = ['protein', 'carbs', 'fat', 'fibre', 'satFat', 'sugars', 'ala', 'fe', 'ca', 'mg', 'zn', 'k', 'na', 'se', 'i', 'b12', 'folate', 'vitD', 'vitC', 'vitA', 'vitE', 'vitK', 'choline'];
-const fmtN = (v: number) => (v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10));
-
 function EntryForm({ entry: e, onClose, onSave, onRemove }: Omit<Props, 'entry'> & { entry: FoodLogEntry }) {
   const { t } = useTranslation();
   const { targets } = useNutrientTargets(e.date);
@@ -57,6 +54,8 @@ function EntryForm({ entry: e, onClose, onSave, onRemove }: Omit<Props, 'entry'>
   const [unit, setUnit] = useState<'g' | 'piece'>(own ? 'piece' : 'g');
   const [pieces, setPieces] = useState(String(e.pieces ?? 1));
   const [grams, setGrams] = useState(String(Math.round(e.grams)));
+  const [microsEdited, setMicrosEdited] = useState(false);
+  const [editedMicros, setEditedMicros] = useState<FoodNutrients>({});
 
   // A gram entry of a food with a piece weight can switch to pieces (the food database knows the weight).
   useEffect(() => {
@@ -77,11 +76,36 @@ function EntryForm({ entry: e, onClose, onSave, onRemove }: Omit<Props, 'entry'>
     else if (gr > 0) setPieces(String(gramsToPieces(gr, per)));
     setUnit(u);
   };
+  const liveMicros = useMemo<FoodNutrients>(() => {
+    if (microsEdited) return editedMicros;
+    const liveG = byPiece && per && pc > 0 ? piecesToGrams(pc, per) : gr > 0 ? gr : e.grams;
+    const ratio = e.grams > 0 && liveG > 0 ? liveG / e.grams : 1;
+    const out: FoodNutrients = {};
+    for (const k of EDITABLE_NUTRIENTS) {
+      const raw = e.nutrients?.[k];
+      if (raw != null && raw > 0) out[k] = Math.round(raw * ratio * 1000) / 1000;
+    }
+    return out;
+  }, [microsEdited, editedMicros, byPiece, per, pc, gr, e.grams, e.nutrients]);
+
   const submit = (ev: React.FormEvent) => {
     ev.preventDefault();
     if (!ok) return;
-    if (quick) { onSave(e, quickPatch(e, qIn, { meal, time, date }, t('food.quick.fallback'))); return; }
-    onSave(e, editPatch(e, { meal, time: time || undefined, date, size, unit, pieces: pc, grams: gr, pieceGrams: per }));
+    if (quick) {
+      onSave(e, quickPatch(e, qIn, { meal, time, date }, t('food.quick.fallback'), microsEdited ? editedMicros : e.nutrients));
+      return;
+    }
+    onSave(e, editPatch(e, {
+      meal,
+      time: time || undefined,
+      date,
+      size,
+      unit,
+      pieces: pc,
+      grams: gr,
+      pieceGrams: per,
+      ...(microsEdited ? { nutrientsOverride: editedMicros } : {}),
+    }));
   };
   const name = out || quick ? e.name : displayName(e.name, e.foodRef?.kind === 'food' ? e.foodRef.id : undefined);
 
@@ -154,36 +178,17 @@ function EntryForm({ entry: e, onClose, onSave, onRemove }: Omit<Props, 'entry'>
             </>
           )}
           {!out && !quick && <div className="field"><span className="field__label">{t('food.edit.fullName')}</span><span className="ui-muted field__static">{e.name}</span></div>}
-          {(() => {
-            const liveG = byPiece && per && pc > 0 ? piecesToGrams(pc, per) : gr > 0 ? gr : e.grams;
-            const ratio = e.grams > 0 && liveG > 0 ? liveG / e.grams : 1;
-            const rows = ITEM_NUTRIENTS.map((k) => {
-              const raw = e.nutrients?.[k];
-              if (raw == null || raw <= 0) return null;
-              const val = raw * ratio;
-              const unit = NUTRIENT_UNITS[k] === 'ug' ? '\u00b5g' : NUTRIENT_UNITS[k];
-              const tgt = targets[k];
-              const pct = tgt && tgt.amount > 0 ? Math.round((val / tgt.amount) * 100) : null;
-              return { k, val, unit, pct };
-            }).filter((x): x is NonNullable<typeof x> => x !== null);
-            if (!rows.length) return null;
-            return (
-              <div className="field" data-testid="entry-nutrients">
-                <span className="field__label">{t('food.nutrients')}</span>
-                <ul className="nutrients__list">
-                  {rows.map((r) => (
-                    <li key={r.k} className="nutrients__row">
-                      <span className="nutrients__name">{t(`food.nutrient.${r.k}`)}</span>
-                      <span className="nutrients__val">
-                        {`${fmtN(r.val)}\u00a0${r.unit}`}
-                        {r.pct != null && r.pct > 0 ? ` (${r.pct}%)` : ''}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })()}
+          {!out && (
+            <div className="field" data-testid="entry-nutrients">
+              <span className="field__label">{t('food.nutrients')}</span>
+              <NutrientEditor
+                values={liveMicros}
+                onChange={(next) => { setEditedMicros(next); setMicrosEdited(true); }}
+                targets={targets}
+                testIdPrefix="entry-nutrient"
+              />
+            </div>
+          )}
         </div>
       )}
 

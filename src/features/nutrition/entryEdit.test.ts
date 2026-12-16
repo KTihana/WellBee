@@ -104,4 +104,33 @@ describe('water: remove latest and Undo', () => {
     expect(sortWater(list)[0].id).toBe(a.record.id);
     expect(latestWater([])).toBeUndefined();
   });
+
+  it('editPatch applies nutrientsOverride so manually added vitamins flow into dayTotals', async () => {
+    const { editPatch } = await import('./entryEdit.ts');
+    const { dayTotals } = await import('./diary.ts');
+    const baseEntry = {
+      id: 'f1',
+      date: DAY,
+      time: '12:30',
+      meal: 'lunch' as const,
+      name: 'Fortified meal',
+      grams: 200,
+      kcal: 420,
+      nutrients: { kcal: 420, protein: 22, carbs: 45, fat: 14 },
+      source: 'photo' as const,
+      createdAt: '2026-12-16T12:30:00Z',
+      updatedAt: '2026-12-16T12:30:00Z',
+    };
+    const patch = editPatch(baseEntry, {
+      meal: 'lunch',
+      date: DAY,
+      unit: 'g',
+      grams: 200,
+      nutrientsOverride: { b12: 0.75, vitD: 2 },
+    });
+    expect(patch.nutrients).toMatchObject({ kcal: 420, protein: 22, carbs: 45, fat: 14, b12: 0.75, vitD: 2 });
+    const totals = dayTotals([{ ...baseEntry, ...patch }]);
+    expect(totals.totals.b12).toBe(0.75);
+    expect(totals.totals.vitD).toBe(2);
+  });
 });

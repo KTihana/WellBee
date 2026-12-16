@@ -74,6 +74,16 @@
   .nutrients__val { text-align: right; }
   .nutrients__flag { color: var(--color-ink-muted); font-size: var(--text-eyebrow); font-style: italic; }
   .nutrients__bar { grid-column: 1 / -1; }
+  .nutrient-edit { display: grid; gap: var(--space-3); }
+  .nutrient-edit__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .nutrient-edit__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-2); align-items: center; }
+  .nutrient-edit__name { font-size: var(--text-body); min-width: 0; }
+  .nutrient-edit__pct { font-size: var(--text-eyebrow); color: var(--color-ink-muted); margin-left: var(--space-1); }
+  .nutrient-edit__ctrl { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .nutrient-edit__input { width: 5.5em; text-align: right; }
+  .nutrient-edit__unit { font-size: var(--text-eyebrow); color: var(--color-ink-muted); min-width: 1.8em; }
+  .nutrient-edit__rm { display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); border: 0; background: none; color: var(--color-ink-muted); cursor: pointer; padding: 0; }
+  .nutrient-edit__add { width: 100%; box-sizing: border-box; }
 
   /* ---------- meals ---------- */
   .meals { display: grid; gap: var(--gap-inner); align-content: start; }
