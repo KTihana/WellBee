@@ -72,10 +72,14 @@ export function nutrientsFromSupplement(s: SuppLike): Partial<Record<NutrientKey
   return out;
 }
 
-/** Merge taken supplements for a day into food-log `dayTotals` so the Nutrients tracker reflects them live. */
+const FAT_SOLUBLE_KEYS = new Set<NutrientKey>(['vitD', 'vitK', 'vitA', 'vitE', 'ala']);
+
+/** Merge taken supplements for a day into food-log `dayTotals` so the Nutrients tracker reflects them live.
+ *  When `options.fattyMeal` is explicitly `false`, fat-soluble nutrients reflect reduced fasted absorption (0.45×) until a fatty meal is logged (1.0×). */
 export function mergeSupplementNutrients(
   base: ReturnType<typeof dayTotals>,
   takenSupps: readonly SuppLike[],
+  options?: { fattyMeal?: boolean },
 ): ReturnType<typeof dayTotals> {
   if (!takenSupps.length) return base;
   const nextTotals = { ...base.totals };
@@ -84,7 +88,8 @@ export function mergeSupplementNutrients(
     const contrib = nutrientsFromSupplement(s);
     for (const [k, v] of Object.entries(contrib) as [NutrientKey, number][]) {
       if (!(v > 0)) continue;
-      nextTotals[k] = (nextTotals[k] ?? 0) + v;
+      const scale = options?.fattyMeal === false && FAT_SOLUBLE_KEYS.has(k) ? 0.45 : 1;
+      nextTotals[k] = (nextTotals[k] ?? 0) + v * scale;
       changed = true;
     }
   }

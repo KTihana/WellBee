@@ -10,6 +10,8 @@ const en = { staples: {
   sources: 'Sources', efsa: 'EFSA 2023 opinion', nih: 'NIH ODS',
   settingsTitle: 'Daily foods', sheetTitle: 'Daily food', amount: 'How many a day', n: '{{count}}', remove: 'Remove from daily', done: 'Done',
   none: 'Nothing here. Add one below.', addOne: 'Add {{name}}', removeRow: 'Remove {{name}}',
+  edit: 'Edit', editTitle: 'Edit Every day', addLabel: 'Add your own daily tick', addPlaceholder: 'e.g. Chia seeds, Olive oil, Stretch…', addBtn: 'Add',
+  nameLabel: 'Label', linkFood: 'Link to food (optional, logs calories & vitamins)', unlinkFood: 'Unlink food', linkedFood: 'Logs {{name}} ({{g}} g)',
 } };
 const hr = { staples: {
   title: 'Svaki dan', perDay: '{{name}} · {{count}} dnevno', countDay: '{{count}} dnevno', tick: 'Pojedeno: {{name}}', why: 'Zašto?',
@@ -20,6 +22,8 @@ const hr = { staples: {
   sources: 'Izvori', efsa: 'EFSA mišljenje 2023.', nih: 'NIH ODS',
   settingsTitle: 'Dnevna hrana', sheetTitle: 'Dnevna hrana', amount: 'Koliko dnevno', n: '{{count}}', remove: 'Ukloni iz dnevnih', done: 'Gotovo',
   none: 'Ovdje nema ničega. Dodaj ispod.', addOne: 'Dodaj: {{name}}', removeRow: 'Ukloni: {{name}}',
+  edit: 'Uredi', editTitle: 'Uredi Svaki dan', addLabel: 'Dodaj svoju dnevnu stavku', addPlaceholder: 'npr. Chia sjemenke, Maslinovo ulje, Istezanje…', addBtn: 'Dodaj',
+  nameLabel: 'Naziv', linkFood: 'Poveži s hranom (neobavezno, bilježi kalorije i vitamine)', unlinkFood: 'Odspoji hranu', linkedFood: 'Bilježi {{name}} ({{g}} g)',
 } };
 i18n.addResourceBundle('en', 'translation', en, true, true);
 i18n.addResourceBundle('hr', 'translation', hr, true, true);

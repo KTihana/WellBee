@@ -60,7 +60,7 @@ describe('daily staple: Brazil nut', () => {
   });
 
   it('the quiet line shows from 3 nuts a day, not at 1 or 2 (also for nuts she logged by hand)', async () => {
-    const f = (await getFood(nut.foodId))!;
+    const f = (await getFood(nut.foodId!))!;
     const add = (n: number) => food().create(entryFromFood(f, n * 5, 'snack', D, '10:00', 'Brazil nut', undefined, 'manual', n));
     await add(2);
     expect(isALot(nut, piecesLogged(await day(), nut))).toBe(false);

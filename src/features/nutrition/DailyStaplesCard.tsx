@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Card, Disclosure, Tick } from '../../components/ui';
-import { isALot, piecesLogged, SELENIUM, supplementsWith, type StapleState } from '../../lib/dailyStaples.ts';
+import { Pencil } from 'lucide-react';
+import { Card, CloseButton, Disclosure, Tick } from '../../components/ui';
+import { isALot, piecesLogged, SELENIUM, stapleRecordId, supplementsWith, type StapleState } from '../../lib/dailyStaples.ts';
 import { useLog } from '../../lib/log';
 import { suppLabel } from '../../lib/supplements/names.ts';
+import { Sheet } from '../calendar/Sheet.tsx';
+import { DailyFoodsSettings } from './DailyFoodsSettings.tsx';
 import { entriesOfStaple, toggleStaple, useStapleStates } from './dailyStaples.ts';
 import { dayKeyOf } from './diary.ts';
 import './stapleStrings.ts';
 
 /**
- * "Every day": one round tick per daily food staple (Brazil nut, 1 a day). The tick IS the food entry for that day (logged in the staple's meal),
- * so Today and the Diary always agree, and its nutrients (selenium) count like any food. Nothing here changes size when ticked; the
- * quiet "a lot" line only appears once 3 or more are logged. Off in Settings = no card.
+ * "Every day": one round tick per daily food staple or custom daily tick.
+ * Food-linked ticks log directly to the Diary; custom ticks log to calendarCompletions.
+ * Includes an Edit button right on Today so users can add/rename/remove their own daily ticks.
  */
 export function DailyStaplesCard({ date = dayKeyOf(), testId = 'staples-card' }: { date?: string; testId?: string }) {
   const states = useStapleStates().filter((s) => s.on);
@@ -22,28 +25,40 @@ export function DailyStaplesCard({ date = dayKeyOf(), testId = 'staples-card' }:
 function StaplesInner({ states, date, testId }: { states: StapleState[]; date: string; testId: string }) {
   const { t, i18n } = useTranslation();
   const food = useLog('foodLog', { date });
+  const comps = useLog('calendarCompletions', { date });
   const stack = useLog('supplements');
   const [why, setWhy] = useState(false);
+  const [editing, setEditing] = useState(false);
   const hr = i18n.language === 'hr';
+  const hasWhy = states.some(({ def }) => !!def.nutrient);
   return (
     <Card className="staples ui-stack" data-testid={testId}>
-      <div className="ui-card__title">{t('staples.title')}</div>
+      <div className="ui-card__head">
+        <div className="ui-card__title">{t('staples.title')}</div>
+        <button type="button" className="ui-link" onClick={() => setEditing(true)} data-testid="staples-edit" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-1)' }}>
+          <Pencil className="nav-icon" aria-hidden="true" />
+          <span>{t('staples.edit')}</span>
+        </button>
+      </div>
       <div className="staples__list">
         {states.map(({ def, pieces }) => {
           const mine = entriesOfStaple(food.items, def);
-          const n = piecesLogged(food.items, def);
+          const customDone = !def.foodId && comps.items.some((c) => !c.deletedAt && c.itemId === stapleRecordId(def.key) && c.status === 'done');
+          const checked = def.foodId ? mine.length > 0 : customDone;
+          const n = def.foodId ? piecesLogged(food.items, def) : 0;
           const name = hr ? def.hr : def.en;
           const id = `${testId}-${def.key}`;
+          const rowText = pieces === 1 && def.custom ? name : t('staples.perDay', { name, count: pieces });
           return (
-            <div className="staples__row" key={def.key} data-testid="staple" data-staple={def.key} data-ticked={mine.length ? '1' : '0'}>
-              <Tick id={id} label={t('staples.tick', { name })} checked={mine.length > 0} onChange={() => void toggleStaple(def, pieces, date, food.items)} data-testid="staple-tick" />
-              <label htmlFor={id} className="staples__main"><span className="staples__name">{t('staples.perDay', { name, count: pieces })}</span>{n >= 2 && <span className="staples__n">×{n}</span>}</label>
+            <div className="staples__row" key={def.key} data-testid="staple" data-staple={def.key} data-ticked={checked ? '1' : '0'}>
+              <Tick id={id} label={t('staples.tick', { name })} checked={checked} onChange={() => void toggleStaple(def, pieces, date, food.items, comps.items)} data-testid="staple-tick" />
+              <label htmlFor={id} className="staples__main"><span className="staples__name">{rowText}</span>{n >= 2 && <span className="staples__n">×{n}</span>}</label>
             </div>
           );
         })}
       </div>
       {states.filter(({ def }) => isALot(def, piecesLogged(food.items, def))).map(({ def }) => <p key={def.key} className="ui-muted staples__lot" data-testid="staple-lot">{t('staples.lot')}</p>)}
-      <Disclosure open={why} onToggle={() => setWhy(!why)} testId="staple-why">{t('staples.why')}</Disclosure>
+      {hasWhy && <Disclosure open={why} onToggle={() => setWhy(!why)} testId="staple-why">{t('staples.why')}</Disclosure>}
       {why && states.filter(({ def }) => def.nutrient).map(({ def }) => {
         const also = supplementsWith(SELENIUM, stack.items);
         return (
@@ -54,6 +69,15 @@ function StaplesInner({ states, date, testId }: { states: StapleState[]; date: s
           </div>
         );
       })}
+      <Sheet open={editing} onClose={() => setEditing(false)} labelledBy="staples-edit-title">
+        <div className="sheet__body" data-testid="staples-edit-sheet">
+          <div className="sheet__head">
+            <h2 id="staples-edit-title" className="ui-card__title">{t('staples.editTitle')}</h2>
+            <CloseButton onClick={() => setEditing(false)} />
+          </div>
+          <DailyFoodsSettings embedded />
+        </div>
+      </Sheet>
     </Card>
   );
 }

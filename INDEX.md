@@ -8,7 +8,7 @@ _Use this index to locate exact files before reading or briefing workers. Never 
 
 | Domain | UI Feature Folder (`src/features/`) | Logic & Store (`src/lib/`) | Spec / Reference Doc (`docs/`) | Targeted Test Command |
 | :--- | :--- | :--- | :--- | :--- |
-| **Today & Home** | `src/features/today/`, `warm/`, `pending/` | `src/lib/sections.ts`, `adherence.ts`, `cardOrder.ts`, `trackedDays.ts` | `docs/design-spec.md`, `docs/ui-consistency.md` | `npx vitest run src/lib/sections.test.ts src/lib/cardOrder.test.ts` |
+| **Today & Home** | `src/features/today/` (`RipplesCard`), `warm/`, `pending/` | `src/lib/sections.ts`, `adherence.ts`, `cardOrder.ts`, `trackedDays.ts`, `src/lib/ripples/` | `docs/design-spec.md`, `docs/ui-consistency.md` | `npx vitest run src/lib/ripples/ src/lib/sections.test.ts src/lib/cardOrder.test.ts` |
 | **Skincare** | `src/features/skincare/`, `products/` | `src/lib/skin/`, `products/`, `careDays.ts`, `careHistory.ts`, `progressPhotos.ts`, `uv.ts` | `docs/skincare-spec.md`, `docs/catalog-sources.md` | `npx vitest run src/features/skincare/ src/lib/skin/` |
 | **Hair care** | `src/features/haircare/` | `src/lib/hair/`, `careDays.ts`, `progressPhotos.ts` | `docs/haircare-spec.md` | `npx vitest run src/features/haircare/ src/lib/hair/` |
 | **Teeth** | `src/features/teeth/` | `src/lib/teeth.ts`, `teethCatalog.ts`, `teethData.ts`, `teethRecommend.ts`, `teethReport.ts` | `docs/teeth-sources.md` | `npx vitest run src/lib/teeth.test.ts src/lib/teethReport.test.ts` |

@@ -24,6 +24,8 @@ import { proteinGoalApplies } from './targets.ts';
 import './foodFitStrings.ts';
 import { NutrientList, fmtG } from './NutrientList.tsx';
 import { useStack } from '../supplements/hooks.ts';
+import { fatSolubleSupplements } from '../../lib/ripples/rules.ts';
+import '../../lib/ripples/strings.ts';
 import { mergeSupplementNutrients } from './supplementNutrients.ts';
 import './strings.ts';
 import './summaryStrings.ts';
@@ -41,7 +43,9 @@ export default function SummaryCard({ totals, weightKg: profileKg, ageYears, dat
   const { budget, weightKg, dnaProfile, targets, dna, extras, recs, veg } = useNutrientTargets(date, ageYears, profileKg);
   const suppStack = useStack(date);
   const takenSupps = useMemo(() => suppStack.groups.flatMap((g) => g.rows).filter((r) => r.taken).map((r) => r.s), [suppStack.groups]);
-  const combinedTotals = useMemo(() => mergeSupplementNutrients(totals, takenSupps), [totals, takenSupps]);
+  const fattyMeal = (totals.totals.fat ?? 0) >= 8;
+  const hasFatSupps = useMemo(() => fatSolubleSupplements(takenSupps).length > 0, [takenSupps]);
+  const combinedTotals = useMemo(() => mergeSupplementNutrients(totals, takenSupps, { fattyMeal }), [totals, takenSupps, fattyMeal]);
   const macroPref = useSettings((s) => s.macroPref);
   const goals = useProfile((s) => s.profile?.goals);
   const pregnant = useSettings((s) => s.pregnancy) !== 'off';
@@ -78,6 +82,7 @@ export default function SummaryCard({ totals, weightKg: profileKg, ageYears, dat
       </div>
       {why && <div className="summary__why" data-testid="why"><p className="ui-muted">{t('food.whyText')}</p><p className="ui-muted" data-testid="why-protein">{t(macros.protein.basis === 'weight' ? (proteinGoalApplies(goals, pregnant) && macros.protein.target ? 'food.whyProteinGoal' : 'food.whyProteinWeight') : 'food.whyProteinEnergy')}</p><p className="ui-muted">{t('food.rangeNote')}</p>{budget.bonus > 0 && <p className="ui-muted" data-testid="why-workout">{t('cal.workoutText')}</p>}{macros.protein.basis === 'energy' && <WeightPrompt />}{veg && <VegWhy targets={targets} />}<DnaExtras extras={extras} recs={recs} /></div>}
       {editable && <CalorieSheet open={calOpen} onClose={() => setCalOpen(false)} suggestion={budget.suggestion} />}
+      {open && hasFatSupps && <p className="ui-muted" style={{ marginBottom: 'var(--space-2)' }} data-testid="fat-absorption-note">{t(fattyMeal ? 'ripples.fatBoostBadge' : 'ripples.fatNeedBadge')}</p>}
       {open && <NutrientList totals={combinedTotals} targets={targets} dna={dna} profile={dnaProfile} veg={veg} />}
     </Card>
   );

@@ -12,13 +12,13 @@ import { GoalKey } from './SleepGoal.tsx';
 import { useSleepGoal } from './useSleepGoal.ts';
 
 interface Props { end: DateKey; selected: DateKey; entries: SleepEntry[]; usual: Usual; onPick: (d: DateKey) => void }
-type SleepRange = 7 | 14 | 30;
+type SleepRange = 7 | 30 | 'all';
 
 /**
- * Multi-range sleep bar chart (7, 14, or 30 nights, oldest left):
+ * Multi-range sleep bar chart (7 nights, 30 nights, or all logged nights, oldest left):
  * - Consistent 2-line day/month ticks whenever dates are shown (so 1–9 and 10–31 align identically).
  * - Non-breaking units in Best/Shortest footer so "h" never wraps onto its own line.
- * - Horizontally scrollable plot when viewing 14 or 30 nights so bars stay readable and tappable.
+ * - Horizontally scrollable plot when viewing 30 or all nights so bars stay readable and tappable.
  */
 export function WeekChart({ end, selected, entries, usual, onPick }: Props) {
   const { t, i18n } = useTranslation();
@@ -31,7 +31,7 @@ export function WeekChart({ end, selected, entries, usual, onPick }: Props) {
   const counted = week.filter((d) => d.minutes != null);
   const logged = week.filter((d) => d.logged).length;
   const hasGaps = week.length > 1 && Math.round((Date.parse(week[week.length - 1].date) - Date.parse(week[0].date)) / 864e5) >= week.length;
-  const showDates = hasGaps || range > 7;
+  const showDates = hasGaps || range !== 7;
   const avg = counted.length ? Math.round(counted.reduce((s, d) => s + d.minutes!, 0) / counted.length) : undefined;
   const goal = useSleepGoal();
   const top = weekTop(Math.max(0, ...counted.map((d) => d.minutes!)), goal);
@@ -54,7 +54,7 @@ export function WeekChart({ end, selected, entries, usual, onPick }: Props) {
   const sorted = [...counted].sort((a, b) => b.minutes! - a.minutes!);
   const best = sorted[0], short = sorted[sorted.length - 1];
   const openLog = (d: DateKey) => { onPick(d); setLogDay(d); };
-  const title = t('sleep.week.titleN', { n: range });
+  const title = range === 'all' ? t('sleep.week.titleAll') : t('sleep.week.titleN', { n: range });
   const scrollable = week.length > 7;
 
   useEffect(() => {
@@ -72,11 +72,11 @@ export function WeekChart({ end, selected, entries, usual, onPick }: Props) {
       <Segmented<string>
         label={t('sleep.week.rangeLabel')}
         value={String(range)}
-        onChange={(v) => setRange(Number(v) as SleepRange)}
+        onChange={(v) => setRange(v === 'all' ? 'all' : (Number(v) as SleepRange))}
         options={[
           { value: '7', label: t('sleep.week.ranges.d7'), testId: 'sleep-range-7' },
-          { value: '14', label: t('sleep.week.ranges.d14'), testId: 'sleep-range-14' },
           { value: '30', label: t('sleep.week.ranges.d30'), testId: 'sleep-range-30' },
+          { value: 'all', label: t('sleep.week.ranges.all'), testId: 'sleep-range-all' },
         ]}
       />
       <div className="sleep-week__sum">
@@ -87,7 +87,7 @@ export function WeekChart({ end, selected, entries, usual, onPick }: Props) {
             {chip && <span className="sleep-week__chip" data-testid="sleep-week-chip">{chip}</span>}
           </div>
         ) : null}
-        <div className="sleep-week__sub">{logged ? t('sleep.week.logged', { n: logged, total: range }) : null}</div>
+        <div className="sleep-week__sub">{logged ? (range === 'all' ? t('sleep.week.loggedAll', { n: logged }) : t('sleep.week.logged', { n: logged, total: range })) : null}</div>
       </div>
       <div className={`sleep-week__scroll${scrollable ? ' sleep-week__scroll--x' : ''}`} ref={scrollRef}>
         <div className="sleep-week__chart" style={{ '--wk-cols': week.length } as CSSProperties}>

@@ -5,6 +5,9 @@ import { defaultTeaStock, inferTeaMeta, TEA_DEFAULTS } from '../../lib/teas/cata
 import { teaVitaminNotes } from '../../lib/teas/interactions.ts';
 import { dayKey, timeKey } from '../water/water.ts';
 import { caffeineHeadsUp } from '../sleep/caffeineHint.ts';
+import { nudgeForTea } from '../../lib/ripples/rules.ts';
+import { startRippleTimer } from '../../lib/ripples/timers.ts';
+import '../../lib/ripples/strings.ts';
 import './strings.ts';
 
 const t = (k: string, o: Record<string, unknown> = {}) => i18n.t(k, o) as string;
@@ -168,6 +171,10 @@ export async function brewTeaCup(
       : t('tea.brewed', { name: item.name });
 
     const caffHint = caffMg > 0 ? caffeineHeadsUp([{ date, time, name: item.name, nutrients: { caffeine: caffMg } }]) : undefined;
+    const teaNudge = nudgeForTea(item.name, meta.teaType, opts.supplements ?? []);
+    if (teaNudge?.timerKind && teaNudge.timerMinutes) {
+      startRippleTimer(teaNudge.timerKind, teaNudge.timerMinutes);
+    }
     if (caffHint) {
       msg = `${msg}. ${caffHint}`;
     } else if (opts.supplements?.length) {
@@ -175,7 +182,11 @@ export async function brewTeaCup(
       const spaceNote = notes.find((n) => n.severity === 'space');
       if (spaceNote) {
         msg = `${msg} · ${t(spaceNote.key, { names: spaceNote.supplements.join(', ') })}`;
+      } else if (teaNudge) {
+        msg = `${msg} · ${t(teaNudge.key, teaNudge.params)}`;
       }
+    } else if (teaNudge) {
+      msg = `${msg} · ${t(teaNudge.key, teaNudge.params)}`;
     }
 
     useToast.getState().show(msg, combineUndos(undos));

@@ -143,7 +143,7 @@ export function buildReportDoc(i: ReportInput, include: Include, t: TFunction, l
   const ed = (d: string) => Date.parse(`${d}T12:00:00Z`) / 864e5;
   // supplements: their own section, never mixed with medicines. An item logged in both stores is shown once, under the one logged first.
   if (include.supplements) {
-    const rawRows: { base: Cell[]; taken: string }[] = [];
+    const rawRows: { base: Cell[]; taken: string; pct: number; doneCount: number; key: string }[] = [];
     const doneComps = (i.completions ?? []).filter((c) => !(c as { deletedAt?: unknown }).deletedAt && (c.status ?? 'done') === 'done' && inR(c.date, R));
     // one row per product: a supplement taken twice a day (a morning and an evening record) is ONE row, as on the shelf
     const hers = suppList.filter((s) => !(s.inventoryItemId == null && !s.ownedOn && !s.startedOn)); // a guide suggestion is not hers
@@ -168,19 +168,29 @@ export function buildReportDoc(i: ReportInput, include: Include, t: TFunction, l
       const winFrom = start > R.from ? start : R.from;
       const winTo = stop && stop < R.to ? stop : R.to;
       const totalDays = Math.max(1, Math.round(ed(winTo) - ed(winFrom)) + 1);
+      const pctVal = Math.min(100, Math.round((takenDates.size / totalDays) * 100));
       const taken = takenDates.size > 0
-        ? r('takenDays', { done: takenDates.size, total: totalDays, pct: Math.min(100, Math.round((takenDates.size / totalDays) * 100)) })
+        ? r('takenDays', { done: takenDates.size, total: totalDays, pct: pctVal })
         : '';
       rawRows.push({
         base: [{ text: suppLabel(g.name, lang), bold: true }, dose, first.startWhen ? formatStartWhen(first.startWhen, lang) : D(start), stop ? D(stop) : r('ongoing'), [reasons.join('. '), ch.length ? ch.map((c) => `${D(c.day)}: ${String(c.from)} > ${String(c.to ?? '')}`).join('; ') : ''].filter(Boolean).join('. ')],
         taken,
+        pct: pctVal,
+        doneCount: takenDates.size,
+        key: norm(g.name),
       });
     }
     const txt = (c: Cell | undefined) => (c === undefined ? '' : typeof c === 'string' ? c : c.text);
     const hasTaken = rawRows.some((x) => x.taken);
-    // short: the names and doses are in the summary line, so only what it lacks (the start date) is added, in one line
-    if (short && rawRows.length) section('supplements', r('supplements'), { t: 'p', text: rawRows.map((x) => `${txt(x.base[0])} (${r('sinceDate', { date: txt(x.base[2]) })}${x.taken ? `, ${x.taken}` : ''})`).join('; ') });
-    else if (rawRows.length) {
+    // short: show only the most active / commonly taken supplements (adherence >= 50% or top 5) as a clean concise summary instead of the full table
+    if (short && rawRows.length) {
+      const sorted = [...rawRows].sort((a, b) => b.pct - a.pct || b.doneCount - a.doneCount);
+      const frequent = hasTaken ? sorted.filter((x) => x.pct >= 50) : sorted;
+      const shown = (frequent.length ? frequent : sorted).slice(0, 5);
+      const omitted = rawRows.length - shown.length;
+      const line = shown.map((x) => `${txt(x.base[0])}${txt(x.base[1]) ? ` ${txt(x.base[1])}` : ''} (${r('sinceDate', { date: txt(x.base[2]) })}${x.taken ? `, ${x.taken}` : ''})`).join('; ');
+      section('supplements', r('supplements'), { t: 'p', text: omitted > 0 ? `${line}; ${r('suppMoreOccasional', { count: omitted })}` : line });
+    } else if (rawRows.length) {
       const cols = hasTaken
         ? [{ label: r('colName'), w: 2.1 }, { label: r('colDose'), w: 2.1 }, { label: r('colTaken'), w: 1.7 }, { label: r('colStart'), w: 1.3 }, { label: r('colStop'), w: 1.3 }, { label: r('colNote'), w: 1.8 }]
         : [{ label: r('colName'), w: 2.3 }, { label: r('colDose'), w: 2.4 }, { label: r('colStart'), w: 1.5 }, { label: r('colStop'), w: 1.5 }, { label: r('colNote'), w: 2.2 }];
@@ -508,7 +518,22 @@ export function buildReportDoc(i: ReportInput, include: Include, t: TFunction, l
   const cur: string[] = [];
   if (include.meds) for (const m of medList) if (m.kind === 'medication' && (!m.endedOn || m.endedOn >= i.today) && (m.startedOn ?? '0') <= i.today) cur.push([m.name, m.dose].filter(Boolean).join(' '));
   const curS: string[] = [];
-  if (include.supplements) for (const g of groupRecords(suppList.filter((s2) => !s2.stoppedOn && (s2.ownedOn || s2.startedOn || s2.inventoryItemId)))) curS.push([suppLabel(g.name, lang), g.records.length > 1 ? [doseSummary(g), g.slots.map((x) => r(`suppSlot.${x}`)).join(' + ')].filter(Boolean).join(' ') : doseText(g.records[0])].filter(Boolean).join(' '));
+  if (include.supplements) {
+    const activeGroups = groupRecords(suppList.filter((s2) => !s2.stoppedOn && (s2.ownedOn || s2.startedOn || s2.inventoryItemId)));
+    const doneCompsTop = (i.completions ?? []).filter((c) => !(c as { deletedAt?: unknown }).deletedAt && (c.status ?? 'done') === 'done' && inR(c.date, R));
+    const ranked = activeGroups.map((g) => {
+      const ids = new Set(g.records.map((x) => x.id));
+      const days = new Set(doneCompsTop.filter((c) => ids.has(c.itemId)).map((c) => c.date)).size;
+      return { g, days, label: [suppLabel(g.name, lang), g.records.length > 1 ? [doseSummary(g), g.slots.map((x) => r(`suppSlot.${x}`)).join(' + ')].filter(Boolean).join(' ') : doseText(g.records[0])].filter(Boolean).join(' ') };
+    });
+    if (short && ranked.length > 5) {
+      const top = [...ranked].sort((a, b) => b.days - a.days).slice(0, 5);
+      for (const x of top) curS.push(x.label);
+      curS.push(r('suppMoreOccasional', { count: ranked.length - top.length }));
+    } else {
+      for (const x of ranked) curS.push(x.label);
+    }
+  }
   if (cur.length) sRows.push([r('currentMeds'), cur.join('; ')]);
   if (curS.length) sRows.push([r('currentSupps'), curS.join('; ')]);
   if (include.cycle) {

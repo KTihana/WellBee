@@ -1,22 +1,55 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Minus, Plus } from 'lucide-react';
 import { Button, Card, Chip, CloseButton, RemoveButton, SwipeRow } from '../../components/ui';
-import { Sheet } from '../calendar/Sheet.tsx';
-import { saveStaple, useStapleStates } from './dailyStaples.ts';
+import { search as searchFoods, type FoodHit } from '../../lib/foods';
 import type { StapleDef } from '../../lib/dailyStaples.ts';
+import { Sheet } from '../calendar/Sheet.tsx';
+import { foodName } from './foodEntry.ts';
+import { addCustomStaple, saveStaple, useStapleStates } from './dailyStaples.ts';
 import './stapleStrings.ts';
 
-/** Settings / Habits > Daily foods: each staple that is on is a row (tap = change the amount, swipe or the trash in the sheet = remove, with Undo); removed ones come back with one tap. */
+/** Settings / Habits > Daily foods (also opened from Today's "Every day" Edit): toggle/rename/remove built-ins or add your own daily ticks. */
 export function DailyFoodsSettings({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'hr' ? 'hr' : 'en';
   const states = useStapleStates();
   const [open, setOpen] = useState<string | null>(null);
   const [revealed, setRevealed] = useState<string | null>(null);
-  const nameOf = (d: StapleDef) => (i18n.language === 'hr' ? d.hr : d.en);
-  const on = states.filter((s) => s.on), off = states.filter((s) => !s.on);
+  const [draftName, setDraftName] = useState('');
+  const [newLabel, setNewLabel] = useState('');
+  const [pickedFood, setPickedFood] = useState<{ id: string; name: string; grams: number } | null>(null);
+  const [hits, setHits] = useState<FoodHit[]>([]);
+
+  const nameOf = (d: StapleDef) => (lang === 'hr' ? d.hr : d.en);
+  const on = states.filter((s) => s.on), off = states.filter((s) => !s.on && !s.def.custom);
   const cur = states.find((s) => s.def.key === open);
+
+  useEffect(() => {
+    setDraftName(cur ? nameOf(cur.def) : '');
+  }, [open]);
+
+  useEffect(() => {
+    const q = newLabel.trim();
+    if (q.length < 2 || pickedFood) { setHits([]); return; }
+    let cancelled = false;
+    void searchFoods(q, 4).then((res) => { if (!cancelled) setHits(res); }).catch(() => { if (!cancelled) setHits([]); });
+    return () => { cancelled = true; };
+  }, [newLabel, pickedFood]);
+
   const remove = (d: StapleDef) => { setOpen(null); void saveStaple(d, { on: false }, t('staples.off', { name: nameOf(d) })); };
+  const handleAdd = async () => {
+    const label = newLabel.trim();
+    if (!label) return;
+    await addCustomStaple({
+      label,
+      ...(pickedFood ? { foodId: pickedFood.id, pieceGrams: pickedFood.grams } : {}),
+    });
+    setNewLabel('');
+    setPickedFood(null);
+    setHits([]);
+  };
+
   const body = (
     <>
       {!embedded && <div className="ui-card__title">{t('staples.settingsTitle')}</div>}
@@ -30,6 +63,44 @@ export function DailyFoodsSettings({ embedded = false }: { embedded?: boolean } 
           </button>
         </SwipeRow>
       ))}
+      <div className="field" style={{ marginTop: 'var(--space-2)' }}>
+        <label htmlFor="staple-add-input" className="field__label">{t('staples.addLabel')}</label>
+        <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
+          <input
+            id="staple-add-input"
+            className="input"
+            type="text"
+            value={newLabel}
+            placeholder={t('staples.addPlaceholder')}
+            onChange={(e) => { setNewLabel(e.target.value); if (pickedFood) setPickedFood(null); }}
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void handleAdd(); } }}
+            data-testid="staple-custom-input"
+          />
+          <Button type="button" variant="primary" size="sm" disabled={!newLabel.trim()} onClick={() => void handleAdd()} data-testid="staple-custom-add">
+            {t('staples.addBtn')}
+          </Button>
+        </div>
+        {pickedFood && (
+          <div className="ui-chips" style={{ marginTop: 'var(--space-1)' }}>
+            <Chip active onClick={() => setPickedFood(null)}>
+              {t('staples.linkedFood', { name: pickedFood.name, g: pickedFood.grams })} ×
+            </Chip>
+          </div>
+        )}
+        {!pickedFood && hits.length > 0 && (
+          <div className="ui-chips" style={{ marginTop: 'var(--space-1)' }}>
+            {hits.map((h) => {
+              const fn = foodName(h.food, lang);
+              const g = h.food.portions[0]?.grams ?? 10;
+              return (
+                <Chip key={h.food.id} onClick={() => { setPickedFood({ id: h.food.id, name: fn, grams: g }); if (!newLabel.trim()) setNewLabel(fn); }}>
+                  <Plus className="quick__plus" aria-hidden="true" />{fn} ({g} g)
+                </Chip>
+              );
+            })}
+          </div>
+        )}
+      </div>
       {off.length > 0 && (
         <div className="ui-chips">
           {off.map(({ def }) => <Chip key={def.key} onClick={() => void saveStaple(def, { on: true })} data-testid="staple-set-add"><Plus className="quick__plus" aria-hidden="true" />{t('staples.addOne', { name: nameOf(def) })}</Chip>)}
@@ -40,6 +111,17 @@ export function DailyFoodsSettings({ embedded = false }: { embedded?: boolean } 
           <div className="sheet__body" data-testid="staple-sheet">
             <div className="sheet__head"><h2 id="staple-sheet-title" className="ui-card__title">{nameOf(cur.def)}</h2><CloseButton onClick={() => setOpen(null)} /></div>
             <div className="field">
+              <label htmlFor="staple-edit-name" className="field__label">{t('staples.nameLabel')}</label>
+              <input
+                id="staple-edit-name"
+                className="input"
+                type="text"
+                value={draftName}
+                onChange={(e) => setDraftName(e.target.value)}
+                data-testid="staple-name-input"
+              />
+            </div>
+            <div className="field">
               <span className="field__label">{t('staples.amount')}</span>
               <div className="staples-set__step">
                 <button type="button" className="icon-btn" aria-label="-" disabled={cur.pieces <= 1} onClick={() => void saveStaple(cur.def, { pieces: cur.pieces - 1 })} data-testid="staple-minus"><Minus className="nav-icon" aria-hidden="true" /></button>
@@ -49,7 +131,11 @@ export function DailyFoodsSettings({ embedded = false }: { embedded?: boolean } 
             </div>
             <div className="sheet__actions">
               <RemoveButton label={t('staples.remove')} onClick={() => remove(cur.def)} data-testid="staple-remove" />
-              <Button type="button" variant="primary" className="sheet__save" onClick={() => setOpen(null)} data-testid="staple-done">{t('staples.done')}</Button>
+              <Button type="button" variant="primary" className="sheet__save" onClick={() => {
+                const nextName = draftName.trim();
+                if (nextName && nextName !== nameOf(cur.def)) void saveStaple(cur.def, { label: nextName }, t('staples.amountSaved'));
+                setOpen(null);
+              }} data-testid="staple-done">{t('staples.done')}</Button>
             </div>
           </div>
         )}

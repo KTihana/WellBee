@@ -6,12 +6,13 @@ import type { Entity, FoodLogEntry, MealSlot, SupplementStackItem } from './db/e
  * To add another staple later, add a line to DAILY_STAPLES (a food id from the bundled database, grams per piece, the meal it is logged in).
  */
 export interface StapleDef {
-  key: string; foodId: string; meal: MealSlot;
-  /** weight of one piece, in grams */
+  key: string; foodId?: string; meal: MealSlot;
+  /** weight of one piece, in grams (used when foodId is set) */
   pieceGrams: number; defaultPieces: number;
   /** on for everyone until she removes it (the first staple was asked for) */
   defaultOn: boolean;
   en: string; hr: string;
+  custom?: boolean;
   /** a nutrient the Why? and the "a lot" line are about */
   nutrient?: { key: 'se'; label: { en: string; hr: string }; /** more than this many pieces a day gets the quiet line */ lotFrom: number };
 }
@@ -26,20 +27,47 @@ export const DAILY_STAPLES: readonly StapleDef[] = [
 export const stapleDef = (key: string): StapleDef | undefined => DAILY_STAPLES.find((s) => s.key === key);
 
 /** The saved choice for one staple. No record = the default. `on: false` is a removal that merges across devices. */
-export interface StapleRecord extends Entity { staple: string; on: boolean; pieces: number; at: string }
+export interface StapleRecord extends Entity {
+  staple: string; on: boolean; pieces: number; at: string;
+  custom?: boolean; label?: string; foodId?: string; meal?: MealSlot; pieceGrams?: number;
+}
 export const stapleRecordId = (key: string) => `staple:${key}`;
 
 export interface StapleState { def: StapleDef; on: boolean; pieces: number }
 export function stapleStates(records: readonly StapleRecord[]): StapleState[] {
-  return DAILY_STAPLES.map((def) => {
+  const builtIn = DAILY_STAPLES.map((def) => {
     const r = records.find((x) => x.id === stapleRecordId(def.key) && !x.deletedAt);
     const pieces = r && r.pieces >= 1 && r.pieces <= 10 ? Math.round(r.pieces) : def.defaultPieces;
-    return { def, on: r ? r.on : def.defaultOn, pieces };
+    const label = r?.label?.trim();
+    const resolved = label ? { ...def, en: label, hr: label } : def;
+    return { def: resolved, on: r ? r.on : def.defaultOn, pieces };
   });
+  const builtInKeys = new Set(DAILY_STAPLES.map((d) => d.key));
+  const custom = records
+    .filter((r) => !r.deletedAt && r.custom && r.on && !builtInKeys.has(r.staple) && (r.label ?? '').trim())
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+    .map((r) => {
+      const label = r.label!.trim();
+      const pieces = r.pieces >= 1 && r.pieces <= 10 ? Math.round(r.pieces) : 1;
+      const def: StapleDef = {
+        key: r.staple,
+        foodId: r.foodId,
+        meal: r.meal ?? 'snack',
+        pieceGrams: r.pieceGrams && r.pieceGrams > 0 ? r.pieceGrams : 10,
+        defaultPieces: 1,
+        defaultOn: true,
+        en: label,
+        hr: label,
+        custom: true,
+      };
+      return { def, on: true, pieces };
+    });
+  return [...builtIn, ...custom];
 }
 
 /** Today's live entries of the staple's food: the tick is "at least one". */
 export function entriesOfStaple(entries: readonly FoodLogEntry[], def: StapleDef): FoodLogEntry[] {
+  if (!def.foodId) return [];
   return entries.filter((e) => !e.deletedAt && e.foodRef?.kind === 'food' && e.foodRef.id === def.foodId);
 }
 

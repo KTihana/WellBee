@@ -17,6 +17,9 @@ import { startPatch, type StartWhen } from '../../lib/approxDate.ts';
 import { suppLabel } from '../../lib/supplements/names.ts';
 import { groupKeyOf } from '../../lib/supplements/shelf.ts';
 import { stockPerDay, takeOf } from '../../lib/supplements/dose.ts';
+import { nudgeForSupplement } from '../../lib/ripples/rules.ts';
+import { startRippleTimer } from '../../lib/ripples/timers.ts';
+import '../../lib/ripples/strings.ts';
 import './strings.ts';
 
 const t = (k: string, o: Record<string, unknown> = {}) => i18n.t(k, o) as string;
@@ -164,7 +167,9 @@ async function untickOne(s: SupplementStackItem, row: CalendarCompletion): Promi
 export async function toggle(s: SupplementStackItem, date: DateKey): Promise<void> {
   try {
     const row = (await takenOn(date)).find((r) => r.itemId === s.id);
-    const todaysFoods = matchingFoodEntries(s, await foodLog().list(date));
+    const dayFoods = await foodLog().list(date);
+    const todaysFoods = matchingFoodEntries(s, dayFoods);
+    let tickedNow = false;
     if (row || todaysFoods.length > 0) {
       if (row) await untickOne(s, row);
       for (const f of todaysFoods) await foodLog().remove(f.id);
@@ -172,8 +177,16 @@ export async function toggle(s: SupplementStackItem, date: DateKey): Promise<voi
       await tickOne(s, date);
       const entry = await buildFoodForSupplement(s, date);
       if (entry) await foodLog().create(entry);
+      tickedNow = true;
     }
     await syncList(s);
+    if (tickedNow && date === dayKeyOf()) {
+      const nudge = nudgeForSupplement(s.name, dayFoods);
+      if (nudge) {
+        if (nudge.timerKind && nudge.timerMinutes) startRippleTimer(nudge.timerKind, nudge.timerMinutes);
+        useToast.getState().show(t(nudge.key, nudge.params));
+      }
+    }
   } catch { fail(); }
 }
 

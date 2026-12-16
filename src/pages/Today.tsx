@@ -20,6 +20,7 @@ import { MoreToday } from '../features/today/MoreToday';
 import { ReviewNudge } from '../features/review/ReviewNudge';
 import { TodayNotes } from '../features/today/TodayNotes';
 import { TodaySummary } from '../features/today/TodaySummary';
+import { RipplesCard } from '../features/today/RipplesCard';
 import { TopActions } from '../features/today/TopActions';
 import { useNow } from '../features/today/useNow';
 import { YourPlan } from '../features/today/YourPlan';
@@ -90,6 +91,7 @@ export function Today() {
     { id: 'notes', node: <TodayNotes />, className: 'sortable-item--strip' },
     { id: 'pending', node: <PendingCard /> },
     { id: 'summary', node: <TodaySummary day={day} />, className: 'sortable-item--half' },
+    { id: 'ripples', node: <RipplesCard day={day} />, className: 'sortable-item--half' },
     ...(checkinOnTop ? checkin : []),
     { id: 'period', node: <PeriodCard day={day} />, className: 'sortable-item--half' },
     { id: 'headsup', node: <HeadsUpCard /> },
