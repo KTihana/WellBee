@@ -15,6 +15,7 @@ import { CoachLine, useCoach } from './Coach.tsx';
 import { GeneCues } from '../fitness/GeneCues.tsx';
 import { applySuggestion } from '../../lib/fitness/progress.ts';
 import { addExerciseTo, addSetTo, removeExerciseFrom, removeSetFrom, editExercise, swapExerciseIn, useLive, type Session } from './session.ts';
+import { cardioPaceSpeed } from '../fitness/exerciseRows.ts';
 import { exLabel, routineLabel } from '../fitness/names.ts';
 
 /** Live workout: current exercise open with its sets, the rest as one-line rows, a calm rest bar and Finish at the bottom. */
@@ -163,41 +164,67 @@ function Current({ s, ei, swapping, onSwap, tick, startHold, setSet, upd, reveal
         <Cues name={e.name} />
       </Card>
       <Card className="live-setcard" data-testid="live-sets-card">
-        <ul className="live-sets">
-          {e.sets.map((x, si) => (
-            <li key={si}>
-              <SwipeRow id={`${e.id}-${si}`} revealed={revealed === `${e.id}-${si}`} setRevealed={setRevealed} onRemove={() => removeWith((c) => removeSetFrom(c, ei, si))} label={t('live.set', { n: si + 1 })} testId="live-set-entry">
-              <div className="live-set" data-done={x.done || undefined} data-current={si === curSet || undefined} data-testid="live-set">
-              <span className="live-set__n">{t('live.set', { n: si + 1 })}</span>
-              {e.timed ? (
-                <>
-                  <NumField value={x.seconds} onChange={(v) => setSet(ei, si, { seconds: v ?? 0 })} unit={t('live.sec')} label={t('live.secOf', { n: si + 1 })} testId="live-secs" />
-                  {x.done || !x.seconds ? <span aria-hidden="true" /> : (
-                    <Button className="live-hold-start" onClick={() => startHold(ei, si)} aria-label={t('live.startHold', { time: mmss(x.seconds) })} disabled={!!s.hold} data-testid="live-hold-start"><TimerIcon className="nav-icon" aria-hidden="true" /></Button>
-                  )}
-                </>
-              ) : (
-                <>
-                  <NumField value={x.reps} onChange={(v) => setSet(ei, si, { reps: v ?? 0 })} unit={t('live.reps')} label={t('live.repsOf', { n: si + 1 })} testId="live-reps" />
-                  <NumField value={x.weightKg} onChange={(v) => setSet(ei, si, { weightKg: v })} unit={kg} label={t('live.kgOf', { n: si + 1 })} decimal testId="live-kg" />
-                </>
-              )}
-              <button type="button" className="cal-occ__tick live-tick" aria-pressed={x.done} aria-label={t(x.done ? 'live.untickSet' : 'live.tickSet', { n: si + 1 })} onClick={() => tick(ei, si)} data-testid="live-tick">
-                <TickMark />
-              </button>
+        {e.cardio ? (() => {
+          const x = e.sets[0] ?? { reps: 0, seconds: 1200, done: false };
+          const mins = x.seconds != null ? Math.round((x.seconds / 60) * 10) / 10 : undefined;
+          const km = x.distanceM != null ? Math.round((x.distanceM / 1000) * 100) / 100 : undefined;
+          const pace = cardioPaceSpeed(x.seconds, x.distanceM);
+          return (
+            <div className="fit-cardio" data-testid="live-cardio">
+              <div className="fit-boxes fit-boxes--2">
+                <NumField value={mins} onChange={(v) => setSet(ei, 0, { seconds: v != null ? Math.round(v * 60) : undefined })} unit="min" label={t('fit.cardio.timeMin')} decimal testId="live-cardio-min" />
+                <NumField value={km} onChange={(v) => setSet(ei, 0, { distanceM: v != null ? Math.round(v * 1000) : undefined })} unit="km" label={t('fit.cardio.distanceKm')} decimal testId="live-cardio-km" />
+                <NumField value={x.elevationM} onChange={(v) => setSet(ei, 0, { elevationM: v })} unit="m" label={t('fit.cardio.climbedM')} testId="live-cardio-elev" />
+                <NumField value={x.kcal} onChange={(v) => setSet(ei, 0, { kcal: v })} unit="kcal" label={t('fit.cardio.kcal')} testId="live-cardio-kcal" />
               </div>
-              </SwipeRow>
-            </li>
-          ))}
-        </ul>
-        <div className="live-now__foot">
-          <Button size="sm" onClick={() => upd((c) => addSetTo(c, ei))} data-testid="live-add-set"><Plus className="nav-icon" aria-hidden="true" />{t('live.addSet')}</Button>
-          <div className="live-restset">
-            <span className="ui-muted">{t('live.rest')} {mmss(e.restSec)}</span>
-            <button type="button" className="icon-btn" aria-label={t('live.restShorter')} onClick={() => upd((c) => editExercise(c, ei, (x) => ({ ...x, restSec: clampRest(x.restSec - REST_STEP_SEC) })))}><Minus className="nav-icon" aria-hidden="true" /></button>
-            <button type="button" className="icon-btn" aria-label={t('live.restLonger')} onClick={() => upd((c) => editExercise(c, ei, (x) => ({ ...x, restSec: clampRest(x.restSec + REST_STEP_SEC) })))}><Plus className="nav-icon" aria-hidden="true" /></button>
-          </div>
-        </div>
+              {pace && <p className="ui-muted fit-cardio__pace">{t('fit.cardio.paceSpeed', { pace: pace.pace, speed: pace.speedKmh })}</p>}
+              <div className="live-now__foot">
+                <span className="ui-muted">{t('fit.cardio.more')}</span>
+                <button type="button" className="cal-occ__tick live-tick" aria-pressed={x.done} aria-label={t(x.done ? 'live.untickSet' : 'live.tickSet', { n: 1 })} onClick={() => tick(ei, 0)} data-testid="live-tick">
+                  <TickMark />
+                </button>
+              </div>
+            </div>
+          );
+        })() : (
+          <>
+            <ul className="live-sets">
+              {e.sets.map((x, si) => (
+                <li key={si}>
+                  <SwipeRow id={`${e.id}-${si}`} revealed={revealed === `${e.id}-${si}`} setRevealed={setRevealed} onRemove={() => removeWith((c) => removeSetFrom(c, ei, si))} label={t('live.set', { n: si + 1 })} testId="live-set-entry">
+                  <div className="live-set" data-done={x.done || undefined} data-current={si === curSet || undefined} data-testid="live-set">
+                  <span className="live-set__n">{t('live.set', { n: si + 1 })}</span>
+                  {e.timed ? (
+                    <>
+                      <NumField value={x.seconds} onChange={(v) => setSet(ei, si, { seconds: v ?? 0 })} unit={t('live.sec')} label={t('live.secOf', { n: si + 1 })} testId="live-secs" />
+                      {x.done || !x.seconds ? <span aria-hidden="true" /> : (
+                        <Button className="live-hold-start" onClick={() => startHold(ei, si)} aria-label={t('live.startHold', { time: mmss(x.seconds) })} disabled={!!s.hold} data-testid="live-hold-start"><TimerIcon className="nav-icon" aria-hidden="true" /></Button>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <NumField value={x.reps} onChange={(v) => setSet(ei, si, { reps: v ?? 0 })} unit={t('live.reps')} label={t('live.repsOf', { n: si + 1 })} testId="live-reps" />
+                      <NumField value={x.weightKg} onChange={(v) => setSet(ei, si, { weightKg: v })} unit={kg} label={t('live.kgOf', { n: si + 1 })} decimal testId="live-kg" />
+                    </>
+                  )}
+                  <button type="button" className="cal-occ__tick live-tick" aria-pressed={x.done} aria-label={t(x.done ? 'live.untickSet' : 'live.tickSet', { n: si + 1 })} onClick={() => tick(ei, si)} data-testid="live-tick">
+                    <TickMark />
+                  </button>
+                  </div>
+                  </SwipeRow>
+                </li>
+              ))}
+            </ul>
+            <div className="live-now__foot">
+              <Button size="sm" onClick={() => upd((c) => addSetTo(c, ei))} data-testid="live-add-set"><Plus className="nav-icon" aria-hidden="true" />{t('live.addSet')}</Button>
+              <div className="live-restset">
+                <span className="ui-muted">{t('live.rest')} {mmss(e.restSec)}</span>
+                <button type="button" className="icon-btn" aria-label={t('live.restShorter')} onClick={() => upd((c) => editExercise(c, ei, (x) => ({ ...x, restSec: clampRest(x.restSec - REST_STEP_SEC) })))}><Minus className="nav-icon" aria-hidden="true" /></button>
+                <button type="button" className="icon-btn" aria-label={t('live.restLonger')} onClick={() => upd((c) => editExercise(c, ei, (x) => ({ ...x, restSec: clampRest(x.restSec + REST_STEP_SEC) })))}><Plus className="nav-icon" aria-hidden="true" /></button>
+              </div>
+            </div>
+          </>
+        )}
       </Card>
       <GeneCues name={e.name} />
     </>

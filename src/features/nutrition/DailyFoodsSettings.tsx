@@ -63,12 +63,12 @@ export function DailyFoodsSettings({ embedded = false }: { embedded?: boolean } 
           </button>
         </SwipeRow>
       ))}
-      <div className="field" style={{ marginTop: 'var(--space-2)' }}>
+      <div className="field staples-set__add">
         <label htmlFor="staple-add-input" className="field__label">{t('staples.addLabel')}</label>
-        <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
+        <div className="staples-set__addrow">
           <input
             id="staple-add-input"
-            className="input"
+            className="ui-input staples-set__input"
             type="text"
             value={newLabel}
             placeholder={t('staples.addPlaceholder')}
@@ -114,7 +114,7 @@ export function DailyFoodsSettings({ embedded = false }: { embedded?: boolean } 
               <label htmlFor="staple-edit-name" className="field__label">{t('staples.nameLabel')}</label>
               <input
                 id="staple-edit-name"
-                className="input"
+                className="ui-input"
                 type="text"
                 value={draftName}
                 onChange={(e) => setDraftName(e.target.value)}

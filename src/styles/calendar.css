@@ -85,7 +85,8 @@
   .cal-occ--skipped .cal-occ__main { opacity: .45; }
   .cal-occ--skipped .cal-occ__box { border-style: dashed; opacity: .45; }
   .cal-occ-wrap { display: grid; gap: 0; }
-  .cal-occ__subbar { display: flex; align-items: center; margin-inline-start: calc(var(--tap) + var(--space-4)); margin-block: calc(-1 * var(--space-1)) var(--space-2); }
+  .cal-occ-wrap + .cal-occ-wrap { padding-top: var(--space-2); border-top: var(--hairline-w) solid var(--color-border); }
+  .cal-occ__subbar { display: flex; align-items: center; margin-inline-start: calc(var(--tap) + var(--space-1) + var(--space-3) + var(--space-4)); margin-block: var(--space-1) var(--space-3); }
   .cal-occ__toggle { display: inline-flex; align-items: center; gap: var(--space-1); min-height: calc(var(--tap) - var(--space-5)); padding: var(--space-1) var(--space-3); font: inherit; font-size: var(--text-chip); font-weight: 600; color: var(--color-ink-muted); background: var(--color-chip-tint); border: var(--border); border-radius: var(--radius-chip); cursor: pointer; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
   .cal-occ__toggle:hover { color: var(--color-ink); background: var(--color-surface-hover, var(--color-card-border)); }
   .cal-occ__toggle:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 1px; }

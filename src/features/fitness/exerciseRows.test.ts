@@ -35,9 +35,28 @@ describe('done / not done per day', () => {
     expect(tickAction({ routine, row: rows[1], day: '2026-11-13', on: false, workouts: [w1, q] })).toEqual({ kind: 'remove', id: 'q' });
     expect(tickAction({ routine, row: rows[0], day: '2026-11-13', on: false, workouts: [w1, q] })).toEqual({ kind: 'none' });
   });
-  it('a guided workout (with a calendar item) is never changed by a tick', () => {
+  it('ticking merges into an existing same-day guided workout instead of spawning a duplicate', () => {
     const guided = wk({ id: 'g', date: '2026-11-13', itemId: 'item', exercises: [{ name: 'Plank', sets: [{ seconds: 30, done: true }] }] });
-    expect(tickAction({ routine, row: rows[1], day: '2026-11-13', on: true, workouts: [guided] }).kind).toBe('create');
+    const act = tickAction({ routine, row: rows[1], day: '2026-11-13', on: true, workouts: [guided] });
+    expect(act.kind).toBe('update');
+    if (act.kind === 'update') expect(act.id).toBe('g');
+  });
+  it('detects Treadmill as cardio (unit min) and formats pace/speed & varying logged sets cleanly', async () => {
+    const { isCardioName, cardioPaceSpeed, loggedSummary, rowFromStep } = await import('./exerciseRows.ts');
+    expect(isCardioName('Treadmill')).toBe(true);
+    expect(isCardioName('Row')).toBe(false);
+    expect(rowFromStep({ id: 't1', title: 'Treadmill' }).unit).toBe('min');
+    const pace = cardioPaceSpeed(16 * 60 + 3, 1050);
+    expect(pace).toEqual({ pace: '15:17', speedKmh: 3.9 });
+    expect(loggedSummary(
+      { id: 'h1', title: 'Hip abduction', unit: 'reps', sets: 4, reps: 10, weightKg: 70 },
+      [
+        { reps: 10, weightKg: 70, done: true },
+        { reps: 10, weightKg: 70, done: true },
+        { reps: 10, weightKg: 70, done: true },
+        { reps: 10, weightKg: 80, done: true },
+      ],
+    )).toBe('4 × 10 · 70–80 kg');
   });
 });
 

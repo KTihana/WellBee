@@ -12,6 +12,37 @@ import './strings.ts';
 export type { Occurrence } from '../../lib/calendar.ts';
 export interface DateRange { from: DateKey; to: DateKey }
 
+/** Collapse duplicate same-day workout occurrences of the same routine (e.g. legacy repeated one-offs), keeping the recurring/scheduled one and preserving 'done' status. */
+function dedupeRoutineOccurrences(occs: Occurrence[]): Occurrence[] {
+  const byKey = new Map<string, Occurrence>();
+  const out: Occurrence[] = [];
+  for (const o of occs) {
+    if (o.item.type === 'workout' && o.item.routineId && o.status !== 'skipped') {
+      const k = `${o.date}:${o.item.routineId}`;
+      const prev = byKey.get(k);
+      if (prev) {
+        const prevRecurring = prev.item.recurrence.kind !== 'once';
+        const curRecurring = o.item.recurrence.kind !== 'once';
+        if (curRecurring && !prevRecurring) {
+          const idx = out.indexOf(prev);
+          const merged: Occurrence = prev.status === 'done' && o.status !== 'done' ? { ...o, status: 'done' } : o;
+          if (idx >= 0) out[idx] = merged;
+          byKey.set(k, merged);
+        } else if (o.status === 'done' && prev.status !== 'done') {
+          const idx = out.indexOf(prev);
+          const merged: Occurrence = { ...prev, status: 'done' };
+          if (idx >= 0) out[idx] = merged;
+          byKey.set(k, merged);
+        }
+        continue;
+      }
+      byKey.set(k, o);
+    }
+    out.push(o);
+  }
+  return out;
+}
+
 const occCache = new Map<string, Occurrence[]>();
 let occVersion = 0;
 async function readOccurrences(from: DateKey, to: DateKey): Promise<Occurrence[]> {
@@ -21,7 +52,7 @@ async function readOccurrences(from: DateKey, to: DateKey): Promise<Occurrence[]
     // completions are date-indexed; widen the window so moved occurrences are found
     logService('calendarCompletions').repo.byDateRange(addYear(from, -1), to),
   ]);
-  const out = occurrencesInRange(items, done, from, to);
+  const out = dedupeRoutineOccurrences(occurrencesInRange(items, done, from, to));
   if (v === occVersion) occCache.set(`${from}|${to}`, out);
   return out;
 }

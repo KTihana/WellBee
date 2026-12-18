@@ -52,9 +52,11 @@ export function OccurrenceRow({ occ, onOpen }: { occ: Occurrence; onOpen: (o: Oc
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={(e) => end(e, true)} onPointerCancel={(e) => end(e, false)}>
           <GripVertical className="nav-icon" aria-hidden="true" />
         </button>
-        <span className="row-slot">
-          {status === 'pending' && <StartIcon routineId={item.routineId} itemId={occ.itemId} date={occ.date} title={routineLabel(item.routineId, item.title)} />}
-        </span>
+        {status === 'pending' && (
+          <span className="row-slot">
+            <StartIcon routineId={item.routineId} itemId={occ.itemId} date={occ.date} title={routineLabel(item.routineId, item.title)} />
+          </span>
+        )}
       </div>
       {target && (
         <div className="cal-occ__subbar">

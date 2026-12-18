@@ -24,8 +24,9 @@ const en = {
   },
   cue: { rep: 'Your sweet spot is {{min}} to {{max}} reps', joint: 'Keep it slow and controlled, ease in' },
   week: { title: 'This week', min: '{{n}} min', aria: '{{n}} minutes of movement this week, by day' },
-  recent: { title: 'Recent workouts', min: '{{n}} min' },
-  rows: { done: 'Mark {{name}} done', sets: '{{done}} of {{of}} sets', today: 'Today: {{done}} of {{of}} done', ticked: '{{name}} done', unticked: '{{name}} not done', notDone: 'not done', week: 'This week', bar: '{{day}}: {{done}} of {{of}} exercises', barNone: '{{day}}: nothing planned' },
+  recent: { title: 'Recent workouts', min: '{{n}} min', deleted: 'Workout removed', totalKcal: '{{n}} kcal' },
+  rows: { done: 'Mark {{name}} done', sets: '{{done}} of {{of}} sets', today: 'Today: {{done}} of {{of}} done', ticked: '{{name}} done', unticked: '{{name}} not done', notDone: 'not done', week: 'This week', bar: '{{day}}: {{done}} of {{of}} exercises', barNone: '{{day}}: nothing planned', todaySets: 'Logged today', setN: 'Set {{n}}', addSet: 'Add set', removeSet: 'Remove set {{n}}' },
+  cardio: { timeMin: 'Time (min)', distanceKm: 'Distance (km)', climbedM: 'Climbed (m)', kcal: 'Calories', avgHr: 'Avg HR', maxHr: 'Max HR', mets: 'METs', more: 'Heart rate & METs', paceSpeed: '{{pace}} min/km · {{speed}} km/h', logDone: 'Save' },
   builder: {
     title: 'New routine', editTitle: 'Edit routine', name: 'Routine name', namePh: 'Routine name', defaultName: 'My routine',
     dna: 'Picked for your DNA', basics: 'Popular exercises', starters: 'Quick starts', starter: { full: 'Full body', upper: 'Upper body', lower: 'Lower body', push: 'Push', pull: 'Pull', legs: 'Legs' }, group: { legs: 'Legs', push: 'Push', pull: 'Pull', core: 'Core' }, own: 'Write your own', ownPh: 'Exercise name',
@@ -61,8 +62,9 @@ const hr = {
   },
   cue: { rep: 'Tvoj najbolji raspon je {{min}} do {{max}} ponavljanja', joint: 'Polako i kontrolirano, uđi lagano' },
   week: { title: 'Ovaj tjedan', min: '{{n}} min', aria: '{{n}} minuta kretanja ovaj tjedan, po danima' },
-  recent: { title: 'Nedavni treninzi', min: '{{n}} min' },
-  rows: { done: 'Označi {{name}} kao gotovo', sets: '{{done}} od {{of}} serija', today: 'Danas: {{done}} od {{of}} gotovo', ticked: '{{name}} gotovo', unticked: '{{name}} nije gotovo', notDone: 'nije gotovo', week: 'Ovaj tjedan', bar: '{{day}}: {{done}} od {{of}} vježbi', barNone: '{{day}}: ništa planirano' },
+  recent: { title: 'Nedavni treninzi', min: '{{n}} min', deleted: 'Trening obrisan', totalKcal: '{{n}} kcal' },
+  rows: { done: 'Označi {{name}} kao gotovo', sets: '{{done}} od {{of}} serija', today: 'Danas: {{done}} od {{of}} gotovo', ticked: '{{name}} gotovo', unticked: '{{name}} nije gotovo', notDone: 'nije gotovo', week: 'Ovaj tjedan', bar: '{{day}}: {{done}} od {{of}} vježbi', barNone: '{{day}}: ništa planirano', todaySets: 'Zapisano danas', setN: 'Serija {{n}}', addSet: 'Dodaj seriju', removeSet: 'Ukloni seriju {{n}}' },
+  cardio: { timeMin: 'Vrijeme (min)', distanceKm: 'Udaljenost (km)', climbedM: 'Uspon (m)', kcal: 'Kalorije', avgHr: 'Prosj. puls', maxHr: 'Maks. puls', mets: 'METs', more: 'Puls i METs', paceSpeed: '{{pace}} min/km · {{speed}} km/h', logDone: 'Spremi' },
   builder: {
     title: 'Nova rutina', editTitle: 'Uredi rutinu', name: 'Naziv rutine', namePh: 'Naziv rutine', defaultName: 'Moja rutina',
     dna: 'Odabrano za tvoju DNA', basics: 'Popularne vježbe', starters: 'Brzi start', starter: { full: 'Cijelo tijelo', upper: 'Gornji dio tijela', lower: 'Donji dio tijela', push: 'Potisak', pull: 'Povlačenje', legs: 'Noge' }, group: { legs: 'Noge', push: 'Potisak', pull: 'Povlačenje', core: 'Trup' }, own: 'Upiši svoju', ownPh: 'Naziv vježbe',

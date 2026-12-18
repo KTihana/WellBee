@@ -87,9 +87,27 @@ export function dayMinutes(ws: Workout[], from: DateKey): number[] {
   return Array.from({ length: 7 }, (_, i) => { const d = addDays(from, i); return Math.round(alive(ws).filter((w) => w.date === d).reduce((s, w) => s + (w.durationMin || 0), 0)); });
 }
 
-/** Newest first. */
-export const recentWorkouts = (ws: Workout[], n = 4): Workout[] =>
-  [...alive(ws)].sort((a, b) => (b.date + (b.startedAt ?? '')).localeCompare(a.date + (a.startedAt ?? ''))).slice(0, n);
+/** Newest first, collapsing legacy same-day duplicates of the same routine into one combined entry. */
+export function recentWorkouts(ws: Workout[], n = 4): Workout[] {
+  const sorted = [...alive(ws)].sort((a, b) => (b.date + (b.startedAt ?? '')).localeCompare(a.date + (a.startedAt ?? '')));
+  const byKey = new Map<string, Workout>();
+  const out: Workout[] = [];
+  for (const w of sorted) {
+    const k = w.routineId ? `${w.date}:${w.routineId}` : null;
+    if (k && byKey.has(k)) {
+      const cur = byKey.get(k)!;
+      cur.durationMin = (cur.durationMin || 0) + (w.durationMin || 0);
+      if (w.kcalBurned) cur.kcalBurned = (cur.kcalBurned || 0) + w.kcalBurned;
+      const seen = new Set(cur.exercises.map((e) => exKey(e.name)));
+      for (const e of w.exercises) if (!seen.has(exKey(e.name))) { seen.add(exKey(e.name)); cur.exercises.push(e); }
+      continue;
+    }
+    const copy: Workout = { ...w, exercises: [...w.exercises] };
+    if (k) byKey.set(k, copy);
+    out.push(copy);
+  }
+  return out.slice(0, n);
+}
 
 /** Weeks in a row (Mon-Sun) with at least one workout. The current streak keeps going while this week is still open: it ends at last week if nothing is done yet this week. */
 export function weekStreaks(ws: Workout[], today: DateKey): { current: number; best: number } {

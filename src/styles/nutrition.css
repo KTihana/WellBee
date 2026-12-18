@@ -18,12 +18,15 @@
   .quick__same .ui-muted, .out__size .ui-muted { color: var(--color-btn-ink, var(--color-ink)); opacity: .75; }
 
   /* ---------- daily calories: goal row + sheet ---------- */
-  .cal-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--tap); padding: 0; font: inherit; font-size: var(--text-body); color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .cal-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--tap); padding: var(--space-2) 0; font: inherit; font-size: var(--text-body); color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
   div.cal-row { cursor: default; }
-  .cal-row__label { flex: none; font-weight: 600; }
-  .cal-row__extra { flex: 1; min-width: 0; text-align: right; font-size: var(--text-chip); }
-  .cal-row__chev { flex: none; width: var(--icon); height: var(--icon); margin-inline-start: calc(-1 * var(--space-2)); }
-  .cal-row:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
+  .cal-row__text { display: grid; gap: var(--space-1); min-width: 0; }
+  .cal-row__label { font-weight: 600; line-height: 1.25; }
+  .cal-row__extra { font-size: var(--text-chip); line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .cal-row__right { display: inline-flex; align-items: center; gap: var(--space-2); flex: none; }
+  .cal-row__total { font-size: var(--text-chip); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cal-row__chev { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--color-ink-muted); }
+  .cal-row:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
   .cal-note { min-height: calc(2 * 1.4em); font-size: var(--text-chip); }
   .cal-note a { color: inherit; text-decoration: underline; }
   .cal-suggest { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
@@ -41,8 +44,8 @@
   .summary__ring { display: block; padding: 0; margin: 0; font: inherit; color: inherit; background: none; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .summary__ring:disabled { cursor: default; }
   .summary__ring:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); }
-  /* footer rows (Daily calories, Why / Nutrients): standard 44px rows stacked with no extra gap; the blank above the first one is trimmed so legend -> text is one stack gap */
-  .summary > .cal-row { margin-block: calc(-0.5 * var(--tap-trim-text)) calc(-1 * (var(--gap-inner) + 0.5 * var(--tap-trim-text))); }
+  /* footer rows (Daily calories, Why / Nutrients): cleanly separated from the macro split above */
+  .summary > .cal-row { margin-block-start: var(--space-1); padding-block: var(--space-3) var(--space-1); border-top: var(--hairline-w) solid var(--color-border); }
   .summary__split { display: grid; gap: var(--space-2); }
   .summary__bars { flex: 1; min-width: 0; display: grid; gap: var(--space-4); }
   .bar { display: grid; gap: var(--space-2); }

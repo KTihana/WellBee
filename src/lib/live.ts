@@ -33,10 +33,18 @@ export const canGoLive = (r: Pick<Routine, 'steps'> | undefined): boolean => !!r
 
 /* ---------- workout ---------- */
 
-/** A set is reps (and kg) or, for a timed exercise (plank), the seconds to hold: `seconds` is the target while planned and the time held once done. */
-export interface LiveSet { reps: number; weightKg?: number; seconds?: number; done: boolean }
-export interface LiveExercise { /** a hold (plank): sets count seconds, not reps */ timed?: boolean; /** the routine step's planned reps (the progress coach uses them as the top of the rep range) */ plannedReps?: number; id: ID; /** the routine step it came from (absent for exercises added today) */ stepId?: ID; name: string; sets: LiveSet[]; restSec: number }
-export type LastLift = { reps: number; weightKg?: number; seconds?: number }[];
+/** A set is reps (and kg), a timed hold (seconds), or a cardio session (seconds + distance/elevation/kcal/HR/METs). */
+export interface LiveSet { reps: number; weightKg?: number; seconds?: number; distanceM?: number; elevationM?: number; kcal?: number; avgHr?: number; maxHr?: number; mets?: number; done: boolean }
+export interface LiveExercise { /** a hold (plank): sets count seconds, not reps */ timed?: boolean; /** cardio machine (treadmill, cycling, walk): time, distance, climbed, calories */ cardio?: boolean; /** the routine step's planned reps (the progress coach uses them as the top of the rep range) */ plannedReps?: number; id: ID; /** the routine step it came from (absent for exercises added today) */ stepId?: ID; name: string; sets: LiveSet[]; restSec: number }
+export type LastLift = { reps: number; weightKg?: number; seconds?: number; distanceM?: number; elevationM?: number; kcal?: number }[];
+
+const LIVE_CARDIO_RE = /\b(treadmill|traka|run|running|jog|jogging|tr[cč]anj|walk|walking|hodanj|bike|cycling|bicikl|elliptical|orbitrek|stair|stepper|rowing|rower|veslanj|swim|swimming|plivanj|cardio|kardio|spin|hiit|erg)\b/i;
+
+export function isCardioStep(step: { title: string; exerciseRef?: string; sets?: number }): boolean {
+  const lib = exerciseById(step.exerciseRef) ?? exerciseByName(step.title);
+  if (lib) return lib.kind === 'cardio';
+  return step.sets == null && LIVE_CARDIO_RE.test(step.title.trim()) || LIVE_CARDIO_RE.test(step.title.trim());
+}
 
 /** Default hold in seconds when a timed exercise has no number yet. */
 export const DEFAULT_HOLD_SEC = 30;
@@ -63,13 +71,31 @@ export function lastSets(workouts: Workout[], name: string, beforeDate?: DateKey
   for (const w of sorted) {
     const ex = w.exercises.find((e) => sameName(e.name, name));
     const done = ex?.sets.filter((s) => s.done && (s.reps != null || s.seconds != null)) ?? [];
-    if (done.length) return done.map((s) => ({ reps: s.reps ?? DEFAULT_REPS, weightKg: s.weightKg, ...(s.seconds != null ? { seconds: s.seconds } : {}) }));
+    if (done.length) return done.map((s) => ({ reps: s.reps ?? DEFAULT_REPS, weightKg: s.weightKg, ...(s.seconds != null ? { seconds: s.seconds } : {}), ...(s.distanceM != null ? { distanceM: s.distanceM } : {}), ...(s.elevationM != null ? { elevationM: s.elevationM } : {}), ...(s.kcal != null ? { kcal: s.kcal } : {}) }));
   }
   return undefined;
 }
 
-/** Smart default: same number of sets, reps and kg as last time; otherwise the routine's numbers (3 x 10). */
-export function buildExercise(step: { id?: ID; title: string; exerciseRef?: string; sets?: number; reps?: number; weightKg?: number; restSec?: number; durationSec?: number }, last: LastLift | undefined, id: ID): LiveExercise {
+/** Smart default: same number of sets, reps and kg as last time; otherwise the routine's numbers (3 x 10). Cardio gets 1 cardio session row. */
+export function buildExercise(step: { id?: ID; title: string; exerciseRef?: string; sets?: number; reps?: number; weightKg?: number; restSec?: number; durationSec?: number; distanceM?: number; elevationM?: number; kcal?: number }, last: LastLift | undefined, id: ID): LiveExercise {
+  if (isCardioStep(step)) {
+    const l = last?.[0];
+    return {
+      id,
+      stepId: step.id,
+      name: step.title,
+      cardio: true,
+      restSec: 0,
+      sets: [{
+        reps: 0,
+        seconds: l?.seconds ?? step.durationSec ?? 1200,
+        ...(l?.distanceM != null ? { distanceM: l.distanceM } : step.distanceM != null ? { distanceM: step.distanceM } : {}),
+        ...(l?.elevationM != null ? { elevationM: l.elevationM } : step.elevationM != null ? { elevationM: step.elevationM } : {}),
+        ...(l?.kcal != null ? { kcal: l.kcal } : step.kcal != null ? { kcal: step.kcal } : {}),
+        done: false,
+      }],
+    };
+  }
   const base = Math.max(1, Math.round(step.sets ?? DEFAULT_SETS));
   const n = last?.length ?? base;
   const timed = isTimedStep(step);
@@ -146,23 +172,55 @@ export function cardioWorkout(o: { title: string; routineId?: ID; itemId?: ID; d
   };
 }
 
-/** The saved record. Exercises without a done set are left out; sets keep reps/weight/done. */
+/** The saved record. Exercises without a done set are left out; sets keep reps/weight/cardio/done. */
 export function toWorkout(o: { title: string; routineId?: ID; itemId?: ID; date: DateKey; exercises: LiveExercise[]; startedAt: number; endedAt: number }): Omit<Workout, 'id' | 'createdAt' | 'updatedAt'> {
   const exercises = o.exercises.filter((e) => e.sets.some((s) => s.done))
-    .map((e) => ({ name: e.name, restSec: e.restSec, sets: e.sets.map((s) => (e.timed ? { seconds: s.seconds ?? DEFAULT_HOLD_SEC, done: s.done } : { reps: s.reps, ...(s.weightKg != null ? { weightKg: s.weightKg } : {}), done: s.done })) }));
+    .map((e) => ({
+      name: e.name,
+      restSec: e.restSec,
+      sets: e.sets.map((s) => (e.cardio
+        ? {
+          seconds: s.seconds ?? 1200,
+          ...(s.distanceM != null ? { distanceM: s.distanceM } : {}),
+          ...(s.elevationM != null ? { elevationM: s.elevationM } : {}),
+          ...(s.kcal != null ? { kcal: s.kcal } : {}),
+          ...(s.avgHr != null ? { avgHr: s.avgHr } : {}),
+          ...(s.maxHr != null ? { maxHr: s.maxHr } : {}),
+          ...(s.mets != null ? { mets: s.mets } : {}),
+          done: s.done,
+        }
+        : e.timed
+          ? { seconds: s.seconds ?? DEFAULT_HOLD_SEC, done: s.done }
+          : { reps: s.reps, ...(s.weightKg != null ? { weightKg: s.weightKg } : {}), done: s.done })),
+    }));
+  const cardioKcal = exercises.reduce((sum, e) => sum + e.sets.reduce((a, s) => a + (s.done && 'kcal' in s && s.kcal ? s.kcal : 0), 0), 0);
   const start = new Date(o.startedAt);
   return {
     date: o.date, startTime: `${String(start.getHours()).padStart(2, '0')}:${String(start.getMinutes()).padStart(2, '0')}`,
     durationMin: summarize(o.exercises, o.startedAt, o.endedAt).durationMin, kind: kindOf(exercises.map((e) => e.name)), title: o.title, routineId: o.routineId, itemId: o.itemId,
+    ...(cardioKcal > 0 ? { kcalBurned: Math.round(cardioKcal) } : {}),
     startedAt: start.toISOString(), endedAt: new Date(o.endedAt).toISOString(), exercises,
   };
 }
 
-/** One line per exercise for the detail sheet: "Squat: 3 x 10 x 40 kg" (done sets only; equal sets are grouped). */
+/** One line per exercise for the detail sheet: "Squat: 3 x 10 x 40 kg" (done sets only; equal sets are grouped; cardio shows time/distance/elevation/kcal). */
 export function liftsLines(w: Pick<Workout, 'exercises'>, kg = 'kg', sec = 's'): { name: string; text: string }[] {
   return w.exercises.map((e) => {
     const done = e.sets.filter((s) => s.done);
     if (!done.length) return null;
+    const first = done[0];
+    if (first.distanceM != null || first.elevationM != null || first.kcal != null || (first.seconds != null && first.seconds >= 300 && first.reps == null)) {
+      const parts: string[] = [];
+      if (first.seconds) {
+        const m = Math.floor(first.seconds / 60);
+        const rem = first.seconds % 60;
+        parts.push(rem ? `${m}:${String(rem).padStart(2, '0')}` : `${m} min`);
+      }
+      if (first.distanceM) parts.push(`${Math.round((first.distanceM / 1000) * 100) / 100} km`);
+      if (first.elevationM) parts.push(`${Math.round(first.elevationM)} m`);
+      if (first.kcal) parts.push(`${Math.round(first.kcal)} kcal`);
+      return { name: e.name, text: parts.join(' · ') };
+    }
     const same = done.every((s) => s.reps === done[0].reps && s.weightKg === done[0].weightKg && s.seconds === done[0].seconds);
     const text = same ? `${done.length} × ${liftText(done[0], kg, sec)}` : done.map((s) => liftText(s, kg, sec)).join(', ');
     return { name: e.name, text };

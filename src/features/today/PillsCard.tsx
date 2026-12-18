@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useMemo, useState } from 'react';
 import { Clock, Moon, Sunrise, Utensils } from 'lucide-react';
-import { Button, Card, Disclosure, Tick } from '../../components/ui';
+import { Button, Card, Tick } from '../../components/ui';
 import { useSectionOn } from '../../lib/sections';
 import { suppLabel } from '../../lib/supplements/names';
 import { buildHourlySupplementPlan } from '../../lib/supplements/schedule';
@@ -26,8 +26,7 @@ function Pills({ day }: { day?: string }) {
   const { t, i18n } = useTranslation();
   const { rows, products, done, total, date } = useStack(day);
   const [editing, setEditing] = useState<Editing | null>(null);
-  const [whyOpen, setWhyOpen] = useState(false);
-  const { groups, hasSpacing } = useMemo(() => buildHourlySupplementPlan(rows), [rows]);
+  const { groups } = useMemo(() => buildHourlySupplementPlan(rows), [rows]);
   if (!total) return null;
   const open = (id: string) => { const p = products.find((x) => x.records.some((r) => r.id === id)); if (p) setEditing({ mode: 'edit', p }); };
   return (
@@ -69,11 +68,6 @@ function Pills({ day }: { day?: string }) {
           </section>
         );
       })}
-      {hasSpacing && (
-        <Disclosure label={t('supp.plan.whyLabel')} open={whyOpen} onToggle={() => setWhyOpen((v) => !v)} testId="pills-why">
-          <p className="ui-muted pills__why">{t('supp.plan.whyBody')}</p>
-        </Disclosure>
-      )}
       <SuppEditor editing={editing} onClose={() => setEditing(null)} />
     </Card>
   );

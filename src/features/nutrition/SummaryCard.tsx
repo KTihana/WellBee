@@ -88,15 +88,20 @@ export default function SummaryCard({ totals, weightKg: profileKg, ageYears, dat
   );
 }
 
-/** Always rendered (nothing moves when a workout is logged) (nothing moves when a workout is logged): "Daily calories" (or "Your daily calories" once set by her) and, with a workout, "2,000 + 150 from workout". Opens the Daily calories sheet. */
+/** Always rendered: "Your daily calories" (with clean subline "1,200 + 40 from workout" when a workout adds a bonus) and total kcal + chevron on the right. Opens the Daily calories sheet. */
 function GoalRow({ budget, onOpen }: { budget: ReturnType<typeof useCalorieBudget>; onOpen: () => void }) {
   const { t } = useTranslation();
   const extra = budget.bonus > 0 ? t('cal.bonus', { base: fmtKcal(budget.base), bonus: fmtKcal(budget.bonus) }) : '';
   return (
     <button type="button" className="cal-row" onClick={onOpen} data-testid="cal-row" data-custom={budget.custom || undefined}>
-      <span className="cal-row__label">{t(budget.custom ? 'cal.rowCustom' : 'cal.row')}</span>
-      <span className="ui-muted cal-row__extra" data-testid="cal-bonus">{extra}</span>
-      <ChevronRight className="cal-row__chev" aria-hidden="true" />
+      <span className="cal-row__text">
+        <span className="cal-row__label">{t(budget.custom ? 'cal.rowCustom' : 'cal.row')}</span>
+        {extra && <span className="ui-muted cal-row__extra" data-testid="cal-bonus">{extra}</span>}
+      </span>
+      <span className="cal-row__right">
+        <span className="cal-row__total">{fmtKcal(Math.round(budget.total))} {t('food.kcal')}</span>
+        <ChevronRight className="cal-row__chev" aria-hidden="true" />
+      </span>
     </button>
   );
 }

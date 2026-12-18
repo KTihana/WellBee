@@ -8,7 +8,8 @@ import { dayKey } from '../water/water.ts';
 import { round1 } from '../../lib/fitness.ts';
 import './strings.ts';
 import { routineLabel } from './names.ts';
-import { tickAction, type Row } from './exerciseRows.ts';
+import { sameEx, tickAction, type Row } from './exerciseRows.ts';
+import type { WorkoutExerciseSet } from '../../lib/db/entities.ts';
 
 /** Quick-add writes are queued so two fast taps never create two records for the same day. */
 let queue: Promise<unknown> = Promise.resolve();
@@ -57,11 +58,12 @@ export async function scheduleRoutine(routine: Routine, patch: Pick<Routine, 'de
   } catch { return false; }
 }
 
-/** The calendar item to run a routine today: the one already scheduled for today, else a one-off for today (so the finished workout shows in the Calendar). */
+/** The calendar item to run a routine today: reuse any non-skipped occurrence for today (pending first, else done), or create a single one-off. Never creates duplicates for the same routine on the same day. */
 export async function itemForToday(routine: Routine, today = dayKey()): Promise<string | undefined> {
   const items = (await logService('calendarItems').list()).filter((i) => i.routineId === routine.id && !i.archived && !i.deletedAt);
   const rows = await logService('calendarCompletions').repo.byDateRange(addDays(today, -366), addDays(today, 366));
-  const mine = occurrencesInRange(items, rows, today, today).find((o) => o.status === 'pending');
+  const occs = occurrencesInRange(items, rows, today, today).filter((o) => o.status !== 'skipped');
+  const mine = occs.find((o) => o.status === 'pending') ?? occs[0];
   if (mine) return mine.itemId;
   try {
     const it = await logService('calendarItems').create({ ...itemFromRoutine({ ...routine, defaultRepeat: { kind: 'none' }, defaultTime: undefined }, today), time: undefined });
@@ -84,11 +86,70 @@ export const saveMeasures = (patch: Measures, date = dayKey()) => serial(async (
 /** Delete a body measurement entry. */
 export const removeMeasureEntry = (id: string) => logRemove('bodyLog', id, i18n.t('fit.body.deleted'));
 
-/** Tick (or untick) one exercise of a routine on a day: the one-tap log, with its toast. The Fitness routine cards and the Calendar's routine sheet both call this, so the record is the same. */
+/** Tick (or untick) one exercise of a routine on a day: the one-tap log, with its toast. Unticking clears the exercise from all of that day's workouts for this routine so stale sets never linger in PRs. */
 export async function tickExercise(routine: Pick<Routine, 'id' | 'name'>, row: Row, day: DateKey, on: boolean, workouts: Workout[]): Promise<void> {
-  const act = tickAction({ routine: { id: routine.id, name: routineLabel(routine.id, routine.name) }, row, day, on, workouts });
   const msg = i18n.t(on ? 'fit.rows.ticked' : 'fit.rows.unticked', { name: row.title });
+  if (!on) {
+    const mine = workouts.filter((w) => !w.deletedAt && w.routineId === routine.id && w.date === day && w.exercises.some((e) => sameEx(row, e)));
+    for (let i = 0; i < mine.length; i++) {
+      const w = mine[i];
+      const rest = w.exercises.filter((e) => !sameEx(row, e));
+      if (rest.length) {
+        if (i === 0) await logUpdate('workouts', w.id, { exercises: rest }, msg);
+        else await logService('workouts').update(w.id, { exercises: rest });
+      } else {
+        if (i === 0) await logRemove('workouts', w.id, msg);
+        else await logService('workouts').remove(w.id);
+      }
+    }
+    return;
+  }
+  const act = tickAction({ routine: { id: routine.id, name: routineLabel(routine.id, routine.name) }, row, day, on, workouts });
   if (act.kind === 'create') await logCreate('workouts', act.data, msg);
-  else if (act.kind === 'update') await logUpdate('workouts', act.id, { exercises: act.exercises }, msg);
-  else if (act.kind === 'remove') await logRemove('workouts', act.id, msg);
+  else if (act.kind === 'update') {
+    await logUpdate('workouts', act.id, {
+      exercises: act.exercises,
+      ...(act.kcalBurned != null ? { kcalBurned: act.kcalBurned } : {}),
+      ...(act.durationMin != null ? { durationMin: act.durationMin } : {}),
+    }, msg);
+  } else if (act.kind === 'remove') await logRemove('workouts', act.id, msg);
+}
+
+/** Update the logged sets of one exercise for a routine on a given day (inline editing from Fitness > Today). Consolidates into the primary workout for that routine+day so PRs & Progress always reflect actual values. */
+export async function updateExerciseSets(routine: Pick<Routine, 'id' | 'name'>, row: Row, day: DateKey, sets: WorkoutExerciseSet[], workouts: Workout[]): Promise<void> {
+  const mine = workouts.filter((w) => !w.deletedAt && w.routineId === routine.id && w.date === day);
+  const doneSets = sets.filter((s) => s.done);
+  if (!doneSets.length) {
+    await tickExercise(routine, row, day, false, workouts);
+    return;
+  }
+  const entry = { name: row.title, ...(row.exerciseRef ? { exerciseRef: row.exerciseRef } : {}), ...(row.restSec ? { restSec: row.restSec } : {}), sets: doneSets };
+  if (!mine.length) {
+    const cardioMin = row.unit === 'min' ? Math.max(1, Math.round((doneSets[0]?.seconds ?? 0) / 60)) : 0;
+    const kcal = doneSets.reduce((a, s) => a + (s.kcal ?? 0), 0);
+    await logService('workouts').create({
+      date: day,
+      durationMin: cardioMin,
+      kind: row.unit === 'min' ? 'cardio' : 'strength',
+      title: routineLabel(routine.id, routine.name),
+      routineId: routine.id,
+      ...(kcal > 0 ? { kcalBurned: Math.round(kcal) } : {}),
+      exercises: [entry],
+    });
+    return;
+  }
+  const primary = mine.find((w) => !!w.itemId) ?? mine[0];
+  const nextEx = [...primary.exercises.filter((e) => !sameEx(row, e)), entry];
+  const totalKcal = nextEx.reduce((sum, e) => sum + e.sets.reduce((a, s) => a + (s.done ? (s.kcal ?? 0) : 0), 0), 0);
+  await logService('workouts').update(primary.id, {
+    exercises: nextEx,
+    ...(totalKcal > 0 ? { kcalBurned: Math.round(totalKcal) } : {}),
+  });
+  // Remove stale copies of this exercise from any legacy duplicate workout on the same day
+  for (const w of mine) {
+    if (w.id === primary.id || !w.exercises.some((e) => sameEx(row, e))) continue;
+    const rest = w.exercises.filter((e) => !sameEx(row, e));
+    if (rest.length) await logService('workouts').update(w.id, { exercises: rest });
+    else await logService('workouts').remove(w.id);
+  }
 }

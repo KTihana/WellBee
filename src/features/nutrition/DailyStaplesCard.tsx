@@ -33,10 +33,10 @@ function StaplesInner({ states, date, testId }: { states: StapleState[]; date: s
   const hasWhy = states.some(({ def }) => !!def.nutrient);
   return (
     <Card className="staples ui-stack" data-testid={testId}>
-      <div className="ui-card__head">
+      <div className="staples__head">
         <div className="ui-card__title">{t('staples.title')}</div>
-        <button type="button" className="ui-link" onClick={() => setEditing(true)} data-testid="staples-edit" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-1)' }}>
-          <Pencil className="nav-icon" aria-hidden="true" />
+        <button type="button" className="staples__edit" onClick={() => setEditing(true)} data-testid="staples-edit">
+          <Pencil className="staples__edit-ico" aria-hidden="true" />
           <span>{t('staples.edit')}</span>
         </button>
       </div>

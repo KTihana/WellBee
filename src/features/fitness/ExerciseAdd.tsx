@@ -33,7 +33,6 @@ export function ExerciseAdd({ rows, workouts, onAdd, suggest }: Props) {
   const [q, setQ] = useState('');
   const ok = (e: Exercise) => !(pregnant && (SUPINE.has(e.id) || /bench-press/.test(e.id)));
   const cardioMode = rows.length > 0 && rows.every((r) => r.unit === 'min');
-  const strengthMode = rows.some((r) => r.unit !== 'min');
   const lib = (e: Exercise) => exerciseName(e, i18n.language);
   const mk = (e: Exercise | undefined, custom?: string) => makeRow({ e, custom, lang: i18n.language, dna, last: e || custom ? lastSets(workouts, e ? exerciseName(e, i18n.language) : (custom ?? '').trim()) : undefined });
   const add = (e: Exercise | undefined, custom?: string) => { const row = mk(e, custom); if (!row) return; onAdd([row]); setQ(''); };
@@ -53,7 +52,7 @@ export function ExerciseAdd({ rows, workouts, onAdd, suggest }: Props) {
     return out.slice(0, 6);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [suggest, rows, pregnant, dna, have]);
-  const results = useMemo(() => searchExercises(q).filter((e) => (!have || available(e, have)) && (cardioMode ? e.kind === 'cardio' : strengthMode ? e.kind !== 'cardio' : true) && !rows.some((r) => r.exerciseRef === e.id)).slice(0, 6), [q, have, cardioMode, strengthMode, rows]);
+  const results = useMemo(() => searchExercises(q).filter((e) => (!have || available(e, have)) && (cardioMode ? e.kind === 'cardio' : true) && !rows.some((r) => r.exerciseRef === e.id)).slice(0, 6), [q, have, cardioMode, rows]);
   const typed = q.trim();
   const exact = !!typed && results.some((e) => lib(e).toLowerCase() === typed.toLowerCase());
 

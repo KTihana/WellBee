@@ -70,8 +70,8 @@ export const removeSetFrom = (s: Session, ei: number, si: number): Session => ed
 export const removeExerciseFrom = (s: Session, ei: number): Session => ({ ...s, exercises: s.exercises.filter((_, i) => i !== ei) });
 
 /**
- * Finish a session. Workout: saves a Workout (only exercises with a done set) and marks the calendar occurrence done, linked to it.
- * Steps: marks the occurrence done when at least one step was done. Nothing done: nothing saved (no guilt).
+ * Finish a session. Workout: merges into an existing workout for the same routine+date (if any) so re-opening/resuming never creates duplicate entries;
+ * otherwise creates a new Workout. Marks the calendar occurrence done, linked to it. Nothing done: nothing saved (no guilt).
  */
 export async function finishSession(s: Session, now = Date.now()): Promise<Summary> {
   const ex = s.mode === 'workout' ? s.exercises : [];
@@ -80,13 +80,30 @@ export async function finishSession(s: Session, now = Date.now()): Promise<Summa
   let saved = false;
   if (summary.setsDone > 0) {
     let linkedLogId: string | undefined;
-    if (s.mode === 'workout') {
-      const w = await logService('workouts').create(toWorkout({ title: s.title, routineId: s.routineId, itemId: s.itemId, date: s.date, exercises: ex, startedAt: s.startedAt, endedAt: now }));
-      linkedLogId = w.record.id;
-    } else {
-      // a walk or other cardio is saved as a workout too, so its minutes count in This week
-      const cardio = cardioWorkout({ title: s.title, routineId: s.routineId, itemId: s.itemId, date: s.date, steps: s.steps.map((x, i) => ({ title: x.title, durationSec: x.durationSec, done: s.stepState[i] === 'done' })), startedAt: s.startedAt, endedAt: now });
-      if (cardio) linkedLogId = (await logService('workouts').create(cardio)).record.id;
+    const payload = s.mode === 'workout'
+      ? toWorkout({ title: s.title, routineId: s.routineId, itemId: s.itemId, date: s.date, exercises: ex, startedAt: s.startedAt, endedAt: now })
+      : cardioWorkout({ title: s.title, routineId: s.routineId, itemId: s.itemId, date: s.date, steps: s.steps.map((x, i) => ({ title: x.title, durationSec: x.durationSec, done: s.stepState[i] === 'done' })), startedAt: s.startedAt, endedAt: now });
+    if (payload) {
+      const sameDay = (await logService('workouts').list(s.date)).filter((w) => !w.deletedAt && s.routineId && w.routineId === s.routineId);
+      const existing = sameDay.find((w) => w.itemId === s.itemId) ?? sameDay[0];
+      if (existing) {
+        const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+        const kept = existing.exercises.filter((old) => !payload.exercises.some((ne) => sameName(old.name, ne.name)));
+        const mergedExercises = [...kept, ...payload.exercises];
+        const extraDur = sameDay.filter((w) => w.id !== existing.id).reduce((a, w) => a + (w.durationMin || 0), 0);
+        const totalKcal = mergedExercises.reduce((sum, e) => sum + e.sets.reduce((a, x) => a + (x.done ? (x.kcal ?? 0) : 0), 0), 0);
+        await logService('workouts').update(existing.id, {
+          itemId: existing.itemId ?? s.itemId,
+          durationMin: (existing.durationMin || 0) + extraDur + payload.durationMin,
+          endedAt: payload.endedAt,
+          exercises: mergedExercises,
+          ...(totalKcal > 0 ? { kcalBurned: Math.round(totalKcal) } : {}),
+        });
+        for (const dup of sameDay) if (dup.id !== existing.id) await logService('workouts').remove(dup.id);
+        linkedLogId = existing.id;
+      } else {
+        linkedLogId = (await logService('workouts').create(payload)).record.id;
+      }
     }
     await setOccurrenceStatus(s.itemId, s.date, 'done', linkedLogId ? { linkedLogId } : {});
     saved = true;

@@ -152,7 +152,7 @@ export interface MealTemplate extends Entity {
 export interface WaterEntry extends Entity { date: DateKey; time?: string; ml: number; kind?: 'water' | 'tea' | 'other'; }
 
 /* ---------- movement, routines, calendar ---------- */
-export interface WorkoutExerciseSet { reps?: number; weightKg?: number; seconds?: number; distanceM?: number; done: boolean; }
+export interface WorkoutExerciseSet { reps?: number; weightKg?: number; seconds?: number; distanceM?: number; elevationM?: number; kcal?: number; avgHr?: number; maxHr?: number; mets?: number; done: boolean; }
 export interface Workout extends Entity {
   date: DateKey;
   startTime?: string;
@@ -190,7 +190,7 @@ export type RoutineRepeat = { kind: 'none' } | { kind: 'weekdays'; days: number[
  * A step is plain text (`title` only), an exercise (`sets` / `reps` / `weightKg` / `restSec`) or a timed step (`durationSec`).
  * Old steps stay valid: `normalizeStep` in src/lib/live.ts reads them (e.g. `durationMin` becomes `durationSec`).
  */
-export interface RoutineStep { id: ID; title: string; detail?: string; durationMin?: number; durationSec?: number; productInventoryId?: ID; exerciseRef?: string; sets?: number; reps?: number; weightKg?: number; restSec?: number; }
+export interface RoutineStep { id: ID; title: string; detail?: string; durationMin?: number; durationSec?: number; distanceM?: number; elevationM?: number; kcal?: number; productInventoryId?: ID; exerciseRef?: string; sets?: number; reps?: number; weightKg?: number; restSec?: number; }
 /** A reusable template. It can exist without being on the calendar; a CalendarItem with `routineId` is its schedule. */
 export interface Routine extends Entity {
   kind: RoutineKind;
