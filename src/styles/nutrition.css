@@ -225,7 +225,7 @@
     color: var(--color-ink-muted); background: none; border: 0; border-radius: 50%; }
   .entry__x:hover { color: var(--color-danger); }
   /* a row with a › at its right end removes by swipe (touch) and from its sheet or the Delete key: a hover trash would sit right next to the › */
-  .entry:has(.rt-shelf__go, .rt-step__go, .rt-step__open, .supp-row__edit, .sleep-night__chev) .entry__x { display: none; }
+  .entry:has(.rt-shelf__go, .rt-step__go, .rt-step__open, .supp-row__edit, .sleep-night__chev, .inv-tick__remove) .entry__x { display: none; }
   .entry__x .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
   @media (hover: hover) {
     .entry__x { display: grid; opacity: 0; }

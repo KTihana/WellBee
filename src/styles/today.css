@@ -19,6 +19,10 @@
   .today-summary__big { font-size: var(--text-lg); font-weight: 700; line-height: 1.15; }
   .today-summary__line { font-size: var(--text-body); color: var(--color-ink-muted-hero); }
 
+  .pills__ginfo { display: grid; gap: var(--space-1); min-width: 0; padding: var(--space-2) 0; }
+  .pills__time { font-variant-numeric: tabular-nums; color: var(--color-ink); }
+  .pills__hint { font-size: var(--text-eyebrow); color: var(--color-ink-muted); line-height: 1.3; overflow-wrap: anywhere; }
+  .pills__why { margin: 0; font-size: var(--text-eyebrow); line-height: 1.45; }
   .pills__list { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   .pills__row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); min-width: 0; }
   .pills > .supp__group:last-of-type > .pills__list > .pills__row:last-child { margin-block-end: calc(-1 * var(--tap-trim-text2)); }

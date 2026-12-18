@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Plus, ScanBarcode, Snowflake, Sparkles, Store, Refrigerator, Warehouse } from 'lucide-react';
+import { Check, Plus, ScanBarcode, Snowflake, Sparkles, Store, Refrigerator, Warehouse, X } from 'lucide-react';
 import { Button, Card, Tick, SwipeRow, SortableStack } from '../../components/ui';
 import { Sheet } from '../calendar/Sheet.tsx';
 import { RanOutChoice } from '../products/RanOutUi.tsx';
@@ -137,6 +137,7 @@ export default function InventoryPage() {
                       <div className="inv-tick">
                         <Tick label={t('inv.bought', { name: itemLabel(i.name) })} checked={false} onChange={() => void bought(i)} data-testid="list-tick" />
                         <span className="inv-tick__name">{i.source === 'suggested' ? fullName(i.name, i.product?.brand) : isSupp(i, suppStock) ? suppLabel(i.name) : itemLabel(i.name)}{(i.source === 'suggested' || isSupp(i, suppStock)) && i.note ? <span className="ui-muted"> · {i.note}</span> : null}</span>
+                        <button type="button" className="inv-tick__remove" onClick={() => void removeFromList(i)} aria-label={t('inv.removeFromList', { name: itemLabel(i.name) })} data-testid="list-remove"><X className="nav-icon" aria-hidden="true" /></button>
                       </div>
                     </SwipeRow>
                   </li>

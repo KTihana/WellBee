@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
-import { Moon, Sunrise, Utensils } from 'lucide-react';
-import { Button, Card, Tick } from '../../components/ui';
+import { useMemo, useState } from 'react';
+import { Clock, Moon, Sunrise, Utensils } from 'lucide-react';
+import { Button, Card, Disclosure, Tick } from '../../components/ui';
 import { useSectionOn } from '../../lib/sections';
 import { suppLabel } from '../../lib/supplements/names';
+import { buildHourlySupplementPlan } from '../../lib/supplements/schedule';
 import { setGroup, toggle } from '../supplements/actions';
 import { useStack } from '../supplements/hooks';
 import { SuppEditor } from '../supplements/SuppEditor';
@@ -11,10 +12,11 @@ import type { Editing } from '../supplements/SuppSheet';
 import { doseLabel } from './doseLabel';
 import '../supplements/strings';
 
-const SLOT_ICON = { morning: Sunrise, food: Utensils, evening: Moon } as const;
+const iconForHour = (hour: number) => (hour <= 8 ? Sunrise : hour >= 20 ? Moon : hour === 13 || hour === 14 ? Utensils : Clock);
 
 /**
- * Today > Supplements: ALL her active supplements as one checklist, grouped like Nutrition > Supplements (morning, with food, evening), each group with "All taken".
+ * Today > Supplements: ALL her active supplements as one hourly "best plan" checklist,
+ * separating competing minerals/meds (thyroid, iron, zinc, calcium, magnesium) by hour so they are never accidentally combined.
  * It is the same stack, the same completion records and the same actions (so counted stock goes down once and the two screens always agree).
  * Ran out, stopped and not-yet-owned items are not in the stack. Ticking never removes a row or changes the card's size. No supplements = no card. Hidden when Nutrition is off.
  */
@@ -22,8 +24,10 @@ export function PillsCard({ day }: { day?: string } = {}) { return useSectionOn(
 
 function Pills({ day }: { day?: string }) {
   const { t, i18n } = useTranslation();
-  const { groups, products, done, total, date } = useStack(day);
+  const { rows, products, done, total, date } = useStack(day);
   const [editing, setEditing] = useState<Editing | null>(null);
+  const [whyOpen, setWhyOpen] = useState(false);
+  const { groups, hasSpacing } = useMemo(() => buildHourlySupplementPlan(rows), [rows]);
   if (!total) return null;
   const open = (id: string) => { const p = products.find((x) => x.records.some((r) => r.id === id)); if (p) setEditing({ mode: 'edit', p }); };
   return (
@@ -33,14 +37,21 @@ function Pills({ day }: { day?: string }) {
         <span className="supp__count" data-testid="pills-progress">{t('supp.progress', { done, total })}</span>
       </div>
       {groups.map((g) => {
-        const Icon = SLOT_ICON[g.slot];
+        const Icon = iconForHour(g.hour);
         const all = g.rows.every((r) => r.taken);
-        const label = t(`supp.${g.slot}`);
+        const label = t(g.titleKey);
         return (
-          <section key={g.slot} className="supp__group" data-testid={`pills-group-${g.slot}`}>
+          <section key={g.hour} className="supp__group" data-testid={`pills-group-${g.hour}`}>
             <div className="supp__ghead">
-              <h3 className="supp__gtitle"><Icon className="nav-icon" aria-hidden="true" />{label}</h3>
-              <Button size="sm" className="supp__all" onClick={() => void setGroup(label, g.rows.map((r) => r.s), date, !all)} data-testid={all ? 'pills-undo-all' : 'pills-all'}>{all ? t('supp.undoAll') : t('supp.allTaken')}</Button>
+              <div className="pills__ginfo">
+                <h3 className="supp__gtitle">
+                  <Icon className="nav-icon" aria-hidden="true" />
+                  <span className="pills__time">{g.timeLabel}</span>
+                  <span>{label}</span>
+                </h3>
+                {g.hintKey && <span className="pills__hint">{t(g.hintKey)}</span>}
+              </div>
+              <Button size="sm" className="supp__all" onClick={() => void setGroup(`${g.timeLabel} ${label}`, g.rows.map((r) => r.s), date, !all)} data-testid={all ? 'pills-undo-all' : 'pills-all'}>{all ? t('supp.undoAll') : t('supp.allTaken')}</Button>
             </div>
             <div className="pills__list">
               {g.rows.map((r) => {
@@ -58,6 +69,11 @@ function Pills({ day }: { day?: string }) {
           </section>
         );
       })}
+      {hasSpacing && (
+        <Disclosure label={t('supp.plan.whyLabel')} open={whyOpen} onToggle={() => setWhyOpen((v) => !v)} testId="pills-why">
+          <p className="ui-muted pills__why">{t('supp.plan.whyBody')}</p>
+        </Disclosure>
+      )}
       <SuppEditor editing={editing} onClose={() => setEditing(null)} />
     </Card>
   );

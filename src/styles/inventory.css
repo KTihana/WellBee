@@ -37,6 +37,10 @@
   .inv__store .nav-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
   .inv-tick { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
   .inv-tick__name { flex: 1; min-width: 0; font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; cursor: pointer; }
+  .inv-tick__remove { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; margin-right: calc(-1 * var(--space-2)); background: none; border: 0; border-radius: var(--radius-chip); color: var(--color-ink-muted); cursor: pointer; }
+  .inv-tick__remove:hover { color: var(--color-danger); }
+  .inv-tick__remove:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: 2px; }
+  .inv-tick__remove .nav-icon { width: var(--icon-sm); height: var(--icon-sm); }
   .inv__none { margin: 0; }
 
   /* Today: one quiet line, like the eating-hours status */

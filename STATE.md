@@ -1,5 +1,5 @@
 # WellBee — Session State (`STATE.md`)
-_Last updated: 2026-12-16. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](./PROGRESS.md), [INDEX.md](./INDEX.md), [LESSONS.md](./LESSONS.md), [IDEAS.md](./IDEAS.md), [todo.md](./todo.md)._
+_Last updated: 2026-12-18. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](./PROGRESS.md), [INDEX.md](./INDEX.md), [LESSONS.md](./LESSONS.md), [IDEAS.md](./IDEAS.md), [todo.md](./todo.md)._
 
 ---
 
@@ -21,9 +21,9 @@ _Last updated: 2026-12-16. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**
 - `npm run check:spacing`: **0 violations**
-- `npx vitest run src/lib/ai/ src/features/nutrition/entryEdit.test.ts src/features/nutrition/diaryExtras.test.ts src/features/nutrition/nutrition.test.ts`: **10/10 files (83/83 tests) passed**
+- `npx vitest run src/lib/supplements/schedule.test.ts src/features/supplements/`: **4/4 files (37/37 tests) passed**
 - `npm run build`: **succeeded**
-- Note: `check:movable` / `screenshot` Playwright browser binaries are not installed (`npx playwright install` needed for headless screenshots).
+- Headless Chrome (`390×844` Light & Mono): **0px overflow**, verified hourly Supplements plan (`08:00` / `13:00` / `21:00`), shopping list `×` remove, and centered `900 ms` `Undone` toast.
 
 ## 4. Next 3 Steps
 1. Test the new **Today's connections** card, **Every day** `Edit` sheet, **Sleep `7 / 30 / All`**, and **Doctor Report Short** on phone / APK build.

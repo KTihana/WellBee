@@ -14,11 +14,16 @@ export function ToastHost() {
   const timer = useRef<number>(undefined);
 
   useEffect(() => {
+    setPaused(false);
+  }, [toast?.id]);
+
+  useEffect(() => {
     window.clearTimeout(timer.current);
-    if (!toast || paused) return;
-    timer.current = window.setTimeout(dismiss, toast.undo ? TOAST_MS : 1800);
+    if (!toast || (paused && toast.undo)) return;
+    const ms = toast.undo ? TOAST_MS : toast.message === t('log.undone') ? 900 : 1400;
+    timer.current = window.setTimeout(dismiss, ms);
     return () => window.clearTimeout(timer.current);
-  }, [toast, paused, dismiss]);
+  }, [toast, paused, dismiss, t]);
 
   const undo = async () => {
     const u = toast?.undo;
@@ -30,9 +35,9 @@ export function ToastHost() {
   return (
     <div className="toast-host" role="status" aria-live="polite" aria-atomic="true">
       {toast && (
-        <div key={toast.id} className="snack" data-testid="toast"
-          onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+        <div key={toast.id} className={toast.undo ? 'snack' : 'snack snack--plain'} data-testid="toast"
+          onPointerEnter={toast.undo ? () => setPaused(true) : undefined} onPointerLeave={toast.undo ? () => setPaused(false) : undefined}
+          onFocus={toast.undo ? () => setPaused(true) : undefined} onBlur={toast.undo ? () => setPaused(false) : undefined}>
           <span className="snack__text">{toast.message}</span>
           {toast.undo && (
             <button type="button" className="snack__action" onClick={undo}>
