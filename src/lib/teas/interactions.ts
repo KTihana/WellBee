@@ -27,7 +27,7 @@ const RX_CALM_HERB = /\b(chamomile|kamilica|lavender|lavanda|lemon balm|maticnja
 export function isHighTanninTea(name: string, meta?: TeaMeta): boolean {
   const t = meta?.teaType ?? 'herbal';
   const d = TEA_DEFAULTS[t];
-  if (d.tannins === 'high' || d.tannins === 'moderate') return true;
+  if (d?.tannins === 'high' || d?.tannins === 'moderate') return true;
   if (t === 'herbal' && RX_TANNIN_HERB.test(flat(name))) return true;
   return false;
 }
@@ -39,7 +39,7 @@ export function isVitCHerbalTea(name: string, meta?: TeaMeta): boolean {
 
 export function isCalmEveningTea(name: string, meta?: TeaMeta): boolean {
   const t = meta?.teaType ?? 'herbal';
-  if ((meta?.caffeine ?? TEA_DEFAULTS[t].caffeine) !== 'none') return false;
+  if ((meta?.caffeine ?? TEA_DEFAULTS[t]?.caffeine ?? 'none') !== 'none') return false;
   return t === 'rooibos' || RX_CALM_HERB.test(flat(name));
 }
 

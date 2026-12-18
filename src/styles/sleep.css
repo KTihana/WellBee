@@ -38,7 +38,7 @@
   .sleep-week__scroll { min-width: 0; }
   .sleep-week__scroll--x { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: var(--space-1); }
   .sleep-week__chart { position: relative; padding-top: var(--space-1); }
-  .sleep-week__scroll--x .sleep-week__chart { width: max(100%, calc(var(--wk-cols, 7) * (var(--tap) + var(--space-1)))); }
+  .sleep-week__scroll--x .sleep-week__chart { width: max(100%, calc(var(--wk-cols, 7) * 100% / 7)); }
   .sleep-week__zone { position: absolute; top: var(--space-1); right: 0; left: 0; height: var(--wk-h); pointer-events: none; }
   .sleep-week__line { position: absolute; right: 0; left: 0; border-top: var(--border-w) dashed color-mix(in srgb, var(--color-ink) 55%, transparent); }
   .sleep-week__plot { position: relative; display: grid; grid-template-columns: repeat(var(--wk-cols, 7), minmax(0, 1fr)); gap: var(--wk-gap); }

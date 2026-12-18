@@ -16,7 +16,7 @@ import { azelaicTonight, forLevel, levelFrom, type SkinLevel } from '../../lib/s
 import { weekdayOf } from '../../lib/careDays.ts';
 import { haveFrom, planNights, type ActiveNight, type PlannedNight } from '../../lib/skin/plan.ts';
 import { isCoolingDown } from '../../lib/products/frequency.ts';
-import { buildRoutine, isDowntimeBlocked, type RoutineStep, type When } from '../../lib/skin/routine.ts';
+import { buildRoutine, type RoutineStep, type When } from '../../lib/skin/routine.ts';
 import type { SavedRoutine } from '../../lib/skin/suggest.ts';
 import { useSettings } from '../../store/settings';
 import { useCycle } from '../cycle/store.ts';
@@ -196,7 +196,7 @@ export function useSkin(): Skin {
     }
     const built = buildRoutine({ when, night, products: routineProducts, ranOut: used, addOns, buffer: dna.buffer, lazy, saved: saved[when], skipped: off.size ? off : undefined, also: when === 'pm' && date && !downtime ? alsoPm(date) : undefined, downtime });
     const applied = date && !lazy ? applyDay(built, dayOv[date], routineProducts, when).filter((s) => keepSkipped || !s.product || !(skips[date] ?? []).includes(s.product.id)) : built; // her edits for just that day
-    return downtime ? applied.filter((s) => !isDowntimeBlocked(s.product)) : applied;
+    return applied;
   }, [routineProducts, used, addOns, dna.buffer, tonight.night, saved, skips, dayOv, level, alsoPm, treatments, today, stepTicks]);
   /** days with an edit of their own (a day record, a skipped step or a swapped night): marked in the month */
   const edited = useMemo(() => new Set<DateKey>([...Object.keys(dayOv).filter((d) => hasDayEdits(dayOv[d])), ...Object.keys(skips), ...Object.keys(swaps)]), [dayOv, skips, swaps]);

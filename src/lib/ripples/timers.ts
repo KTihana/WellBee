@@ -1,4 +1,4 @@
-export type RippleTimerKind = 'iron-tea' | 'enamel-brush' | 'thyroid';
+export type RippleTimerKind = 'iron-tea' | 'tea-iron' | 'zinc-space' | 'calcium-space' | 'enamel-brush' | 'thyroid';
 
 export interface RippleTimer {
   kind: RippleTimerKind;

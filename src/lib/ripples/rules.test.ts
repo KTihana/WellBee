@@ -43,7 +43,33 @@ describe('Signal -> Ripple -> Nudge rules', () => {
   it('nudges Rosehip tea as an iron booster and Black tea as an iron blocker', () => {
     expect(nudgeForTea('Rosehip tea', 'herbal', [supp('Iron')])?.key).toBe('ripples.nudgeTeaIronBoost');
     expect(nudgeForTea('Earl Grey', 'black', [supp('Iron')])?.key).toBe('ripples.nudgeTeaIron');
+    expect(nudgeForTea('Green tea', 'green', [])).toMatchObject({
+      key: 'ripples.nudgeTeaIron',
+      timerKind: 'tea-iron',
+      timerMinutes: 60,
+    });
     expect(nudgeForTea('Hibiscus', 'hibiscus', [])?.key).toBe('ripples.nudgeAcidBrush');
+  });
+
+  it('starts 2-hour timers for Zinc and Calcium and surfaces them in active ripples', () => {
+    expect(nudgeForSupplement('Zinc', [])).toMatchObject({
+      key: 'ripples.nudgeZinc',
+      timerKind: 'zinc-space',
+      timerMinutes: 120,
+    });
+    expect(nudgeForSupplement('Calcium', [])).toMatchObject({
+      key: 'ripples.nudgeCalcium',
+      timerKind: 'calcium-space',
+      timerMinutes: 120,
+    });
+    const active = computeActiveRipples({
+      todayFoods: [],
+      takenSuppsToday: [],
+      combinedTotals: {},
+      waterMl: 0,
+      activeTimerKinds: ['tea-iron', 'zinc-space', 'calcium-space'],
+    });
+    expect(active.map((r) => r.id)).toEqual(['active-tea-iron', 'active-zinc-space', 'active-calcium-space']);
   });
 
   it('flags upper limits and caps active ripples to 4 calm items', () => {

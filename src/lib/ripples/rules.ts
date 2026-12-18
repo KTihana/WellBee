@@ -2,6 +2,8 @@ import type { FoodLogEntry, SupplementStackItem, TeaMeta } from '../db/entities.
 import type { NutrientKey } from '../foods/types.ts';
 import { isVitCHerbalTea, isHighTanninTea } from '../teas/interactions.ts';
 
+import type { RippleTimerKind } from './timers.ts';
+
 export type RippleSeverity = 'good' | 'warn' | 'info';
 
 export interface RippleItem {
@@ -10,9 +12,9 @@ export interface RippleItem {
   /** i18n key under `ripples.*` */
   key: string;
   params?: Record<string, string | number>;
-  /** Optional safe-window timer in minutes (e.g. 60 for Iron->Tea, 30 for Acid->Brush) */
+  /** Optional safe-window timer in minutes (e.g. 60 for Iron->Tea, 120 for Zinc/Calcium, 30 for Acid->Brush) */
   timerMinutes?: number;
-  timerKind?: 'iron-tea' | 'enamel-brush' | 'thyroid';
+  timerKind?: RippleTimerKind;
   /** Domain tags involved (e.g. ['supplements', 'teas']) */
   domains: string[];
 }
@@ -74,7 +76,10 @@ export function nudgeForSupplement(
     return { id: 'nudge-iron', severity: 'info', key: 'ripples.nudgeIron', timerMinutes: 60, timerKind: 'iron-tea', domains: ['supplements', 'teas', 'nutrition'] };
   }
   if (RX_ZINC.test(f)) {
-    return { id: 'nudge-zinc', severity: 'info', key: 'ripples.nudgeZinc', domains: ['supplements', 'nutrition'] };
+    return { id: 'nudge-zinc', severity: 'info', key: 'ripples.nudgeZinc', timerMinutes: 120, timerKind: 'zinc-space', domains: ['supplements', 'nutrition'] };
+  }
+  if (RX_CALCIUM.test(f)) {
+    return { id: 'nudge-calcium', severity: 'info', key: 'ripples.nudgeCalcium', timerMinutes: 120, timerKind: 'calcium-space', domains: ['supplements', 'nutrition'] };
   }
   if (RX_FAT_SOLUBLE.test(f)) {
     if (hasFattyMeal(todayFoods)) {
@@ -98,8 +103,15 @@ export function nudgeForFood(
   if (isAcidicFoodOrTea(entry.name)) {
     return { id: 'nudge-acid-brush', severity: 'info', key: 'ripples.nudgeAcidBrush', timerMinutes: 30, timerKind: 'enamel-brush', domains: ['nutrition', 'teeth'] };
   }
-  if (RX_TANNIN_DRINK.test(f) && takenSuppsToday.some((s) => RX_IRON.test(flat(s.name)))) {
-    return { id: 'nudge-tea-iron', severity: 'warn', key: 'ripples.nudgeTeaIron', domains: ['nutrition', 'teas', 'supplements'] };
+  if (RX_TANNIN_DRINK.test(f)) {
+    return {
+      id: 'nudge-tea-iron',
+      severity: takenSuppsToday.some((s) => RX_IRON.test(flat(s.name))) ? 'warn' : 'info',
+      key: 'ripples.nudgeTeaIron',
+      timerMinutes: 60,
+      timerKind: 'tea-iron',
+      domains: ['nutrition', 'teas', 'supplements'],
+    };
   }
   const fat = entry.nutrients?.fat ?? 0;
   if (fat >= 8 && !hadFattyMealBefore && fatSolubleSupplements(takenSuppsToday).length > 0) {
@@ -116,8 +128,15 @@ export function nudgeForTea(
 ): RippleItem | null {
   const hasIron = takenSuppsToday.some((s) => RX_IRON.test(flat(s.name)));
   const meta: TeaMeta | undefined = teaType ? { teaType: teaType as TeaMeta['teaType'], form: 'loose', caffeine: 'none' } : undefined;
-  if (hasIron && isHighTanninTea(teaName, meta)) {
-    return { id: 'nudge-tea-iron', severity: 'warn', key: 'ripples.nudgeTeaIron', domains: ['teas', 'supplements'] };
+  if (isHighTanninTea(teaName, meta)) {
+    return {
+      id: 'nudge-tea-iron',
+      severity: hasIron ? 'warn' : 'info',
+      key: 'ripples.nudgeTeaIron',
+      timerMinutes: 60,
+      timerKind: 'tea-iron',
+      domains: ['teas', 'supplements'],
+    };
   }
   if (hasIron && isVitCHerbalTea(teaName, meta)) {
     return { id: 'nudge-tea-iron-boost', severity: 'good', key: 'ripples.nudgeTeaIronBoost', domains: ['teas', 'supplements'] };
@@ -137,7 +156,7 @@ export interface RippleContextInput {
   cyclePhase?: string;
   microneedlingRecovery?: boolean;
   lowLabs?: string[];
-  activeTimerKinds?: readonly ('iron-tea' | 'enamel-brush' | 'thyroid')[];
+  activeTimerKinds?: readonly RippleTimerKind[];
 }
 
 /** Compute up to 4 calm, high-signal active ripples for Today's Connections card. */
@@ -154,6 +173,15 @@ export function computeActiveRipples(ctx: RippleContextInput): RippleItem[] {
   }
   if (activeTimers.has('iron-tea')) {
     out.push({ id: 'active-iron-tea', severity: 'info', key: 'ripples.activeIronTea', timerKind: 'iron-tea', domains: ['supplements', 'teas'] });
+  }
+  if (activeTimers.has('tea-iron')) {
+    out.push({ id: 'active-tea-iron', severity: 'info', key: 'ripples.activeTeaIron', timerKind: 'tea-iron', domains: ['teas', 'supplements'] });
+  }
+  if (activeTimers.has('zinc-space')) {
+    out.push({ id: 'active-zinc-space', severity: 'info', key: 'ripples.activeZincSpace', timerKind: 'zinc-space', domains: ['supplements', 'nutrition'] });
+  }
+  if (activeTimers.has('calcium-space')) {
+    out.push({ id: 'active-calcium-space', severity: 'info', key: 'ripples.activeCalciumSpace', timerKind: 'calcium-space', domains: ['supplements', 'nutrition'] });
   }
   if (activeTimers.has('thyroid')) {
     out.push({ id: 'active-thyroid', severity: 'warn', key: 'ripples.activeThyroid', timerKind: 'thyroid', domains: ['supplements', 'nutrition'] });

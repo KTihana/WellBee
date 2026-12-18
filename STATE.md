@@ -9,7 +9,8 @@ _Last updated: 2026-12-16. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 - **Untracked scratch files (leave untouched, do not commit)**: `WellBee logo and loading screen.html`, `WellBee – logo and loading screen.html`, `scripts/audit-phone.mjs`.
 
 ## 2. Recent Commits (Last 5)
-1. **GitHub Showcase Refresh (`docs/showcase/*.png`)** — Regenerated all 9 README showcase screenshots (`860×2008` @ 2×) showing the new **Today's connections** card, **Sleep `7 / 30 / All`**, and updated **AI Coach** composer.
+1. **AI Meal Vitamins/B12, Mono Flow Swatches & 1-Piece Search (`c08eebd`, `5c46f53`, `ea2f526`)** — Fixed AI Coach & Meal Scanner micronutrient logging + `NutrientEditor`, grayscale flow swatches in Mono, and 1-piece default / catalogue-first food search.
+2. **GitHub Showcase Refresh (`docs/showcase/*.png`)** — Regenerated all 9 README showcase screenshots (`860×2008` @ 2×) showing the new **Today's connections** card, **Sleep `7 / 30 / All`**, and updated **AI Coach** composer.
 2. **`a3749a1` / `8c21a6d`** — Created [docs/style-guide.md](./docs/style-guide.md) and unified `RipplesCard` + `TodayTeasCard` with WellBee's aesthetic.
 2. **`b341772`** — Signal → Ripple → Nudge, Editable Every Day, Sleep 7/30/All & Short Report.
 2. **Ran-out products fix** (`ranOut.ts`, `rows.ts`).
