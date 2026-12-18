@@ -57,6 +57,7 @@ export interface ScannedProduct {
   form: string;
   slot: Slot;
   packSize: number | null;
+  actives: { name: string; amount: number; unit: string }[];
   hasGelatin: boolean;
   gelatinNote: string;
   // Teeth
@@ -139,6 +140,7 @@ export function buildScanPrompt(hintDomain?: ScanDomain, lang: 'en' | 'hr' = 'en
     '  "form": "capsules" | "tablets" | "softgels" | "powder" | "drops" | "gummies" | "sachets" | "",',
     '  "slot": "morning" | "food" | "evening" (best default timing: fat-soluble/multivitamin/omega-3 -> food, magnesium -> evening, B/D/iron/creatine -> morning),',
     '  "packSize": number or null (total pills/capsules/tablets or grams in the container),',
+    '  "actives": [{"name": "Vitamin A", "amount": 800, "unit": "µg"}] (for supplements: ALL active vitamins, minerals, omega-3, lutein, etc. per daily serving from the Supplement Facts / Nährwerttabelle / Sastojci table, converting % NRV / % RI to absolute mg or µg if only % is shown; [] if not a supplement or none visible),',
     '  "hasGelatin": boolean (true if ingredients mention gelatin/želatina/Gelatine/bovine/porcine/Rindergelatine),',
     '  "gelatinNote": "short warning if hasGelatin is true, else empty string",',
     '  "teethType": "toothpaste"|"brush"|"interdental"|"floss"|"mouthwash"|"scraper",',
@@ -178,6 +180,20 @@ function asNum(v: unknown, min = 0, max = 100000): number | null {
 function asEnum<T extends string>(v: unknown, allowed: readonly T[], fallback: T): T {
   const s = asString(v);
   return (allowed as readonly string[]).includes(s) ? (s as T) : fallback;
+}
+
+function asActives(v: unknown): { name: string; amount: number; unit: string }[] {
+  if (!Array.isArray(v)) return [];
+  const out: { name: string; amount: number; unit: string }[] = [];
+  for (const row of v) {
+    if (!row || typeof row !== 'object') continue;
+    const r = row as Record<string, unknown>;
+    const name = asString(r.name);
+    const amount = asNum(r.amount, 0.001, 100000);
+    const unit = asString(r.unit) || 'mg';
+    if (name && amount != null) out.push({ name, amount, unit });
+  }
+  return out.slice(0, 40);
 }
 
 function asIngredients(v: unknown): string[] {
@@ -262,6 +278,7 @@ export function parseScannedProduct(rawText: string, fallbackDomain: ScanDomain 
     form: asString(obj.form),
     slot: asEnum(obj.slot, SUPP_SLOTS, 'morning'),
     packSize: asNum(obj.packSize, 1, 5000),
+    actives: asActives(obj.actives),
     hasGelatin,
     gelatinNote: asString(obj.gelatinNote),
     teethType: asEnum(obj.teethType, TEETH_TYPES_LIST, 'toothpaste'),

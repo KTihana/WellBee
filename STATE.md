@@ -21,8 +21,9 @@ _Last updated: 2026-12-18. Harness: see [AGENTS.md](./AGENTS.md), [PROGRESS.md](
 ## 3. Verification Status
 - `npm run typecheck`: **0 errors**
 - `npm run check:spacing`: **0 violations**
-- `npx vitest run src/lib/supplements/schedule.test.ts src/features/supplements/`: **4/4 files (37/37 tests) passed**
+- `npx vitest run src/features/nutrition/supplementNutrients.test.ts src/lib/ai/productScanner.test.ts src/features/supplements/`: **5/5 files (44/44 tests) passed**
 - `npm run build`: **succeeded**
+- Uncommitted: supplement photo `actives` extraction & `nutrientsFromSupplement` mapping (ready to commit/push).
 - Headless Chrome (`390×844` Light & Mono): **0px overflow**, verified hourly Supplements plan (`08:00` / `13:00` / `21:00`), shopping list `×` remove, and centered `900 ms` `Undone` toast.
 
 ## 4. Next 3 Steps

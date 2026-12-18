@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ImagePlus,
   KeyRound,
+  Plus,
   ShoppingBag,
   Sparkles,
   TriangleAlert,
@@ -428,6 +429,18 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
               </div>
             </div>
             <div className="field">
+              <span className="field__label">{t('supp.actives')}</span>
+              {result.actives.map((a, i) => (
+                <div key={i} className="supp-act">
+                  <input className="ui-input field__input supp-act__name" value={a.name} onChange={(e) => patch({ actives: result.actives.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} placeholder={t('supp.activeName')} aria-label={t('supp.activeName')} autoComplete="off" />
+                  <input className="ui-input field__input supp-act__amt" type="number" inputMode="decimal" step="any" value={a.amount || ''} onChange={(e) => patch({ actives: result.actives.map((x, j) => (j === i ? { ...x, amount: Number(e.target.value) || 0 } : x)) })} placeholder={t('supp.activeAmount')} aria-label={t('supp.activeAmount')} />
+                  <input className="ui-input field__input supp-act__unit" value={a.unit} onChange={(e) => patch({ actives: result.actives.map((x, j) => (j === i ? { ...x, unit: e.target.value } : x)) })} placeholder="mg" aria-label={t('supp.activeUnit')} autoComplete="off" />
+                  <button type="button" className="icon-btn" onClick={() => patch({ actives: result.actives.filter((_, j) => j !== i) })} aria-label={t('supp.removeActive', { name: a.name || t('supp.activeName') })}><X className="nav-icon" aria-hidden="true" /></button>
+                </div>
+              ))}
+              <Button onClick={() => patch({ actives: [...result.actives, { name: '', amount: 0, unit: 'mg' }] })}><Plus className="nav-icon" aria-hidden="true" />{t('supp.addActive')}</Button>
+            </div>
+            <div className="field">
               <span className="field__label">{t('scanner.macrosTitle')}</span>
               <div className="pscan__grid4">
                 <label className="pscan__macro">
@@ -505,6 +518,18 @@ function ScannerBody({ onClose, initialMode, hintDomain, mealSlot, date, onSaved
               onChange={(v) => patch({ location: v })}
               options={FOOD_PLACES.map((pl) => ({ value: pl, label: t(`inv.${pl}`) }))}
             />
+            <div className="field">
+              <span className="field__label">{t('supp.actives')}</span>
+              {result.actives.map((a, i) => (
+                <div key={i} className="supp-act">
+                  <input className="ui-input field__input supp-act__name" value={a.name} onChange={(e) => patch({ actives: result.actives.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} placeholder={t('supp.activeName')} aria-label={t('supp.activeName')} autoComplete="off" />
+                  <input className="ui-input field__input supp-act__amt" type="number" inputMode="decimal" step="any" value={a.amount || ''} onChange={(e) => patch({ actives: result.actives.map((x, j) => (j === i ? { ...x, amount: Number(e.target.value) || 0 } : x)) })} placeholder={t('supp.activeAmount')} aria-label={t('supp.activeAmount')} />
+                  <input className="ui-input field__input supp-act__unit" value={a.unit} onChange={(e) => patch({ actives: result.actives.map((x, j) => (j === i ? { ...x, unit: e.target.value } : x)) })} placeholder="mg" aria-label={t('supp.activeUnit')} autoComplete="off" />
+                  <button type="button" className="icon-btn" onClick={() => patch({ actives: result.actives.filter((_, j) => j !== i) })} aria-label={t('supp.removeActive', { name: a.name || t('supp.activeName') })}><X className="nav-icon" aria-hidden="true" /></button>
+                </div>
+              ))}
+              <Button onClick={() => patch({ actives: [...result.actives, { name: '', amount: 0, unit: 'mg' }] })}><Plus className="nav-icon" aria-hidden="true" />{t('supp.addActive')}</Button>
+            </div>
             <div className="field">
               <span className="field__label">{t('scanner.macrosTitle')}</span>
               <div className="pscan__grid4">

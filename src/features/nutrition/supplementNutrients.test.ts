@@ -30,4 +30,19 @@ describe('supplementNutrients', () => {
     expect(merged.totals.mg).toBe(300);
     expect(merged.entries).toBe(0);
   });
+
+  it('maps active ingredients (like Vitamin A in an eye supplement) even when the product name does not mention them', () => {
+    const eye = nutrientsFromSupplement({
+      name: 'Augen-Vital Kapseln',
+      dose: 1,
+      doseUnit: 'capsule',
+      actives: [
+        { name: 'Vitamin A', amount: 800, unit: 'µg RE' },
+        { name: 'Zinc', amount: 10, unit: 'mg' },
+        { name: 'Vitamin E', amount: 12, unit: 'mg' },
+        { name: 'Lutein', amount: 15, unit: 'mg' },
+      ],
+    });
+    expect(eye).toEqual({ vitA: 800, zn: 10, vitE: 12 });
+  });
 });

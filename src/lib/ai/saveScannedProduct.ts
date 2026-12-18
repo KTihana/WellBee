@@ -121,6 +121,7 @@ export async function saveScannedProduct(p: ScannedProduct): Promise<{ ok: boole
       },
       {
         form: p.form.trim() || undefined,
+        actives: p.actives.length ? p.actives : undefined,
         reason: p.hasGelatin ? (p.gelatinNote.trim() || 'Contains gelatin') : (p.notes.trim() || undefined),
         ...(p.kcalPer100 != null && p.kcalPer100 > 0 ? { kcalPer100: p.kcalPer100 } : {}),
         ...(p.proteinPer100 != null && p.proteinPer100 >= 0 ? { proteinPer100: p.proteinPer100 } : {}),

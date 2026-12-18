@@ -46,6 +46,10 @@ describe('productScanner', () => {
       form: 'softgels',
       slot: 'food',
       packSize: 60,
+      actives: [
+        { name: 'Vitamin A', amount: 800, unit: 'µg' },
+        { name: 'Lutein', amount: 10, unit: 'mg' },
+      ],
       hasGelatin: false,
       ingredients: ['Fischöl', 'Rindergelatine', 'Glycerin'],
     });
@@ -53,6 +57,10 @@ describe('productScanner', () => {
     expect(res.domain).toBe('supplement');
     expect(res.dose).toBe(1000);
     expect(res.packSize).toBe(60);
+    expect(res.actives).toEqual([
+      { name: 'Vitamin A', amount: 800, unit: 'µg' },
+      { name: 'Lutein', amount: 10, unit: 'mg' },
+    ]);
     expect(res.hasGelatin).toBe(true);
   });
 

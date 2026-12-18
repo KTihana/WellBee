@@ -2,7 +2,7 @@ import type { SupplementStackItem } from '../../lib/db/entities.ts';
 import { NUTRIENT_UNITS, type NutrientKey } from '../../lib/foods/types.ts';
 import type { dayTotals } from './diary.ts';
 
-type SuppLike = Pick<SupplementStackItem, 'name' | 'dose' | 'doseUnit'>;
+type SuppLike = Pick<SupplementStackItem, 'name' | 'dose' | 'doseUnit' | 'actives'>;
 
 const RULES: { key: NutrientKey; re: RegExp; fallback: number }[] = [
   { key: 'ala', re: /omega|epa|dha|alg(ae|a|in)|fish\s*oil|riblje\s*ulje|lein[oö]l|flax/i, fallback: 1.0 },
@@ -17,7 +17,7 @@ const RULES: { key: NutrientKey; re: RegExp; fallback: number }[] = [
   { key: 'vitC', re: /\bvit(amin)?\.?\s*c\b|ascorb|askorb|\+\s*c\b/i, fallback: 500 },
   { key: 'se', re: /seleni|\bselen\b/i, fallback: 55 },
   { key: 'i', re: /iodin|\bjod\b|kelp/i, fallback: 150 },
-  { key: 'vitA', re: /\bvit(amin)?\.?\s*a\b|beta.?caroten/i, fallback: 800 },
+  { key: 'vitA', re: /\bvit(amin)?\.?\s*a\b|beta.?carot|retinol|retinyl/i, fallback: 800 },
   { key: 'vitE', re: /\bvit(amin)?\.?\s*e\b|tocopher/i, fallback: 12 },
   { key: 'k', re: /potassi|kalij/i, fallback: 300 },
   { key: 'choline', re: /cholin|kolin/i, fallback: 250 },
@@ -25,19 +25,19 @@ const RULES: { key: NutrientKey; re: RegExp; fallback: number }[] = [
 
 function toTargetUnit(key: NutrientKey, dose: number, rawUnit: string, isCombo: boolean, fallback: number): number {
   if (isCombo || !(dose > 0)) return fallback;
-  const u = rawUnit.trim().toLowerCase().replace('μ', 'µ');
+  const u = rawUnit.trim().toLowerCase().replace('μ', 'µ').replace(/\s*(rae|re)\b/i, '').trim();
   const target = NUTRIENT_UNITS[key];
   // Pill/capsule/count units don't tell us the mg/ug strength, so use a sensible standard dose per unit
   if (!u || /^(caps?|capsules?|tabs?|tablets?|pills?|softgels?|gumm\w*|drops?|kapi|kapsul\w*|tablet\w*|sachets?|scoops?|pcs)$/i.test(u)) {
     return fallback * Math.min(dose, 4);
   }
-  if (key === 'vitD' && (u === 'iu' || u === 'ij')) {
+  if (key === 'vitD' && (u === 'iu' || u === 'ij' || u === 'ie')) {
     return dose / 40; // 40 IU = 1 µg
   }
-  if (key === 'vitA' && (u === 'iu' || u === 'ij')) {
+  if (key === 'vitA' && (u === 'iu' || u === 'ij' || u === 'ie')) {
     return dose * 0.3; // 1 IU retinol ≈ 0.3 µg RAE
   }
-  if (key === 'vitE' && (u === 'iu' || u === 'ij')) {
+  if (key === 'vitE' && (u === 'iu' || u === 'ij' || u === 'ie')) {
     return dose * 0.67; // 1 IU d-alpha-tocopherol ≈ 0.67 mg
   }
   if (target === 'g') {
@@ -60,11 +60,21 @@ function toTargetUnit(key: NutrientKey, dose: number, rawUnit: string, isCombo: 
 
 /** Map a taken supplement item to its micronutrient contributions in Nutrition DB units. */
 export function nutrientsFromSupplement(s: SuppLike): Partial<Record<NutrientKey, number>> {
+  const out: Partial<Record<NutrientKey, number>> = {};
+  if (s.actives?.length) {
+    for (const a of s.actives) {
+      const hits = RULES.filter((r) => r.re.test(a.name || ''));
+      for (const h of hits) {
+        const val = toTargetUnit(h.key, a.amount, a.unit || '', hits.length > 1, h.fallback);
+        if (val > 0) out[h.key] = (out[h.key] ?? 0) + val;
+      }
+    }
+    if (Object.keys(out).length > 0) return out;
+  }
   const name = s.name || '';
   const hits = RULES.filter((r) => r.re.test(name));
   if (!hits.length) return {};
   const isCombo = hits.length > 1;
-  const out: Partial<Record<NutrientKey, number>> = {};
   for (const h of hits) {
     const val = toTargetUnit(h.key, s.dose, s.doseUnit, isCombo, h.fallback);
     if (val > 0) out[h.key] = (out[h.key] ?? 0) + val;

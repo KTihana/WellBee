@@ -248,7 +248,7 @@ async function saveStock(s: SupplementStackItem, f: Pick<Form, 'count' | 'pack'>
 export async function saveItem(
   existing: SupplementStackItem | null,
   f: Form,
-  extra: { reason?: string; priceId?: string; form?: string; scoopG?: number; kcalPer100?: number; proteinPer100?: number; carbsPer100?: number; fatPer100?: number } = {},
+  extra: { reason?: string; priceId?: string; form?: string; scoopG?: number; actives?: { name: string; amount: number; unit: string }[]; kcalPer100?: number; proteinPer100?: number; carbsPer100?: number; fatPer100?: number } = {},
 ): Promise<void> {
   try {
     const hs: UndoHandle[] = [];
@@ -259,7 +259,7 @@ export async function saveItem(
       ...(extra.carbsPer100 != null && extra.carbsPer100 >= 0 ? { carbsPer100: extra.carbsPer100 } : {}),
       ...(extra.fatPer100 != null && extra.fatPer100 >= 0 ? { fatPer100: extra.fatPer100 } : {}),
     };
-    const fields = { name: f.name.trim(), dose: f.dose, doseUnit: f.doseUnit, ...slotFields(f.slot), ...nutrition };
+    const fields = { name: f.name.trim(), dose: f.dose, doseUnit: f.doseUnit, ...slotFields(f.slot), ...(extra.actives?.length ? { actives: extra.actives } : {}), ...nutrition };
     const sp = f.start ? startPatch(f.start, dayKeyOf()) : null;
     if (existing) {
       const r = await stack().update(existing.id, { ...fields, ...(sp ? { startedOn: sp.exact, startWhen: sp.startWhen } : {}) } as never); s = r.record; hs.push(r.undo);
