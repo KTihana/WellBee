@@ -72,6 +72,13 @@
   .fit-row__btn { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--tap); padding: 0; font: inherit; color: inherit; text-align: start; background: none; border: 0; cursor: pointer; }
   .fit-row__btn:focus-visible { outline: var(--focus-w) solid var(--color-black); outline-offset: var(--border-w); border-radius: var(--radius-chip); }
   .fit-row__right { display: inline-flex; align-items: center; gap: var(--space-2); flex: none; }
+  .fit-detail__head { display: grid; gap: var(--space-1); min-width: 0; }
+  .fit-detail__sub { margin: 0; font-size: var(--text-chip); }
+  .fit-detail { margin: 0; padding: 0; list-style: none; display: grid; }
+  .fit-detail__row { display: grid; gap: var(--space-1); padding-block: var(--space-3); }
+  .fit-detail__row + .fit-detail__row { border-top: var(--hairline-w) solid var(--color-border); }
+  .fit-detail__name { font-size: var(--text-body); font-weight: 700; line-height: 1.25; }
+  .fit-detail__val { font-size: var(--text-chip); font-variant-numeric: tabular-nums; line-height: 1.4; }
   .fit-row__name { font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
   .fit-row__value { flex: none; font-size: var(--text-chip); font-weight: 600; font-variant-numeric: tabular-nums; }
   .fit-newbtn { justify-self: stretch; }

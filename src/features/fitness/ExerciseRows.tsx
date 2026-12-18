@@ -4,14 +4,17 @@ import { ChevronDown, Plus, X } from 'lucide-react';
 import { Button, Disclosure, RemoveButton, SortableStack, Tick } from '../../components/ui';
 import type { WorkoutExerciseSet } from '../../lib/db/entities.ts';
 import { liftText, type LastLift } from '../../lib/live.ts';
-import { NumBox } from './NumBox.tsx';
+import { DurationBox, NumBox } from './NumBox.tsx';
 import { cardioPaceSpeed, loggedSummary, type Row, type RowStatus } from './exerciseRows.ts';
 import './strings.ts';
 import { exLabel } from './names.ts';
 
 const summary = (r: Row) => {
   if (r.unit === 'min') {
-    const parts = [`${r.durationMin ?? 20} min`];
+    const sec = r.durationSec ?? Math.round((r.durationMin ?? 20) * 60);
+    const m = Math.floor(sec / 60);
+    const rem = sec % 60;
+    const parts = [rem ? `${m}:${String(rem).padStart(2, '0')}` : `${m} min`];
     if (r.distanceKm) parts.push(`${r.distanceKm} km`);
     if (r.kcal) parts.push(`${r.kcal} kcal`);
     return parts.join(' · ');
@@ -55,9 +58,10 @@ export function ExerciseRows({ rows, onPatch, onRemove, lastOf, status, onTick, 
       if (hasLogged && onUpdateSets) {
         const cur = logged[logged.length - 1] ?? { done: true };
         const nextRow = { ...r, ...p };
+        const nextSec = nextRow.durationSec ?? Math.round((nextRow.durationMin ?? 20) * 60);
         const updated: WorkoutExerciseSet = {
           ...cur,
-          seconds: Math.round((nextRow.durationMin ?? 20) * 60),
+          seconds: nextSec,
           distanceM: nextRow.distanceKm ? Math.round(nextRow.distanceKm * 1000) : undefined,
           elevationM: nextRow.elevationM ? Math.round(nextRow.elevationM) : undefined,
           kcal: nextRow.kcal ? Math.round(nextRow.kcal) : undefined,
@@ -71,14 +75,14 @@ export function ExerciseRows({ rows, onPatch, onRemove, lastOf, status, onTick, 
     };
 
     const cardioSet = hasLogged && r.unit === 'min' ? logged[logged.length - 1] : undefined;
-    const cMin = cardioSet?.seconds != null ? Math.round((cardioSet.seconds / 60) * 10) / 10 : r.durationMin;
+    const cSec = cardioSet?.seconds ?? r.durationSec ?? (r.durationMin != null ? Math.round(r.durationMin * 60) : undefined);
     const cKm = cardioSet?.distanceM != null ? Math.round((cardioSet.distanceM / 1000) * 100) / 100 : r.distanceKm;
     const cElev = cardioSet?.elevationM ?? r.elevationM;
     const cKcal = cardioSet?.kcal ?? r.kcal;
     const cAvgHr = cardioSet?.avgHr ?? r.avgHr;
     const cMaxHr = cardioSet?.maxHr ?? r.maxHr;
     const cMets = cardioSet?.mets ?? r.mets;
-    const pace = r.unit === 'min' ? cardioPaceSpeed((cMin ?? 0) * 60, (cKm ?? 0) * 1000) : null;
+    const pace = r.unit === 'min' ? cardioPaceSpeed(cSec, (cKm ?? 0) * 1000) : null;
 
     const patchSet = (idx: number, p: Partial<WorkoutExerciseSet>) => {
       if (!onUpdateSets) return;
@@ -110,7 +114,7 @@ export function ExerciseRows({ rows, onPatch, onRemove, lastOf, status, onTick, 
             {r.unit === 'min' ? (
               <div className="fit-cardio" data-testid="fit-cardio-editor">
                 <div className="fit-boxes fit-boxes--2">
-                  <NumBox label={t('fit.cardio.timeMin')} value={cMin} decimal onChange={(v) => patchCardio({ durationMin: v })} testId="fit-min" />
+                  <DurationBox label={t('fit.cardio.timeMin')} seconds={cSec} onChange={(sec) => patchCardio({ durationSec: sec, durationMin: sec != null ? Math.round((sec / 60) * 10) / 10 : undefined })} testId="fit-min" />
                   <NumBox label={t('fit.cardio.distanceKm')} value={cKm} decimal onChange={(v) => patchCardio({ distanceKm: v })} testId="fit-dist" />
                   <NumBox label={t('fit.cardio.climbedM')} value={cElev} onChange={(v) => patchCardio({ elevationM: v })} testId="fit-elev" />
                   <NumBox label={t('fit.cardio.kcal')} value={cKcal} onChange={(v) => patchCardio({ kcal: v })} testId="fit-kcal" />

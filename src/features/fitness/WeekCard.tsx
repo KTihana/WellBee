@@ -48,17 +48,17 @@ export function RecentCard({ data }: { data: FitnessData }) {
         {open && (
           <div className="sheet__body" data-testid="fit-recent-sheet">
             <div className="sheet__head">
-              <div>
+              <div className="fit-detail__head">
                 <h2 id="fit-recent-sheet-title" className="ui-card__title">{routineLabel(open.routineId, open.title)}</h2>
-                <p className="ui-muted">{new Date(`${open.date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short' })} · {t('fit.recent.min', { n: open.durationMin })}{open.kcalBurned ? ` · ${t('fit.recent.totalKcal', { n: Math.round(open.kcalBurned) })}` : ''}</p>
+                <p className="ui-muted fit-detail__sub">{new Date(`${open.date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short' })} · {t('fit.recent.min', { n: open.durationMin })}{open.kcalBurned ? ` · ${t('fit.recent.totalKcal', { n: Math.round(open.kcalBurned) })}` : ''}</p>
               </div>
               <CloseButton onClick={() => setOpen(null)} />
             </div>
-            <ul className="fit-rows">
+            <ul className="fit-detail">
               {liftsLines(open).map((l, idx) => (
-                <li key={`${l.name}-${idx}`} className="fit-row">
-                  <span className="fit-row__name">{exLabel(l.name)}</span>
-                  <span className="fit-row__value">{l.text}</span>
+                <li key={`${l.name}-${idx}`} className="fit-detail__row">
+                  <span className="fit-detail__name">{exLabel(l.name)}</span>
+                  <span className="ui-muted fit-detail__val">{l.text}</span>
                 </li>
               ))}
             </ul>

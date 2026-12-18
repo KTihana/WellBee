@@ -14,6 +14,7 @@ export interface Row {
   weightKg?: number;
   restSec?: number;
   durationMin?: number;
+  durationSec?: number;
   distanceKm?: number;
   elevationM?: number;
   kcal?: number;
@@ -35,12 +36,14 @@ export function rowFromStep(s: RoutineStep): Row {
   const e = exerciseById(s.exerciseRef) ?? exerciseByName(s.title);
   const unit = unitOf(e, s.title);
   if (unit === 'min') {
+    const sec = s.durationSec ?? 1200;
     return {
       id: s.id,
       title: s.title,
       exerciseRef: e?.id,
       unit,
-      durationMin: s.durationSec ? Math.round((s.durationSec / 60) * 10) / 10 : 20,
+      durationSec: Math.round(sec),
+      durationMin: Math.round((sec / 60) * 10) / 10,
       ...(s.distanceM ? { distanceKm: Math.round((s.distanceM / 1000) * 100) / 100 } : {}),
       ...(s.elevationM ? { elevationM: Math.round(s.elevationM) } : {}),
       ...(s.kcal ? { kcal: Math.round(s.kcal) } : {}),
@@ -54,7 +57,7 @@ export const stepFromRow = (r: Row): RoutineStep => (r.unit === 'min'
     id: r.id,
     title: r.title,
     ...(r.exerciseRef ? { exerciseRef: r.exerciseRef } : {}),
-    durationSec: Math.round((r.durationMin ?? 20) * 60),
+    durationSec: r.durationSec ?? Math.round((r.durationMin ?? 20) * 60),
     ...(r.distanceKm ? { distanceM: Math.round(r.distanceKm * 1000) } : {}),
     ...(r.elevationM ? { elevationM: Math.round(r.elevationM) } : {}),
     ...(r.kcal ? { kcal: Math.round(r.kcal) } : {}),
@@ -163,7 +166,7 @@ export function loggedSummary(r: Row, sets: WorkoutExerciseSet[]): string {
 export function setsForTick(r: Row): WorkoutExerciseSet[] {
   if (r.unit === 'min') {
     return [{
-      seconds: Math.round((r.durationMin ?? 20) * 60),
+      seconds: r.durationSec ?? Math.round((r.durationMin ?? 20) * 60),
       ...(r.distanceKm ? { distanceM: Math.round(r.distanceKm * 1000) } : {}),
       ...(r.elevationM ? { elevationM: Math.round(r.elevationM) } : {}),
       ...(r.kcal ? { kcal: Math.round(r.kcal) } : {}),

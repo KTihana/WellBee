@@ -16,6 +16,7 @@ import { GeneCues } from '../fitness/GeneCues.tsx';
 import { applySuggestion } from '../../lib/fitness/progress.ts';
 import { addExerciseTo, addSetTo, removeExerciseFrom, removeSetFrom, editExercise, swapExerciseIn, useLive, type Session } from './session.ts';
 import { cardioPaceSpeed } from '../fitness/exerciseRows.ts';
+import { DurationBox } from '../fitness/NumBox.tsx';
 import { exLabel, routineLabel } from '../fitness/names.ts';
 
 /** Live workout: current exercise open with its sets, the rest as one-line rows, a calm rest bar and Finish at the bottom. */
@@ -166,13 +167,12 @@ function Current({ s, ei, swapping, onSwap, tick, startHold, setSet, upd, reveal
       <Card className="live-setcard" data-testid="live-sets-card">
         {e.cardio ? (() => {
           const x = e.sets[0] ?? { reps: 0, seconds: 1200, done: false };
-          const mins = x.seconds != null ? Math.round((x.seconds / 60) * 10) / 10 : undefined;
           const km = x.distanceM != null ? Math.round((x.distanceM / 1000) * 100) / 100 : undefined;
           const pace = cardioPaceSpeed(x.seconds, x.distanceM);
           return (
             <div className="fit-cardio" data-testid="live-cardio">
               <div className="fit-boxes fit-boxes--2">
-                <NumField value={mins} onChange={(v) => setSet(ei, 0, { seconds: v != null ? Math.round(v * 60) : undefined })} unit="min" label={t('fit.cardio.timeMin')} decimal testId="live-cardio-min" />
+                <DurationBox label={t('fit.cardio.timeMin')} seconds={x.seconds} onChange={(sec) => setSet(ei, 0, { seconds: sec })} testId="live-cardio-min" />
                 <NumField value={km} onChange={(v) => setSet(ei, 0, { distanceM: v != null ? Math.round(v * 1000) : undefined })} unit="km" label={t('fit.cardio.distanceKm')} decimal testId="live-cardio-km" />
                 <NumField value={x.elevationM} onChange={(v) => setSet(ei, 0, { elevationM: v })} unit="m" label={t('fit.cardio.climbedM')} testId="live-cardio-elev" />
                 <NumField value={x.kcal} onChange={(v) => setSet(ei, 0, { kcal: v })} unit="kcal" label={t('fit.cardio.kcal')} testId="live-cardio-kcal" />
